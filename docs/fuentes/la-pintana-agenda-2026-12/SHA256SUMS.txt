@@ -1,0 +1,6 @@
+1cdbad85f3a7967f9913c48d061900658e56bf196e042eba76162fc4256b7c5e  cartelera.txt
+03ff52cf8d74f49418e24baad178ea75d36edad33478647c9ee41740efc1b741  fichas/18-anos-orquesta-sinfonica.txt
+cdd4cd4f085625208f436fd37c1b52267bf1ec234a0b8b6513e212a1f5701657  fichas/cierre-de-ano-2026-teabrazo-teatro.txt
+b011a6c6442a37527667ee3128559c01d0ed875ab53e3240abbd8e14fe34e383  fichas/concierto-de-navidad-coro-sinfonico-de-la-pintana.txt
+33983bc210cc0a8f07be544d30fb61fb80b4e4ab727caed77566290f4f0ced85  fichas/ix-concierto-de-navidad-2026.txt
+09b5231cfaefeafbdf488e27fbc7a977f09588ecb9dccb486e488f6482b4a3a9  agenda.csv

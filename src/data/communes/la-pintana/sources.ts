@@ -214,11 +214,11 @@ export const sources: DataSource[] = [
     featured: false,
     url: "https://ticket.culturapintana.cl/cartelera/",
     publishedAt: null,
-    verifiedAt: "2026-11-15",
+    verifiedAt: "2026-12-12",
     status: "verificado",
-    validUntil: "2026-12-15",
+    validUntil: "2027-01-15",
     notes:
-      "Funciones del 15, 17 y 20 de noviembre de 2026, leídas en la ficha de cada una; la cartelera no publica otras posteriores al 15-11-2026. Se revisa cada mes. Respaldo en docs/fuentes/la-pintana-agenda-2026-11/.",
+      "Funciones del 15, 16, 20 y 22 de diciembre de 2026, leídas en la ficha de cada una; la cartelera no publica otras posteriores al 12-12-2026. No se cargan los talleres en barrios (varias sesiones sin fecha única; la inscripción pide datos personales por correo). Se revisa cada mes. Respaldo en docs/fuentes/la-pintana-agenda-2026-12/.",
   },
   {
     id: "lp-cultura",
