@@ -24,10 +24,11 @@ export const sources: DataSource[] = [
     featured: true,
     url: "https://pintana.cl/",
     publishedAt: null,
-    verifiedAt: "2026-09-27",
+    verifiedAt: "2026-12-19",
     status: "verificado",
-    validUntil: "2026-12-27",
-    notes: null,
+    validUntil: "2027-03-19",
+    notes:
+      "Revisada el 2026-12-19: sin cambios.",
   },
   {
     id: "lp-muni-direcciones",
@@ -38,11 +39,11 @@ export const sources: DataSource[] = [
     featured: false,
     url: "https://pintana.cl/?page_id=7033",
     publishedAt: null,
-    verifiedAt: "2026-09-27",
+    verifiedAt: "2026-12-19",
     status: "verificado",
-    validUntil: "2026-12-27",
+    validUntil: "2027-03-19",
     notes:
-      "Dirección del edificio consistorial (Avda. Santa Rosa N°12.975) y horarios (L–J 8:30–14:00 y 15:00–17:00 · V 8:30–14:00 y 15:00–16:00) confirmados navegando directo el sitio oficial el 2026-09-27.",
+      "Dirección del edificio consistorial (Avda. Santa Rosa N°12.975) y horarios (L–J 8:30–14:00 y 15:00–17:00 · V 8:30–14:00 y 15:00–16:00) confirmados navegando directo el sitio oficial el 2026-09-27. Revisada el 2026-12-19: el teléfono del Juzgado de Policía Local (22 389 6361) ya no aparece en la página y se retiró del sitio; el resto, sin cambios.",
   },
   {
     id: "lp-muni-tramites",
@@ -53,10 +54,11 @@ export const sources: DataSource[] = [
     featured: false,
     url: "https://pintana.cl/?page_id=2460",
     publishedAt: null,
-    verifiedAt: "2026-09-27",
+    verifiedAt: "2026-12-19",
     status: "verificado",
-    validUntil: "2026-12-27",
-    notes: null,
+    validUntil: "2027-03-19",
+    notes:
+      "Revisada el 2026-12-19: sin cambios.",
   },
   {
     id: "lp-muni-pagos",
@@ -67,11 +69,11 @@ export const sources: DataSource[] = [
     featured: true,
     url: "https://pintana.cl/?page_id=4122",
     publishedAt: null,
-    verifiedAt: "2026-09-27",
+    verifiedAt: "2026-12-19",
     status: "verificado",
-    validUntil: "2026-12-27",
+    validUntil: "2027-03-19",
     notes:
-      "Permite pagar el permiso de circulación con RUT y patente; el pago ocurre íntegramente en la plataforma municipal.",
+      "Permite pagar el permiso de circulación con RUT y patente; el pago ocurre íntegramente en la plataforma municipal. Revisada el 2026-12-19: sin cambios.",
   },
   {
     id: "lp-muni-permisos",
@@ -82,11 +84,11 @@ export const sources: DataSource[] = [
     featured: false,
     url: "https://pintana.cl/?page_id=7910",
     publishedAt: null,
-    verifiedAt: "2026-10-05",
+    verifiedAt: "2026-12-19",
     status: "verificado",
-    validUntil: "2027-01-05",
+    validUntil: "2027-03-19",
     notes:
-      "Requisitos, cálculo del valor, plazo de traslado (48 horas), horario y teléfono de la Dirección de Tránsito para la ficha del trámite. Esta página indica Baldomero Lillo N°1666, mientras la de licencias y el geoportal ubican la Dirección de Tránsito en el N°1966: la ficha enlaza al lugar del directorio (N°1966). Respaldo en docs/fuentes/la-pintana-tramites-2026-10/.",
+      "Requisitos, cálculo del valor, plazo de traslado (48 horas), horario y teléfono de la Dirección de Tránsito para la ficha del trámite. Esta página indica Baldomero Lillo N°1666, mientras la de licencias y el geoportal ubican la Dirección de Tránsito en el N°1966: la ficha enlaza al lugar del directorio (N°1966). Respaldo en docs/fuentes/la-pintana-tramites-2026-10/. Revisada el 2026-12-19: el texto de la página es idéntico al respaldo de octubre.",
   },
   {
     id: "lp-muni-licencias",
@@ -97,11 +99,11 @@ export const sources: DataSource[] = [
     featured: false,
     url: "https://pintana.cl/?page_id=8115",
     publishedAt: null,
-    verifiedAt: "2026-10-05",
+    verifiedAt: "2026-12-19",
     status: "verificado",
-    validUntil: "2027-01-05",
+    validUntil: "2027-03-19",
     notes:
-      "La reserva se realiza en la plataforma externa e-com utilizada por el municipio; los cupos se abren el primer día hábil de cada mes. Requisitos, horarios y advertencias de la ficha del trámite revisados el 2026-10-05 (respaldo en docs/fuentes/la-pintana-tramites-2026-10/).",
+      "La reserva se realiza en la plataforma externa e-com utilizada por el municipio; los cupos se abren el primer día hábil de cada mes. Requisitos, horarios y advertencias de la ficha del trámite revisados el 2026-10-05 (respaldo en docs/fuentes/la-pintana-tramites-2026-10/). Revisada el 2026-12-19: el texto de la página es idéntico al respaldo de octubre.",
   },
   {
     id: "lp-dideco",
@@ -112,10 +114,11 @@ export const sources: DataSource[] = [
     featured: true,
     url: "https://www.dideco.cl/",
     publishedAt: null,
-    verifiedAt: "2026-09-27",
+    verifiedAt: "2026-12-19",
     status: "verificado",
-    validUntil: "2026-12-27",
-    notes: null,
+    validUntil: "2027-03-19",
+    notes:
+      "Revisada el 2026-12-19: sin cambios.",
   },
   {
     id: "lp-smartdideco",
@@ -141,11 +144,11 @@ export const sources: DataSource[] = [
     featured: true,
     url: "https://www.pintanadeportes.cl/",
     publishedAt: null,
-    verifiedAt: "2026-09-27",
+    verifiedAt: "2026-12-19",
     status: "verificado",
-    validUntil: "2026-12-27",
+    validUntil: "2027-03-19",
     notes:
-      "Incluye páginas propias por recinto (Polideportivo, Club de Campo, talleres).",
+      "Incluye páginas propias por recinto (Polideportivo, Club de Campo, talleres). Revisada el 2026-12-19: sin cambios. El sitio ya publica la oferta 2027.",
   },
   {
     id: "lp-deportes-recintos",
@@ -156,11 +159,11 @@ export const sources: DataSource[] = [
     featured: false,
     url: "https://www.pintanadeportes.cl/",
     publishedAt: null,
-    verifiedAt: "2026-09-27",
+    verifiedAt: "2026-12-19",
     status: "verificado",
-    validUntil: "2026-12-27",
+    validUntil: "2027-03-19",
     notes:
-      "Direcciones de Estadio Municipal, Club de Campo, Polideportivo y Complejo Las Rosas tomadas del contenido del sitio oficial y re-confirmadas navegando directo el 2026-09-27. Horarios y teléfonos no publicados aquí por no estar verificados.",
+      "Direcciones de Estadio Municipal, Club de Campo, Polideportivo y Complejo Las Rosas tomadas del contenido del sitio oficial y re-confirmadas navegando directo el 2026-09-27. Horarios y teléfonos no publicados aquí por no estar verificados. Revisada el 2026-12-19 en la ficha de cada recinto: Estadio (Ciudad de México 1589), Club de Campo (Santa Rosa 10812) y Polideportivo (Patagonia 12980) sin cambios. La ficha de Las Rosas dice «Av. Gabriela N° 03521» en el texto y «Gabriela 3343» en su enlace al mapa: se mantiene 3343, que también usan las escuelas; falta confirmarlo con la Corporación.",
   },
   {
     id: "lp-deportes-talleres",
@@ -175,7 +178,7 @@ export const sources: DataSource[] = [
     status: "verificado",
     validUntil: "2026-12-31",
     notes:
-      "71 escuelas y talleres del segundo semestre 2026, copiados del listado de la portada. Se omite el nombre de cada profesor. Respaldo en docs/fuentes/la-pintana-deportes-2026-09/.",
+      "71 escuelas y talleres del segundo semestre 2026, copiados del listado de la portada. Se omite el nombre de cada profesor. Respaldo en docs/fuentes/la-pintana-deportes-2026-09/. Al 2026-12-19 la tienda ya publica la oferta 2027: hay que cargarla antes de que esta fuente venza el 31-12.",
   },
   {
     id: "lp-deportes-inscripcion",
@@ -186,11 +189,11 @@ export const sources: DataSource[] = [
     featured: false,
     url: "https://www.pintanadeportes.cl/productos-categoria/inscripcion-escuelas/",
     publishedAt: null,
-    verifiedAt: "2026-09-27",
+    verifiedAt: "2026-12-19",
     status: "verificado",
-    validUntil: "2026-12-31",
+    validUntil: "2027-03-19",
     notes:
-      "Valores desde $20.000 según categoría, con recargo para quienes viven en otra comuna; la ficha de inscripción pide el Registro Social de Hogares para acreditar residencia. No se publican montos aquí porque varían por escuela.",
+      "Valores desde $20.000 según categoría, con recargo para quienes viven en otra comuna; la ficha de inscripción pide el Registro Social de Hogares para acreditar residencia. No se publican montos aquí porque varían por escuela. Revisada el 2026-12-19: la inscripción ya muestra las escuelas 2027.",
   },
   {
     id: "lp-deportes-corrida",
@@ -201,10 +204,10 @@ export const sources: DataSource[] = [
     url: "https://www.pintanadeportes.cl/tienda/corrida-soy-mas-fit-la-pintana-2026/",
     publishedAt: null,
     verifiedAt: "2026-09-27",
-    status: "verificado",
+    status: "archivado",
     validUntil: "2026-11-08",
     notes:
-      "Domingo 8 de noviembre de 2026, Plaza Cívica, de 8:00 a 13:00 (largadas 10K 10:00 y 3K 10:10). Organizan la Corporación de Deportes y Fundación Soymás.",
+      "Domingo 8 de noviembre de 2026, Plaza Cívica, de 8:00 a 13:00 (largadas 10K 10:00 y 3K 10:10). Organizan la Corporación de Deportes y Fundación Soymás. La corrida fue el 8-11-2026; su página ya no existe (revisado el 2026-12-19).",
   },
   {
     id: "lp-cultura-cartelera",
@@ -229,10 +232,11 @@ export const sources: DataSource[] = [
     featured: true,
     url: "https://www.culturapintana.cl/",
     publishedAt: null,
-    verifiedAt: "2026-09-27",
+    verifiedAt: "2026-12-19",
     status: "verificado",
-    validUntil: "2026-12-27",
-    notes: null,
+    validUntil: "2027-03-19",
+    notes:
+      "Revisada el 2026-12-19: sin cambios.",
   },
   {
     id: "lp-geoportal",
@@ -243,11 +247,11 @@ export const sources: DataSource[] = [
     featured: true,
     url: "https://geopintana-lapintana.hub.arcgis.com/",
     publishedAt: null,
-    verifiedAt: "2026-09-27",
+    verifiedAt: "2026-12-19",
     status: "verificado",
-    validUntil: "2026-12-27",
+    validUntil: "2027-03-19",
     notes:
-      "Fuente candidata de coordenadas oficiales para el mapa (etapa P4).",
+      "Fuente candidata de coordenadas oficiales para el mapa (etapa P4). Revisada el 2026-12-19: sin cambios.",
   },
   {
     id: "lp-muni-salud",
@@ -258,11 +262,11 @@ export const sources: DataSource[] = [
     featured: false,
     url: "https://pintana.cl/?page_id=7115",
     publishedAt: null,
-    verifiedAt: "2026-09-27",
+    verifiedAt: "2026-12-19",
     status: "verificado",
-    validUntil: "2026-12-27",
+    validUntil: "2027-03-19",
     notes:
-      "Siete CESFAM con dirección y teléfono. El CESFAM Juan Pablo II figura con la aclaración de que no pertenece a la red municipal, sino a la Red Áncora UC. No se publican nombres ni correos de directivos.",
+      "Siete CESFAM con dirección y teléfono. El CESFAM Juan Pablo II figura con la aclaración de que no pertenece a la red municipal, sino a la Red Áncora UC. No se publican nombres ni correos de directivos. Revisada el 2026-12-19: sin cambios.",
   },
   {
     id: "lp-muni-salud-servicios",
@@ -273,11 +277,11 @@ export const sources: DataSource[] = [
     featured: false,
     url: "https://pintana.cl/?page_id=5229",
     publishedAt: null,
-    verifiedAt: "2026-09-27",
+    verifiedAt: "2026-12-19",
     status: "verificado",
-    validUntil: "2026-12-27",
+    validUntil: "2027-03-19",
     notes:
-      "Horarios del SAPU y del SAR confirmados aquí. Las direcciones de cada SAPU no figuran en esta página: provienen del geoportal comunal.",
+      "Horarios del SAPU y del SAR confirmados aquí. Las direcciones de cada SAPU no figuran en esta página: provienen del geoportal comunal. Revisada el 2026-12-19: sin cambios.",
   },
   {
     id: "osm-nominatim",
@@ -288,11 +292,11 @@ export const sources: DataSource[] = [
     featured: false,
     url: "https://nominatim.openstreetmap.org/",
     publishedAt: null,
-    verifiedAt: "2026-10-04",
+    verifiedAt: "2026-12-19",
     status: "verificado",
-    validUntil: "2026-12-31",
+    validUntil: "2027-03-19",
     notes:
-      "Se ubicaron las 22 direcciones de talleres que no están en un recinto del directorio: 8 al número exacto y 11 por calle, solo cuando la calle entera cae dentro de un mismo sector de GeoPintana. Tres quedan sin sector (dos calles cruzan el límite comunal y una no está en OpenStreetMap). Solo se usa el sector, no se publican las coordenadas. Respaldo en docs/fuentes/la-pintana-deportes-2026-09/sectores-direcciones.json.",
+      "Se ubicaron las 22 direcciones de talleres que no están en un recinto del directorio: 8 al número exacto y 11 por calle, solo cuando la calle entera cae dentro de un mismo sector de GeoPintana. Tres quedan sin sector (dos calles cruzan el límite comunal y una no está en OpenStreetMap). Solo se usa el sector, no se publican las coordenadas. Respaldo en docs/fuentes/la-pintana-deportes-2026-09/sectores-direcciones.json. Revisada el 2026-12-19: el servicio sigue disponible; los sectores asignados no cambian.",
   },
   {
     id: "lp-geo-ferias",
@@ -303,11 +307,11 @@ export const sources: DataSource[] = [
     featured: false,
     url: "https://services7.arcgis.com/Jc7ZuHKHcN6HGMlG/arcgis/rest/services/FERIAS_LIBRES/FeatureServer/1",
     publishedAt: "2022-12-19",
-    verifiedAt: "2026-10-04",
+    verifiedAt: "2026-12-19",
     status: "verificado",
-    validUntil: "2027-01-04",
+    validUntil: "2027-03-19",
     notes:
-      "Capa FERIAS_LIBRES (datos editados el 2022-12-19), basada en el «Diagnóstico de ferias libres y persas» de la Dirección de Desarrollo Económico (2021) y en los decretos 1900/1279 de 2006, 2300/11/1763 de 2020 y 00184/2021. Se publican las 16 ferias libres y 3 persas autorizadas (20 de 46 polígonos: Joaquín Edwards Bello tiene dos circuitos); se excluyen las ampliaciones de cachureo y las zonas que la capa marca como no autorizadas. pintana.cl no publica los días de las ferias, así que no se pudo contrastar con otra fuente municipal. Respaldo en docs/fuentes/la-pintana-ferias-2026-10.",
+      "Capa FERIAS_LIBRES (datos editados el 2022-12-19), basada en el «Diagnóstico de ferias libres y persas» de la Dirección de Desarrollo Económico (2021) y en los decretos 1900/1279 de 2006, 2300/11/1763 de 2020 y 00184/2021. Se publican las 16 ferias libres y 3 persas autorizadas (20 de 46 polígonos: Joaquín Edwards Bello tiene dos circuitos); se excluyen las ampliaciones de cachureo y las zonas que la capa marca como no autorizadas. pintana.cl no publica los días de las ferias, así que no se pudo contrastar con otra fuente municipal. Respaldo en docs/fuentes/la-pintana-ferias-2026-10. Revisada el 2026-12-19: los 20 polígonos autorizados tienen los mismos días, horarios y puestos que en la carga de octubre.",
   },
   {
     id: "lp-geo-territorio",
@@ -318,11 +322,11 @@ export const sources: DataSource[] = [
     featured: false,
     url: "https://services7.arcgis.com/Jc7ZuHKHcN6HGMlG/arcgis/rest/services",
     publishedAt: "2026-06-18",
-    verifiedAt: "2026-09-28",
+    verifiedAt: "2026-12-19",
     status: "verificado",
-    validUntil: "2026-12-28",
+    validUntil: "2027-03-19",
     notes:
-      "Capas usadas: UNIDADES_VECINALES (editada 2026-06-18) y SECTORES_LA_PINTANA (2022-05-17), simplificadas a unos 5 metros. Las superficies de las unidades vecinales suman la de los sectores (30,4 km²). La capa de unidades vecinales asigna la UV 13 al sector Mapuhue, pero esa unidad abarca también Ex Fundo San Antonio y Ex Fundo La Esperanza: el sector se toma siempre de la capa de sectores. Respaldo en docs/fuentes/la-pintana-territorio-2026-09.",
+      "Capas usadas: UNIDADES_VECINALES (editada 2026-06-18) y SECTORES_LA_PINTANA (2022-05-17), simplificadas a unos 5 metros. Las superficies de las unidades vecinales suman la de los sectores (30,4 km²). La capa de unidades vecinales asigna la UV 13 al sector Mapuhue, pero esa unidad abarca también Ex Fundo San Antonio y Ex Fundo La Esperanza: el sector se toma siempre de la capa de sectores. Respaldo en docs/fuentes/la-pintana-territorio-2026-09. Revisada el 2026-12-19: la capa sigue con 12 sectores y 24 unidades vecinales.",
   },
   {
     id: "lp-geo-equipamiento",
@@ -333,11 +337,11 @@ export const sources: DataSource[] = [
     featured: false,
     url: "https://services7.arcgis.com/Jc7ZuHKHcN6HGMlG/arcgis/rest/services",
     publishedAt: "2026-09-07",
-    verifiedAt: "2026-09-27",
+    verifiedAt: "2026-12-19",
     status: "verificado",
-    validUntil: "2026-12-27",
+    validUntil: "2027-03-19",
     notes:
-      "Capas usadas: EQUIPAMIENTO_SALUD (editada 2025-11-24), EQUIPAMIENTO_SERVICIOS (2025-12-04), EQUIPAMIENTO_SEGURIDAD (2025-11-20), EQUIPAMIENTO_DEPORTIVO (2026-09-07) y LIMITE_COMUNAL (2025-01-27). Se contrastaron con OpenStreetMap: donde ambos tienen el lugar, la diferencia es de 1 a 125 metros. No se usan capas con datos personales o tributarios (base predial, patentes, catastros sociales).",
+      "Capas usadas: EQUIPAMIENTO_SALUD (editada 2025-11-24), EQUIPAMIENTO_SERVICIOS (2025-12-04), EQUIPAMIENTO_SEGURIDAD (2025-11-20), EQUIPAMIENTO_DEPORTIVO (2026-09-07) y LIMITE_COMUNAL (2025-01-27). Se contrastaron con OpenStreetMap: donde ambos tienen el lugar, la diferencia es de 1 a 125 metros. No se usan capas con datos personales o tributarios (base predial, patentes, catastros sociales). Revisada el 2026-12-19: las capas de equipamiento siguen publicadas.",
   },
   {
     id: "osm-la-pintana",
@@ -567,11 +571,11 @@ export const sources: DataSource[] = [
     featured: true,
     url: "https://www.portaltransparencia.cl/PortalPdT/pdtta?codOrganismo=MU124",
     publishedAt: null,
-    verifiedAt: "2026-09-27",
+    verifiedAt: "2026-12-19",
     status: "verificado",
-    validUntil: "2026-12-27",
+    validUntil: "2027-03-19",
     notes:
-      "Enlace directo obtenido desde el acceso «Ley de Transparencia» del sitio oficial pintana.cl (verificado por el responsable del proyecto).",
+      "Enlace directo obtenido desde el acceso «Ley de Transparencia» del sitio oficial pintana.cl (verificado por el responsable del proyecto). Revisada el 2026-12-19: la ficha responde (el portal rechaza accesos automáticos sin navegador).",
   },
   {
     id: "lp-seguridad-humana",
@@ -581,11 +585,11 @@ export const sources: DataSource[] = [
     featured: false,
     url: "https://pintana.cl/?page_id=7825",
     publishedAt: null,
-    verifiedAt: "2026-09-27",
+    verifiedAt: "2026-12-19",
     status: "verificado",
-    validUntil: "2026-12-27",
+    validUntil: "2027-03-19",
     notes:
-      "Seguridad pública comunal 1441 y orientación a víctimas 2 2389 6883. Se omiten nombres, correos personales y los celulares de programas especializados.",
+      "Seguridad pública comunal 1441 y orientación a víctimas 2 2389 6883. Se omiten nombres, correos personales y los celulares de programas especializados. Revisada el 2026-12-19: sin cambios.",
   },
   {
     id: "cl-minsal-salud-responde",

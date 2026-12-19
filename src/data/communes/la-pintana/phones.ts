@@ -192,15 +192,6 @@ export const phones: UsefulPhone[] = [
     sourceId: "lp-muni-direcciones",
   },
   {
-    id: "lp-tel-jpl",
-    name: "Juzgado de Policía Local",
-    number: "22 389 6361",
-    description: "Atención de público",
-    category: "municipal",
-    available: null,
-    sourceId: "lp-muni-direcciones",
-  },
-  {
     id: "lp-tel-partes",
     name: "Oficina de Partes y reclamos",
     number: "22 389 6735",
