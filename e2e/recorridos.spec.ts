@@ -109,13 +109,15 @@ test.describe("Servicios", () => {
 });
 
 test.describe("Deportes", () => {
-  test("filtra rugby los sábados", async ({ page }) => {
+  test("filtra judo los sábados y cita las dos fuentes", async ({ page }) => {
     await page.goto("/la-pintana/deportes");
+    await expect(page.getByText(/Escuelas deportivas 2027/).first()).toBeVisible();
+    await expect(page.getByText(/Talleres deportivos de barrio/).first()).toBeVisible();
     await page
       .getByRole("combobox", { name: "Deporte" })
-      .selectOption("Rugby");
+      .selectOption("Judo");
     await page.getByRole("button", { name: "sábado", exact: true }).click();
-    await expect(page.getByText(/de rugby los sábados/)).toBeVisible();
+    await expect(page.getByText(/de judo los sábados/)).toBeVisible();
     const cards = page.locator("details[open] li");
     await expect(cards.first()).toBeVisible();
     for (const card of await cards.all()) {

@@ -1,0 +1,76 @@
+id,nombre,disciplina,tipo,recinto,direccion,dias,inicio,termino,fuente
+lp-dep-acondicionamiento-fisico-club-de-campo-mar-jue,Acondicionamiento físico,Acondicionamiento físico,taller,Club de Campo,Santa Rosa 10812,martes jueves,18:30,20:00,listado de la portada
+lp-dep-acondicionamiento-fisico-club-de-campo-vie,Acondicionamiento físico,Acondicionamiento físico,taller,Club de Campo,Santa Rosa 10812,viernes,18:00,19:30,listado de la portada
+lp-dep-2027-atletismo-lanzamiento-desde-12-anos-lun-mar-mie-jue-vie,Atletismo: lanzamiento (desde 12 años),Atletismo,escuela,Estadio Municipal – Gimnasio Sin Balón,Ciudad de México 1589,lunes martes miercoles jueves viernes,17:00,19:00,https://www.pintanadeportes.cl/tienda/atletismo-lanzamiento-desde-los-12-anos-2027/
+lp-dep-2027-mini-atletismo-6-a-12-anos-lun-mar-mie,Mini atletismo (6 a 12 años),Atletismo,escuela,Estadio Municipal,Ciudad de México 1589,lunes martes miercoles,19:50,20:30,https://www.pintanadeportes.cl/tienda/mini-atletismo-6-a-12-anos-2027/
+lp-dep-2027-bmx-3-a-8-anos-lun-mie-vie,BMX (3 a 8 años),BMX,escuela,Estadio Municipal,Ciudad de México 1589,lunes miercoles viernes,19:00,21:00,https://www.pintanadeportes.cl/tienda/bmx-3-a-8-anos-2027/
+lp-dep-2027-bmx-3-a-8-anos-sab,BMX (3 a 8 años),BMX,escuela,Estadio Municipal,Ciudad de México 1589,sabado,09:00,11:00,https://www.pintanadeportes.cl/tienda/bmx-3-a-8-anos-2027/
+lp-dep-2027-bmx-desde-9-anos-lun-mie-vie,BMX (desde 9 años),BMX,escuela,Estadio Municipal,Ciudad de México 1589,lunes miercoles viernes,19:00,21:00,https://www.pintanadeportes.cl/tienda/bmx-desde-los-9-anos-2027/
+lp-dep-2027-bmx-desde-9-anos-sab,BMX (desde 9 años),BMX,escuela,Estadio Municipal,Ciudad de México 1589,sabado,09:00,11:00,https://www.pintanadeportes.cl/tienda/bmx-desde-los-9-anos-2027/
+lp-dep-2027-boxeo-competidor-desde-12-anos-lun-mar-mie-jue-vie,Boxeo competidor (desde 12 años),Boxeo,escuela,Estadio Municipal – Gimnasio Sin Balón,Ciudad de México 1589,lunes martes miercoles jueves viernes,19:00,21:00,https://www.pintanadeportes.cl/tienda/boxeo-competidor-desde-los-12-anos-2027/
+lp-dep-2027-boxeo-recreativo-desde-12-anos-mar-mie-jue,Boxeo recreativo (desde 12 años),Boxeo,escuela,Estadio Municipal – Gimnasio Sin Balón,Ciudad de México 1589,martes miercoles jueves,19:00,21:00,https://www.pintanadeportes.cl/tienda/boxeo-recreativo-desde-los-12-anos-2027/
+lp-dep-basquetbol-bullterriers-polideportivo-lun-mie-vie,Básquetbol Bullterriers,Básquetbol,taller,Polideportivo,Patagonia 12980,lunes miercoles viernes,18:15,21:30,listado de la portada
+lp-dep-basquetbol-la-curva-lun-mie-vie,Básquetbol La Curva,Básquetbol,taller,,Calle C 1140 A,lunes miercoles viernes,17:30,19:45,listado de la portada
+lp-dep-2027-ciclismo-desde-6-anos-mar-jue,Ciclismo (desde 6 años),Ciclismo,escuela,Estadio Municipal,Ciudad de México 1589,martes jueves,18:00,20:00,https://www.pintanadeportes.cl/tienda/ciclismo-desde-los-6-anos-2027/
+lp-dep-2027-ciclismo-desde-6-anos-mie,Ciclismo (desde 6 años),Ciclismo,escuela,Estadio Municipal,Ciudad de México 1589,miercoles,18:00,21:00,https://www.pintanadeportes.cl/tienda/ciclismo-desde-los-6-anos-2027/
+lp-dep-2027-cross-training-bloque-1-desde-14-anos-mar-jue,"Cross training, bloque 1 (desde 14 años)",Cross training,escuela,Estadio Municipal – Gimnasio Sin Balón,Ciudad de México 1589,martes jueves,19:30,20:30,https://www.pintanadeportes.cl/tienda/cross-training-desde-los-14-anos-2027/
+lp-dep-2027-cross-training-bloque-1-desde-14-anos-sab,"Cross training, bloque 1 (desde 14 años)",Cross training,escuela,Estadio Municipal – Gimnasio Sin Balón,Ciudad de México 1589,sabado,09:30,10:30,https://www.pintanadeportes.cl/tienda/cross-training-desde-los-14-anos-2027/
+lp-dep-2027-cross-training-bloque-2-desde-14-anos-mar-jue,"Cross training, bloque 2 (desde 14 años)",Cross training,escuela,Estadio Municipal – Gimnasio Sin Balón,Ciudad de México 1589,martes jueves,20:40,21:40,https://www.pintanadeportes.cl/tienda/cross-training-desde-los-14-anos-2027/
+lp-dep-2027-escalada-desde-8-anos-lun-mie-vie,Escalada (desde 8 años),Escalada,escuela,Estadio Municipal,Ciudad de México 1589,lunes miercoles viernes,17:30,20:30,https://www.pintanadeportes.cl/tienda/escalada-desde-los-8-anos-2027/
+lp-dep-freeskate-santo-tomas-mar-jue,Freeskate,Freeskate,taller,Santo Tomás,Apóstol Felipe 10718,martes jueves,17:30,19:30,listado de la portada
+lp-dep-freeskate-anticura-mar-jue,Freeskate,Freeskate,taller,Anticura,Anticura 13156,martes jueves,20:00,22:00,listado de la portada
+lp-dep-futbol-villa-nacimiento-lun-mie-vie,Fútbol,Fútbol,taller,Villa Nacimiento,La Recova 10982,lunes miercoles viernes,16:00,19:30,listado de la portada
+lp-dep-futbol-los-mayas-lun-mie,Fútbol,Fútbol,taller,Los Mayas,Los Olmecas 10650,lunes miercoles,18:00,20:00,listado de la portada
+lp-dep-futbol-villa-san-gabriel-lun-mie,Fútbol,Fútbol,taller,Villa San Gabriel,Gabriela Figueroa 11032,lunes miercoles,18:00,20:00,listado de la portada
+lp-dep-futbol-diego-de-almagro-lun-jue,Fútbol,Fútbol,taller,Diego de Almagro,Francisco de Zurbaran 1716,lunes jueves,19:00,21:00,listado de la portada
+lp-dep-futbol-villa-salvador-dali-lun-mie,Fútbol,Fútbol,taller,Villa Salvador Dalí,Gala 10735,lunes miercoles,20:15,22:15,listado de la portada
+lp-dep-futbol-villa-concierto-1-mar-jue,Fútbol,Fútbol,taller,Villa Concierto 1,Bahía Catalina 10935,martes jueves,17:00,19:00,listado de la portada
+lp-dep-futbol-el-remanzo-mar-jue,Fútbol,Fútbol,taller,El Remanzo,José Echeverría 13831,martes jueves,17:30,19:30,listado de la portada
+lp-dep-futbol-cancha-jamaica-mar-jue,Fútbol,Fútbol,taller,Cancha Jamaica,Edith Madge de Huneeus 0630,martes jueves,18:00,20:00,listado de la portada
+lp-dep-futbol-villa-los-almendros-mar-vie,Fútbol,Fútbol,taller,Villa Los Almendros,Los Almendros Poniente 10726,martes viernes,19:00,21:00,listado de la portada
+lp-dep-futbol-villa-magdalena-1-mar-jue,Fútbol,Fútbol,taller,Villa Magdalena 1,Santa Rebeca 2079,martes jueves,19:30,21:30,listado de la portada
+lp-dep-futbol-eleuterio-ramirez-mar-jue,Fútbol,Fútbol,taller,Eleuterio Ramírez,Cabo Gutierrez 02786,martes jueves,19:40,21:40,listado de la portada
+lp-dep-2027-futbol-femenino-adulto-lun-mie,Fútbol femenino adulto,Fútbol,escuela,Complejo Las Rosas,Avenida Gabriela 3343,lunes miercoles,20:00,21:00,https://www.pintanadeportes.cl/tienda/futbol-femenino-adulto-2027/
+lp-dep-2027-futbol-femenino-juvenil-lun-mie-vie,Fútbol femenino juvenil,Fútbol,escuela,Estadio Municipal,Ciudad de México 1589,lunes miercoles viernes,18:00,20:00,https://www.pintanadeportes.cl/tienda/futbol-femenino-juvenil-2027/
+lp-dep-2027-futbol-masculino-lun-mie-vie,Fútbol masculino,Fútbol,escuela,Complejo Las Rosas,Avenida Gabriela 3343,lunes miercoles viernes,18:00,20:00,https://www.pintanadeportes.cl/tienda/futbol-masculino-2027/
+lp-dep-2027-halterofilia-lun-mar-mie-jue-vie,Halterofilia,Halterofilia,escuela,Complejo Las Rosas,Avenida Gabriela 3343,lunes martes miercoles jueves viernes,16:00,18:00,https://www.pintanadeportes.cl/tienda/halterofilia-2027/
+lp-dep-2027-judo-7-a-14-anos-mar-jue,Judo (7 a 14 años),Judo,escuela,Polideportivo,Patagonia 12980,martes jueves,18:30,19:45,https://www.pintanadeportes.cl/tienda/judo-7-a-14-anos-2027/
+lp-dep-2027-judo-7-a-14-anos-sab,Judo (7 a 14 años),Judo,escuela,Polideportivo,Patagonia 12980,sabado,10:00,12:00,https://www.pintanadeportes.cl/tienda/judo-7-a-14-anos-2027/
+lp-dep-2027-judo-desde-15-anos-mar-jue,Judo (desde 15 años),Judo,escuela,Polideportivo,Patagonia 12980,martes jueves,19:45,21:00,https://www.pintanadeportes.cl/tienda/judo-desde-los-15-anos-2027/
+lp-dep-2027-judo-desde-15-anos-sab,Judo (desde 15 años),Judo,escuela,Polideportivo,Patagonia 12980,sabado,10:00,12:00,https://www.pintanadeportes.cl/tienda/judo-desde-los-15-anos-2027/
+lp-dep-2027-karate-wkf-lun-mie-vie,Karate WKF,Karate,escuela,Polideportivo,Patagonia 12980,lunes miercoles viernes,18:00,21:00,https://www.pintanadeportes.cl/tienda/karate-wkf-2027/
+lp-dep-2027-patinaje-artistico-avanzado-lun-mie,Patinaje artístico avanzado,Patinaje artístico,escuela,Estadio Municipal,Ciudad de México 1589,lunes miercoles,19:50,21:00,https://www.pintanadeportes.cl/tienda/patinaje-artistico-2027/
+lp-dep-2027-patinaje-artistico-avanzado-vie,Patinaje artístico avanzado,Patinaje artístico,escuela,Estadio Municipal,Ciudad de México 1589,viernes,17:00,19:00,https://www.pintanadeportes.cl/tienda/patinaje-artistico-2027/
+lp-dep-2027-patinaje-artistico-iniciacion-lun-mie,Patinaje artístico iniciación,Patinaje artístico,escuela,Estadio Municipal,Ciudad de México 1589,lunes miercoles,17:30,18:45,https://www.pintanadeportes.cl/tienda/patinaje-artistico-2027/
+lp-dep-2027-patinaje-artistico-intermedio-lun-mie,Patinaje artístico intermedio,Patinaje artístico,escuela,Estadio Municipal,Ciudad de México 1589,lunes miercoles,18:45,19:50,https://www.pintanadeportes.cl/tienda/patinaje-artistico-2027/
+lp-dep-2027-patinaje-artistico-intermedio-vie,Patinaje artístico intermedio,Patinaje artístico,escuela,Estadio Municipal,Ciudad de México 1589,viernes,17:00,19:00,https://www.pintanadeportes.cl/tienda/patinaje-artistico-2027/
+lp-dep-patin-carrera-estadio-municipal-lun-mie-vie,Patín carrera,Patín carrera,taller,Estadio Municipal,Ciudad de México 1589,lunes miercoles viernes,18:00,20:00,listado de la portada
+lp-dep-2027-patin-carrera-desde-6-anos-mar-mie-jue,Patín carrera (desde 6 años),Patín carrera,escuela,Estadio Municipal,Ciudad de México 1589,martes miercoles jueves,18:00,20:30,https://www.pintanadeportes.cl/tienda/patin-carrera-desde-los-6-anos-2027/
+lp-dep-2027-patin-carrera-desde-6-anos-sab,Patín carrera (desde 6 años),Patín carrera,escuela,Estadio Municipal,Ciudad de México 1589,sabado,09:30,10:40,https://www.pintanadeportes.cl/tienda/patin-carrera-desde-los-6-anos-2027/
+lp-dep-2027-power-training-bloque-1-desde-14-anos-lun-mie-vie,"Power training, bloque 1 (desde 14 años)",Power training,escuela,Estadio Municipal – Gimnasio Sin Balón,Ciudad de México 1589,lunes miercoles viernes,19:30,20:30,https://www.pintanadeportes.cl/tienda/power-training-desde-los-14-anos-2027/
+lp-dep-2027-power-training-bloque-2-desde-14-anos-lun-mie-vie,"Power training, bloque 2 (desde 14 años)",Power training,escuela,Estadio Municipal – Gimnasio Sin Balón,Ciudad de México 1589,lunes miercoles viernes,20:40,21:40,https://www.pintanadeportes.cl/tienda/power-training-desde-los-14-anos-2027/
+lp-dep-2027-rugby-femenino-13-a-30-anos-mar-jue,Rugby femenino (13 a 30 años),Rugby,escuela,Complejo Las Rosas,Avenida Gabriela 3343,martes jueves,19:00,20:30,https://www.pintanadeportes.cl/tienda/rugby-femenino-13-a-30-anos-2027/
+lp-dep-2027-rugby-infantil-4-a-12-anos-mar-jue,Rugby infantil (4 a 12 años),Rugby,escuela,Complejo Las Rosas,Avenida Gabriela 3343,martes jueves,19:00,20:30,https://www.pintanadeportes.cl/tienda/rugby-menor-de-18-anos-2027/
+lp-dep-2027-rugby-juvenil-13-a-18-anos-mar-jue,Rugby juvenil (13 a 18 años),Rugby,escuela,Complejo Las Rosas,Avenida Gabriela 3343,martes jueves,19:00,20:30,https://www.pintanadeportes.cl/tienda/rugby-menor-de-18-anos-2027/
+lp-dep-2027-rugby-masculino-mayores-de-18-mar-jue,Rugby masculino (mayores de 18),Rugby,escuela,Complejo Las Rosas,Avenida Gabriela 3343,martes jueves,20:30,23:00,https://www.pintanadeportes.cl/tienda/rugby-masculino-mayor-de-18-anos-2027/
+lp-dep-2027-running-la-pintana-mar-mie-jue,Running La Pintana,Running,escuela,Estadio Municipal,Ciudad de México 1589,martes miercoles jueves,19:00,21:00,https://www.pintanadeportes.cl/tienda/running-la-pintana-2027/
+lp-dep-2027-taekwondo-desde-8-anos-lun-mie-vie,Taekwondo (desde 8 años),Taekwondo,escuela,Estadio Municipal – Gimnasio Sin Balón,Ciudad de México 1589,lunes miercoles viernes,19:00,21:00,https://www.pintanadeportes.cl/tienda/taekwondo-desde-los-8-anos-2027/
+lp-dep-2027-tenis-de-mesa-adultos-mar-jue,Tenis de mesa adultos,Tenis de mesa,escuela,Club de Campo,Santa Rosa 10812,martes jueves,19:30,21:00,https://www.pintanadeportes.cl/tienda/tenis-de-mesa-2027/
+lp-dep-2027-tenis-de-mesa-formativo-13-a-17-anos-lun-mie-vie,Tenis de mesa formativo (13 a 17 años),Tenis de mesa,escuela,Club de Campo,Santa Rosa 10812,lunes miercoles viernes,18:00,19:30,https://www.pintanadeportes.cl/tienda/tenis-de-mesa-2027/
+lp-dep-2027-tenis-de-mesa-formativo-8-a-12-anos-lun-mie-vie,Tenis de mesa formativo (8 a 12 años),Tenis de mesa,escuela,Club de Campo,Santa Rosa 10812,lunes miercoles viernes,16:30,18:00,https://www.pintanadeportes.cl/tienda/tenis-de-mesa-2027/
+lp-dep-2027-tenis-de-mesa-recreativo-mar-jue,Tenis de mesa recreativo,Tenis de mesa,escuela,Club de Campo,Santa Rosa 10812,martes jueves,18:00,19:30,https://www.pintanadeportes.cl/tienda/tenis-de-mesa-2027/
+lp-dep-2027-voleibol-8-a-20-anos-lun-mie-vie,Vóleibol (8 a 20 años),Vóleibol,escuela,Polideportivo,Patagonia 12980,lunes miercoles viernes,16:30,18:00,https://www.pintanadeportes.cl/tienda/voleibol-2027/
+lp-dep-yoga-club-de-campo-mar-jue,Yoga,Yoga,taller,Club de Campo,Santa Rosa 10812,martes jueves,18:00,19:30,listado de la portada
+lp-dep-yoga-club-de-campo-sab,Yoga,Yoga,taller,Club de Campo,Santa Rosa 10812,sabado,09:00,10:30,listado de la portada
+lp-dep-zumba-cedeco-la-platina-lun-mie,Zumba,Zumba,taller,Cedeco La Platina,Los Olivillos 0905,lunes miercoles,17:30,18:30,listado de la portada
+lp-dep-zumba-club-de-campo-lun-mie,Zumba,Zumba,taller,Club de Campo,Santa Rosa 10812,lunes miercoles,19:00,20:00,listado de la portada
+lp-dep-zumba-sede-cas-susana-menares-lun-mie,Zumba,Zumba,taller,Sede CAS Susana Menares,Martín Sánchez 0641,lunes miercoles,19:00,20:00,listado de la portada
+lp-dep-zumba-villa-los-almendros-lun-mie,Zumba,Zumba,taller,Villa Los Almendros,Los Almendros Poniente 10726,lunes miercoles,19:00,20:00,listado de la portada
+lp-dep-zumba-club-el-dinamo-lun-mie,Zumba,Zumba,taller,Club El Dínamo,Apóstol Felipe 10718,lunes miercoles,20:00,21:30,listado de la portada
+lp-dep-zumba-condominio-nueva-esperanza-lun-mie,Zumba,Zumba,taller,Condominio Nueva Esperanza,Miguel Ángel 03611,lunes miercoles,20:15,21:15,listado de la portada
+lp-dep-zumba-raul-del-canto-lun-mie,Zumba,Zumba,taller,Raúl del Canto,Daniel Rebolledo 0672,lunes miercoles,20:15,21:15,listado de la portada
+lp-dep-zumba-estadio-municipal-mar-jue,Zumba,Zumba,taller,Estadio Municipal,Ciudad de México 1589,martes jueves,09:00,10:00,listado de la portada
+lp-dep-zumba-sede-jaime-silva-mar-jue,Zumba,Zumba,taller,Sede Jaime Silva,José Toribio Medina 12250,martes jueves,18:45,19:45,listado de la portada
+lp-dep-zumba-sede-hemisferio-mar-jue,Zumba,Zumba,taller,Sede Hemisferio,José Manuel Balmaceda 1413,martes jueves,19:00,20:00,listado de la portada
+lp-dep-zumba-sede-villa-gabriela-mar-jue,Zumba,Zumba,taller,Sede Villa Gabriela,Nueva Gabriela 1357,martes jueves,19:30,21:00,listado de la portada
+lp-dep-zumba-junta-de-vecinos-7-1-mar-jue,Zumba,Zumba,taller,Junta de vecinos 7-1,Pedro Prado 12697,martes jueves,20:15,21:15,listado de la portada

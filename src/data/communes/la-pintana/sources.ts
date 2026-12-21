@@ -168,17 +168,32 @@ export const sources: DataSource[] = [
   {
     id: "lp-deportes-talleres",
     institution: "Corporación Municipal de Deportes de La Pintana",
-    pageName: "Escuelas y talleres deportivos",
+    pageName: "Talleres deportivos de barrio",
     description:
-      "Listado de escuelas y talleres del semestre: recinto, dirección, días y horario.",
+      "Listado de talleres en sedes y canchas de barrio: lugar, dirección, días y horario.",
     featured: false,
     url: "https://www.pintanadeportes.cl/",
     publishedAt: null,
-    verifiedAt: "2026-09-27",
+    verifiedAt: "2026-12-21",
     status: "verificado",
-    validUntil: "2026-12-31",
+    validUntil: "2027-03-31",
     notes:
-      "71 escuelas y talleres del segundo semestre 2026, copiados del listado de la portada. Se omite el nombre de cada profesor. Respaldo en docs/fuentes/la-pintana-deportes-2026-09/. Al 2026-12-19 la tienda ya publica la oferta 2027: hay que cargarla antes de que esta fuente venza el 31-12.",
+      "32 talleres de barrio del listado de la portada. El 2026-12-21 el listado era idéntico al de septiembre (71 escuelas y talleres); sus escuelas se reemplazan por la oferta 2027 (lp-deportes-escuelas-2027). Se omite el nombre de cada profesor. Respaldo en docs/fuentes/la-pintana-deportes-2026-12/ y ../la-pintana-deportes-2026-09/."
+  },
+  {
+    id: "lp-deportes-escuelas-2027",
+    institution: "Corporación Municipal de Deportes de La Pintana",
+    pageName: "Escuelas deportivas 2027 (inscripción)",
+    description:
+      "Fichas de inscripción de cada escuela 2027: días, horario, recinto y dirección.",
+    featured: false,
+    url: "https://www.pintanadeportes.cl/tienda/",
+    publishedAt: null,
+    verifiedAt: "2026-12-21",
+    status: "verificado",
+    validUntil: "2027-03-31",
+    notes:
+      "26 escuelas 2027 transcritas desde su ficha (43 horarios, porque varias tienen grupos o sábado). La ficha de fútbol femenino juvenil dice «8:00 – 20:00»: se publica 18:00 a 20:00, su horario de 2026 en el mismo lugar y días. No se cargan la natación ni la hidrogimnasia de enero (fechas según selección). Respaldo en docs/fuentes/la-pintana-deportes-2026-12/.",
   },
   {
     id: "lp-deportes-inscripcion",

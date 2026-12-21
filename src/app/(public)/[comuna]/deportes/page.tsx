@@ -62,9 +62,14 @@ export default async function DeportesPage({
       getCommuneTerritory(commune.id),
       getAddressSectors(commune.id),
     ]);
-  const listing = programs.length
-    ? await getDataSource(commune.id, programs[0].sourceId)
-    : null;
+  /* Escuelas y talleres pueden venir de fuentes distintas: se citan todas. */
+  const listings = (
+    await Promise.all(
+      [...new Set(programs.map((p) => p.sourceId))].map((id) =>
+        getDataSource(commune.id, id)
+      )
+    )
+  ).filter((s) => s !== null);
   const hero = await getSectionPhoto(commune.id, "sports");
   const schools = programs.filter((p) => p.kind === "escuela").length;
   const workshops = programs.length - schools;
@@ -148,8 +153,8 @@ export default async function DeportesPage({
             <div className="text-sm">
               <h2 className="text-base font-bold">Escuelas deportivas</h2>
               <p className="mt-1 text-muted-foreground">
-                Entrenamiento por categoría y edad, con inscripción por
-                semestre. Se inscribe en línea en el sitio de la Corporación
+                Entrenamiento por categoría y edad. La inscripción a las
+                escuelas 2027 ya está abierta en línea, en el sitio de la Corporación
                 Municipal de Deportes; el valor depende de la escuela, y quienes
                 viven en {commune.name} acreditan su residencia con el Registro
                 Social de Hogares.
@@ -202,7 +207,13 @@ export default async function DeportesPage({
           communeId={commune.id}
           communeName={commune.name}
         />
-        {listing && <SourceBadge source={listing} className="mt-6" />}
+        {listings.map((source, i) => (
+          <SourceBadge
+            key={source.id}
+            source={source}
+            className={i === 0 ? "mt-6" : "mt-1"}
+          />
+        ))}
       </section>
 
       {venues.length > 0 && (
