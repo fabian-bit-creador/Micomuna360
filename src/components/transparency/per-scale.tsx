@@ -81,42 +81,39 @@ export function PerScale({
           },
         ]
       : withShares;
+  const largest = Math.max(...rows.map((r) => r.share), 1);
 
   return (
     <figure className={cn("m-0", className)}>
       <figcaption className="sr-only">{caption}</figcaption>
-      <ul className="space-y-4">
+      <ul className="divide-y border-y">
         {rows.map((row) => (
           <li
             key={row.id}
-            className="grid grid-cols-[6.5rem_minmax(0,1fr)] gap-x-3 sm:grid-cols-[7.5rem_minmax(0,1fr)]"
+            className="grid grid-cols-[5.5rem_minmax(0,1fr)] items-center gap-x-4 gap-y-1.5 py-3 md:grid-cols-[6.5rem_minmax(0,17rem)_minmax(0,1fr)_8rem] md:gap-x-6"
           >
-            <span className="font-display text-xl leading-none font-bold text-primary tabular-nums sm:text-2xl">
+            <span className="text-xl leading-none font-bold text-primary md:text-2xl">
               {formatClp(row.share)}
             </span>
-            <div className="min-w-0">
-              <div className="flex flex-wrap items-baseline justify-between gap-x-3">
-                <span className="text-sm font-semibold text-foreground">
-                  {row.label}
-                </span>
-                <span className="text-xs text-muted-foreground tabular-nums">
-                  <span aria-hidden="true">{formatClpCompact(row.value)}</span>
-                  <span className="sr-only">{formatClp(row.value)}</span>
-                </span>
-              </div>
+            <div className="min-w-0 text-sm">
+              <span className="font-semibold text-foreground">{row.label}</span>
               {"detail" in row && row.detail && (
                 <span className="block text-xs text-muted-foreground">
                   {row.detail}
                 </span>
               )}
-              {/* Riel de $100.000: el largo de la barra es su parte. */}
-              <div className="mt-1.5 h-2.5 w-full rounded-r bg-muted">
-                <div
-                  className="h-2.5 rounded-r bg-[var(--chart-2)]"
-                  style={{ width: `${Math.max((row.share / SCALE) * 100, 1.5)}%` }}
-                />
-              </div>
             </div>
+            {/* Barras desde la misma línea base; la más larga es la mayor. */}
+            <div className="col-start-2 border-l border-input md:col-start-auto">
+              <div
+                className="h-3 rounded-r-sm bg-[var(--chart-2)]"
+                style={{ width: `${Math.max((row.share / largest) * 100, 0.8)}%` }}
+              />
+            </div>
+            <span className="col-start-2 text-xs text-muted-foreground tabular-nums md:col-start-auto md:text-right md:text-sm">
+              <span aria-hidden="true">{formatClpCompact(row.value)}</span>
+              <span className="sr-only">{formatClp(row.value)}</span>
+            </span>
           </li>
         ))}
       </ul>

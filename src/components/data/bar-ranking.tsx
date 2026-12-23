@@ -34,31 +34,34 @@ export function BarRanking({ items, caption, className }: BarRankingProps) {
   return (
     <figure className={cn("m-0", className)}>
       <figcaption className="sr-only">{caption}</figcaption>
-      <ul className="space-y-4">
+      <ul className="divide-y border-y">
         {items.map((item) => (
-          <li key={item.id}>
-            <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-0.5">
-              <span className="text-sm font-semibold text-foreground">
+          <li
+            key={item.id}
+            className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-4 gap-y-1.5 py-3 md:grid-cols-[minmax(0,19rem)_minmax(0,1fr)_8rem] md:gap-x-6"
+          >
+            <span className="text-sm">
+              <span className="font-semibold text-foreground">
                 {item.label}
               </span>
-              <span className="text-sm font-bold tabular-nums text-primary">
-                <span aria-hidden="true">{formatClpCompact(item.value)}</span>
-                {/* El lector de pantalla recibe el monto exacto, no el redondeo. */}
-                <span className="sr-only">{formatClp(item.value)}</span>
-              </span>
-            </div>
-            {item.detail && (
-              <span className="block text-xs text-muted-foreground">
-                {item.detail}
-              </span>
-            )}
-            {/* Riel del 100% para que las barras se comparen entre sí. */}
-            <div className="mt-1.5 h-2.5 w-full rounded-r bg-muted">
-              <div
-                className="h-2.5 rounded-r bg-[var(--chart-2)]"
-                style={{ width: `${Math.max((item.value / max) * 100, 1.5)}%` }}
+              {item.detail && (
+                <span className="block text-xs text-muted-foreground">
+                  {item.detail}
+                </span>
+              )}
+            </span>
+            <span className="text-right text-sm font-bold text-primary tabular-nums md:order-3">
+              <span aria-hidden="true">{formatClpCompact(item.value)}</span>
+              {/* El lector de pantalla recibe el monto exacto, no el redondeo. */}
+              <span className="sr-only">{formatClp(item.value)}</span>
+            </span>
+            {/* Todas las barras parten de la misma línea base. */}
+            <span className="col-span-2 block border-l border-input md:order-2 md:col-span-1">
+              <span
+                className="block h-3 rounded-r-sm bg-[var(--chart-2)]"
+                style={{ width: `${Math.max((item.value / max) * 100, 0.8)}%` }}
               />
-            </div>
+            </span>
           </li>
         ))}
       </ul>

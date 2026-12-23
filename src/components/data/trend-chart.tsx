@@ -6,6 +6,7 @@ import {
   useMemo,
   useRef,
   useState,
+  type KeyboardEvent,
   type PointerEvent,
 } from "react";
 
@@ -33,25 +34,36 @@ interface TrendChartProps {
 /* Ancho inicial (servidor); en el navegador se usa el ancho real, así el
    texto del gráfico conserva su tamaño en el celular. */
 const DEFAULT_W = 560;
-const H = 220;
-const PAD = { top: 16, right: 16, bottom: 28, left: 8 };
+const H = 248;
 
-/** Techo "redondo" del eje para que las líneas no toquen el borde. */
-function niceMax(value: number): number {
-  if (value <= 0) return 1;
-  const magnitude = 10 ** Math.floor(Math.log10(value));
-  const step = [1, 2, 2.5, 5, 10].find((s) => s * magnitude >= value * 1.1);
-  return (step ?? 10) * magnitude;
+/** Marcas redondas del eje (3 a 6), que cubren de `lo` a `hi`. */
+function niceTicks(lo: number, hi: number): number[] {
+  const raw = (hi - lo || 1) / 4;
+  const magnitude = 10 ** Math.floor(Math.log10(raw));
+  const step =
+    ([1, 2, 2.5, 5, 10].find((s) => s * magnitude >= raw) ?? 10) * magnitude;
+  const ticks: number[] = [];
+  for (let k = Math.floor(lo / step); ; k++) {
+    ticks.push(Math.round(k * step * 1000) / 1000);
+    if (k * step >= hi) return ticks;
+  }
+}
+
+/** Cifra del eje: corta y sin decimales de relleno. */
+function formatTick(value: number, unit: IndicatorUnit): string {
+  const n = value.toLocaleString("es-CL");
+  return unit === "percent" ? `${n} %` : unit === "clp" ? `$${n}` : n;
 }
 
 /**
  * Evolución de un indicador: la comuna frente a una referencia.
  *
- * Eje único que parte en cero (no exagera las diferencias), línea de 2px,
- * los años sin dato quedan como un corte en la línea (nunca como cero), la
- * última cifra de cada serie va rotulada en la punta y la leyenda nombra
- * ambas series. Al pasar el puntero o el dedo, una guía vertical muestra
- * los dos valores del año. La misma información está en la tabla.
+ * Eje único con escala, que parte en cero (no exagera las diferencias),
+ * línea de 2px con un lavado suave bajo la comuna. Los años sin dato quedan
+ * como un corte rotulado (nunca como cero), la última cifra de cada serie va
+ * en la punta y la leyenda nombra ambas series. Con el puntero, el dedo o las
+ * flechas del teclado, una guía vertical muestra los valores del año. La
+ * misma información está en la tabla.
  */
 export function TrendChart({
   years,
@@ -79,20 +91,32 @@ export function TrendChart({
   /*
    * Montos y porcentajes parten en cero (no exageran diferencias). Un índice
    * se lee contra su base 100, así que el eje se ajusta a los datos y se
-   * marca la línea del 100.
+   * marca más fuerte la línea del 100.
    */
-  const [min, max] = useMemo(() => {
+  const ticks = useMemo(() => {
     const values = series.flatMap((s) =>
       s.values.filter((v): v is number => v !== null)
     );
+    /* Holgura para que las cifras de las puntas no toquen los bordes. */
     if (unit === "index") {
-      const lo = Math.min(...values, 100);
-      const hi = Math.max(...values, 100);
-      return [Math.floor((lo - 3) / 5) * 5, Math.ceil((hi + 3) / 5) * 5];
+      return niceTicks(Math.min(...values, 100) - 2, Math.max(...values, 100) + 1);
     }
-    return [0, niceMax(Math.max(...values))];
+    const top = Math.max(...values, 1);
+    return niceTicks(
+      0,
+      unit === "percent" && top <= 100 ? Math.min(top * 1.15, 100) : top * 1.15
+    );
   }, [series, unit]);
-  const guide = unit === "index" ? 100 : (min + max) / 2;
+  const min = ticks[0];
+  const max = ticks[ticks.length - 1];
+  const baseline = unit === "index" ? 100 : min;
+  const PAD = {
+    top: 14,
+    right: 18,
+    bottom: 28,
+    /* Margen del eje según su cifra más larga. */
+    left: Math.max(...ticks.map((v) => formatTick(v, unit).length)) * 6.4 + 14,
+  };
 
   const x = (i: number) =>
     PAD.left +
@@ -118,6 +142,32 @@ export function TrendChart({
     return segments.join(" ");
   });
 
+  /* Lavado bajo la serie de la comuna, tramo a tramo hasta el cero. */
+  const primary = series.find((s) => s.tone === "primary");
+  const areas: string[] = [];
+  if (primary && unit !== "index") {
+    let run: number[] = [];
+    [...primary.values, null].forEach((v, i) => {
+      if (v !== null) {
+        run.push(i);
+        return;
+      }
+      if (run.length > 1) {
+        const top = run
+          .map((k) => `${x(k).toFixed(1)},${y(primary.values[k] as number).toFixed(1)}`)
+          .join("L");
+        areas.push(
+          `M${top}L${x(run[run.length - 1]).toFixed(1)},${y(min)}L${x(run[0]).toFixed(1)},${y(min)}Z`
+        );
+      }
+      run = [];
+    });
+  }
+  const step = years.length > 1 ? x(1) - x(0) : W;
+  const missing = years
+    .map((_, i) => i)
+    .filter((i) => series.every((s) => s.values[i] === null));
+
   const lastIndex = (values: (number | null)[]) => {
     for (let i = values.length - 1; i >= 0; i--) if (values[i] !== null) return i;
     return -1;
@@ -131,6 +181,16 @@ export function TrendChart({
       if (Math.abs(x(i) - px) < Math.abs(x(best) - px)) best = i;
     });
     setHover(best);
+  }
+
+  function onKey(event: KeyboardEvent<SVGSVGElement>) {
+    const move = { ArrowLeft: -1, ArrowRight: 1 }[event.key];
+    if (event.key === "Escape") setHover(null);
+    if (!move) return;
+    event.preventDefault();
+    setHover((h) =>
+      Math.min(Math.max((h ?? years.length - (move > 0 ? 2 : 0)) + move, 0), years.length - 1)
+    );
   }
 
   const stroke = (tone: TrendSeries["tone"]) =>
@@ -167,49 +227,76 @@ export function TrendChart({
           viewBox={`0 0 ${W} ${H}`}
           width={W}
           height={H}
-          className="block h-auto w-full touch-pan-y overflow-visible"
+          className="block h-auto w-full touch-pan-y overflow-visible rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
           role="img"
-          aria-hidden="true"
+          aria-label={`${caption} Los valores están en la tabla.`}
+          tabIndex={0}
+          onKeyDown={onKey}
+          onBlur={() => setHover(null)}
           onPointerMove={onPointer}
           onPointerDown={onPointer}
           onPointerLeave={() => setHover(null)}
         >
-          {/* Línea base y guía media, recesivas. */}
-          {[min, guide].map((v) => (
-            <line
-              key={v}
-              x1={PAD.left}
-              x2={W - PAD.right}
-              y1={y(v)}
-              y2={y(v)}
-              stroke="var(--border)"
-              strokeWidth="1"
-            />
+          {/* Escala: filetes recesivos; la línea base, un tono más fuerte. */}
+          {ticks.map((v) => (
+            <g key={v}>
+              <line
+                x1={PAD.left}
+                x2={W - PAD.right}
+                y1={y(v)}
+                y2={y(v)}
+                stroke={v === baseline ? "var(--input)" : "var(--border)"}
+                strokeWidth="1"
+                shapeRendering="crispEdges"
+              />
+              <text
+                x={PAD.left - 8}
+                y={y(v) + 4}
+                textAnchor="end"
+                className="fill-muted-foreground text-[11px] tabular-nums"
+              >
+                {formatTick(v, unit)}
+              </text>
+            </g>
           ))}
-          <text
-            x={PAD.left}
-            y={y(guide) - 4}
-            className="fill-muted-foreground text-[11px]"
-          >
-            {formatIndicatorValue(guide, unit)}
-          </text>
+
+          {/* Años que la fuente no publica: se dice, no se dibuja un valor. */}
+          {missing.map((i) => (
+            <g key={years[i]}>
+              <rect
+                x={x(i) - step / 2}
+                y={PAD.top}
+                width={step}
+                height={H - PAD.top - PAD.bottom}
+                fill="var(--muted)"
+                fillOpacity="0.7"
+              />
+              <text
+                transform={`translate(${x(i) + 4},${PAD.top + (H - PAD.top - PAD.bottom) / 2}) rotate(-90)`}
+                textAnchor="middle"
+                className="fill-muted-foreground text-[11px]"
+              >
+                sin dato
+              </text>
+            </g>
+          ))}
+
+          {areas.map((d) => (
+            <path key={d} d={d} fill="var(--chart-2)" fillOpacity="0.1" />
+          ))}
 
           {years.map((year, i) => {
-            /* En pantallas angostas se rotula un año por medio (siempre el
-               primero y el último), para que no se encimen. */
-            const every = (W - PAD.left - PAD.right) / years.length < 44 ? 2 : 1;
-            const last = years.length - 1;
-            if (i !== 0 && i !== last && i % every !== 0) return null;
-            if (every === 2 && i === last - 1) return null;
+            /* En pantallas angostas se rotula un año por medio, contando
+               desde el último, que siempre va. */
+            const every = step < 38 ? 2 : 1;
+            if ((years.length - 1 - i) % every !== 0) return null;
             return (
               <text
                 key={year}
                 x={x(i)}
                 y={H - 8}
-                textAnchor={
-                  i === 0 ? "start" : i === years.length - 1 ? "end" : "middle"
-                }
-                className="fill-muted-foreground text-[11px]"
+                textAnchor="middle"
+                className="fill-muted-foreground text-[11px] tabular-nums"
               >
                 {year}
               </text>
@@ -252,11 +339,11 @@ export function TrendChart({
                   strokeWidth="2"
                 />
                 <text
-                  x={x(i) - 8}
+                  x={x(i) + 6}
                   y={y(v) + (isTop ? -10 : 18)}
                   textAnchor="end"
                   className={cn(
-                    "text-[12px] font-semibold",
+                    "text-[13px] font-semibold",
                     s.tone === "primary" ? "fill-foreground" : "fill-muted-foreground"
                   )}
                 >

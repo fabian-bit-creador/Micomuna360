@@ -115,12 +115,12 @@ export default async function DeportesPage({
             icon="deportes"
             eyebrow="Deporte en tu barrio"
             title={`Muévete en ${commune.name}`}
-            description={`${programs.length} escuelas y talleres de ${disciplines} deportes, en recintos municipales y en sedes y canchas de barrio. Elige tu deporte y el día que te acomoda.`}
+            description={`${programs.length} horarios de ${disciplines} deportes, en recintos municipales y en sedes y canchas de barrio. Elige tu deporte y el día que te acomoda.`}
           />
           <dl className="grid grid-cols-3 gap-3 text-center">
             {[
-              [schools, "escuelas"],
-              [workshops, "talleres de barrio"],
+              [schools, "horarios de escuelas"],
+              [workshops, "horarios de talleres"],
               [disciplines, "deportes"],
             ].map(([value, label]) => (
               <div key={label} className="rounded-xl border bg-card px-2 py-3">

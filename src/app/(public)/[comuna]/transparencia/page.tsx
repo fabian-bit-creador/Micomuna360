@@ -10,6 +10,7 @@ import {
 } from "lucide-react";
 
 import { FeatureUnavailable } from "@/components/layout/feature-unavailable";
+import { PageIndex } from "@/components/layout/page-index";
 import { SectionHeader } from "@/components/layout/section-header";
 import { SourceBadge } from "@/components/shared/source-badge";
 import { BalanceSection } from "@/components/transparency/balance-section";
@@ -119,19 +120,41 @@ export default async function TransparenciaPage({
         icon="transparencia"
         eyebrow="Tu derecho a saber"
         title="Transparencia, explicada en simple"
-        description={`Qué publica la Municipalidad de ${commune.name} por obligación legal, qué puedes pedir tú, y en cuánto tiempo deben responderte.`}
+        description={`Cuánta plata tiene la Municipalidad de ${commune.name}, de dónde viene y en qué se usa, con sus informes oficiales. Y cómo pedir lo que no esté publicado.`}
+      />
+
+      <PageIndex
+        items={[
+          { href: "#presupuesto", label: "El presupuesto" },
+          { href: "#pedir-informacion", label: "Pedir información" },
+          { href: "#documentos", label: "Informes y documentos" },
+        ]}
+      />
+
+      <BudgetSection
+        lines={budget}
+        documents={budgetIndex}
+        source={budgetSource}
       />
 
       {/* Dos caminos */}
-      <section className="grid gap-4 md:grid-cols-2">
+      <section id="pedir-informacion" className="mt-14 scroll-mt-24">
+        <h2 className="text-2xl font-bold md:text-3xl">
+          Pide lo que falta: es tu derecho
+        </h2>
+        <p className="mt-2 mb-5 max-w-3xl text-sm text-muted-foreground">
+          Hay información que el municipio publica solo y otra que puedes
+          pedir tú.
+        </p>
+        <div className="grid gap-4 md:grid-cols-2">
         <Card className="gap-0 py-6">
           <CardContent className="px-6">
             <Badge className="mb-3 bg-brand-teal/15 text-brand-teal-ink">
               Ya está publicado
             </Badge>
-            <h2 className="text-xl font-bold text-primary">
+            <h3 className="text-xl font-bold text-primary">
               Transparencia Activa
-            </h2>
+            </h3>
             <p className="mt-2 text-sm text-muted-foreground">
               Es la información que el municipio debe publicar y mantener
               actualizada por ley, sin que nadie la pida: quiénes trabajan y
@@ -161,9 +184,9 @@ export default async function TransparenciaPage({
             <Badge className="mb-3 bg-brand-terracotta/15 text-brand-terracotta-ink">
               Lo pides tú
             </Badge>
-            <h2 className="text-xl font-bold text-primary">
+            <h3 className="text-xl font-bold text-primary">
               Solicitud de acceso a la información
-            </h2>
+            </h3>
             <p className="mt-2 text-sm text-muted-foreground">
               Si lo que buscas no está publicado, tienes derecho a pedirlo. Se
               hace en línea en el Portal de Transparencia, indicando qué
@@ -181,16 +204,11 @@ export default async function TransparenciaPage({
             </Button>
           </CardContent>
         </Card>
+        </div>
       </section>
 
-      <BudgetSection
-        lines={budget}
-        documents={budgetIndex}
-        source={budgetSource}
-      />
-
       {/* Derechos y plazos */}
-      <section className="mt-12">
+      <section className="mt-10">
         <h2 className="text-xl font-bold">Lo que la ley te garantiza</h2>
         <div className="mt-4 grid gap-4 sm:grid-cols-2">
           {rights.map((right) => (
@@ -212,6 +230,7 @@ export default async function TransparenciaPage({
         {legalSource && <SourceBadge source={legalSource} className="mt-4" />}
       </section>
 
+      <div id="documentos" className="scroll-mt-20">
       <LiabilitiesPreview rows={liabilities} source={liabilitiesSource} />
 
       <BudgetIndexSection rows={budgetIndex} source={indexSource} />
@@ -232,7 +251,7 @@ export default async function TransparenciaPage({
             {reports.map((report) => (
               <Card key={report.id} className="gap-0 py-5">
                 <CardContent className="flex items-start gap-4 px-5">
-                  <span className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-brand-navy/10 text-brand-navy dark:bg-brand-sky/15 dark:text-brand-sky-ink">
+                  <span className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-brand-navy/10 text-brand-navy">
                     <FileTextIcon className="size-6" />
                   </span>
                   <div className="min-w-0">
@@ -266,6 +285,7 @@ export default async function TransparenciaPage({
       )}
 
       <BalanceSection rows={balance} source={balanceSource} />
+      </div>
 
       <p className="mt-12 rounded-lg bg-muted px-4 py-3 text-sm text-muted-foreground">
         {siteConfig.name} no tramita solicitudes de información ni recibe

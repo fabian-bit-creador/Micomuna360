@@ -206,7 +206,7 @@ export function SportsFinder({
       >
         <p className="text-sm text-muted-foreground">
           <strong className="text-foreground">{results.length}</strong>{" "}
-          {results.length === 1 ? "escuela o taller" : "escuelas y talleres"}
+          {results.length === 1 ? "horario" : "horarios"}
           {discipline &&
             ` de ${discipline === discipline.toUpperCase() ? discipline : discipline.toLowerCase()}`}
           {day && ` los ${weekdays.find((w) => w.id === day)!.plural}`}

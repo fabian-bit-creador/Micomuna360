@@ -67,14 +67,14 @@ export default async function ComunidadPage({
       description: `${places.length} lugares y servicios útiles: salud, deporte, reciclaje, biblioteca y más.`,
       href: `${base}/directorio`,
       icon: MapPinIcon,
-      chip: "bg-brand-sky/20 text-brand-navy dark:text-brand-sky-ink",
+      chip: "bg-brand-sky/20 text-brand-navy",
     },
     {
       title: "Buenas noticias",
       description: `${goodNews.length} historias positivas de la comunidad: logros, espacios recuperados y vecinos que se organizan.`,
       href: `${base}/noticias?tipo=buena_noticia`,
       icon: PartyPopperIcon,
-      chip: "bg-emerald-600/15 text-emerald-800 dark:text-emerald-400",
+      chip: "bg-emerald-600/15 text-emerald-800",
     },
     {
       title: "Actividades y encuentros",
@@ -98,7 +98,7 @@ export default async function ComunidadPage({
       <div className="grid gap-4 sm:grid-cols-2">
         {doors.map((door) => (
           <Link key={door.href} href={door.href} className="group">
-            <Card className="h-full gap-0 py-6 transition-all group-hover:-translate-y-0.5 group-hover:shadow-md">
+            <Card className="h-full gap-0 py-6 transition-colors group-hover:border-primary/60">
               <CardHeader className="gap-2">
                 <div className="flex items-center justify-between">
                   <span

@@ -11,7 +11,7 @@ import { cn } from "@/lib/utils";
 const journey = [
   {
     icon: LampIcon,
-    color: "bg-brand-amber/25 text-yellow-700 dark:text-brand-amber-ink",
+    color: "bg-brand-amber/25 text-yellow-700",
     title: "Doña María ve el problema",
     description:
       "La luminaria de su pasaje lleva semanas apagada y de noche da miedo salir.",
@@ -25,7 +25,7 @@ const journey = [
   },
   {
     icon: Building2Icon,
-    color: "bg-brand-sky/20 text-brand-navy dark:text-brand-sky-ink",
+    color: "bg-brand-sky/20 text-brand-navy",
     title: "El municipio lo recibe y asigna",
     description:
       "El reporte llega ordenado al equipo correcto, con responsable y plazo.",

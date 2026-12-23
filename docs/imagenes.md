@@ -123,7 +123,7 @@ Hay dos tipos de ícono, y cada uno tiene su lugar:
 
 - **Íconos de interfaz** (botones, listas, menús, 16 a 24 px): vectoriales,
   de la librería Lucide que usa el sitio. Se ven nítidos en cualquier
-  pantalla, cambian de color con el modo oscuro y pesan casi nada. No se
+  pantalla y pesan casi nada. No se
   reemplazan por imágenes.
 - **Íconos de sección** (tarjetas de la portada, encabezados de Servicios,
   Beneficios, Deportes, Agenda, Teléfonos, Mapa, 64 a 160 px): aquí sí

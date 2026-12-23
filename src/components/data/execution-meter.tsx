@@ -45,8 +45,8 @@ export function ExecutionLegend({ showElapsed }: { showElapsed: boolean }) {
         Pagado
       </li>
       <li className="flex items-center gap-1.5">
-        <span className="size-3 rounded-sm bg-[color-mix(in_oklab,var(--chart-2)_40%,transparent)]" />
-        Comprometido
+        <span className="size-3 rounded-sm bg-[color-mix(in_oklab,var(--chart-2)_50%,white)]" />
+        Comprometido por pagar
       </li>
       {showElapsed && (
         <li className="flex items-center gap-1.5">
@@ -80,30 +80,37 @@ export function ExecutionMeter({
   return (
     <figure className={cn("m-0", className)}>
       <figcaption className="sr-only">{caption}</figcaption>
-      <ul className="space-y-5">
+      <ul className="divide-y border-y">
         {items.map((item) => {
           const committed = percentOf(item.committed, item.budgeted);
           const paid = percentOf(item.paid, item.budgeted);
           const summary = `${item.label}: pagado ${formatClp(item.paid)} (${Math.round(paid)}%) y comprometido ${formatClp(item.committed)} (${Math.round(committed)}%) de ${formatClp(item.budgeted)} vigentes.`;
           return (
-            <li key={item.id}>
-              <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-0.5">
-                <span className="text-sm font-semibold text-foreground">
+            <li
+              key={item.id}
+              className="py-3.5 md:grid md:grid-cols-[minmax(0,17rem)_minmax(0,1fr)_6rem] md:items-center md:gap-x-6"
+            >
+              <div>
+                <span className="block text-sm leading-snug font-semibold text-foreground">
                   {item.label}
                 </span>
-                <span className="text-sm tabular-nums text-muted-foreground">
-                  <strong className="text-primary">
-                    {Math.round(paid)}% pagado
-                  </strong>{" "}
-                  · {Math.round(committed)}% comprometido
-                </span>
+                <p className="mt-0.5 text-xs text-muted-foreground">
+                  <span aria-hidden="true">
+                    {formatClpCompact(item.paid)} pagados de{" "}
+                    {formatClpCompact(item.budgeted)}
+                  </span>
+                  <span className="sr-only">{summary}</span>
+                  {item.note && (
+                    <span className="mt-0.5 block">{item.note}</span>
+                  )}
+                </p>
               </div>
               <div
-                className="relative mt-1.5 h-2.5 w-full rounded-r bg-[color-mix(in_oklab,var(--chart-2)_12%,transparent)]"
+                className="relative mt-2 h-3 w-full md:mt-0 rounded-r bg-[color-mix(in_oklab,var(--chart-2)_18%,white)]"
                 title={summary}
               >
                 <div
-                  className="absolute inset-y-0 left-0 rounded-r bg-[color-mix(in_oklab,var(--chart-2)_40%,transparent)]"
+                  className="absolute inset-y-0 left-0 rounded-r bg-[color-mix(in_oklab,var(--chart-2)_50%,white)]"
                   style={{ width: `${fillWidth(committed)}%` }}
                 />
                 <div
@@ -118,15 +125,14 @@ export function ExecutionMeter({
                   />
                 )}
               </div>
-              <p className="mt-1 text-xs text-muted-foreground">
-                <span aria-hidden="true">
-                  {formatClpCompact(item.paid)} pagados de{" "}
-                  {formatClpCompact(item.budgeted)}
-                </span>
-                <span className="sr-only">{summary}</span>
-                {item.note && (
-                  <span className="mt-0.5 block italic">{item.note}</span>
-                )}
+              <p
+                aria-hidden="true"
+                className="mt-1.5 text-xs text-muted-foreground tabular-nums md:mt-0 md:text-right"
+              >
+                <strong className="text-sm text-primary md:block md:text-base">
+                  {Math.round(paid)} %
+                </strong>{" "}
+                pagado
               </p>
             </li>
           );

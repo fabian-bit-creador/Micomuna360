@@ -38,6 +38,20 @@ export async function getSportsPrograms(
   return [...getCommuneData(communeId).sportsPrograms];
 }
 
+/**
+ * Última vez que se revisó algo de la comuna: la fecha más nueva entre la de
+ * su configuración y las de sus fuentes, así no hay que acordarse de subirla.
+ */
+export async function getLastReviewed(
+  communeId: string,
+  configured: string
+): Promise<string> {
+  return getCommuneData(communeId).sources.reduce(
+    (last, s) => (s.verifiedAt > last ? s.verifiedAt : last),
+    configured
+  );
+}
+
 /** Sector de las direcciones de talleres que no están en el directorio. */
 export async function getAddressSectors(
   communeId: string

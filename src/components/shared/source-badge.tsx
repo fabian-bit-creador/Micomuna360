@@ -23,12 +23,12 @@ const statusConfig: Record<
   revision_vencida: {
     label: "Revisión vencida",
     icon: ClockAlertIcon,
-    className: "text-yellow-700 dark:text-brand-amber-ink",
+    className: "text-yellow-700",
   },
   pendiente: {
     label: "Pendiente de revisión",
     icon: CircleHelpIcon,
-    className: "text-yellow-700 dark:text-brand-amber-ink",
+    className: "text-yellow-700",
   },
   enlace_caido: {
     label: "Enlace caído",
@@ -56,30 +56,26 @@ export function SourceBadge({
 }) {
   const config = statusConfig[getSourceFreshness(source)];
   return (
-    <p
-      className={cn(
-        "flex flex-wrap items-center gap-x-1.5 gap-y-0.5 text-xs text-muted-foreground",
-        className
-      )}
-    >
-      <config.icon className={cn("size-3.5 shrink-0", config.className)} />
-      <span className={cn("font-semibold", config.className)}>
+    <p className={cn("text-xs leading-5 text-muted-foreground", className)}>
+      <span
+        className={cn(
+          "mr-1.5 font-semibold whitespace-nowrap",
+          config.className
+        )}
+      >
+        <config.icon aria-hidden="true" className="mr-1 inline size-3.5 -translate-y-px" />
         {config.label}
       </span>
-      <span aria-hidden="true">·</span>
-      <span>
-        Fuente:{" "}
-        <a
-          href={source.url}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="underline decoration-dotted underline-offset-2 hover:text-foreground"
-        >
-          {source.institution} — {source.pageName}
-        </a>
-      </span>
-      <span aria-hidden="true">·</span>
-      <span>consultado el {formatDate(source.verifiedAt)}</span>
+      Fuente:{" "}
+      <a
+        href={source.url}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="underline decoration-dotted underline-offset-2 hover:text-foreground"
+      >
+        {source.institution} — {source.pageName}
+      </a>
+      , <span>consultado el {formatDate(source.verifiedAt)}</span>
     </p>
   );
 }

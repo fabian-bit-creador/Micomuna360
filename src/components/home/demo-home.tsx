@@ -44,7 +44,7 @@ const accesos = [
     description: "Guías paso a paso, sin letra chica.",
     href: "/tramites",
     icon: FileTextIcon,
-    chip: "bg-brand-sky/20 text-brand-navy group-hover:bg-brand-sky dark:text-brand-sky-ink",
+    chip: "bg-brand-sky/20 text-brand-navy group-hover:bg-brand-sky",
   },
   {
     title: "Actividades",
@@ -58,7 +58,7 @@ const accesos = [
     description: "Anuncios y beneficios al día.",
     href: "/noticias",
     icon: MegaphoneIcon,
-    chip: "bg-brand-navy/10 text-brand-navy group-hover:bg-brand-navy dark:bg-brand-sky/15 dark:text-brand-sky-ink",
+    chip: "bg-brand-navy/10 text-brand-navy group-hover:bg-brand-navy",
   },
   {
     title: "Comunidad",
@@ -79,14 +79,14 @@ const accesos = [
     description: "Tu comuna en cifras simples.",
     href: "/datos",
     icon: BarChart3Icon,
-    chip: "bg-brand-sky/20 text-brand-navy group-hover:bg-brand-sky dark:text-brand-sky-ink",
+    chip: "bg-brand-sky/20 text-brand-navy group-hover:bg-brand-sky",
   },
   {
     title: "Reportar un problema",
     description: "Tu reporte, con seguimiento.",
     href: "/reportar",
     icon: MessageSquarePlusIcon,
-    chip: "bg-brand-navy/10 text-brand-navy group-hover:bg-brand-navy dark:bg-brand-sky/15 dark:text-brand-sky-ink",
+    chip: "bg-brand-navy/10 text-brand-navy group-hover:bg-brand-navy",
   },
 ];
 

@@ -48,6 +48,47 @@ test.describe("Portada", () => {
       await expect(page.locator(`a[href="tel:${number}"]`).first()).toBeVisible();
     }
   });
+
+  test("elegir un sector en el contorno de la comuna abre el mapa con sus lugares", async ({
+    page,
+  }) => {
+    await page.goto("/la-pintana");
+    // En escritorio el contorno va en la portada; en el celular, más abajo.
+    await page
+      .getByRole("link", { name: "Sector Centro: ver sus lugares en el mapa" })
+      .filter({ visible: true })
+      .click();
+    await expect(page).toHaveURL(/\/la-pintana\/mapa#sector-centro$/);
+    await expect(page.getByLabel("Lugares del sector")).toHaveValue(
+      "sector-centro"
+    );
+    await expect(page.getByText(/^Mostrando \d+ de 43 lugares$/)).toBeVisible();
+  });
+
+  test("la portada dice qué ferias hay hoy y las abre en el mapa", async ({
+    page,
+  }) => {
+    await page.goto("/la-pintana");
+    // Los lunes no funciona ninguna feria ni persa.
+    const weekday = new Intl.DateTimeFormat("en-US", {
+      weekday: "long",
+      timeZone: "America/Santiago",
+    }).format(new Date());
+    if (weekday === "Monday") {
+      await expect(
+        page.getByRole("heading", { name: /^Hoy lunes no hay ferias/ })
+      ).toBeVisible();
+      return;
+    }
+    await expect(
+      page.getByRole("heading", { name: /^Hoy hay (una feria|\d+ ferias)$/ })
+    ).toBeVisible();
+    const first = page.locator('a[href^="/la-pintana/mapa#lp-"]').first();
+    await expect(first).toBeVisible();
+    await first.click();
+    await expect(page).toHaveURL(/\/la-pintana\/mapa#lp-/);
+    await expect(page.getByText(/^Feria libre|^Persa/).first()).toBeVisible();
+  });
 });
 
 test.describe("Beneficios", () => {
@@ -564,5 +605,48 @@ test.describe("Navegación", () => {
         .getByRole("navigation", { name: "Accesos rápidos" })
         .getByRole("link", { name: "Teléfonos" })
     ).toHaveAttribute("aria-current", "page");
+  });
+});
+
+test.describe("Aspecto y gráficos", () => {
+  test.use({ colorScheme: "dark" });
+
+  test("con el teléfono en modo oscuro, el sitio sigue claro", async ({
+    page,
+  }) => {
+    for (const path of ["/", "/la-pintana", "/la-pintana/datos"]) {
+      await page.goto(path);
+      await expect(page.locator("body")).toHaveCSS(
+        "background-color",
+        "rgb(242, 244, 246)"
+      );
+    }
+  });
+
+  test("Datos resume sus cifras y cada una baja a su detalle", async ({
+    page,
+  }) => {
+    await page.goto("/la-pintana/datos");
+    const summary = page.getByRole("region", { name: "De un vistazo" });
+    await expect(summary.getByRole("listitem")).toHaveCount(6);
+    await summary.getByRole("link", { name: /Pobreza por ingresos/ }).click();
+    await expect(page).toHaveURL(/#comuna-pobreza$/);
+    await expect(page.locator("#comuna-pobreza")).toBeInViewport();
+  });
+
+  test("el gráfico de evolución se recorre con el teclado", async ({
+    page,
+  }) => {
+    await page.goto("/la-pintana/datos");
+    const card = page.locator("#salud-cobertura");
+    const chart = card.getByRole("img", { name: /por año/ });
+    const label = card.locator("div.pointer-events-none");
+    await expect(async () => {
+      await chart.focus();
+      await page.keyboard.press("ArrowLeft");
+      await expect(label).toBeVisible({ timeout: 500 });
+    }).toPass();
+    await page.keyboard.press("Escape");
+    await expect(label).toHaveCount(0);
   });
 });

@@ -86,12 +86,12 @@ const iconMap: Record<string, LucideIcon> = {
 /** Chips de color por familia temática (paleta del design brief). */
 export const civicChips = {
   teal: "bg-brand-teal/15 text-brand-teal-ink",
-  sky: "bg-brand-sky/20 text-brand-navy dark:text-brand-sky-ink",
-  navy: "bg-brand-navy/10 text-brand-navy dark:bg-brand-sky/15 dark:text-brand-sky-ink",
+  sky: "bg-brand-sky/20 text-brand-navy",
+  navy: "bg-brand-navy/10 text-brand-navy",
   terracotta: "bg-brand-terracotta/15 text-brand-terracotta-ink",
-  amber: "bg-brand-amber/25 text-yellow-700 dark:text-brand-amber-ink",
-  green: "bg-emerald-600/15 text-emerald-800 dark:text-emerald-400",
-  slate: "bg-brand-slate/15 text-brand-slate dark:bg-slate-400/15 dark:text-slate-300",
+  amber: "bg-brand-amber/25 text-yellow-700",
+  green: "bg-emerald-600/15 text-emerald-800",
+  slate: "bg-brand-slate/15 text-brand-slate",
 } as const;
 
 export type CivicChipColor = keyof typeof civicChips;

@@ -1,10 +1,11 @@
 import { ExternalLinkIcon, HeartPulseIcon, ScaleIcon } from "lucide-react";
 
-import { BarRanking } from "@/components/data/bar-ranking";
+import { BudgetProgress } from "@/components/data/budget-progress";
 import {
   ExecutionLegend,
   ExecutionMeter,
 } from "@/components/data/execution-meter";
+import { WholeBar } from "@/components/data/whole-bar";
 import { SourceBadge } from "@/components/shared/source-badge";
 import { PerScale, perScale } from "@/components/transparency/per-scale";
 import { Badge } from "@/components/ui/badge";
@@ -21,7 +22,6 @@ interface BudgetSectionProps {
 /** El informe trabaja en miles de pesos; la página muestra pesos. */
 const pesos = (thousands: number) => thousands * 1000;
 
-
 /** Parte del año transcurrida a la fecha de corte (0–1). */
 function elapsedYear(iso: string): number {
   const date = new Date(`${iso}T12:00:00Z`);
@@ -30,37 +30,13 @@ function elapsedYear(iso: string): number {
   return (date.getTime() - start + 12 * 3_600_000) / (end - start);
 }
 
-function Stat({
-  label,
-  value,
-  detail,
-}: {
-  label: string;
-  value: number;
-  detail: string;
-}) {
-  return (
-    <div>
-      <p className="text-xs font-semibold text-muted-foreground">{label}</p>
-      <p
-        className="mt-0.5 text-2xl font-semibold text-primary"
-        title={formatClp(value)}
-      >
-        <span aria-hidden="true">{formatClpCompact(value)}</span>
-        <span className="sr-only">{formatClp(value)}</span>
-      </p>
-      <p className="text-xs text-muted-foreground">{detail}</p>
-    </div>
-  );
-}
-
 function EmptyBudget() {
   return (
-    <section id="presupuesto" className="mt-12 scroll-mt-24">
-      <h2 className="text-xl font-bold">El presupuesto, en simple</h2>
+    <section id="presupuesto" className="scroll-mt-24">
+      <h2 className="text-2xl font-bold md:text-3xl">El presupuesto, en simple</h2>
       <Card className="mt-4 border-brand-sky/40 bg-brand-sky/5 py-6">
         <CardContent className="flex items-start gap-4 px-6">
-          <span className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-brand-sky/20 text-brand-navy dark:text-brand-sky-ink">
+          <span className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-brand-sky/20 text-brand-navy">
             <ScaleIcon className="size-6" />
           </span>
           <div>
@@ -160,6 +136,8 @@ export function BudgetSection({ lines, documents, source }: BudgetSectionProps) 
     id: o.id,
     label: o.label,
     value: pesos(o.value),
+    amount: formatClpCompact(pesos(o.value)),
+    exact: formatClp(pesos(o.value)),
     detail: `${perScale(o.value, income.initialK)} de cada $100.000`,
   }));
 
@@ -185,8 +163,8 @@ export function BudgetSection({ lines, documents, source }: BudgetSectionProps) 
     .filter((d): d is BudgetDocumentIndexRow => Boolean(d));
 
   return (
-    <section id="presupuesto" className="mt-12 scroll-mt-24">
-      <h2 className="text-xl font-bold">El presupuesto, en simple</h2>
+    <section id="presupuesto" className="scroll-mt-24">
+      <h2 className="text-2xl font-bold md:text-3xl">El presupuesto, en simple</h2>
       <p className="mt-2 max-w-3xl text-sm text-muted-foreground">
         Así iba la plata del municipio al {cutoffText}, cuando había pasado{" "}
         {Math.round(elapsed * 100) === 50
@@ -206,23 +184,27 @@ export function BudgetSection({ lines, documents, source }: BudgetSectionProps) 
       {/* Cifras principales */}
       <Card className="mt-4 py-6">
         <CardContent className="px-6">
-          <div className="grid gap-6 sm:grid-cols-3">
-            <Stat
-              label="Presupuesto disponible en el año"
-              value={pesos(spending.currentK)}
-              detail={`Aprobado al inicio: ${formatClpCompact(pesos(spending.initialK))}`}
-            />
-            <Stat
-              label="Comprometido"
-              value={pesos(spending.committedK)}
-              detail={`${perScale(spending.committedK, spending.currentK)} de cada $100.000`}
-            />
-            <Stat
-              label="Pagado"
-              value={pesos(spending.paidK)}
-              detail={`${perScale(spending.paidK, spending.currentK)} de cada $100.000`}
-            />
-          </div>
+          <p className="text-sm font-semibold text-muted-foreground">
+            Presupuesto municipal disponible en {spending.year}
+          </p>
+          <p className="mt-1 text-4xl font-semibold text-primary md:text-5xl">
+            <span aria-hidden="true">
+              {formatClpCompact(pesos(spending.currentK))}
+            </span>
+            <span className="sr-only">{formatClp(pesos(spending.currentK))}</span>
+          </p>
+          <p className="mt-1 text-sm text-muted-foreground">
+            Aprobado al inicio del año:{" "}
+            {formatClpCompact(pesos(spending.initialK))}
+          </p>
+          <BudgetProgress
+            className="mt-6"
+            budgeted={pesos(spending.currentK)}
+            committed={pesos(spending.committedK)}
+            paid={pesos(spending.paidK)}
+            elapsed={elapsed}
+            cutoffText={cutoffText}
+          />
           {growthK > 0 && (
             <p className="mt-5 border-t pt-4 text-sm text-muted-foreground">
               ¿Por qué hay más plata que la aprobada? El presupuesto se
@@ -238,7 +220,7 @@ export function BudgetSection({ lines, documents, source }: BudgetSectionProps) 
       {/* En qué se fue cada $100.000 pagados */}
       <Card className="mt-4 py-6">
         <CardContent className="px-6">
-          <h3 className="font-bold text-primary">
+          <h3 className="text-xl font-bold text-primary">
             ¿En qué se fue cada $100.000 pagados?
           </h3>
           <p className="mt-1 text-sm text-muted-foreground">
@@ -294,13 +276,15 @@ export function BudgetSection({ lines, documents, source }: BudgetSectionProps) 
       {/* En qué se está usando */}
       <Card className="mt-4 py-6">
         <CardContent className="px-6">
-          <h3 className="font-bold text-primary">¿En qué se está usando?</h3>
+          <h3 className="text-xl font-bold text-primary">¿En qué se está usando?</h3>
           <p className="mt-1 text-sm text-muted-foreground">
             Cada barra es el presupuesto disponible para ese tipo de gasto.
           </p>
-          <ExecutionLegend showElapsed />
+          <div className="mt-3">
+            <ExecutionLegend showElapsed />
+          </div>
           <ExecutionMeter
-            className="mt-5"
+            className="mt-3"
             elapsed={elapsed}
             caption={`Presupuesto municipal comprometido y pagado por tipo de gasto al ${cutoffText}.`}
             items={spendingItems}
@@ -311,15 +295,15 @@ export function BudgetSection({ lines, documents, source }: BudgetSectionProps) 
       {/* De dónde viene */}
       <Card className="mt-4 py-6">
         <CardContent className="px-6">
-          <h3 className="font-bold text-primary">¿De dónde viene la plata?</h3>
+          <h3 className="text-xl font-bold text-primary">¿De dónde viene la plata?</h3>
           <p className="mt-1 text-sm text-muted-foreground">
             Origen del presupuesto aprobado para {spending.year} (
             {formatClpCompact(pesos(income.initialK))}).
           </p>
-          <BarRanking
+          <WholeBar
             className="mt-5"
             caption={`Origen del presupuesto municipal aprobado para ${spending.year}.`}
-            items={originItems}
+            parts={originItems}
           />
           {fcm && (
             <p className="mt-5 rounded-lg bg-muted px-4 py-3 text-sm text-muted-foreground">
@@ -345,7 +329,7 @@ export function BudgetSection({ lines, documents, source }: BudgetSectionProps) 
                 <HeartPulseIcon className="size-6" />
               </span>
               <div>
-                <h3 className="font-bold text-primary">
+                <h3 className="text-xl font-bold text-primary">
                   La salud municipal tiene su propio presupuesto
                 </h3>
                 <p className="mt-1 text-sm text-muted-foreground">

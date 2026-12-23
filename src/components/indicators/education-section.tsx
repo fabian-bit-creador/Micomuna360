@@ -1,5 +1,6 @@
 import { GraduationCapIcon } from "lucide-react";
 
+import { CompareDots } from "@/components/data/compare-dots";
 import { TrendChart } from "@/components/data/trend-chart";
 import { SourceBadge } from "@/components/shared/source-badge";
 import { Card, CardContent } from "@/components/ui/card";
@@ -79,10 +80,10 @@ export function EducationSection({
         <p className="text-xs font-semibold tracking-wide text-muted-foreground uppercase">
           Matrícula escolar
         </p>
-        <h3 className="mt-1 text-lg font-bold text-primary">
+        <h3 className="mt-1 text-xl font-bold text-primary">
           ¿Cuántos estudiantes hay en los colegios de la comuna?
         </h3>
-        <p className="mt-3 text-3xl font-semibold text-foreground">
+        <p className="mt-3 text-4xl font-semibold text-primary">
           {formatNumber(communeLast)}
           <span className="ml-2 text-sm font-normal text-muted-foreground">
             {last.year}
@@ -131,57 +132,20 @@ export function EducationSection({
             <h4 className="font-bold text-foreground">
               ¿En qué tipo de colegio estudian? ({last.year})
             </h4>
-            <ul className="mt-2 flex flex-wrap gap-x-5 gap-y-1 text-xs text-muted-foreground">
-              <li className="flex items-center gap-1.5">
-                <span className="size-3 rounded-sm bg-[var(--chart-2)]" />
-                {communeName}
-              </li>
-              <li className="flex items-center gap-1.5">
-                <span className="size-3 rounded-sm bg-muted-foreground/45" />
-                {regionLabel}
-              </li>
-            </ul>
-            <figure className="m-0 mt-3">
-              <figcaption className="sr-only">
-                Porcentaje de estudiantes por tipo de colegio en {last.year}, en{" "}
-                {communeName} y en la {regionLabel}.
-              </figcaption>
-              <ul className="space-y-4">
-                {kinds.map((kind) => {
-                  const c = share(last.commune[kind] ?? 0, communeLast);
-                  const r = share(last.region[kind] ?? 0, regionLast);
-                  return (
-                    <li key={kind}>
-                      <p className="text-sm font-semibold text-foreground">
-                        {dependencyLabels[kind]}
-                      </p>
-                      {[
-                        { value: c, label: communeName, bar: "bg-[var(--chart-2)]" },
-                        { value: r, label: regionLabel, bar: "bg-muted-foreground/45" },
-                      ].map((row) => (
-                        <div
-                          key={row.label}
-                          className="mt-1 flex items-center gap-3"
-                        >
-                          <div className="h-2.5 flex-1 rounded-r bg-muted">
-                            <div
-                              className={`h-2.5 rounded-r ${row.bar}`}
-                              style={{
-                                width: `${row.value > 0 ? Math.max(row.value, 1) : 0}%`,
-                              }}
-                            />
-                          </div>
-                          <span className="w-14 text-right text-xs tabular-nums text-muted-foreground">
-                            <span className="sr-only">{row.label}: </span>
-                            {pct(row.value)}
-                          </span>
-                        </div>
-                      ))}
-                    </li>
-                  );
-                })}
-              </ul>
-            </figure>
+            <CompareDots
+              className="mt-1"
+              rowHeader="Tipo de colegio"
+              communeName={communeName}
+              regionLabel="Región"
+              caption={`Porcentaje de estudiantes por tipo de colegio en ${last.year}, en ${communeName} y en la ${regionLabel}.`}
+              format={pct}
+              rows={kinds.map((kind) => ({
+                id: kind,
+                label: dependencyLabels[kind],
+                commune: share(last.commune[kind] ?? 0, communeLast),
+                region: share(last.region[kind] ?? 0, regionLast),
+              }))}
+            />
           </div>
         </div>
 

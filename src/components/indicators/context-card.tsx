@@ -1,5 +1,6 @@
 import { InfoIcon } from "lucide-react";
 
+import { CompareDots } from "@/components/data/compare-dots";
 import { TrendChart } from "@/components/data/trend-chart";
 import { SourceBadge } from "@/components/shared/source-badge";
 import { Card, CardContent } from "@/components/ui/card";
@@ -14,11 +15,17 @@ interface ContextCardProps {
 }
 
 /** Último año con dato válido de una serie. */
-function latest(points: { year: number; value: number | null }[]) {
+export function latest(points: { year: number; value: number | null }[]) {
   for (let i = points.length - 1; i >= 0; i--) {
     if (points[i].value !== null) return points[i] as { year: number; value: number };
   }
   return null;
+}
+
+/** Final redondo de la escala, algo sobre el valor mayor. */
+function niceCeiling(value: number): number {
+  const magnitude = 10 ** Math.floor(Math.log10(value));
+  return Math.ceil((value * 1.2) / magnitude) * magnitude;
 }
 
 /**
@@ -44,15 +51,15 @@ export function ContextCard({
   const withData = indicator.series.filter((p) => p.value !== null).length;
 
   return (
-    <Card className="gap-0 py-6">
+    <Card id={indicator.id} className="scroll-mt-24 gap-0 py-6">
       <CardContent className="px-6">
         <p className="text-xs font-semibold tracking-wide text-muted-foreground uppercase">
           {indicator.title}
         </p>
-        <h3 className="mt-1 text-lg font-bold text-primary">
+        <h3 className="mt-1 text-xl font-bold text-primary">
           {indicator.question}
         </h3>
-        <p className="mt-3 text-3xl font-semibold text-foreground">
+        <p className="mt-3 text-4xl font-semibold text-primary">
           {formatIndicatorValue(current.value, indicator.unit)}
           <span className="ml-2 text-sm font-normal text-muted-foreground">
             {current.year}
@@ -92,6 +99,27 @@ export function ContextCard({
                     },
                   ]
                 : []),
+            ]}
+          />
+        )}
+
+        {/* Con un solo año no hay evolución: se compara con la región. */}
+        {withData < 3 && regionalSameYear && regionalSameYear.value !== null && (
+          <CompareDots
+            className="mt-4"
+            rowHeader="Indicador"
+            communeName={communeName}
+            regionLabel="Región"
+            caption={`${indicator.title} en ${current.year}: ${communeName} y promedio de las comunas de la ${regionLabel}.`}
+            format={(v) => formatIndicatorValue(v, indicator.unit)}
+            max={niceCeiling(Math.max(current.value, regionalSameYear.value))}
+            rows={[
+              {
+                id: indicator.id,
+                label: String(current.year),
+                commune: current.value,
+                region: regionalSameYear.value,
+              },
             ]}
           />
         )}

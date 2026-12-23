@@ -2,7 +2,7 @@ import type { MetadataRoute } from "next";
 
 import { listCommunes } from "@/config/communes";
 import { siteUrl } from "@/config/site";
-import { getNews, getProcedures } from "@/lib/repositories";
+import { getLastReviewed, getNews, getProcedures } from "@/lib/repositories";
 
 /**
  * Mapa del sitio: se construye desde el registro de comunas y sus
@@ -18,7 +18,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   for (const commune of listCommunes().filter((c) => !c.isDemo)) {
     const base = `${siteUrl}/${commune.id}`;
-    const lastModified = new Date(`${commune.updatedAt}T12:00:00-04:00`);
+    const lastModified = new Date(
+      `${await getLastReviewed(commune.id, commune.updatedAt)}T12:00:00-04:00`
+    );
     const { features } = commune;
 
     entries.push({

@@ -3,6 +3,8 @@ import { ArrowRightIcon, ScaleIcon } from "lucide-react";
 
 import { EducationSection } from "@/components/indicators/education-section";
 import { ContextCard } from "@/components/indicators/context-card";
+import { KeyFigures } from "@/components/indicators/key-figures";
+import { PageIndex } from "@/components/layout/page-index";
 import { SectionHeader } from "@/components/layout/section-header";
 import type { CommuneConfig } from "@/config/communes";
 import { getDataSource } from "@/lib/repositories";
@@ -62,7 +64,7 @@ export async function ContextDataView({
   const renderArea = (area: ContextIndicator["area"]) => {
     const items = indicators.filter((i) => i.area === area);
     return (
-      <div className="grid gap-4 lg:grid-cols-2">
+      <div className="grid items-start gap-4 lg:grid-cols-2">
         {items.map((indicator) => (
           <ContextCard
             key={indicator.id}
@@ -86,8 +88,18 @@ export async function ContextDataView({
         description={`Datos oficiales de salud, educación y finanzas municipales, comparados con la historia de la comuna y con el promedio de las comunas de la ${regionLabel}.`}
       />
 
-      <p className="-mt-4 mb-10 flex max-w-3xl items-start gap-2 rounded-lg border border-brand-sky/40 bg-brand-sky/10 px-4 py-3 text-sm">
-        <ScaleIcon className="mt-0.5 size-4 shrink-0 text-brand-navy dark:text-brand-sky-ink" />
+      <PageIndex
+        items={[
+          ...sections.slice(0, 2).map((x) => ({ href: `#${x.area}`, label: x.title })),
+          ...(enrollment.length ? [{ href: "#educacion", label: "Educación" }] : []),
+          { href: "#finanzas", label: sections[2].title },
+        ]}
+      />
+
+      <KeyFigures indicators={indicators} regionLabel={regionLabel} />
+
+      <p className="mb-10 flex max-w-3xl items-start gap-2 rounded-lg border border-brand-sky/40 bg-brand-sky/10 px-4 py-3 text-sm">
+        <ScaleIcon className="mt-0.5 size-4 shrink-0 text-brand-navy" />
         <span>
           <strong>Contexto, no puntaje.</strong> No hacemos rankings ni ponemos
           notas: las cifras de una comuna dependen de su población, su historia
@@ -98,8 +110,8 @@ export async function ContextDataView({
       <div className="space-y-12">
         {sections.slice(0, 2).map((section) =>
           indicators.some((i) => i.area === section.area) ? (
-            <section key={section.area}>
-              <h2 className="text-xl font-bold">{section.title}</h2>
+            <section key={section.area} id={section.area} className="scroll-mt-24">
+              <h2 className="text-2xl font-bold md:text-3xl">{section.title}</h2>
               <p className="mt-1 mb-4 text-sm text-muted-foreground">
                 {section.intro}
               </p>
@@ -109,8 +121,8 @@ export async function ContextDataView({
         )}
 
         {enrollment.length > 0 && (
-          <section>
-            <h2 className="text-xl font-bold">Educación</h2>
+          <section id="educacion" className="scroll-mt-24">
+            <h2 className="text-2xl font-bold md:text-3xl">Educación</h2>
             <p className="mt-1 mb-4 text-sm text-muted-foreground">
               Los colegios que funcionan en la comuna, según la matrícula
               oficial.
@@ -125,8 +137,8 @@ export async function ContextDataView({
         )}
 
         {indicators.some((i) => i.area === "finanzas") && (
-          <section>
-            <h2 className="text-xl font-bold">{sections[2].title}</h2>
+          <section id="finanzas" className="scroll-mt-24">
+            <h2 className="text-2xl font-bold md:text-3xl">{sections[2].title}</h2>
             <p className="mt-1 mb-4 text-sm text-muted-foreground">
               {sections[2].intro}
             </p>
