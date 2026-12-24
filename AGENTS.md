@@ -66,6 +66,15 @@ indicadores) con la fuente y la fecha de verificación de cada dato. El
   depende de una sola señal se publica el nivel intermedio. Los consejos
   salen de las señales. Regla completa en
   `docs/fuentes/la-pintana-balance-2026-12/metodologia.md`.
+- **Comercio** (`/comercio`, `commerce.ts`): los locales van en orden
+  alfabético por grupo; es información, no publicidad ni ranking. Las
+  patentes traen RUT y nombres: se consultan solo como conteos agrupados y
+  nunca se descargan fila por fila.
+- **Historia** (`/historia`, `history.ts` escrito a mano y `street-map.ts`
+  generado): cada hito dice solo lo que afirman sus fuentes y, si dos no
+  coinciden, `note` muestra las dos versiones. Lo que solo aparece en
+  Wikipedia o en copias no se publica. Los temas de los nombres de calles
+  son una lectura de MiComuna360 y se rotulan así.
 - **Privacidad** (Ley 21.719): no se piden ni publican datos personales ni
   nombres de funcionarios. Lo que el vecino marca en herramientas como el
   orientador de beneficios se procesa en el navegador; los parámetros que
@@ -124,8 +133,16 @@ indicadores) con la fuente y la fecha de verificación de cada dato. El
   sección semanal bajo el mapa; «hoy» se calcula en el navegador con la
   hora de Chile (`todayInChile`). Los colegios (`schools.ts`, generado
   desde MINEDUC) van en el mapa y su lista; su ficha está en
-  `/colegios#<id>`. Los
-  accesos directos salen de `keyPlaces` de cada comuna. El mapa en 3D
+  `/colegios#<id>`. Los jardines (`nurseries.ts`) y el comercio van igual, sin
+  ficha aparte. Los paraderos (`bus-network.ts`) y las áreas verdes
+  (`green-areas.ts`) son capas a pedido (`map-layers.ts`): se descargan de
+  `/descargas/*.geojson` al elegirlas o al llegar con `#paraderos` o
+  `#areas-verdes`, y mientras están activas reemplazan a los demás lugares.
+  Los paraderos no publican horarios: enlazan a «¿Cuándo llega?» de Red. Los
+  accesos directos salen de `keyPlaces` de cada comuna. Al navegar, Next
+  puede entregar la misma página dos veces: `CommuneMap` compara el contenido
+  de sus propiedades (deben ser datos, no funciones) para no rehacer el mapa
+  ni cerrar la ficha abierta. El mapa en 3D
   (`map-view-3d.tsx`, MapLibre sobre OpenFreeMap, sin clave) se descarga
   solo al presionar «3D», recibe las mismas propiedades que el plano
   (`map-shared.ts`) y, si no carga, vuelve al plano con un aviso. Sus

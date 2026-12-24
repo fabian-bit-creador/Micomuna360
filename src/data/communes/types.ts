@@ -1,5 +1,12 @@
 import type {
   AccountingBalanceRow,
+  BusNetwork,
+  CommerceProfile,
+  CommuneHistory,
+  GreenArea,
+  Nursery,
+  Shop,
+  StreetMap,
   BudgetDocumentIndexRow,
   BenefitOrientation,
   BudgetLine,
@@ -117,6 +124,20 @@ export interface CommuneData {
   schoolResults: SchoolResults[];
   /** Promedios de la comuna y la región; null si no hay resultados. */
   schoolReference: SchoolReference | null;
+  /** Jardines infantiles y salas cuna públicos. */
+  nurseries: Nursery[];
+  /** Paraderos y recorridos de micros; null si no hay datos. */
+  busNetwork: BusNetwork | null;
+  /** Plazas, parques y otras áreas verdes, de mayor a menor. */
+  greenAreas: GreenArea[];
+  /** Comercio y servicios del registro municipal. */
+  shops: Shop[];
+  /** Patentes municipales por rubro y sector; null si no hay datos. */
+  commerce: CommerceProfile | null;
+  /** Hitos, etapas y censos de la comuna; null si no hay fuentes. */
+  history: CommuneHistory | null;
+  /** La comuna dibujada con sus calles; null si no hay datos. */
+  streetMap: StreetMap | null;
   /** Finanzas, economía local y señales de riesgo; null si no hay datos. */
   communeBalance: CommuneBalance | null;
   /** Accesos directos del mapa, en el orden en que se muestran. */

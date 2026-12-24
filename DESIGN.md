@@ -112,6 +112,8 @@ Cada gráfico responde una pregunta y se elige por lo que tiene que mostrar:
 | Avance del presupuesto | `budget-progress` | Pagado, comprometido por pagar y sin comprometer, con la marca del año |
 | Avance por partida | `execution-meter` | La misma escala de tonos, una fila por partida |
 | Montos comparados | `bar-ranking` | Barras desde una misma línea base |
+| Conteos con dos partes | `split-bars` | Una barra por rubro, dividida en dos tonos, con el total y el detalle escritos |
+| Un conteo en pocos años | `history/census-chart` | Una columna por censo, a la distancia real que los separa en el tiempo y con su cifra encima |
 
 - Una sola serie o una magnitud: turquesa `chart-2`; sus etapas, tonos más
   claros del mismo color.
@@ -125,8 +127,12 @@ Cada gráfico responde una pregunta y se elige por lo que tiene que mostrar:
 
 Los marcadores del mapa usan su propia paleta validada para
 distinguirse sobre OpenStreetMap: municipal `#2A78D6`, salud `#1BAF7A`,
-deporte `#EB6834`, seguridad `#4A3AA7` y ferias `#C2398A`, siempre con un glifo
-blanco.
+deporte `#EB6834`, seguridad `#4A3AA7`, ferias `#C2398A`, colegios `#7A5A00` y
+comercio `#8A2849`, siempre con un glifo blanco. Ya no caben más colores
+distinguibles: los jardines infantiles comparten el de los colegios con otro
+glifo. Los paraderos (`#17375E`) y las áreas verdes (`#008300`) se muestran
+solos, nunca junto a otra categoría. El mismo punto con su glifo acompaña al
+filtro y a la fila de la lista (`CategoryDot`).
 
 ## Tipografía
 
@@ -171,9 +177,10 @@ quedan para rótulos chicos de tablas y de institución.
 
 - **Íconos de interfaz**: Lucide, 16–24 px, en tinta o `muted-foreground`.
 - **Pictogramas de sección** (`SectionIcon`): figura blanca de Lucide sobre
-  una placa azul con filete interior, como una señal informativa. Nueve
-  disponibles: servicios, beneficios, deportes, telefonos, agenda,
-  transparencia, datos, directorio, mapa. Van en el tablero de la portada,
+  una placa azul con filete interior, como una señal informativa.
+  Disponibles: servicios, beneficios, deportes, telefonos, agenda,
+  transparencia, datos, directorio, mapa, colegios, balance, comercio e
+  historia. Van en el tablero de la portada,
   en el menú del celular y en el encabezado de cada sección.
 - **Logo**: isotipo plano (SVG) en cabecera y pie; en fondos oscuros, sobre
   un círculo marfil. En las placas azules (portal, portada de comuna y
@@ -193,6 +200,8 @@ quedan para rótulos chicos de tablas y de institución.
 | Placa de portada | `home/piloto-home.tsx`, portal, Nosotros | Campo azul con el nombre en blanco, la barra amarilla y la bajada. En la comuna lleva el buscador y, en escritorio, su contorno |
 | Contorno de la comuna | `home/commune-outline.tsx` + `lib/outline.ts` | Límite y sectores oficiales en SVG. Cada sector es un enlace a `/mapa#<sector>`; en el celular va más abajo, con los sectores en lista |
 | Tablero de secciones | `home/piloto-home.tsx` | Una sola ficha con filetes: pictograma, título, bajada y flecha por sección |
+| Retrato de calles | `history/street-portrait.tsx` | La comuna dibujada solo con sus calles, en marfil sobre la placa azul. Tres miradas con botones: «Cómo creció», «Sus nombres» y «Tu calle». Lo elegido va en amarillo señal, y siempre hay texto y tabla con lo mismo. La portada lleva un adelanto fijo que enlaza a `/historia` |
+| Placa de calle | `historia/page.tsx` | Nombre actual sobre azul, como el letrero de la esquina, y debajo «Antes: …» |
 | Hoy en la comuna | `home/today-markets.tsx` | Ferias del día (calculado en el navegador con la hora de Chile) y próximas actividades |
 | La comuna de un vistazo | `home/piloto-home.tsx` | Foto real y cifras de inventario que salen de los datos publicados; cada una lleva a su sección. Son cantidades, no notas |
 | Tarjeta | `ui/card.tsx` | Fondo `card`, borde, `rounded-lg`, sin sombra |
@@ -211,6 +220,8 @@ quedan para rótulos chicos de tablas y de institución.
   una vez (0,9 s) y queda quieto; los sectores se ven desde el inicio. Al
   mismo tiempo el isotipo de la placa se arma: el anillo da una vuelta y el
   pin cae en su lugar (1,5 s, una sola vez).
+- En Historia, las etapas de la comuna se encienden una por una solo si la
+  persona presiona «Ver crecer la comuna», y se pueden detener.
 - Transiciones cortas de color al pasar el cursor. Nada se eleva ni se
   desliza al aparecer.
 - Con «reducir movimiento» del sistema, animaciones y transiciones se

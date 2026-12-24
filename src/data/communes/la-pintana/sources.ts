@@ -7,12 +7,8 @@ import type { DataSource } from "@/types";
  * navegación directa a cada sitio y revisión de su contenido (desde el
  * 2026-09-27; antes, contenido indexado por buscadores). Vigencia: 3 meses
  * para sitios municipales, 6 para nacionales.
- * Nada con status distinto de "verificado" se muestra como vigente.
- *
- * Totales: 31 fuentes registradas — 30 verificadas, 1 pendiente de clasificación
- * (el informe de pasivos, cuya clasificación contable falta confirmar)
- * (la ficha de Transparencia Activa pasó de pendiente a verificada el
- * 2026-07-19 con el enlace directo entregado desde pintana.cl).
+ * Nada con status distinto de "verificado" se muestra como vigente. Las leyes,
+ * los estudios y los censos ya cerrados no vencen: llevan `validUntil: null`.
  */
 export const sources: DataSource[] = [
   {
@@ -348,7 +344,7 @@ export const sources: DataSource[] = [
     institution: "Municipalidad de La Pintana",
     pageName: "GeoPintana — equipamiento educacional",
     description:
-      "Capa del geoportal municipal con la dirección y la ubicación de los colegios.",
+      "Capa del geoportal municipal con la dirección y la ubicación de los colegios y jardines infantiles.",
     featured: false,
     url: "https://services7.arcgis.com/Jc7ZuHKHcN6HGMlG/arcgis/rest/services/EQUIPAMIENTO_EDUCACIONAL/FeatureServer/0",
     publishedAt: "2025-11-24",
@@ -356,7 +352,67 @@ export const sources: DataSource[] = [
     status: "verificado",
     validUntil: "2027-06-24",
     notes:
-      "Se cruza con el directorio de MINEDUC por el RBD. Las dos ubicaciones difieren entre 3 y 157 metros, salvo la Escuela Especial Vivan los Niños (el punto de MINEDUC está a 3,3 km de su dirección). The Almond School III no figura en la capa. Respaldo en docs/fuentes/la-pintana-colegios-2026-12.",
+      "Se cruza con el directorio de MINEDUC por el RBD. Las dos ubicaciones difieren entre 3 y 157 metros, salvo la Escuela Especial Vivan los Niños (el punto de MINEDUC está a 3,3 km de su dirección). The Almond School III no figura en la capa. También ubica los 38 jardines infantiles, que se cruzan por su código con la matrícula de MINEDUC. Respaldos en docs/fuentes/la-pintana-colegios-2026-12 y la-pintana-jardines-2026-12.",
+  },
+  {
+    id: "lp-geo-areas-verdes",
+    institution: "Municipalidad de La Pintana",
+    pageName: "GeoPintana — áreas verdes",
+    description:
+      "Capa pública del geoportal municipal con las plazas, parques y otras áreas verdes de la comuna.",
+    featured: false,
+    url: "https://services7.arcgis.com/Jc7ZuHKHcN6HGMlG/arcgis/rest/services/AREAS_VERDES/FeatureServer/0",
+    publishedAt: "2026-11-23",
+    verifiedAt: "2026-12-24",
+    status: "verificado",
+    validUntil: "2027-03-24",
+    notes:
+      "353 áreas verdes (406 polígonos, 73,4 hectáreas). Se dejan fuera 80 polígonos: 53 franjas de calle (veredas, bandejones, ciclovías), 17 jardines de edificios y 10 sin nombre. La superficie es la que mide el polígono dibujado: la declarada falta en 5 y en otros 54 difiere más de 50 %. Respaldo en docs/fuentes/la-pintana-areas-verdes-2026-12.",
+  },
+  {
+    id: "lp-geo-servicios",
+    institution: "Municipalidad de La Pintana",
+    pageName: "GeoPintana — comercio y servicios",
+    description:
+      "Capa pública del geoportal municipal con supermercados, farmacias, bancos, bencineras y otros servicios.",
+    featured: false,
+    url: "https://services7.arcgis.com/Jc7ZuHKHcN6HGMlG/arcgis/rest/services/EQUIPAMIENTO_SERVICIOS/FeatureServer/0",
+    publishedAt: "2025-12-04",
+    verifiedAt: "2026-12-24",
+    status: "verificado",
+    validUntil: "2027-03-24",
+    notes:
+      "31 locales de los 49 registros; los otros 18 son oficinas municipales, centros comunitarios y Telefónica, que comparte dirección con el Departamento de Salud. No trae horarios. Comparada con OpenStreetMap el 2026-12-24: difieren en la marca de la bencinera de Santa Rosa 10801 (aquí Petrobras, allá Aramco). Respaldo en docs/fuentes/la-pintana-comercio-2026-12.",
+  },
+  {
+    id: "lp-geo-patentes",
+    institution: "Municipalidad de La Pintana",
+    pageName: "GeoPintana — patentes municipales",
+    description:
+      "Capas públicas del geoportal municipal con las patentes comerciales, de microempresa familiar, de alcoholes e industriales.",
+    featured: false,
+    url: "https://services7.arcgis.com/Jc7ZuHKHcN6HGMlG/arcgis/rest/services/PATENTES/FeatureServer",
+    publishedAt: "2026-06-27",
+    verifiedAt: "2026-12-24",
+    status: "verificado",
+    validUntil: "2027-03-24",
+    notes:
+      "2.521 patentes, consultadas solo como conteo por actividad y por sector: la capa trae RUT y nombres de los titulares, que no se descargan ni se guardan. El rubro sale de la primera palabra reconocida en la actividad escrita. Un mismo local puede tener más de una patente. Respaldo en docs/fuentes/la-pintana-comercio-2026-12.",
+  },
+  {
+    id: "lp-geo-calles",
+    institution: "Municipalidad de La Pintana",
+    pageName: "GeoPintana — calles y poblaciones",
+    description:
+      "Capas públicas del geoportal municipal con las calles de la comuna, sus nombres anteriores y las poblaciones.",
+    featured: false,
+    url: "https://services7.arcgis.com/Jc7ZuHKHcN6HGMlG/arcgis/rest/services",
+    publishedAt: "2026-12-18",
+    verifiedAt: "2026-12-24",
+    status: "verificado",
+    validUntil: "2027-06-24",
+    notes:
+      "Capas RED_VIAL (2.305 tramos) y POBLACIONES (142 registros), editadas el 2026-12-18. Se muestran 138 poblaciones, villas y condominios: los otros 4 registros no tienen viviendas (tres parcelaciones y un condominio industrial). A los nombres se les agregan las tildes. Los temas de las calles son una lectura de MiComuna360. Respaldo en docs/fuentes/la-pintana-historia-2026-12.",
   },
   {
     id: "osm-la-pintana",
@@ -417,6 +473,36 @@ export const sources: DataSource[] = [
     validUntil: "2027-11-30",
     notes:
       "Directorio 2026: 68 colegios de la comuna en funcionamiento y con estudiantes. No se publica el RUT del sostenedor. Respaldo en docs/fuentes/la-pintana-colegios-2026-12.",
+  },
+  {
+    id: "cl-mineduc-parvularia",
+    institution: "Ministerio de Educación",
+    pageName: "Matrícula en educación parvularia 2025",
+    description:
+      "Datos abiertos con los jardines infantiles y salas cuna de todo el país y cuántos niños y niñas atienden.",
+    featured: false,
+    url: "https://datosabiertos.mineduc.cl/resumen-de-matricula-en-educacion-parvularia-por-establecimiento-educacional/",
+    publishedAt: null,
+    verifiedAt: "2026-12-24",
+    status: "verificado",
+    validUntil: "2027-06-24",
+    notes:
+      "Archivo de febrero de 2026, con datos al 31 de agosto de 2025. Se publican 38 jardines: 23 de JUNJI y 15 de Integra. La columna de comuna trae seis errores en Integra, corregidos con el código del jardín y la capa municipal. Respaldo en docs/fuentes/la-pintana-jardines-2026-12.",
+  },
+  {
+    id: "dtpm-gtfs",
+    institution: "Directorio de Transporte Público Metropolitano",
+    pageName: "Paraderos y recorridos de Red Movilidad",
+    description:
+      "Programa oficial del transporte público de Santiago (GTFS), con los paraderos y los recorridos que se detienen en cada uno.",
+    featured: false,
+    url: "https://www.dtpm.cl/index.php/noticias/gtfs-vigente",
+    publishedAt: null,
+    verifiedAt: "2026-12-24",
+    status: "verificado",
+    validUntil: "2027-01-31",
+    notes:
+      "Versión que rige desde el 2026-12-26 hasta el 2027-01-31: 391 paraderos dentro de la comuna y 59 recorridos. Los horarios no se publican: cada paradero enlaza a «¿Cuándo llega?» de Red. El archivo no informa accesibilidad de los paraderos. Respaldo en docs/fuentes/la-pintana-paraderos-2026-12.",
   },
   {
     id: "cl-agencia-simce",
@@ -796,6 +882,171 @@ export const sources: DataSource[] = [
     validUntil: "2027-04-03",
     notes:
       "Números nacionales de uso general. Confirmados el 2026-10-03 por el equipo de MiComuna360 desde Chile: carabineros.cl, bomberos.cl y chileatiende.gob.cl rechazan conexiones desde fuera del país, así que no se pueden revisar de forma automática.",
+  },
+  {
+    id: "lp-muni-historia",
+    institution: "Municipalidad de La Pintana",
+    pageName: "Nuestra comuna: historia",
+    description:
+      "Reseña histórica que publica el municipio en su sitio.",
+    featured: false,
+    url: "https://pintana.cl/?page_id=3557",
+    publishedAt: null,
+    verifiedAt: "2026-12-24",
+    status: "verificado",
+    validUntil: "2027-06-24",
+    notes:
+      "La reseña no cita documentos. Ubica el origen de San Rafael en los años 40 y el Ministerio de Vivienda, en los 60: el sitio muestra las dos versiones.",
+  },
+  {
+    id: "cl-minvu-poblamiento",
+    institution: "Ministerio de Vivienda y Urbanismo",
+    pageName: "Memoria explicativa La Platina (MPRMS-117)",
+    description:
+      "Documento del plan regulador metropolitano con la historia del poblamiento de La Pintana y un plano por etapas.",
+    featured: false,
+    url: "https://eae.mma.gob.cl/storage/documents/04_Anteproyecto_MPRMS-117_La_Platina.pdf.pdf",
+    publishedAt: null,
+    verifiedAt: "2026-12-24",
+    status: "verificado",
+    validUntil: null,
+    notes:
+      "Junio de 2018. Sección 3.1 y Figura 4, «Etapas del Poblamiento Comuna de La Pintana» (SEREMI MINVU RM, 2008). La etapa de cada población se lee del color del plano, con 19 a 51 metros de diferencia al calzarlo con el mapa. Respaldo en docs/fuentes/la-pintana-historia-2026-12.",
+  },
+  {
+    id: "cl-huertos-obreros",
+    institution: "Revista Mundo Agrario",
+    pageName: "Los huertos obreros y la agricultura familiar, 1930-1945",
+    description:
+      "Estudio académico sobre los huertos obreros de Santiago, con la historia de la Cooperativa José Maza.",
+    featured: false,
+    url: "https://doi.org/10.24215/15155994e095",
+    publishedAt: null,
+    verifiedAt: "2026-12-24",
+    status: "verificado",
+    validUntil: null,
+    notes:
+      "Yáñez Andrade y Deichler, Mundo Agrario 19 (42), diciembre de 2018. Licencia CC BY-NC-SA 4.0; aquí se resume con palabras propias.",
+  },
+  {
+    id: "cl-dfl-1981",
+    institution: "Biblioteca del Congreso Nacional",
+    pageName: "DFL 1-3.260 de 1981, que crea la comuna",
+    description:
+      "Decreto con fuerza de ley que crea la comuna de La Pintana y fija sus límites.",
+    featured: false,
+    url: "https://www.bcn.cl/leychile/navegar?idNorma=3396",
+    publishedAt: "1981-03-17",
+    verifiedAt: "2026-12-24",
+    status: "verificado",
+    validUntil: null,
+    notes:
+      "Promulgado el 9 de marzo de 1981 y publicado el 17. La comuna toma el área de La Granja al sur de la calle Venancia Leiva.",
+  },
+  {
+    id: "cl-dfl-1984",
+    institution: "Biblioteca del Congreso Nacional",
+    pageName: "DFL 1-18.294 de 1984, que establece la municipalidad",
+    description:
+      "Decreto con fuerza de ley que establece la Municipalidad de La Pintana y su planta.",
+    featured: false,
+    url: "https://www.bcn.cl/leychile/navegar?idNorma=125937",
+    publishedAt: "1984-10-17",
+    verifiedAt: "2026-12-24",
+    status: "verificado",
+    validUntil: null,
+    notes:
+      "La municipalidad parte cuando asume el alcalde, dentro de 120 días. No se encontró una fuente oficial con la fecha exacta.",
+  },
+  {
+    id: "cl-censos-1982-2002",
+    institution: "Biblioteca Nacional — Memoria Chilena",
+    pageName: "Población censada por ciudades, 1952-2002",
+    description:
+      "Tabla con la población de cada comuna del Gran Santiago en los censos de 1982, 1992 y 2002.",
+    featured: false,
+    url: "https://www.memoriachilena.gob.cl/archivos2/pdfs/MC0018840.PDF",
+    publishedAt: null,
+    verifiedAt: "2026-12-24",
+    status: "verificado",
+    validUntil: null,
+    notes:
+      "73.932 personas en 1982, 169.640 en 1992 y 190.085 en 2002. Las de 1992 y 2002 coinciden con las publicaciones del INE. Un informe de la Biblioteca del Congreso da 189.278 para 2002.",
+  },
+  {
+    id: "cl-uchile-antumapu",
+    institution: "Universidad de Chile",
+    pageName: "50 años del Campus Antumapu",
+    description:
+      "Nota de la universidad sobre la historia y el arboreto del campus.",
+    featured: false,
+    url: "https://uchile.cl/noticias/156861/50-anos-del-campus-antumapu-de-la-u-de-chile-la-historia-en-imagenes",
+    publishedAt: "2019-08-20",
+    verifiedAt: "2026-12-24",
+    status: "verificado",
+    validUntil: null,
+    notes:
+      "La universidad celebró los 50 años en agosto de 2019; el Ministerio de Vivienda dice que el campus está en la comuna desde 1965.",
+  },
+  {
+    id: "lp-muni-biblioteca",
+    institution: "Municipalidad de La Pintana",
+    pageName: "La biblioteca municipal cumple 38 años",
+    description:
+      "Noticia municipal con la fecha de fundación y los servicios de la biblioteca pública.",
+    featured: false,
+    url: "https://pintana.cl/?p=12468",
+    publishedAt: null,
+    verifiedAt: "2026-12-24",
+    status: "verificado",
+    validUntil: null,
+    notes:
+      "Fundada el 14 de septiembre de 1988.",
+  },
+  {
+    id: "cl-prensa-violeta-parra",
+    institution: "El Ciudadano",
+    pageName: "La avenida que pasó a llamarse Violeta Parra",
+    description:
+      "Noticia sobre la votación vecinal que cambió el nombre de la avenida General Francisco Franco.",
+    featured: false,
+    url: "https://www.elciudadano.com/?p=68376",
+    publishedAt: "2013-05-21",
+    verifiedAt: "2026-12-24",
+    status: "verificado",
+    validUntil: null,
+    notes:
+      "Votación del 20 de enero de 2013 (149 votos contra 68, más 27 nulos y blancos) y ratificación del concejo el 14 de mayo de 2013.",
+  },
+  {
+    id: "cl-metro-linea-9",
+    institution: "Metro de Santiago",
+    pageName: "Línea 9 en La Pintana",
+    description:
+      "Presentación de Metro a los vecinos con las estaciones de la comuna y los años en que proyecta abrirlas.",
+    featured: false,
+    url: "https://www.metro.cl/documentos/PCA_en_La_Pintana.pdf",
+    publishedAt: null,
+    verifiedAt: "2026-12-24",
+    status: "verificado",
+    validUntil: "2027-03-24",
+    notes:
+      "Septiembre de 2023. Los años (2030 y 2033) seguían iguales en la prensa del 11 de diciembre de 2026. Son una proyección de Metro.",
+  },
+  {
+    id: "cl-prensa-linea-9",
+    institution: "BioBioChile",
+    pageName: "Parten las obras de la Línea 9 en La Pintana",
+    description:
+      "Noticia del inicio de las obras de la Línea 9 del Metro en la comuna.",
+    featured: false,
+    url: "https://www.biobiochile.cl/noticias/nacional/region-metropolitana/2025/08/19/comenzaria-a-operar-el-2030-en-la-pintana-parten-las-obras-de-la-futura-linea-9-del-metro.shtml",
+    publishedAt: "2025-08-19",
+    verifiedAt: "2026-12-24",
+    status: "verificado",
+    validUntil: null,
+    notes:
+      "Obras inauguradas el 19 de agosto de 2025, con los talleres y cocheras en la comuna.",
   },
 ];
 

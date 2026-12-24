@@ -1,6 +1,8 @@
 import type { CommuneConfig } from "@/config/communes";
 import { getCommuneData } from "@/data/communes";
+import { shopKinds } from "@/lib/commerce";
 import { foldText } from "@/lib/format";
+import { nurseryLevels } from "@/lib/nurseries";
 import { schoolCost, schoolLevels } from "@/lib/schools";
 import { formatMarketSchedule } from "@/lib/weekdays";
 import { placeHref } from "@/lib/maps";
@@ -146,6 +148,33 @@ export function buildSearchIndex(commune: CommuneConfig): SearchEntry[] {
       }
     );
   }
+  if (commune.features.commerce && data.shops.length > 0) {
+    entries.push({
+      title: "Comercio de la comuna: supermercados, farmacias y negocios",
+      description: "Los principales locales y a qué se dedican los negocios de barrio",
+      href: `${base}/comercio`,
+      group: "Comercio",
+      external: false,
+    });
+  }
+  if (commune.features.history && data.history) {
+    entries.push(
+      {
+        title: `Historia de ${commune.name}`,
+        description: "Cómo creció la comuna y qué cuentan los nombres de sus calles",
+        href: `${base}/historia`,
+        group: "Historia",
+        external: false,
+      },
+      {
+        title: "¿Cómo se llamaba antes mi calle?",
+        description: "Calles que cambiaron de nombre, según el registro municipal",
+        href: `${base}/historia#nombres`,
+        group: "Historia",
+        external: false,
+      }
+    );
+  }
   if (commune.features.directory) {
     for (const p of data.places) {
       const href = placeHref(commune, p);
@@ -166,6 +195,44 @@ export function buildSearchIndex(commune: CommuneConfig): SearchEntry[] {
         description: `${formatMarketSchedule(m)} · ${m.location}`,
         href: `${base}/mapa#${m.id}`,
         group: "Ferias",
+        external: false,
+      });
+    }
+    if (data.busNetwork) {
+      entries.push({
+        title: "Paraderos y micros de la comuna",
+        description: "Qué micros paran en cada paradero y cuándo llegan",
+        href: `${base}/mapa#paraderos`,
+        group: "Mapa",
+        external: false,
+      });
+    }
+    if (data.greenAreas.length > 0) {
+      entries.push({
+        title: "Plazas, parques y áreas verdes",
+        description: `${data.greenAreas.length} áreas verdes en el mapa`,
+        href: `${base}/mapa#areas-verdes`,
+        group: "Mapa",
+        external: false,
+      });
+    }
+    for (const nursery of data.nurseries) {
+      entries.push({
+        title: nursery.name,
+        description: `${nursery.address} · ${nurseryLevels(nursery)}`,
+        href: `${base}/mapa#${nursery.id}`,
+        group: "Jardines infantiles",
+        external: false,
+      });
+    }
+    for (const shop of data.shops) {
+      entries.push({
+        title: shop.name,
+        description: [shopKinds[shop.kind].one, shop.address]
+          .filter(Boolean)
+          .join(" · "),
+        href: `${base}/mapa#${shop.id}`,
+        group: "Comercio",
         external: false,
       });
     }

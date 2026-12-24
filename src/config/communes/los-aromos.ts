@@ -22,6 +22,8 @@ export const losAromos: CommuneConfig = {
     dataPage: true,
     schools: false,
     balance: false,
+    commerce: false,
+    history: false,
     community: true,
     directory: true,
     services: false,

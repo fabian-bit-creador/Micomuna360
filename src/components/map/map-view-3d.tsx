@@ -11,12 +11,7 @@ import {
 import type { Feature, FeatureCollection, Position } from "geojson";
 
 import { MapControls } from "./map-controls";
-import {
-  glyphs,
-  popupHtml,
-  type MapPlace,
-  type MapViewProps,
-} from "./map-shared";
+import { glyphs, popupHtml, type MapViewProps } from "./map-shared";
 
 import "maplibre-gl/dist/maplibre-gl.css";
 
@@ -346,7 +341,7 @@ export default function MapView3D({
     });
   }
 
-  // Lugares visibles y franjas de las ferias.
+  // Lugares visibles, franjas de las ferias y áreas verdes.
   useEffect(() => {
     const map = mapRef.current;
     if (!map || !ready) return;
@@ -362,8 +357,11 @@ export default function MapView3D({
     map.getSource<GeoJSONSource>("franjas")?.setData(
       collection(
         places
-          .filter((p): p is MapPlace & { shape: [number, number][] } => !!p.shape)
-          .map((p) => polygon(p.shape, { color: colors[p.category] ?? "#17375e" }))
+          .flatMap((p) =>
+            (p.shape ?? []).map((ring) =>
+              polygon(ring, { color: colors[p.category] ?? "#17375e" })
+            )
+          )
       )
     );
     /* Al abrir parte en el centro, con los edificios a la vista; después,

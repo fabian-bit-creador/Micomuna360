@@ -687,6 +687,145 @@ export function validateCommuneData(
     }
   }
 
+  // Jardines, locales y áreas verdes: también se abren en el mapa por su id.
+  const mapPoints: [string, { id: string; lat: number; lng: number; sources: string[] }[]][] = [
+    [
+      "jardín",
+      data.nurseries.map((n) => ({ ...n, sources: [n.sourceId, n.coordsSourceId] })),
+    ],
+    ["local", data.shops.map((s) => ({ ...s, sources: [s.sourceId] }))],
+    [
+      "área verde",
+      data.greenAreas.map((g) => ({
+        id: g.id,
+        lat: g.label[0],
+        lng: g.label[1],
+        sources: [g.sourceId],
+      })),
+    ],
+    [
+      "paradero",
+      (data.busNetwork?.stops ?? []).map((s) => ({
+        id: s.code,
+        lat: s.lat,
+        lng: s.lng,
+        sources: [data.busNetwork!.sourceId],
+      })),
+    ],
+  ];
+  for (const [label, points] of mapPoints) {
+    for (const point of points) {
+      if (mapIds.has(point.id)) fail(`${label} o lugar duplicado "${point.id}"`);
+      mapIds.add(point.id);
+      for (const id of point.sources) {
+        if (!sourceIds.has(id)) {
+          fail(`${label} "${point.id}" referencia la fuente inexistente "${id}"`);
+        }
+      }
+      if (data.boundary && !insideRing(point.lat, point.lng, data.boundary.coordinates)) {
+        fail(`${label} "${point.id}" cae fuera del límite comunal`);
+      }
+    }
+  }
+  for (const nursery of data.nurseries) {
+    if (nursery.levels.length === 0) fail(`jardín "${nursery.id}" no tiene niveles`);
+    if (nursery.children !== null && nursery.children < 10) {
+      fail(`jardín "${nursery.id}" publica menos de 10 niños`);
+    }
+  }
+  for (const area of data.greenAreas) {
+    if (area.areaM2 <= 0) fail(`área verde "${area.id}" sin superficie`);
+    if (!area.rings.some((ring) => insideRing(area.label[0], area.label[1], ring))) {
+      fail(`el marcador del área verde "${area.id}" cae fuera de su contorno`);
+    }
+  }
+  const { busNetwork } = data;
+  if (busNetwork) {
+    for (const stop of busNetwork.stops) {
+      if (stop.lines.length === 0 || stop.lines.some((i) => !busNetwork.lines[i])) {
+        fail(`paradero "${stop.code}" sin recorridos o con uno inexistente`);
+      }
+    }
+  }
+
+  // Comercio: rubros y sectores suman las patentes publicadas.
+  const { commerce } = data;
+  if (commerce) {
+    if (!sourceIds.has(commerce.sourceId)) {
+      fail(`comercio: no existe la fuente "${commerce.sourceId}"`);
+    }
+    const sum = (values: number[]) => values.reduce((total, n) => total + n, 0);
+    for (const kind of ["comercial", "microempresa"] as const) {
+      if (sum(commerce.rubros.map((r) => r[kind])) !== commerce.licences[kind]) {
+        fail(`comercio: los rubros no suman las patentes de tipo ${kind}`);
+      }
+    }
+    const placed = sum(
+      commerce.sectors.map((s) => s.comercial + s.microempresa + s.alcoholes + s.industrial)
+    );
+    if (placed + commerce.withoutSector !== sum(Object.values(commerce.licences))) {
+      fail("comercio: los sectores no suman el total de patentes");
+    }
+    for (const row of commerce.sectors) {
+      if (!sectorIds.has(row.sectorId)) {
+        fail(`comercio: no existe el sector "${row.sectorId}"`);
+      }
+    }
+  }
+
+  // Historia y dibujo de calles: fuentes, orden de los censos y referencias.
+  const { history, streetMap } = data;
+  if (history) {
+    const cited = [
+      history.stagesSourceId,
+      ...history.census.map((c) => c.sourceId),
+      ...history.milestones.flatMap((m) => m.sourceIds),
+    ];
+    for (const id of cited) {
+      if (!sourceIds.has(id)) fail(`historia: no existe la fuente "${id}"`);
+    }
+    for (const dup of duplicates(history.milestones.map((m) => m.id))) {
+      fail(`hito repetido: ${dup}`);
+    }
+    if (history.milestones.some((m) => m.sourceIds.length === 0)) {
+      fail("historia: hay un hito sin fuente");
+    }
+    if (history.census.some((c, i) => i > 0 && c.year <= history.census[i - 1].year)) {
+      fail("historia: los censos no están en orden");
+    }
+    for (const street of history.renamed) {
+      const found = streetMap?.streets.some(
+        (s) => s.name === street.name && s.former?.includes(street.former)
+      );
+      if (!found) fail(`historia: la capa no registra «${street.former}» → «${street.name}»`);
+    }
+  }
+  if (streetMap) {
+    if (!sourceIds.has(streetMap.sourceId)) {
+      fail(`dibujo de calles: no existe la fuente "${streetMap.sourceId}"`);
+    }
+    const themeIds = new Set(streetMap.themes.map((t) => t.id));
+    const stageIds = new Set(history?.stages.map((s) => s.id));
+    for (const block of streetMap.blocks) {
+      if (block.theme && !themeIds.has(block.theme)) {
+        fail(`población "${block.name}": no existe el tema "${block.theme}"`);
+      }
+      if (data.territory && !data.territory.sectors.some((s) => s.name === block.sector)) {
+        fail(`población "${block.name}": no existe el sector "${block.sector}"`);
+      }
+      if (!stageIds.has(block.stage)) {
+        fail(`población "${block.name}": no existe la etapa "${block.stage}"`);
+      }
+    }
+    const indexes = [
+      ...streetMap.streets.flatMap((s) => s.blocks),
+      ...streetMap.themes.flatMap((t) => t.examples.map((e) => e.block)),
+    ];
+    if (indexes.some((i) => !streetMap.blocks[i])) {
+      fail("dibujo de calles: hay una población inexistente");
+    }
+  }
+
   // Resultados: uno por colegio, con puntajes y porcentajes posibles.
   const schoolIds = new Set(data.schools.map((s) => s.id));
   for (const dup of duplicates(data.schoolResults.map((r) => r.schoolId))) {

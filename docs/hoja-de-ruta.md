@@ -95,8 +95,19 @@ Después, en este orden (de menor a mayor riesgo):
 - **Mapa en 3D y colegios** (publicado el 2026-12-24): botón «3D» con los
   edificios en volumen, buscador de lugares y calles, accesos directos a lo
   más pedido (urgencia, municipalidad, ayuda social, licencias, comisaría,
-  estadio) y 68 colegios con sus niveles y su costo. Sigue: jardines
-  infantiles, paraderos y áreas verdes, cada uno con su fuente.
+  estadio) y 68 colegios con sus niveles y su costo.
+- **Mapa más completo, comercio e historia** (propuesta del 2026-12-24):
+  - 38 jardines infantiles, 31 locales principales, 391 paraderos con sus
+    micros y 353 áreas verdes. Cada lugar dice qué micros pasan a menos de
+    300 metros.
+  - `/comercio`: los principales locales y a qué se dedican los negocios,
+    según las patentes municipales.
+  - `/historia`: la comuna dibujada con sus 1.178 calles y pasajes. Se ve
+    crecer por etapas, muestra de qué hablan los nombres de cada barrio y
+    encuentra una calle por su nombre antiguo.
+  - Sigue: renovar los paraderos antes del 2027-01-31; el origen del nombre
+    «La Pintana» y fotos históricas, con apoyo de la biblioteca municipal; y
+    los horarios del comercio, cuando exista «¿Este dato está mal?».
 - **Colegios y Balance** (publicado el 2026-12-24): resultados y estudiantes
   de los 68 colegios, y análisis de las finanzas con señales de riesgo,
   causas de la baja recaudación y consejos. Pobreza actualizada a la CASEN

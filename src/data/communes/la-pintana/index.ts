@@ -6,8 +6,13 @@ import { photos } from "./photos";
 import { keyPlaces, places } from "./places";
 import { benefits } from "./benefits";
 import { boundary } from "./boundary";
+import { busNetwork } from "./bus-network";
+import { commerce, shops } from "./commerce";
 import { financialReports } from "./financial-reports";
+import { greenAreas } from "./green-areas";
+import { history } from "./history";
 import { contextIndicators, enrollment } from "./indicators";
+import { nurseries } from "./nurseries";
 import { accountingBalance } from "./transparency/accounting-balance";
 import { budgetExecution } from "./transparency/budget-execution";
 import { budgetDocumentIndex } from "./transparency/budget-index";
@@ -18,6 +23,7 @@ import { services } from "./services";
 import { sources } from "./sources";
 import { sportsPrograms } from "./sports";
 import { addressSectors } from "./sports-sectors";
+import { streetMap } from "./street-map";
 import { streetMarkets } from "./street-markets";
 import { territory } from "./territory";
 
@@ -59,6 +65,13 @@ export const laPintanaData: CommuneData = {
   schools,
   schoolResults,
   schoolReference,
+  nurseries,
+  busNetwork,
+  greenAreas,
+  shops,
+  commerce,
+  history,
+  streetMap,
   communeBalance: balance,
   keyPlaces,
   addressSectors,

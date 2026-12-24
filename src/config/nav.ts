@@ -117,6 +117,20 @@ export function communeNav(commune: CommuneConfig): NavItem[] {
       enabled: commune.features.schools,
     },
     {
+      title: "Comercio",
+      href: `${base}/comercio`,
+      icon: "comercio",
+      description: "Supermercados, farmacias, bancos y negocios de barrio",
+      enabled: commune.features.commerce,
+    },
+    {
+      title: "Historia",
+      href: `${base}/historia`,
+      icon: "historia",
+      description: "Cómo creció la comuna y qué cuentan sus calles",
+      enabled: commune.features.history,
+    },
+    {
       title: "Balance",
       href: `${base}/balance`,
       icon: "balance",

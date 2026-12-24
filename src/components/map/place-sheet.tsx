@@ -13,7 +13,7 @@ import { telHref } from "@/lib/format";
 import { formatDistance, googleMapsUrls } from "@/lib/maps";
 import { cn } from "@/lib/utils";
 
-import type { MapPlace } from "./map-shared";
+import { lineTo, NEAR_LABEL, type MapPlace } from "./map-shared";
 
 interface PlaceSheetProps {
   place: MapPlace;
@@ -104,6 +104,11 @@ export function PlaceSheet({
               {detail}
             </p>
           ))}
+          {place.buses && place.buses.length > 0 && (
+            <p className="mt-1 text-sm text-foreground">
+              {NEAR_LABEL}: {place.buses.join(", ")}
+            </p>
+          )}
           {place.sector && (
             <p className="text-sm text-muted-foreground">
               Sector {place.sector}
@@ -120,6 +125,28 @@ export function PlaceSheet({
           <XIcon className="size-5" />
         </button>
       </div>
+
+      {place.lines && (
+        <ul className="mt-3 divide-y border-y text-sm">
+          {place.lines.map((line) => (
+            <li key={`${line.route}-${line.to}`} className="flex gap-3 py-1.5">
+              <strong className="w-12 shrink-0 text-primary">{line.route}</strong>
+              {lineTo(line)}
+            </li>
+          ))}
+        </ul>
+      )}
+      {place.link && (
+        <a
+          href={place.link.href}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="mt-3 flex min-h-12 items-center justify-center rounded-xl border border-primary bg-background px-4 font-semibold text-primary"
+        >
+          {place.link.label}
+          <span className="sr-only">(abre red.cl)</span>
+        </a>
+      )}
 
       <a
         href={urls.llegar}

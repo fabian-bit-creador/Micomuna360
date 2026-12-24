@@ -6,6 +6,7 @@ import { DownloadIcon, MapPinnedIcon } from "lucide-react";
 import { ComingSoon } from "@/components/layout/coming-soon";
 import { SectionHeader } from "@/components/layout/section-header";
 import { CommuneMap } from "@/components/map/commune-map";
+import type { MapLayer } from "@/components/map/map-layers";
 import type { MapPlace } from "@/components/map/map-shared";
 import { MarketWeek, type MarketCard } from "@/components/places/market-week";
 import {
@@ -16,14 +17,22 @@ import { SourceBadge } from "@/components/shared/source-badge";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
 import { getCommune } from "@/config/communes";
+import { routesNear } from "@/lib/buses";
+import { shopKinds } from "@/lib/commerce";
+import { formatNumber } from "@/lib/format";
 import { findArea } from "@/lib/maps";
+import { nurseryDetails } from "@/lib/nurseries";
 import { schoolCost, schoolLevels } from "@/lib/schools";
 import { formatMarketSchedule } from "@/lib/weekdays";
 import {
+  getBusNetwork,
+  getCommerce,
   getCommuneBoundary,
   getCommuneTerritory,
   getDataSource,
+  getGreenAreas,
   getKeyPlaces,
+  getNurseries,
   getPlaces,
   getSchools,
   getStreetMarkets,
@@ -38,7 +47,7 @@ export async function generateMetadata({
     path: "/mapa",
     title: "Mapa y lugares",
     description:
-      "Municipio, salud, colegios, deporte y seguridad de la comuna sobre el mapa, con la ficha de cada lugar, su fuente y cómo llegar.",
+      "Municipio, salud, colegios, jardines, comercio, ferias, paraderos y plazas de la comuna sobre el mapa, con su fuente y cómo llegar.",
     feature: "realMap",
   });
 }
@@ -61,20 +70,32 @@ export default async function MapaPage({
   }
 
   /* Solo entran al mapa los lugares con coordenadas verificadas. */
-  const [places, boundary, territory, markets, schools, keyPlaces] = await Promise.all([
+  const [
+    places,
+    boundary,
+    territory,
+    markets,
+    schools,
+    keyPlaces,
+    nurseries,
+    { shops },
+    network,
+    greenAreas,
+  ] = await Promise.all([
     getPlaces(commune.id),
     getCommuneBoundary(commune.id),
     getCommuneTerritory(commune.id),
     getStreetMarkets(commune.id),
     getSchools(commune.id),
     getKeyPlaces(commune.id),
+    getNurseries(commune.id),
+    getCommerce(commune.id),
+    getBusNetwork(commune.id),
+    getGreenAreas(commune.id),
   ]);
-  const schoolsSource = schools.length
-    ? await getDataSource(commune.id, schools[0].sourceId)
-    : null;
-  const marketsSource = markets.length
-    ? await getDataSource(commune.id, markets[0].sourceId)
-    : null;
+  const sourceOf = async (record: { sourceId: string } | null | undefined) =>
+    record ? ((await getDataSource(commune.id, record.sourceId)) ?? null) : null;
+  const marketsSource = await sourceOf(markets[0]);
   const areasOf = (point: { lat: number; lng: number }) => ({
     sector: territory ? (findArea(point, territory.sectors)?.name ?? null) : null,
     unit: territory
@@ -93,6 +114,7 @@ export default async function MapaPage({
         ...point,
         href: `#${placeCardId(p.id)}`,
         phone: p.phone,
+        buses: routesNear(point, network),
         ...areasOf(point),
       };
     });
@@ -110,7 +132,8 @@ export default async function MapaPage({
       phone: null,
       schedule: formatMarketSchedule(m),
       days: m.days,
-      shape: m.ring,
+      shape: [m.ring],
+      buses: routesNear(point, network),
       ...areasOf(point),
     };
   });
@@ -126,8 +149,115 @@ export default async function MapaPage({
       ? `/${commune.id}/colegios#${s.id}`
       : null,
     details: [schoolLevels(s), schoolCost(s)],
+    buses: routesNear(s, network),
     ...areasOf(s),
   }));
+  const nurseryPlaces: MapPlace[] = nurseries.map((n) => ({
+    id: n.id,
+    name: n.name,
+    address: n.address,
+    category: "jardin",
+    lat: n.lat,
+    lng: n.lng,
+    href: null,
+    details: nurseryDetails(n),
+    buses: routesNear(n, network),
+    ...areasOf(n),
+  }));
+  const shopPlaces: MapPlace[] = shops.map((s) => ({
+    id: s.id,
+    name: s.name,
+    address: s.address,
+    category: "comercio",
+    lat: s.lat,
+    lng: s.lng,
+    href: null,
+    details: [shopKinds[s.kind].one, ...(s.note ? [s.note] : [])],
+    buses: routesNear(s, network),
+    ...areasOf(s),
+  }));
+  /* Cientos de puntos que se descargan recién al elegir la capa. */
+  const layers: MapLayer[] = [];
+  if (network) {
+    layers.push({
+      category: "paradero",
+      count: network.stops.length,
+      href: `/${commune.id}/descargas/paraderos.geojson`,
+      hash: "paraderos",
+    });
+  }
+  if (greenAreas.length > 0) {
+    layers.push({
+      category: "verde",
+      count: greenAreas.length,
+      href: `/${commune.id}/descargas/areas-verdes.geojson`,
+      hash: "areas-verdes",
+    });
+  }
+  /* Qué se muestra de cada grupo y de dónde sale. */
+  const base = `/${commune.id}`;
+  const groups = (
+    await Promise.all([
+      {
+        count: schools.length,
+        text: `${schools.length} colegios en funcionamiento, con sus niveles y su mensualidad.`,
+        record: schools[0],
+        link: commune.features.schools
+          ? { href: `${base}/colegios`, label: "Ver sus estudiantes y resultados" }
+          : null,
+      },
+      {
+        count: nurseries.length,
+        text: `${nurseries.length} jardines infantiles y salas cuna de JUNJI e Integra, con sus niveles.`,
+        record: nurseries[0],
+        link: null,
+      },
+      {
+        count: shops.length,
+        text: `${shops.length} supermercados, farmacias, bancos, bencineras y otros servicios del registro municipal.`,
+        record: shops[0],
+        link: commune.features.commerce
+          ? { href: `${base}/comercio`, label: "Ver el comercio de la comuna" }
+          : null,
+      },
+      {
+        count: network?.stops.length ?? 0,
+        text: `${network?.stops.length} paraderos, con las micros que paran en cada uno y su destino.`,
+        record: network,
+        link: null,
+      },
+      {
+        count: greenAreas.length,
+        text: `${formatNumber(greenAreas.length)} plazas, parques y otras áreas verdes, con su superficie.`,
+        record: greenAreas[0],
+        link: null,
+      },
+    ].map(async (group) => ({ ...group, source: await sourceOf(group.record) })))
+  ).filter((group) => group.count > 0);
+  const downloads = [
+    { file: "lugares.csv", label: "Lugares (CSV)", on: true },
+    { file: "lugares.geojson", label: "Lugares (GeoJSON)", on: true },
+    { file: "colegios.csv", label: "Colegios (CSV)", on: schools.length > 0 },
+    { file: "jardines.csv", label: "Jardines (CSV)", on: nurseries.length > 0 },
+    {
+      file: "comercio.csv",
+      label: "Comercio (CSV)",
+      on: commune.features.commerce && shops.length > 0,
+    },
+    { file: "paraderos.csv", label: "Paraderos (CSV)", on: network !== null },
+    { file: "paraderos.geojson", label: "Paraderos (GeoJSON)", on: network !== null },
+    { file: "areas-verdes.csv", label: "Áreas verdes (CSV)", on: greenAreas.length > 0 },
+    {
+      file: "areas-verdes.geojson",
+      label: "Áreas verdes (GeoJSON)",
+      on: greenAreas.length > 0,
+    },
+    {
+      file: "telefonos.csv",
+      label: "Teléfonos útiles (CSV)",
+      on: commune.features.phones,
+    },
+  ].filter((d) => d.on);
   /* Sin la franja ni la fuente: la tarjeta no las necesita en el cliente. */
   const marketCards: MarketCard[] = markets.map((m) => ({
     id: m.id,
@@ -158,33 +288,47 @@ export default async function MapaPage({
       {mapPlaces.length > 0 ? (
         <>
           <CommuneMap
-            places={[...mapPlaces, ...marketPlaces, ...schoolPlaces]}
+            places={[
+              ...mapPlaces,
+              ...marketPlaces,
+              ...schoolPlaces,
+              ...nurseryPlaces,
+              ...shopPlaces,
+            ]}
+            layers={layers}
             keyPlaces={keyPlaces}
             center={commune.center}
             zoom={commune.zoom}
             boundary={boundary?.coordinates ?? null}
             territory={territory}
           />
-          {schoolsSource && (
-            <div className="mt-4">
-              <p className="text-sm text-muted-foreground">
-                {schools.length} colegios en funcionamiento, con sus niveles y
-                su mensualidad según el directorio oficial del Ministerio de
-                Educación.
-                {commune.features.schools && (
-                  <>
-                    {" "}
-                    <Link
-                      href={`/${commune.id}/colegios`}
-                      className="font-semibold text-brand-teal-ink underline underline-offset-4"
-                    >
-                      Ver sus estudiantes y resultados
-                    </Link>
-                  </>
-                )}
-              </p>
-              <SourceBadge source={schoolsSource} className="mt-1" />
-            </div>
+          {groups.length > 0 && (
+            <section aria-labelledby="fuentes-mapa" className="mt-6">
+              <h2 id="fuentes-mapa" className="text-base font-bold">
+                De dónde sale cada grupo de lugares
+              </h2>
+              <ul className="mt-2 grid gap-x-10 md:grid-cols-2">
+                {groups.map(({ text, link, source }) => (
+                  <li key={text} className="border-t py-3">
+                    <p className="text-sm">
+                      {text}
+                      {link && (
+                        <>
+                          {" "}
+                          <Link
+                            href={link.href}
+                            className="font-semibold text-brand-teal-ink underline underline-offset-4"
+                          >
+                            {link.label}
+                          </Link>
+                        </>
+                      )}
+                    </p>
+                    {source && <SourceBadge source={source} className="mt-1" />}
+                  </li>
+                ))}
+              </ul>
+            </section>
           )}
           <section
             aria-labelledby="guardar"
@@ -195,43 +339,23 @@ export default async function MapaPage({
               Guarda los lugares para usarlos sin internet
             </h2>
             <p className="mt-1 text-sm text-muted-foreground">
-              Nombre, dirección, teléfono, coordenadas, sector y fuente de cada
-              lugar. Se abren en Excel, Google Sheets o una app de mapas.
+              Nombre, dirección, coordenadas, sector y fuente de cada lugar.
+              Las planillas (CSV) se abren en Excel o Google Sheets; los mapas
+              (GeoJSON), en una app de mapas.
             </p>
-            <div className="mt-3 flex flex-wrap gap-x-5 gap-y-1 text-sm font-semibold">
-              <a
-                href={`/${commune.id}/descargas/lugares.csv`}
-                download
-                className="inline-flex min-h-9 items-center text-brand-teal-ink underline underline-offset-4"
-              >
-                Planilla (CSV)
-              </a>
-              <a
-                href={`/${commune.id}/descargas/lugares.geojson`}
-                download
-                className="inline-flex min-h-9 items-center text-brand-teal-ink underline underline-offset-4"
-              >
-                Mapa (GeoJSON)
-              </a>
-              {schools.length > 0 && (
-                <a
-                  href={`/${commune.id}/descargas/colegios.csv`}
-                  download
-                  className="inline-flex min-h-9 items-center text-brand-teal-ink underline underline-offset-4"
-                >
-                  Colegios (CSV)
-                </a>
-              )}
-              {commune.features.phones && (
-                <a
-                  href={`/${commune.id}/descargas/telefonos.csv`}
-                  download
-                  className="inline-flex min-h-9 items-center text-brand-teal-ink underline underline-offset-4"
-                >
-                  Teléfonos útiles (CSV)
-                </a>
-              )}
-            </div>
+            <ul className="mt-3 flex flex-wrap gap-x-5 gap-y-1 text-sm font-semibold">
+              {downloads.map(({ file, label }) => (
+                <li key={file}>
+                  <a
+                    href={`${base}/descargas/${file}`}
+                    download
+                    className="inline-flex min-h-9 items-center text-brand-teal-ink underline underline-offset-4"
+                  >
+                    {label}
+                  </a>
+                </li>
+              ))}
+            </ul>
           </section>
 
           {marketCards.length > 0 && (
@@ -272,6 +396,8 @@ export default async function MapaPage({
             vienen del geoportal municipal y se contrastaron con
             OpenStreetMap; cuando el geoportal no tiene un lugar, usamos
             OpenStreetMap y lo indicamos en su ficha.
+            {network &&
+              " «Micros a menos de 300 m» se mide en línea recta desde cada lugar."}
             {territory &&
               " Los sectores y las unidades vecinales (el territorio de cada junta de vecinos) son las capas oficiales del mismo geoportal."}{" "}
             En una emergencia llama

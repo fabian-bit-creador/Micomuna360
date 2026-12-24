@@ -1,5 +1,6 @@
 import { ArrowRightIcon, ArrowUpRightIcon, PhoneIcon } from "lucide-react";
 
+import Image from "next/image";
 import Link from "next/link";
 
 import { EventCard } from "@/components/events/event-card";
@@ -26,6 +27,7 @@ import {
   getCommuneTerritory,
   getContextIndicators,
   getEnrollment,
+  getHistory,
   getLastReviewed,
   getOfficialSites,
   getPlaces,
@@ -110,6 +112,22 @@ function availableFor(commune: CommuneConfig) {
       enabled: features.balance,
     },
     {
+      title: "Comercio de la comuna",
+      art: "comercio" as SectionIconName,
+      description:
+        "Supermercados, farmacias, bancos y bencineras, y a qué se dedican los negocios de barrio.",
+      href: "/comercio",
+      enabled: features.commerce,
+    },
+    {
+      title: "Historia, calle por calle",
+      art: "historia" as SectionIconName,
+      description:
+        "Cómo creció la comuna, qué cuentan los nombres de sus calles y cómo se llamaba antes la tuya.",
+      href: "/historia",
+      enabled: features.history,
+    },
+    {
       title: `${commune.name} en cifras`,
       art: "datos" as SectionIconName,
       description:
@@ -130,7 +148,7 @@ function availableFor(commune: CommuneConfig) {
       title: "Mapa y lugares",
       art: "mapa" as SectionIconName,
       description:
-        "Municipio, centros de salud, colegios, recintos deportivos y seguridad sobre el mapa, con la ficha de cada lugar y cómo llegar.",
+        "Salud, colegios, jardines, comercio, ferias, paraderos y plazas sobre el mapa, con cómo llegar a cada lugar.",
       href: "/mapa",
       enabled: features.realMap,
     },
@@ -246,6 +264,7 @@ export async function PilotoHome({ commune }: { commune: CommuneConfig }) {
     territory,
     markets,
     facts,
+    streets,
     lastReviewed,
   ] = await Promise.all([
     getOfficialSites(commune.id),
@@ -256,6 +275,7 @@ export async function PilotoHome({ commune }: { commune: CommuneConfig }) {
     features.realMap ? getCommuneTerritory(commune.id) : null,
     features.realMap ? getStreetMarkets(commune.id) : [],
     communeFacts(commune),
+    features.history ? getHistory(commune.id) : null,
     getLastReviewed(commune.id, commune.updatedAt),
   ]);
   const sections = availableFor(commune);
@@ -535,6 +555,38 @@ export async function PilotoHome({ commune }: { commune: CommuneConfig }) {
               />
             </div>
           )}
+        </section>
+      )}
+
+      {/* La comuna dibujada solo con sus calles: adelanto de la historia */}
+      {streets && (
+        <section className="mx-auto max-w-6xl px-4 pt-14 md:pt-20">
+          <Link
+            href={`${base}/historia`}
+            className="group grid items-center overflow-hidden rounded-lg bg-brand-navy text-brand-ivory focus-visible:ring-[3px] focus-visible:ring-ring focus-visible:outline-none md:grid-cols-2"
+          >
+            <div className="p-6 sm:p-8 lg:p-10">
+              <h2 className="text-[1.7rem] leading-[1.12] font-bold text-white md:text-4xl">
+                {commune.name}, calle por calle
+              </h2>
+              <p className="mt-3 text-lg">
+                {formatNumber(streets.map.streets.length)} calles y pasajes en{" "}
+                {streets.map.blocks.length} barrios. Mira cómo creció la comuna
+                y qué cuenta el nombre de tu calle.
+              </p>
+              <span className="mt-5 inline-flex min-h-11 items-center gap-2 rounded-md bg-white px-4 text-sm font-semibold text-brand-navy transition-colors group-hover:bg-brand-ivory">
+                Ver la historia
+                <ArrowRightIcon aria-hidden="true" className="size-4" />
+              </span>
+            </div>
+            <Image
+              src={`${base}/descargas/calles.svg`}
+              alt=""
+              width={streets.map.width}
+              height={streets.map.height}
+              className="h-64 w-full object-cover object-[50%_4%] md:h-96"
+            />
+          </Link>
         </section>
       )}
 

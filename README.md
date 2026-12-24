@@ -26,10 +26,12 @@ comuna tiene su configuración y su propio conjunto de datos:
 | Servicios | `/servicios` | Trámites y pagos con enlace al sitio oficial de cada institución. El permiso de circulación y la licencia de conducir tienen ficha plegable (se abre al presionarla o al llegar con `#<id>` de la tarjeta): para quién, costo, dónde, plazo, paso a paso y qué llevar |
 | Beneficios | `/beneficios` | Orientador «¿A qué puedo postular?» según la situación del hogar; funciona en el navegador, sin pedir datos personales |
 | Deportes | `/deportes` | Escuelas y talleres deportivos con días, horario, lugar y cómo inscribirse; filtro por deporte, día, tipo y sector |
-| Mapa y lugares | `/mapa` | Municipio, centros de salud, colegios, recintos deportivos y seguridad sobre OpenStreetMap, en plano o en 3D (buscador, accesos directos, límite comunal, sectores, marcadores agrupados, lista sincronizada, «cerca de mí», Street View) y, debajo, las ferias libres y persas de cada día y la ficha de cada lugar con horario, teléfono, fuente y cómo llegar. `/directorio` redirige aquí; solo la comuna de ejemplo, sin mapa real, lo mantiene como página propia |
+| Mapa y lugares | `/mapa` | Municipio, centros de salud, colegios, jardines infantiles, comercio, recintos deportivos y seguridad sobre OpenStreetMap, en plano o en 3D (buscador, accesos directos, límite comunal, sectores, marcadores agrupados, lista sincronizada, «cerca de mí», Street View). Los paraderos, con las micros que se detienen en cada uno, y las áreas verdes se cargan al elegirlos. Debajo, las ferias libres y persas de cada día y la ficha de cada lugar con horario, teléfono, fuente y cómo llegar. `/directorio` redirige aquí; solo la comuna de ejemplo, sin mapa real, lo mantiene como página propia |
 | Transparencia | `/transparencia` | Derecho de acceso a la información, ejecución presupuestaria, informes mensuales, pasivos, balance y estados financieros |
 | Colegios | `/colegios` | Estudiantes, Simce, PAES, asistencia, convivencia y excelencia de cada colegio, con la comparación entre colegios similares, qué mirar para elegir y buscador por nombre, sector, tipo y enseñanza |
 | Balance | `/balance` | Seis señales de riesgo financiero, lo que entró y se gastó, por qué se recauda poco por habitante, consejos y qué preguntar al municipio |
+| Comercio | `/comercio` | Los principales locales de la comuna, a qué se dedican los negocios y cuántas patentes hay en cada sector |
+| Historia | `/historia` | La comuna dibujada con sus calles: cómo creció por etapas, de qué hablan los nombres y un buscador de «tu calle» que también reconoce los nombres antiguos. Hitos, censos y calles que cambiaron de nombre, con sus fuentes |
 | Datos | `/datos` | Indicadores de la comuna (población, salud, educación, finanzas municipales) comparados con su historia y con el promedio regional |
 | Buscar | `/buscar` | Buscador sobre el contenido de la comuna |
 | Agenda | `/actividades` | Teatro, deporte y actividades con fecha, lugar y cómo entrar; las pasadas se ocultan solas |
@@ -47,7 +49,8 @@ Las secciones de cada comuna se activan con *feature flags* en
   dato. Hay un espejo legible en `docs/fuentes-la-pintana.md`.
 - Fuentes principales de La Pintana: sitio municipal pintana.cl,
   Corporación Municipal de Deportes, Transparencia Activa, geoportal
-  GeoPintana, SINIM, MINEDUC Datos Abiertos, ChileAtiende y OpenStreetMap.
+  GeoPintana, SINIM, MINEDUC Datos Abiertos, DTPM (Red Movilidad),
+  Biblioteca del Congreso, ChileAtiende y OpenStreetMap.
 - Fotos reales con autor y licencia (`src/data/communes/<comuna>/photos.ts`);
   criterios en `docs/imagenes.md`.
 - `docs/fuentes/` guarda los respaldos de cada carga de datos: CSV

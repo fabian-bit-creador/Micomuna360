@@ -23,6 +23,10 @@ export interface CommuneFeatures {
   schools: boolean;
   /** Balance de la comuna: finanzas y señales de riesgo. */
   balance: boolean;
+  /** Principales comercios y patentes por rubro. */
+  commerce: boolean;
+  /** Historia de la comuna y el dibujo de sus calles. */
+  history: boolean;
   /** Hub comunidad (organizaciones, buenas noticias). */
   community: boolean;
   /** Directorio territorial de lugares. */

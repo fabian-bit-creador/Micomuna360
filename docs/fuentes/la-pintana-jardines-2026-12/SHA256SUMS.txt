@@ -1,0 +1,2 @@
+16a032e87edb55944948beed61443d4509934f515ae4ec2f13baad47000e6277  geoportal-jardines.csv
+096201287922e86ffd087867dfbbc2f3cf1270e8a5102b6ac8e3ac652d14ebbd  mineduc-parvularia-2025.csv

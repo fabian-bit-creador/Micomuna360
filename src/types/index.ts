@@ -585,6 +585,198 @@ export interface School {
   sourceId: string;
 }
 
+/** Nivel que atiende un jardín infantil. */
+export type NurseryLevel = "sala_cuna" | "medio" | "transicion";
+
+/** Jardín infantil o sala cuna público en funcionamiento. */
+export interface Nursery {
+  id: string;
+  name: string;
+  address: string;
+  /** Red pública a la que pertenece. */
+  network: "junji" | "integra";
+  /** Institución que lo administra, si no es la propia red. */
+  operator: string | null;
+  levels: NurseryLevel[];
+  /** Niñas y niños inscritos; null si son menos de 10. */
+  children: number | null;
+  lat: number;
+  lng: number;
+  /** Fuente de la dirección y la ubicación. */
+  coordsSourceId: string;
+  sourceId: string;
+}
+
+/** Recorrido de micro y su destino. */
+export interface BusLine {
+  route: string;
+  to: string;
+  /** Pasa solo de lunes a viernes. */
+  weekdaysOnly?: true;
+}
+
+export interface BusStop {
+  /** Código del letrero del paradero («PG123»). */
+  code: string;
+  name: string;
+  lat: number;
+  lng: number;
+  /** Posiciones en la lista de recorridos. */
+  lines: number[];
+}
+
+/** Paraderos de la comuna y los recorridos que se detienen en cada uno. */
+export interface BusNetwork {
+  sourceId: string;
+  lines: BusLine[];
+  stops: BusStop[];
+}
+
+/** Plaza, parque u otra área verde. */
+export interface GreenArea {
+  id: string;
+  name: string;
+  /** Superficie dibujada en la capa oficial, en metros cuadrados. */
+  areaM2: number;
+  /** Partes separadas que comparten el nombre. */
+  parts: number;
+  /** Punto interior para el marcador [lat, lng]. */
+  label: [number, number];
+  /** Contornos exteriores [lat, lng]. */
+  rings: [number, number][][];
+  sourceId: string;
+}
+
+export type ShopKind =
+  | "supermercado"
+  | "farmacia"
+  | "banco"
+  | "bencinera"
+  | "revision"
+  | "servicio";
+
+/** Local comercial o de servicios del registro municipal. */
+export interface Shop {
+  id: string;
+  kind: ShopKind;
+  name: string;
+  address: string | null;
+  note: string | null;
+  lat: number;
+  lng: number;
+  sourceId: string;
+}
+
+/** Tipos de patente municipal, como los separa la capa oficial. */
+export interface LicenceCount {
+  comercial: number;
+  /** Microempresa familiar: funciona en la casa de quien la trabaja. */
+  microempresa: number;
+  alcoholes: number;
+  industrial: number;
+}
+
+/** Patentes municipales agrupadas por rubro y por sector, sin titulares. */
+export interface CommerceProfile {
+  sourceId: string;
+  licences: LicenceCount;
+  rubros: {
+    id: string;
+    name: string;
+    comercial: number;
+    microempresa: number;
+  }[];
+  sectors: ({ sectorId: string } & LicenceCount)[];
+  /** Patentes que la capa no asigna a un sector. */
+  withoutSector: number;
+}
+
+/** Etapa en que se pobló un barrio (año de inicio) o sin fecha en el plano. */
+export type SettlementStageId = "1946" | "1962" | "1979" | "1990" | "reciente";
+
+/** Población o villa, con el trazo de sus calles. */
+export interface StreetBlock {
+  name: string;
+  sector: string;
+  stage: SettlementStageId;
+  /** Tema de los nombres de sus calles (id de `StreetTheme`). */
+  theme: string | null;
+  /** Viviendas que registra hoy la capa oficial. */
+  homes: number;
+  /** Trazo SVG de sus calles. */
+  path: string;
+}
+
+export interface StreetTheme {
+  id: string;
+  name: string;
+  description: string;
+  /** Poblaciones del tema (posición en `blocks`) con calles de ejemplo. */
+  examples: { block: number; streets: string[] }[];
+}
+
+export interface NamedStreet {
+  name: string;
+  /** Nombres anteriores que registra la capa oficial. */
+  former?: string[];
+  /** Poblaciones por las que pasa (posición en `blocks`). */
+  blocks: number[];
+  path: string;
+}
+
+/** La comuna dibujada con sus calles, en unidades de 5 metros. */
+export interface StreetMap {
+  sourceId: string;
+  width: number;
+  height: number;
+  /** Límite comunal. */
+  outline: string;
+  /** Ejes principales y calles fuera de las poblaciones. */
+  base: string;
+  blocks: StreetBlock[];
+  themes: StreetTheme[];
+  streets: NamedStreet[];
+}
+
+/** Hito de la historia de la comuna, con sus fuentes. */
+export interface HistoryMilestone {
+  id: string;
+  /** Año o período, como se muestra: «1937», «1945 a 1955». */
+  when: string;
+  title: string;
+  text: string;
+  /** Diferencia entre fuentes o límite del dato. */
+  note: string | null;
+  sourceIds: string[];
+}
+
+export interface SettlementStage {
+  id: SettlementStageId;
+  /** Período del plano: «1946 a 1961». */
+  years: string;
+  title: string;
+  text: string;
+}
+
+/** Calle cuyo nombre anterior registra la capa oficial. */
+export interface RenamedStreet {
+  name: string;
+  former: string;
+  /** Qué se sabe del cambio; null si la fuente solo registra el nombre. */
+  note: string | null;
+}
+
+export interface CommuneHistory {
+  /** Fuente de las etapas de poblamiento. */
+  stagesSourceId: string;
+  stages: SettlementStage[];
+  milestones: HistoryMilestone[];
+  /** Población según cada censo. */
+  census: { year: number; population: number; sourceId: string }[];
+  /** Calles que cambiaron de nombre, elegidas de `StreetMap.streets`. */
+  renamed: RenamedStreet[];
+}
+
 /** Comparación oficial de un resultado Simce: ¿la diferencia es significativa? */
 export type SimceComparison = "mayor" | "similar" | "menor";
 

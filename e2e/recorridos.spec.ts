@@ -62,7 +62,7 @@ test.describe("Portada", () => {
     await expect(page.getByLabel("Lugares del sector")).toHaveValue(
       "sector-centro"
     );
-    await expect(page.getByText(/^Mostrando \d+ de 111 lugares$/)).toBeVisible();
+    await expect(page.getByText(/^Mostrando \d+ de 180 lugares$/)).toBeVisible();
   });
 
   test("la portada dice qué ferias hay hoy y las abre en el mapa", async ({
@@ -189,7 +189,7 @@ test.describe("Mapa", () => {
   }) => {
     test.skip(isMobile, "En el celular la ficha va en una hoja inferior");
     await page.goto("/la-pintana/mapa");
-    const list = page.getByRole("region", { name: "Lugares" });
+    const list = page.getByRole("region", { name: "Lugares", exact: true });
     const first = list.getByRole("listitem").first();
     // Primera línea del botón: «Categoría: Nombre» (la categoría es solo
     // para lectores de pantalla); la segunda es la dirección.
@@ -212,7 +212,7 @@ test.describe("Mapa", () => {
     test.skip(!isMobile, "Solo en el celular");
     await page.goto("/la-pintana/mapa");
     await expect(page.locator(".leaflet-container")).toBeVisible();
-    const list = page.getByRole("region", { name: "Lugares" });
+    const list = page.getByRole("region", { name: "Lugares", exact: true });
     await list.getByRole("listitem").first().getByRole("button").first().click();
     const sheet = page.locator('section[aria-labelledby="ficha-lugar"]');
     await expect(sheet).toBeVisible();
@@ -307,7 +307,7 @@ test.describe("Mapa", () => {
     page,
   }) => {
     await page.goto("/la-pintana/mapa");
-    const list = page.getByRole("region", { name: "Lugares" });
+    const list = page.getByRole("region", { name: "Lugares", exact: true });
     await list.getByRole("link", { name: "Ficha", exact: true }).first().click();
     await expect(page).toHaveURL(/#ficha-/);
     const id = new URL(page.url()).hash.slice(1);
@@ -319,20 +319,20 @@ test.describe("Mapa", () => {
   }) => {
     await page.goto("/la-pintana/mapa");
     await expect(page.locator(".leaflet-container")).toBeVisible();
-    await expect(page.getByText(/^111 lugares en el mapa$/)).toBeVisible();
+    await expect(page.getByText(/^180 lugares en el mapa$/)).toBeVisible();
     const select = page.getByLabel("Lugares del sector");
     const option = await select
       .locator("option")
       .filter({ hasText: /^Centro \(/ })
       .getAttribute("value");
     await select.selectOption(option!);
-    const counter = page.getByText(/^Mostrando \d+ de 111 lugares$/);
+    const counter = page.getByText(/^Mostrando \d+ de 180 lugares$/);
     await expect(counter).toBeVisible();
     const shown = Number((await counter.innerText()).match(/\d+/)![0]);
     expect(shown).toBeGreaterThan(0);
-    expect(shown).toBeLessThan(111);
+    expect(shown).toBeLessThan(180);
     await page.getByRole("button", { name: "Quitar filtros" }).click();
-    await expect(page.getByText(/^111 lugares en el mapa$/)).toBeVisible();
+    await expect(page.getByText(/^180 lugares en el mapa$/)).toBeVisible();
     await expect(select).toHaveValue("");
   });
 
@@ -391,11 +391,11 @@ test.describe("Mapa", () => {
     test.skip(!isMobile, "En escritorio la lista completa va al lado del mapa");
     await page.goto("/la-pintana/mapa");
     await expect(page.locator(".leaflet-container")).toBeVisible();
-    const list = page.getByRole("region", { name: "Lugares" });
+    const list = page.getByRole("region", { name: "Lugares", exact: true });
     await expect(list.getByRole("listitem")).toHaveCount(5);
-    await list.getByRole("button", { name: "Ver los 111 lugares en una lista" }).click();
+    await list.getByRole("button", { name: "Ver la lista completa (180)" }).click();
     await expect(page.locator(".leaflet-container")).toBeHidden();
-    await expect(list.getByRole("listitem")).toHaveCount(111);
+    await expect(list.getByRole("listitem")).toHaveCount(180);
   });
 
   test("los accesos directos abren el lugar, aunque haya un filtro puesto", async ({
@@ -412,7 +412,7 @@ test.describe("Mapa", () => {
     await expect(
       isMobile ? page.locator("#ficha-lugar") : page.locator(".leaflet-popup")
     ).toContainText("Santiago de Nueva Extremadura");
-    await expect(page.getByText(/^111 lugares en el mapa$/)).toBeAttached();
+    await expect(page.getByText(/^180 lugares en el mapa$/)).toBeAttached();
   });
 
   test("se busca un colegio sin tildes y se ven sus niveles y su costo", async ({
@@ -422,7 +422,7 @@ test.describe("Mapa", () => {
     await page.goto("/la-pintana/mapa");
     await expect(page.locator(".leaflet-container")).toBeVisible();
     await page.getByLabel("Buscar en el mapa").fill("colegio iberoamericano");
-    const list = page.getByRole("region", { name: "Lugares" });
+    const list = page.getByRole("region", { name: "Lugares", exact: true });
     const item = list.getByRole("listitem").filter({ hasText: "Iberoamericano" });
     await expect(item).toHaveCount(1);
     await item.getByRole("button").first().click();
@@ -436,7 +436,71 @@ test.describe("Mapa", () => {
     await page.getByLabel("Buscar en el mapa").fill("zzzz");
     await expect(list.getByText(/que calcen con «zzzz»/)).toBeVisible();
     await page.getByRole("button", { name: "Quitar filtros" }).click();
-    await expect(page.getByText(/^111 lugares en el mapa$/)).toBeVisible();
+    await expect(page.getByText(/^180 lugares en el mapa$/)).toBeVisible();
+  });
+
+  test("los paraderos se descargan al elegirlos y dicen qué micros paran", async ({
+    page,
+    isMobile,
+  }) => {
+    const downloads: string[] = [];
+    page.on("request", (request) => {
+      const { pathname } = new URL(request.url());
+      if (pathname.includes("/descargas/")) downloads.push(pathname);
+    });
+    await page.goto("/la-pintana/mapa");
+    await expect(page.locator(".leaflet-container")).toBeVisible();
+    expect(downloads).toEqual([]);
+    await page.getByRole("button", { name: "Paraderos (391)" }).click();
+    await expect(page.getByText(/^Mostrando 391 de 391 paraderos$/)).toBeVisible();
+    expect(downloads).toEqual(["/la-pintana/descargas/paraderos.geojson"]);
+
+    await page.getByLabel("Buscar en el mapa").fill("pe632");
+    const item = page.getByRole("region", { name: "Lugares", exact: true }).getByRole("listitem");
+    await expect(item).toHaveCount(1);
+    await item.getByRole("button").first().click();
+    const ficha = isMobile
+      ? page.locator('section[aria-labelledby="ficha-lugar"]')
+      : page.locator(".leaflet-popup");
+    await expect(ficha).toContainText("Paradero PE632");
+    await expect(ficha).toContainText("E11");
+    await expect(
+      ficha.getByRole("link", { name: "¿Cuándo llega la micro?" })
+    ).toHaveAttribute("href", /red\.cl.*codsimt=PE632$/);
+    if (isMobile) await page.getByRole("button", { name: "Cerrar ficha" }).click();
+
+    await page.getByRole("button", { name: "Quitar filtros" }).click();
+    await expect(page.getByText(/^180 lugares en el mapa$/)).toBeVisible();
+  });
+
+  test("si una capa no carga, el mapa lo dice y se puede reintentar", async ({
+    page,
+  }) => {
+    const file = "**/descargas/areas-verdes.geojson";
+    await page.route(file, (route) => route.fulfill({ body: "no es JSON" }));
+    await page.goto("/la-pintana/mapa#areas-verdes");
+    await expect(page.getByText(/No pudimos cargar áreas verdes/)).toBeVisible();
+    await page.unroute(file);
+    await page.getByRole("button", { name: "Intentar de nuevo" }).click();
+    await expect(
+      page.getByText(/^Mostrando 353 de 353 áreas verdes$/)
+    ).toBeVisible();
+  });
+
+  test("un jardín infantil muestra sus niveles y las micros cercanas", async ({
+    page,
+    isMobile,
+  }) => {
+    await page.goto("/la-pintana/mapa");
+    await expect(page.locator(".leaflet-container")).toBeVisible();
+    await page.getByRole("button", { name: "Jardines infantiles (38)" }).click();
+    const list = page.getByRole("region", { name: "Lugares", exact: true });
+    await list.getByRole("listitem").first().getByRole("button").first().click();
+    const ficha = isMobile
+      ? page.locator('section[aria-labelledby="ficha-lugar"]')
+      : page.locator(".leaflet-popup");
+    await expect(ficha).toContainText(/Red pública (JUNJI|Integra)/);
+    await expect(ficha).toContainText("Micros a menos de 300 m");
   });
 
   test("el mapa en 3D muestra los mismos lugares y vuelve a plano", async ({
@@ -574,7 +638,7 @@ test.describe("Ferias libres", () => {
     }
     await chip.click();
     await expect(chip).toHaveAttribute("aria-pressed", "true");
-    const list = page.getByRole("region", { name: "Lugares" });
+    const list = page.getByRole("region", { name: "Lugares", exact: true });
     expect(await list.getByRole("listitem").count()).toBeGreaterThan(0);
   });
 });
@@ -651,6 +715,20 @@ test.describe("Teléfonos y descargas", () => {
     const phones = await request.get("/la-pintana/descargas/telefonos.csv");
     expect(await phones.text()).toContain(";131;");
 
+    for (const [file, records] of [
+      ["jardines", 38],
+      ["comercio", 31],
+      ["paraderos", 391],
+      ["areas-verdes", 353],
+      ["calles", 1178],
+    ] as const) {
+      const text = await (
+        await request.get(`/la-pintana/descargas/${file}.csv`)
+      ).text();
+      expect(text.trim().split("\r\n").length, file).toBe(records + 1);
+      expect(text.split("\r\n")[0]).toContain("fuente_url");
+    }
+
     // La comuna de ejemplo tiene datos ficticios: no se descargan.
     const demo = await request.get("/los-aromos/descargas/lugares.csv");
     expect(demo.status()).toBe(404);
@@ -669,6 +747,8 @@ test.describe("Navegación", () => {
     "/transparencia",
     "/colegios",
     "/balance",
+    "/comercio",
+    "/historia",
     "/datos",
   ];
 
@@ -781,6 +861,111 @@ test.describe("Aspecto y gráficos", () => {
       main.getByRole("heading", { name: "Ponerle una regla al gasto" })
     ).toBeVisible();
     await expect(main.locator("#metodo")).toContainText("SINIM");
+  });
+
+  test("con conexión lenta, el lugar abierto en el mapa no se cierra solo", async ({
+    page,
+    isMobile,
+  }) => {
+    /* Si se toca el enlace mientras la página se precarga, Next la entrega dos
+       veces: la precarga y, más tarde, la respuesta completa. Aquí se fuerza
+       ese orden; la segunda entrega no debe rehacer el mapa. */
+    let release = () => {};
+    const clicked = new Promise<void>((done) => (release = done));
+    let whole = false;
+    await page.route(
+      (url) => url.pathname === "/la-pintana/mapa" && url.searchParams.has("_rsc"),
+      async (route) => {
+        const segment = route.request().headers()["next-router-segment-prefetch"];
+        if (segment?.includes("__PAGE__")) await clicked;
+        if (!segment) {
+          await expect(page.locator(".leaflet-map-pane")).toBeAttached();
+          whole = true;
+        }
+        await route.continue();
+      }
+    );
+    const prefetch = page.waitForRequest((request) =>
+      Boolean(
+        request.headers()["next-router-segment-prefetch"]?.includes("__PAGE__") &&
+          request.url().includes("/la-pintana/mapa")
+      )
+    );
+    await page.goto("/la-pintana/comercio");
+    await prefetch;
+    await page
+      .getByRole("main")
+      .getByRole("region", { name: "Farmacias" })
+      .getByRole("link", { name: /Cruz Verde/ })
+      .click();
+    release();
+    const canvas = page.locator(".leaflet-map-pane");
+    await canvas.evaluate((node) => node.setAttribute("data-first", "true"));
+    await expect.poll(() => whole).toBe(true);
+    await page.waitForLoadState("networkidle");
+    await expect(canvas).toHaveAttribute("data-first", "true");
+    const ficha = isMobile
+      ? page.locator('section[aria-labelledby="ficha-lugar"]')
+      : page.locator(".leaflet-popup");
+    await expect(ficha).toContainText("Farmacia Cruz Verde");
+  });
+
+  test("Comercio: un local lleva a su ficha en el mapa", async ({
+    page,
+    isMobile,
+  }) => {
+    await page.goto("/la-pintana/comercio");
+    const main = page.getByRole("main");
+    await expect(main.locator("#rubros")).toContainText("Almacenes y abarrotes");
+    const pharmacies = main.getByRole("region", { name: "Farmacias" });
+    await expect(pharmacies.getByRole("link")).toHaveCount(11);
+    await pharmacies.getByRole("link", { name: /Cruz Verde/ }).click();
+    await expect(page).toHaveURL(/\/la-pintana\/mapa#/);
+    const ficha = isMobile
+      ? page.locator('section[aria-labelledby="ficha-lugar"]')
+      : page.locator(".leaflet-popup");
+    await expect(ficha).toContainText("Farmacia Cruz Verde");
+    await expect(ficha).toContainText("Micros a menos de 300 m");
+  });
+
+  test("Historia: el dibujo muestra cada etapa y los temas de los nombres", async ({
+    page,
+  }) => {
+    await page.goto("/la-pintana");
+    await page.getByRole("link", { name: /Ver la historia/ }).click();
+    await expect(page).toHaveURL(/\/la-pintana\/historia$/);
+    const main = page.getByRole("main");
+    const drawing = main.getByRole("img", { name: /dibujado con sus calles/ });
+    await main.getByRole("button", { name: /^1946 a 1961/ }).click();
+    await expect(drawing).toHaveAccessibleName(/En amarillo, 1946 a 1961/);
+    await expect(main.getByRole("heading", { name: "Los huertos", exact: true })).toBeVisible();
+
+    await main.getByRole("button", { name: "Sus nombres" }).click();
+    await main.getByRole("button", { name: "Aves", exact: true }).click();
+    await expect(drawing).toHaveAccessibleName(/En amarillo, Aves/);
+    await expect(main.getByText("Villa El Observatorio", { exact: true })).toBeVisible();
+
+    await main.getByText("Ver los 138 barrios en una tabla").click();
+    await expect(main.getByRole("table").getByRole("row")).toHaveCount(139);
+  });
+
+  test("Historia: se encuentra una calle por su nombre antiguo", async ({
+    page,
+  }) => {
+    await page.goto("/la-pintana/historia");
+    const main = page.getByRole("main");
+    await main.getByRole("button", { name: "Tu calle" }).click();
+    await main
+      .getByLabel("Escribe tu calle, pasaje o población")
+      .fill("carlos marx");
+    await main.getByRole("button", { name: /^Patagonia/ }).click();
+    await expect(
+      main.getByRole("heading", { name: "Patagonia", exact: true })
+    ).toBeVisible();
+    await expect(main.getByText(/^Antes se llamó/)).toContainText("Carlos Marx");
+    await expect(
+      main.getByRole("link", { name: "Ver qué hay cerca en el mapa" })
+    ).toHaveAttribute("href", /^\/la-pintana\/mapa#/);
   });
 
   test("Datos resume sus cifras y cada una baja a su detalle", async ({

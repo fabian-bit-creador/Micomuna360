@@ -1,0 +1,3 @@
+a10cbb662dae78ce7edd70b350eca1bd6bbba2f2eee7e3c12594b8069cd32492  geoportal-servicios.csv
+f0b091e7631db300ab070276739160c688a4809e26c427f173e346059594ff4f  patentes-por-rubro.csv
+74ab69d7b2ceaf8a8f38b478fa163d7cfc7878939a2762e1f435a98cf71c8d8a  patentes-por-sector.csv

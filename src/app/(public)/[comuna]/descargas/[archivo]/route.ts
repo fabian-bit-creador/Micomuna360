@@ -1,29 +1,67 @@
 import { getCommune, listCommunes, type CommuneConfig } from "@/config/communes";
 import { getCommuneData } from "@/data/communes";
+import { arrivalsHref } from "@/lib/buses";
+import { shopKinds } from "@/lib/commerce";
 import { findArea } from "@/lib/maps";
+import { nurseryLevels } from "@/lib/nurseries";
+import { greenCollection, stopCollection, zoneOf } from "@/lib/open-data";
 import { schoolCost, schoolGrades, schoolLevels } from "@/lib/schools";
+import type { DataSource, StreetMap } from "@/types";
 
 /*
- * Datos abiertos para guardar en el teléfono y usar sin internet: lugares
- * (CSV y GeoJSON), colegios (CSV) y teléfonos útiles (CSV), cada fila con su fuente. Se
- * generan en el build; la comuna de ejemplo no tiene descargas porque sus
- * datos son ficticios.
+ * Datos abiertos para guardar en el teléfono y usar sin internet, cada fila
+ * con su fuente. Se generan en el build; la comuna de ejemplo no tiene
+ * descargas porque sus datos son ficticios. El sitio usa los mismos archivos:
+ * el mapa pide los paraderos y las áreas verdes recién al elegirlos, y la
+ * historia, el índice de calles recién al buscar una.
  */
 export const dynamicParams = false;
 
-const files = ["lugares.csv", "lugares.geojson", "colegios.csv", "telefonos.csv"] as const;
+const files = [
+  "lugares.csv",
+  "lugares.geojson",
+  "colegios.csv",
+  "telefonos.csv",
+  "jardines.csv",
+  "comercio.csv",
+  "paraderos.csv",
+  "paraderos.geojson",
+  "areas-verdes.csv",
+  "areas-verdes.geojson",
+  "calles.csv",
+  "calles.json",
+  "calles.svg",
+] as const;
 type FileName = (typeof files)[number];
 
 /* Cada archivo existe solo si su sección está activa: lo que no está
    verificado no se publica, tampoco como descarga. */
 function enabled(commune: CommuneConfig, archivo: FileName): boolean {
   if (commune.isDemo) return false;
-  if (archivo === "colegios.csv") {
-    return commune.features.realMap && getCommuneData(commune.id).schools.length > 0;
+  const { features } = commune;
+  const data = getCommuneData(commune.id);
+  switch (archivo) {
+    case "colegios.csv":
+      return features.realMap && data.schools.length > 0;
+    case "jardines.csv":
+      return features.realMap && data.nurseries.length > 0;
+    case "paraderos.csv":
+    case "paraderos.geojson":
+      return features.realMap && data.busNetwork !== null;
+    case "areas-verdes.csv":
+    case "areas-verdes.geojson":
+      return features.realMap && data.greenAreas.length > 0;
+    case "comercio.csv":
+      return features.commerce && data.shops.length > 0;
+    case "calles.csv":
+    case "calles.json":
+    case "calles.svg":
+      return features.history && data.streetMap !== null;
+    case "telefonos.csv":
+      return features.phones;
+    default:
+      return features.directory;
   }
-  return archivo === "telefonos.csv"
-    ? commune.features.phones
-    : commune.features.directory;
 }
 
 export function generateStaticParams() {
@@ -41,6 +79,28 @@ function csv(rows: (string | number | null | undefined)[][]): string {
     return /[";\n]/.test(text) ? `"${text.replace(/"/g, '""')}"` : text;
   };
   return "﻿" + rows.map((r) => r.map(cell).join(";")).join("\r\n") + "\r\n";
+}
+
+const origin = (source: DataSource | undefined) => [
+  source ? `${source.institution} — ${source.pageName}` : null,
+  source?.url,
+  source?.verifiedAt,
+];
+const originColumns = ["fuente", "fuente_url", "verificado"];
+
+/** El plano de las calles como imagen, sobre la placa azul. */
+function streetsSvg(map: StreetMap): string {
+  const margin = 24;
+  const size = `${map.width + 2 * margin} ${map.height + 2 * margin}`;
+  const line = (d: string, color: string, width: number) =>
+    `<path d="${d}" stroke="${color}" stroke-width="${width}"/>`;
+  return [
+    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${-margin} ${-margin} ${size}" fill="none" stroke-linejoin="round" stroke-linecap="round">`,
+    line(map.outline, "#8b9baf", 3),
+    line(map.base, "#74879e", 3),
+    ...map.blocks.map((block) => line(block.path, "#fff", 2.4)),
+    "</svg>",
+  ].join("");
 }
 
 export async function GET(
@@ -107,6 +167,151 @@ export async function GET(
     return new Response(csv([keys, ...places.map((p) => keys.map((k) => p[k]))]), {
       headers: headers("text/csv; charset=utf-8"),
     });
+  }
+
+  if (archivo === "jardines.csv") {
+    return new Response(
+      csv([
+        [
+          "nombre", "direccion", "niveles", "red", "administra", "inscritos_agosto_2025", "latitud", "longitud", "sector", "unidad_vecinal",
+          ...originColumns,
+        ],
+        ...data.nurseries.map((n) => {
+          const zone = zoneOf(n, territory);
+          return [
+            n.name,
+            n.address,
+            nurseryLevels(n),
+            n.network === "junji" ? "JUNJI" : "Integra",
+            n.operator,
+            n.children,
+            n.lat,
+            n.lng,
+            zone.sector,
+            zone.unidad_vecinal,
+            ...origin(sources.get(n.sourceId)),
+          ];
+        }),
+      ]),
+      { headers: headers("text/csv; charset=utf-8") }
+    );
+  }
+
+  if (archivo === "comercio.csv") {
+    return new Response(
+      csv([
+        ["nombre", "tipo", "direccion", "nota", "latitud", "longitud", "sector", "unidad_vecinal", ...originColumns],
+        ...data.shops.map((s) => {
+          const zone = zoneOf(s, territory);
+          return [
+            s.name,
+            shopKinds[s.kind].one,
+            s.address,
+            s.note,
+            s.lat,
+            s.lng,
+            zone.sector,
+            zone.unidad_vecinal,
+            ...origin(sources.get(s.sourceId)),
+          ];
+        }),
+      ]),
+      { headers: headers("text/csv; charset=utf-8") }
+    );
+  }
+
+  const network = data.busNetwork;
+  if (network && archivo === "paraderos.geojson") {
+    return new Response(
+      JSON.stringify(stopCollection(network, territory, sources.get(network.sourceId))),
+      { headers: headers("application/geo+json; charset=utf-8") }
+    );
+  }
+  if (network && archivo === "paraderos.csv") {
+    return new Response(
+      csv([
+        ["codigo", "nombre", "recorridos", "latitud", "longitud", "sector", "unidad_vecinal", "cuando_llega", ...originColumns],
+        ...network.stops.map((stop) => {
+          const zone = zoneOf(stop, territory);
+          return [
+            stop.code,
+            stop.name,
+            stop.lines
+              .map((i) => `${network.lines[i].route} a ${network.lines[i].to}`)
+              .join(", "),
+            stop.lat,
+            stop.lng,
+            zone.sector,
+            zone.unidad_vecinal,
+            arrivalsHref(stop.code),
+            ...origin(sources.get(network.sourceId)),
+          ];
+        }),
+      ]),
+      { headers: headers("text/csv; charset=utf-8") }
+    );
+  }
+
+  if (archivo === "areas-verdes.geojson") {
+    const [first] = data.greenAreas;
+    return new Response(
+      JSON.stringify(
+        greenCollection(data.greenAreas, territory, sources.get(first.sourceId))
+      ),
+      { headers: headers("application/geo+json; charset=utf-8") }
+    );
+  }
+  if (archivo === "areas-verdes.csv") {
+    return new Response(
+      csv([
+        ["nombre", "superficie_m2", "partes", "latitud", "longitud", "sector", "unidad_vecinal", ...originColumns],
+        ...data.greenAreas.map((area) => {
+          const [lat, lng] = area.label;
+          const zone = zoneOf({ lat, lng }, territory);
+          return [
+            area.name,
+            area.areaM2,
+            area.parts,
+            lat,
+            lng,
+            zone.sector,
+            zone.unidad_vecinal,
+            ...origin(sources.get(area.sourceId)),
+          ];
+        }),
+      ]),
+      { headers: headers("text/csv; charset=utf-8") }
+    );
+  }
+
+  const streetMap = data.streetMap;
+  if (streetMap && archivo === "calles.json") {
+    return new Response(JSON.stringify(streetMap.streets), {
+      headers: headers("application/json; charset=utf-8"),
+    });
+  }
+  if (streetMap && archivo === "calles.svg") {
+    return new Response(streetsSvg(streetMap), {
+      headers: { "Content-Type": "image/svg+xml; charset=utf-8" },
+    });
+  }
+  if (streetMap && archivo === "calles.csv") {
+    return new Response(
+      csv([
+        ["nombre", "nombre_anterior", "poblaciones", "sectores", ...originColumns],
+        ...streetMap.streets.map((street) => {
+          const blocks = street.blocks.map((i) => streetMap.blocks[i]);
+          return [
+            street.name,
+            street.former?.join(", "),
+            blocks.map((b) => b.name).join(", "),
+            [...new Set(blocks.map((b) => b.sector))].join(", "),
+            ...origin(sources.get(streetMap.sourceId)),
+          ];
+        }),
+      ]),
+      { headers: headers("text/csv; charset=utf-8") }
+    );
   }
 
   if (archivo === "colegios.csv") {

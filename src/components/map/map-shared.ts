@@ -1,6 +1,6 @@
 import type { TerritoryArea } from "@/data/communes";
 import { googleMapsUrls } from "@/lib/maps";
-import type { Weekday } from "@/types";
+import type { BusLine, Weekday } from "@/types";
 
 /** Lugar con coordenadas verificadas, listo para dibujarse en el mapa. */
 export interface MapPlace {
@@ -24,8 +24,14 @@ export interface MapPlace {
   details?: string[];
   /** Días en que funciona (ferias), para el filtro «hoy». */
   days?: Weekday[];
-  /** Franja que ocupa en la calle [lat, lng] (ferias). */
-  shape?: [number, number][] | null;
+  /** Contornos que ocupa [lat, lng]: la franja de una feria, una plaza. */
+  shape?: [number, number][][] | null;
+  /** Recorridos que paran ahí, con su destino (paraderos). */
+  lines?: BusLine[];
+  /** Recorridos que paran a menos de 300 m. */
+  buses?: string[];
+  /** Enlace oficial propio del lugar. */
+  link?: { label: string; href: string };
 }
 
 /** Lo que comparten el mapa plano (Leaflet) y el mapa en 3D (MapLibre). */
@@ -84,6 +90,18 @@ export const glyphs: Record<string, string> = {
   /* Birrete. */
   educacion:
     '<path d="M12 4L1.5 9.5 12 15l10.5-5.5z" fill="#fff"/><path d="M6 13v4c0 1.6 2.7 3 6 3s6-1.4 6-3v-4" stroke="#fff" stroke-width="2.2" fill="none"/>',
+  /* Torre de argollas: el mismo color de los colegios, otra figura. */
+  jardin:
+    '<path d="M12 3v3" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/><rect x="8" y="6" width="8" height="4" rx="2" fill="#fff"/><rect x="5.5" y="11" width="13" height="4" rx="2" fill="#fff"/><rect x="3" y="16" width="18" height="4.4" rx="2.2" fill="#fff"/>',
+  /* Bolsa de compras. */
+  comercio:
+    '<path d="M5 8.5h14l1 12H4z" fill="#fff"/><path d="M8.5 8.5V7a3.5 3.5 0 017 0v1.5" stroke="#fff" stroke-width="2.2" fill="none"/>',
+  /* Micro de frente. */
+  paradero:
+    '<path d="M6.5 3h11A2.5 2.5 0 0120 5.5V18H4V5.5A2.5 2.5 0 016.5 3zM6 18h3.5v3H6zM14.5 18H18v3h-3.5z" fill="#fff"/><path d="M6.5 7h11v4.5h-11z" fill="#17375e"/><circle cx="7.7" cy="14.8" r="1.2" fill="#17375e"/><circle cx="16.3" cy="14.8" r="1.2" fill="#17375e"/>',
+  /* Árbol. */
+  verde:
+    '<path d="M12 2.5l6.5 8.5h-3l4 6h-15l4-6h-3z" fill="#fff"/><path d="M12 16v6" stroke="#fff" stroke-width="2.6"/>',
 };
 
 export function escapeHtml(text: string): string {
@@ -100,6 +118,12 @@ export function escapeHtml(text: string): string {
   );
 }
 
+export const NEAR_LABEL = "Micros a menos de 300 m";
+
+/** «Alameda» o «Mapocho (lunes a viernes)». */
+export const lineTo = (line: BusLine) =>
+  `${line.to[0].toUpperCase()}${line.to.slice(1)}${line.weekdaysOnly ? " (lunes a viernes)" : ""}`;
+
 /** Contenido de la ventana emergente de un lugar, igual en los dos mapas. */
 export function popupHtml(place: MapPlace): string {
   const urls = googleMapsUrls(place);
@@ -108,16 +132,29 @@ export function popupHtml(place: MapPlace): string {
   const sector = place.sector
     ? `Sector ${place.sector}${place.unit ? ` · ${place.unit}` : ""}`
     : null;
+  const lines = (place.lines ?? [])
+    .map(
+      (l) =>
+        `<li style="display:flex;gap:8px;padding:3px 0"><b style="flex:0 0 42px;color:#17375e">${escapeHtml(l.route)}</b><span>${escapeHtml(lineTo(l))}</span></li>`
+    )
+    .join("");
   return `<div style="min-width:200px">
     <strong style="display:block;font-size:14px;padding-right:14px">${escapeHtml(place.name)}</strong>
     ${place.address ? line(place.address) : ""}
     ${place.schedule ? line(place.schedule, "margin-top:4px;font-weight:700;color:#374151") : ""}
     ${(place.details ?? []).map((d) => line(d, "margin-top:4px;color:#374151")).join("")}
+    ${lines ? `<ul style="list-style:none;margin:6px 0 0;padding:0;max-height:170px;overflow-y:auto;color:#374151">${lines}</ul>` : ""}
+    ${place.buses?.length ? line(`${NEAR_LABEL}: ${place.buses.join(", ")}`, "margin-top:4px;color:#374151") : ""}
     ${sector ? line(sector) : ""}
     <span style="display:flex;flex-direction:column;gap:4px;margin-top:8px">
       ${
         place.href
           ? `<a href="${escapeHtml(place.href)}" style="color:#136a66;font-weight:700">Ver ficha en MiComuna360</a>`
+          : ""
+      }
+      ${
+        place.link
+          ? `<a href="${escapeHtml(place.link.href)}" target="_blank" rel="noopener noreferrer" style="color:#136a66;font-weight:700">${escapeHtml(place.link.label)} ↗</a>`
           : ""
       }
       <a href="${urls.llegar}" target="_blank" rel="noopener noreferrer">Cómo llegar ↗</a>
