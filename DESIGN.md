@@ -174,7 +174,9 @@ quedan para rótulos chicos de tablas y de institución.
   transparencia, datos, directorio, mapa. Van en el tablero de la portada,
   en el menú del celular y en el encabezado de cada sección.
 - **Logo**: isotipo plano (SVG) en cabecera y pie; en fondos oscuros, sobre
-  un círculo marfil. Detalle en `docs/marca.md`.
+  un círculo marfil. En las placas azules (portal, portada de comuna y
+  Nosotros) va el isotipo en relieve con su entrada animada (`BrandIntro`):
+  es la única pieza en relieve del sitio. Detalle en `docs/marca.md`.
 - **Fotos**: solo reales, con licencia libre o permiso, con crédito visible
   (`PhotoFigure`). La IA solo para temas generales y rotulada
   (`docs/imagenes.md`).
@@ -199,12 +201,14 @@ quedan para rótulos chicos de tablas y de institución.
 | Buscador | `search/search-box.tsx` | `h-12` (`h-14` sobre la placa, con `onPlate`), «Lo más buscado» (solo términos con resultados), «X de N resultados» y «ver todos» |
 | Emergencias | portada de comuna | Franja blanca bajo la placa: números a un toque (`tel:`) desde `phones.ts`, sin tono alarmista |
 | Foto con crédito | `shared/photo-figure.tsx` | Autor y licencia enlazados bajo la foto |
-| Mapa y lugares | `map/commune-map.tsx` + `places/place-directory.tsx` | Mapa arriba y la ficha de cada lugar debajo, en la misma página. Filtros, «Cerca de mí», sectores y unidades vecinales, lista sincronizada y mapa Leaflet. En el celular: selector Mapa/Lista (lista por defecto si el teléfono ahorra datos) y ficha en hoja inferior (`map/place-sheet.tsx`) con «Cómo llegar» y lugares cercanos. Botones propios sobre el mapa, de 44 px: Ampliar (pantalla completa, un dedo mueve el mapa), acercar, alejar, ver toda la comuna y mi ubicación. Sector y divisiones en dos listas desplegables, y contador «Mostrando X de Y» con «Quitar filtros» |
+| Mapa y lugares | `map/commune-map.tsx` + `places/place-directory.tsx` | Mapa arriba y la ficha de cada lugar debajo, en la misma página. Buscador propio, accesos directos (`keyPlaces`), filtros, «Cerca de mí», sectores y unidades vecinales, lista sincronizada y mapa plano (Leaflet, por defecto) o en 3D (MapLibre). En el celular: selector Mapa/Lista (lista por defecto si el teléfono ahorra datos) y ficha en hoja inferior (`map/place-sheet.tsx`) con «Cómo llegar» y lugares cercanos. Botones propios sobre el mapa, de 44 px: Ampliar (pantalla completa, un dedo mueve el mapa), acercar, alejar, girar (solo en 3D), ver toda la comuna y mi ubicación. Sector y divisiones en dos listas desplegables, y contador «Mostrando X de Y» con «Quitar filtros» |
 
 ## Movimiento
 
 - Un solo momento: al cargar la portada, el contorno de la comuna se dibuja
-  una vez (0,9 s) y queda quieto; los sectores se ven desde el inicio.
+  una vez (0,9 s) y queda quieto; los sectores se ven desde el inicio. Al
+  mismo tiempo el isotipo de la placa se arma: el anillo da una vuelta y el
+  pin cae en su lugar (1,5 s, una sola vez).
 - Transiciones cortas de color al pasar el cursor. Nada se eleva ni se
   desliza al aparecer.
 - Con «reducir movimiento» del sistema, animaciones y transiciones se

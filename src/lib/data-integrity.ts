@@ -669,6 +669,35 @@ export function validateCommuneData(
     }
   }
 
+  // Colegios: también comparten el mapa y sus ids.
+  for (const school of data.schools) {
+    if (mapIds.has(school.id)) fail(`colegio o lugar duplicado "${school.id}"`);
+    mapIds.add(school.id);
+    for (const id of [school.sourceId, school.coordsSourceId]) {
+      if (!sourceIds.has(id)) {
+        fail(`colegio "${school.id}" referencia la fuente inexistente "${id}"`);
+      }
+    }
+    if (school.levels.length === 0) fail(`colegio "${school.id}" no tiene niveles`);
+    if (data.boundary && !insideRing(school.lat, school.lng, data.boundary.coordinates)) {
+      fail(`colegio "${school.id}" cae fuera del límite comunal`);
+    }
+    if (data.territory && !findArea(school, data.territory.sectors)) {
+      fail(`colegio "${school.id}" no cae en ningún sector`);
+    }
+  }
+
+  // Accesos directos del mapa: apuntan a lugares que se pueden abrir en él.
+  for (const dup of duplicates(data.keyPlaces.map((k) => k.placeId))) {
+    fail(`acceso directo del mapa repetido: ${dup}`);
+  }
+  for (const key of data.keyPlaces) {
+    const place = data.places.find((p) => p.id === key.placeId);
+    if (!place || typeof place.lat !== "number") {
+      fail(`el acceso directo "${key.label}" apunta a un lugar sin ubicación: "${key.placeId}"`);
+    }
+  }
+
   if (problems.length > 0) {
     throw new Error(
       `Datos inválidos en la comuna "${communeId}":\n  - ${problems.join("\n  - ")}`

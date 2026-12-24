@@ -2,7 +2,7 @@ import type { CommuneData } from "../types";
 import { events } from "./events";
 import { phones } from "./phones";
 import { photos } from "./photos";
-import { places } from "./places";
+import { keyPlaces, places } from "./places";
 import { benefits } from "./benefits";
 import { boundary } from "./boundary";
 import { financialReports } from "./financial-reports";
@@ -11,6 +11,7 @@ import { accountingBalance } from "./transparency/accounting-balance";
 import { budgetExecution } from "./transparency/budget-execution";
 import { budgetDocumentIndex } from "./transparency/budget-index";
 import { reportedLiabilities } from "./transparency/liabilities";
+import { schools } from "./schools";
 import { services } from "./services";
 import { sources } from "./sources";
 import { sportsPrograms } from "./sports";
@@ -53,6 +54,8 @@ export const laPintanaData: CommuneData = {
   enrollment,
   sportsPrograms,
   streetMarkets,
+  schools,
+  keyPlaces,
   addressSectors,
   photos,
   sectionSources: {

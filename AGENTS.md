@@ -67,7 +67,8 @@ indicadores) con la fuente y la fecha de verificación de cada dato. El
   texto, tipografía, componentes). La dirección es «señalética comunal»:
   campos planos, placa azul en las portadas, amarillo señal para lo activo
   y pictogramas blancos sobre azul; sin degradados, sombras decorativas,
-  tarjetas que se elevan ni ilustraciones en relieve. La portada de cada
+  tarjetas que se elevan ni ilustraciones en relieve; la excepción es el
+  isotipo animado de las placas azules (`BrandIntro`). La portada de cada
   comuna dibuja su contorno desde el límite y los sectores oficiales
   (`lib/outline.ts`); cada sector enlaza a `/mapa#<id del sector>`.
   Componentes shadcn/ui escritos a mano en `src/components/ui`.
@@ -109,7 +110,13 @@ indicadores) con la fuente y la fecha de verificación de cada dato. El
   Las ferias libres y persas (`street-markets.ts`) van en el mismo mapa
   como categoría «Ferias», con la franja de calle que ocupan, y en una
   sección semanal bajo el mapa; «hoy» se calcula en el navegador con la
-  hora de Chile (`todayInChile`).
+  hora de Chile (`todayInChile`). Los colegios (`schools.ts`, generado
+  desde MINEDUC) van solo en el mapa y su lista, sin ficha aparte. Los
+  accesos directos salen de `keyPlaces` de cada comuna. El mapa en 3D
+  (`map-view-3d.tsx`, MapLibre sobre OpenFreeMap, sin clave) se descarga
+  solo al presionar «3D», recibe las mismas propiedades que el plano
+  (`map-shared.ts`) y, si no carga, vuelve al plano con un aviso. Sus
+  servidores están en la política de seguridad de `next.config.ts`.
 
 ## Despliegue
 

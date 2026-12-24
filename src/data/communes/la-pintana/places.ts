@@ -1,4 +1,4 @@
-import type { Place } from "@/types";
+import type { KeyPlace, Place } from "@/types";
 
 /**
  * Directorio territorial del piloto La Pintana.
@@ -402,4 +402,14 @@ export const places: Place[] = [
     coordsSourceId: "lp-geo-equipamiento",
     sourceId: "lp-geo-equipamiento",
   },
+];
+
+/** Lo que más se busca en el mapa: accesos directos sobre él. */
+export const keyPlaces: KeyPlace[] = [
+  { placeId: "lp-pl-cesfam-sne", label: "Urgencia 24 h" },
+  { placeId: "lp-pl-municipalidad", label: "Municipalidad" },
+  { placeId: "lp-pl-dideco", label: "Ayuda social" },
+  { placeId: "lp-pl-transito", label: "Licencias" },
+  { placeId: "lp-pl-41-comisaria", label: "Comisaría" },
+  { placeId: "lp-pl-estadio", label: "Estadio" },
 ];

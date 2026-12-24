@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRightIcon } from "lucide-react";
 
+import { BrandIntro } from "@/components/layout/brand-intro";
 import { SectionHeader } from "@/components/layout/section-header";
 import { Button } from "@/components/ui/button";
 import { siteConfig } from "@/config/site";
@@ -48,7 +49,8 @@ export default function NosotrosPage() {
     <>
       {/* Encabezado */}
       <section className="bg-brand-navy text-brand-ivory">
-        <div className="mx-auto max-w-6xl px-4 pt-10 pb-12 md:pt-16 md:pb-16">
+        <div className="mx-auto flex max-w-6xl items-center justify-between gap-12 px-4 pt-10 pb-12 md:pt-16 md:pb-16">
+          <div>
           <p className="text-sm font-semibold text-brand-ivory/80">
             Qué es {siteConfig.name}
           </p>
@@ -62,6 +64,8 @@ export default function NosotrosPage() {
           <p className="mt-6 max-w-2xl text-lg text-brand-ivory/90">
             {siteConfig.description}
           </p>
+          </div>
+          <BrandIntro className="hidden size-56 lg:block" sizes="224px" />
         </div>
       </section>
 

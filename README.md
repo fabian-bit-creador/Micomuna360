@@ -26,7 +26,7 @@ comuna tiene su configuración y su propio conjunto de datos:
 | Servicios | `/servicios` | Trámites y pagos con enlace al sitio oficial de cada institución. El permiso de circulación y la licencia de conducir tienen ficha plegable (se abre al presionarla o al llegar con `#<id>` de la tarjeta): para quién, costo, dónde, plazo, paso a paso y qué llevar |
 | Beneficios | `/beneficios` | Orientador «¿A qué puedo postular?» según la situación del hogar; funciona en el navegador, sin pedir datos personales |
 | Deportes | `/deportes` | Escuelas y talleres deportivos con días, horario, lugar y cómo inscribirse; filtro por deporte, día, tipo y sector |
-| Mapa y lugares | `/mapa` | Municipio, centros de salud, recintos deportivos y seguridad sobre OpenStreetMap (límite comunal, sectores, marcadores agrupados, lista sincronizada, «cerca de mí», Street View) y, debajo, las ferias libres y persas de cada día y la ficha de cada lugar con horario, teléfono, fuente y cómo llegar. `/directorio` redirige aquí; solo la comuna de ejemplo, sin mapa real, lo mantiene como página propia |
+| Mapa y lugares | `/mapa` | Municipio, centros de salud, colegios, recintos deportivos y seguridad sobre OpenStreetMap, en plano o en 3D (buscador, accesos directos, límite comunal, sectores, marcadores agrupados, lista sincronizada, «cerca de mí», Street View) y, debajo, las ferias libres y persas de cada día y la ficha de cada lugar con horario, teléfono, fuente y cómo llegar. `/directorio` redirige aquí; solo la comuna de ejemplo, sin mapa real, lo mantiene como página propia |
 | Transparencia | `/transparencia` | Derecho de acceso a la información, ejecución presupuestaria, informes mensuales, pasivos, balance y estados financieros |
 | Datos | `/datos` | Indicadores de la comuna (población, salud, educación, finanzas municipales) comparados con su historia y con el promedio regional |
 | Buscar | `/buscar` | Buscador sobre el contenido de la comuna |
@@ -83,6 +83,7 @@ reciben el identificador de la comuna. Más detalle en
 - Next.js 16 (App Router) y React 19 — ver `AGENTS.md` sobre las diferencias
   de esta versión
 - TypeScript, Tailwind CSS 4, componentes shadcn/ui en `src/components/ui`
+- MapLibre + OpenFreeMap para la vista en 3D (se descarga solo al pedirla)
 - Leaflet + OpenStreetMap para mapas (cargados en el cliente con
   `next/dynamic`)
 - Gráficos propios en HTML/SVG (`src/components/data`)

@@ -33,10 +33,10 @@ export const benefits: BenefitOrientation[] = [
     institution: "DIDECO La Pintana",
     triggers: [],
     always: true,
-    url: "https://www.lapintana.smartdideco.cl/",
+    url: "https://www.dideco.cl/",
     searchHint: null,
     icon: "HandHeart",
-    sourceId: "lp-smartdideco",
+    sourceId: "lp-dideco",
   },
   {
     id: "ben-pension-mayor",

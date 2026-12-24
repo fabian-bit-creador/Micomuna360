@@ -5,16 +5,9 @@ import Link from "next/link";
 import { ExternalLinkIcon, SearchIcon } from "lucide-react";
 
 import { Input } from "@/components/ui/input";
+import { foldText } from "@/lib/format";
 import { cn } from "@/lib/utils";
 import type { SearchEntry } from "@/lib/search";
-
-/** Normaliza para búsqueda insensible a tildes y mayúsculas. */
-function normalize(text: string): string {
-  return text
-    .toLowerCase()
-    .normalize("NFD")
-    .replace(/[̀-ͯ]/g, "");
-}
 
 interface SearchBoxProps {
   entries: SearchEntry[];
@@ -43,12 +36,12 @@ export function SearchBox({
   const resultsId = useId();
 
   const matches = useMemo(() => {
-    const q = normalize(query.trim());
+    const q = foldText(query.trim());
     if (q.length < 2) return [];
     return entries
       .map((entry) => {
-        const title = normalize(entry.title);
-        const description = normalize(entry.description);
+        const title = foldText(entry.title);
+        const description = foldText(entry.description);
         const score = title.includes(q) ? 2 : description.includes(q) ? 1 : 0;
         return { entry, score };
       })

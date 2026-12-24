@@ -129,3 +129,11 @@ export function formatIndicatorValue(value: number, unit: IndicatorUnit): string
 export function telHref(number: string): string {
   return `tel:${number.replace(/[^\d+*]/g, "")}`;
 }
+
+/** Normaliza para comparar sin tildes ni mayúsculas. */
+export function foldText(text: string): string {
+  return text
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "");
+}

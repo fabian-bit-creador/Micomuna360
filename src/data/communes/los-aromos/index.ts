@@ -38,6 +38,8 @@ export const losAromosData: CommuneData = {
   enrollment: [],
   sportsPrograms: [],
   streetMarkets: [],
+  schools: [],
+  keyPlaces: [],
   addressSectors: [],
   photos: [],
   sectionSources: {},

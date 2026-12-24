@@ -558,6 +558,40 @@ export interface StreetMarket {
   sourceId: string;
 }
 
+/** Nivel o tipo de enseñanza que imparte un colegio. */
+export type SchoolLevel =
+  | "parvularia"
+  | "basica"
+  | "media"
+  | "media_tp"
+  | "especial"
+  | "adultos";
+
+/** Colegio en funcionamiento, según el directorio oficial de MINEDUC. */
+export interface School {
+  id: string;
+  name: string;
+  /** Dirección; null si ninguna fuente oficial la trae. */
+  address: string | null;
+  /** Niveles con estudiantes en el último año informado. */
+  levels: SchoolLevel[];
+  dependency: SchoolDependency;
+  /** «gratuito» o el tramo que informa MINEDUC; null si no lo informa. */
+  monthlyFee: string | null;
+  lat: number;
+  lng: number;
+  /** Fuente de la dirección y la ubicación. */
+  coordsSourceId: string;
+  sourceId: string;
+}
+
+/** Acceso directo del mapa a un lugar muy buscado, con una palabra corta. */
+export interface KeyPlace {
+  placeId: string;
+  /** Lo que el vecino va a hacer o busca: «Licencias», «Urgencia 24 h». */
+  label: string;
+}
+
 /**
  * Foto real publicada en el sitio, con su crédito. Solo fotos propias, con
  * licencia libre o con permiso escrito (docs/imagenes.md).

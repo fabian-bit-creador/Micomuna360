@@ -21,6 +21,8 @@ import type {
   Procedure,
   Profile,
   SportsProgram,
+  KeyPlace,
+  School,
   StreetMarket,
   UsefulPhone,
 } from "@/types";
@@ -106,6 +108,10 @@ export interface CommuneData {
   addressSectors: AddressSector[];
   /** Ferias libres y persas autorizadas, con su tramo de calle. */
   streetMarkets: StreetMarket[];
+  /** Colegios en funcionamiento, para el mapa. */
+  schools: School[];
+  /** Accesos directos del mapa, en el orden en que se muestran. */
+  keyPlaces: KeyPlace[];
   /** Fotos reales con crédito (lugares y portadas de sección). */
   photos: Photo[];
   /**

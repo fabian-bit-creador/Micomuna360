@@ -1,5 +1,7 @@
 import type { CommuneConfig } from "@/config/communes";
 import { getCommuneData } from "@/data/communes";
+import { foldText } from "@/lib/format";
+import { schoolCost, schoolLevels } from "@/lib/schools";
 import { formatMarketSchedule } from "@/lib/weekdays";
 import { placeHref } from "@/lib/maps";
 
@@ -140,6 +142,17 @@ export function buildSearchIndex(commune: CommuneConfig): SearchEntry[] {
         external: false,
       });
     }
+    for (const school of data.schools) {
+      entries.push({
+        title: school.name,
+        description: [school.address, schoolLevels(school), schoolCost(school)]
+          .filter(Boolean)
+          .join(" · "),
+        href: `${base}/mapa#${school.id}`,
+        group: "Colegios",
+        external: false,
+      });
+    }
   }
   if (commune.features.phones) {
     for (const t of data.phones) {
@@ -214,14 +227,6 @@ export function buildSearchIndex(commune: CommuneConfig): SearchEntry[] {
   return entries;
 }
 
-/** Normaliza para comparar sin tildes ni mayúsculas. */
-function fold(text: string): string {
-  return text
-    .toLowerCase()
-    .normalize("NFD")
-    .replace(/[\u0300-\u036f]/g, "");
-}
-
 /*
  * Búsquedas frecuentes de un vecino. Solo se ofrecen las que tienen
  * resultados en la comuna: así ninguna lleva a «sin resultados».
@@ -237,7 +242,7 @@ const frequentSearches = [
 
 export function searchSuggestions(entries: SearchEntry[]): string[] {
   return frequentSearches.filter((term) => {
-    const q = fold(term);
-    return entries.some((e) => fold(`${e.title} ${e.description}`).includes(q));
+    const q = foldText(term);
+    return entries.some((e) => foldText(`${e.title} ${e.description}`).includes(q));
   });
 }

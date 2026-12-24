@@ -5,7 +5,7 @@ import { DownloadIcon, MapPinnedIcon } from "lucide-react";
 import { ComingSoon } from "@/components/layout/coming-soon";
 import { SectionHeader } from "@/components/layout/section-header";
 import { CommuneMap } from "@/components/map/commune-map";
-import type { MapPlace } from "@/components/map/map-view";
+import type { MapPlace } from "@/components/map/map-shared";
 import { MarketWeek, type MarketCard } from "@/components/places/market-week";
 import {
   PlaceDirectory,
@@ -16,12 +16,15 @@ import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
 import { getCommune } from "@/config/communes";
 import { findArea } from "@/lib/maps";
+import { schoolCost, schoolLevels } from "@/lib/schools";
 import { formatMarketSchedule } from "@/lib/weekdays";
 import {
   getCommuneBoundary,
   getCommuneTerritory,
   getDataSource,
+  getKeyPlaces,
   getPlaces,
+  getSchools,
   getStreetMarkets,
 } from "@/lib/repositories";
 import { communeMetadata } from "@/lib/seo";
@@ -34,7 +37,7 @@ export async function generateMetadata({
     path: "/mapa",
     title: "Mapa y lugares",
     description:
-      "Municipio, salud, deporte y seguridad de la comuna sobre el mapa, con la ficha de cada lugar, su fuente y cómo llegar.",
+      "Municipio, salud, colegios, deporte y seguridad de la comuna sobre el mapa, con la ficha de cada lugar, su fuente y cómo llegar.",
     feature: "realMap",
   });
 }
@@ -57,12 +60,17 @@ export default async function MapaPage({
   }
 
   /* Solo entran al mapa los lugares con coordenadas verificadas. */
-  const [places, boundary, territory, markets] = await Promise.all([
+  const [places, boundary, territory, markets, schools, keyPlaces] = await Promise.all([
     getPlaces(commune.id),
     getCommuneBoundary(commune.id),
     getCommuneTerritory(commune.id),
     getStreetMarkets(commune.id),
+    getSchools(commune.id),
+    getKeyPlaces(commune.id),
   ]);
+  const schoolsSource = schools.length
+    ? await getDataSource(commune.id, schools[0].sourceId)
+    : null;
   const marketsSource = markets.length
     ? await getDataSource(commune.id, markets[0].sourceId)
     : null;
@@ -105,6 +113,19 @@ export default async function MapaPage({
       ...areasOf(point),
     };
   });
+  /* Los colegios no tienen ficha aparte: todo lo que se publica de cada uno
+     cabe en el mapa y en su lista. */
+  const schoolPlaces: MapPlace[] = schools.map((s) => ({
+    id: s.id,
+    name: s.name,
+    address: s.address,
+    category: "educacion",
+    lat: s.lat,
+    lng: s.lng,
+    href: null,
+    details: [schoolLevels(s), schoolCost(s)],
+    ...areasOf(s),
+  }));
   /* Sin la franja ni la fuente: la tarjeta no las necesita en el cliente. */
   const marketCards: MarketCard[] = markets.map((m) => ({
     id: m.id,
@@ -129,18 +150,29 @@ export default async function MapaPage({
         icon="mapa"
         eyebrow="Territorio"
         title={`Mapa y lugares de ${commune.name}`}
-        description="Municipio, salud, deporte, seguridad y ferias libres. Más abajo, las ferias de cada día y la ficha de cada lugar con su fuente."
+        description="Busca un lugar, tócalo y mira cómo llegar. En plano o en 3D."
       />
 
       {mapPlaces.length > 0 ? (
         <>
           <CommuneMap
-            places={[...mapPlaces, ...marketPlaces]}
+            places={[...mapPlaces, ...marketPlaces, ...schoolPlaces]}
+            keyPlaces={keyPlaces}
             center={commune.center}
             zoom={commune.zoom}
             boundary={boundary?.coordinates ?? null}
             territory={territory}
           />
+          {schoolsSource && (
+            <div className="mt-4">
+              <p className="text-sm text-muted-foreground">
+                {schools.length} colegios en funcionamiento, con sus niveles y
+                su mensualidad según el directorio oficial del Ministerio de
+                Educación.
+              </p>
+              <SourceBadge source={schoolsSource} className="mt-1" />
+            </div>
+          )}
           <section
             aria-labelledby="guardar"
             className="mt-6 rounded-xl border bg-card px-5 py-4"
@@ -168,6 +200,15 @@ export default async function MapaPage({
               >
                 Mapa (GeoJSON)
               </a>
+              {schools.length > 0 && (
+                <a
+                  href={`/${commune.id}/descargas/colegios.csv`}
+                  download
+                  className="inline-flex min-h-9 items-center text-brand-teal-ink underline underline-offset-4"
+                >
+                  Colegios (CSV)
+                </a>
+              )}
               {commune.features.phones && (
                 <a
                   href={`/${commune.id}/descargas/telefonos.csv`}
@@ -213,7 +254,8 @@ export default async function MapaPage({
           )}
 
           <p className="mt-10 rounded-lg bg-muted px-4 py-3 text-sm text-muted-foreground">
-            Mapa base: © colaboradores de OpenStreetMap. Las coordenadas
+            Mapa base: © colaboradores de OpenStreetMap; la vista 3D usa los
+            mismos datos, servidos por OpenFreeMap. Las coordenadas
             vienen del geoportal municipal y se contrastaron con
             OpenStreetMap; cuando el geoportal no tiene un lugar, usamos
             OpenStreetMap y lo indicamos en su ficha.

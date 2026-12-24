@@ -121,21 +121,6 @@ export const sources: DataSource[] = [
       "Revisada el 2026-12-19: sin cambios.",
   },
   {
-    id: "lp-smartdideco",
-    institution: "DIDECO La Pintana",
-    pageName: "SmartDIDECO",
-    description:
-      "Plataforma digital de programas y atenciones DIDECO.",
-    featured: true,
-    url: "https://www.lapintana.smartdideco.cl/",
-    publishedAt: null,
-    verifiedAt: "2026-09-27",
-    status: "verificado",
-    validUntil: "2026-12-27",
-    notes:
-      "Enlace vigente según dideco.cl (verificado directo el 2026-09-27). El servidor de SmartDIDECO rechaza conexiones desde fuera de Chile, así que no se pudo abrir desde el entorno de verificación.",
-  },
-  {
     id: "lp-deportes",
     institution: "Corporación Municipal de Deportes de La Pintana",
     pageName: "Corporación Municipal de Deportes",
@@ -359,6 +344,21 @@ export const sources: DataSource[] = [
       "Capas usadas: EQUIPAMIENTO_SALUD (editada 2025-11-24), EQUIPAMIENTO_SERVICIOS (2025-12-04), EQUIPAMIENTO_SEGURIDAD (2025-11-20), EQUIPAMIENTO_DEPORTIVO (2026-09-07) y LIMITE_COMUNAL (2025-01-27). Se contrastaron con OpenStreetMap: donde ambos tienen el lugar, la diferencia es de 1 a 125 metros. No se usan capas con datos personales o tributarios (base predial, patentes, catastros sociales). Revisada el 2026-12-19: las capas de equipamiento siguen publicadas.",
   },
   {
+    id: "lp-geo-educacion",
+    institution: "Municipalidad de La Pintana",
+    pageName: "GeoPintana — equipamiento educacional",
+    description:
+      "Capa del geoportal municipal con la dirección y la ubicación de los colegios.",
+    featured: false,
+    url: "https://services7.arcgis.com/Jc7ZuHKHcN6HGMlG/arcgis/rest/services/EQUIPAMIENTO_EDUCACIONAL/FeatureServer/0",
+    publishedAt: "2025-11-24",
+    verifiedAt: "2026-12-24",
+    status: "verificado",
+    validUntil: "2027-06-24",
+    notes:
+      "Se cruza con el directorio de MINEDUC por el RBD. Las dos ubicaciones difieren entre 3 y 157 metros, salvo la Escuela Especial Vivan los Niños (el punto de MINEDUC está a 3,3 km de su dirección). The Almond School III no figura en la capa. Respaldo en docs/fuentes/la-pintana-colegios-2026-12.",
+  },
+  {
     id: "osm-la-pintana",
     institution: "OpenStreetMap",
     pageName: "OpenStreetMap — La Pintana",
@@ -396,12 +396,27 @@ export const sources: DataSource[] = [
       "Matrícula oficial de cada colegio del país, con su dependencia, al 30 de abril de cada año.",
     featured: false,
     url: "https://datosabiertos.mineduc.cl/resumen-de-matricula-por-establecimiento-educacional/",
-    publishedAt: "2025-10-29",
-    verifiedAt: "2026-09-27",
+    publishedAt: "2026-10-16",
+    verifiedAt: "2026-12-24",
     status: "verificado",
-    validUntil: "2027-03-27",
+    validUntil: "2027-11-30",
     notes:
-      "Archivos 2020 a 2025. Se suman solo establecimientos en funcionamiento. En 2025 los 14 establecimientos públicos de la comuna figuran bajo el SLEP Del Pino.",
+      "Archivos 2020 a 2026. Se suman solo establecimientos en funcionamiento. Desde 2025 los establecimientos públicos de la comuna figuran bajo el SLEP Del Pino. El archivo sale una vez al año.",
+  },
+  {
+    id: "cl-mineduc-directorio",
+    institution: "Ministerio de Educación — Datos Abiertos",
+    pageName: "Directorio oficial de establecimientos educacionales",
+    description:
+      "Lista oficial de colegios del país, con su dependencia, niveles y mensualidad, al 30 de abril de cada año.",
+    featured: false,
+    url: "https://datosabiertos.mineduc.cl/directorio-de-establecimientos-educacionales/",
+    publishedAt: "2026-10-13",
+    verifiedAt: "2026-12-24",
+    status: "verificado",
+    validUntil: "2027-11-30",
+    notes:
+      "Directorio 2026: 68 colegios de la comuna en funcionamiento y con estudiantes. No se publican el RUT del sostenedor ni resultados de pruebas. Respaldo en docs/fuentes/la-pintana-colegios-2026-12.",
   },
   {
     id: "cl-chileatiende",

@@ -1,89 +1,20 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import {
-  FocusIcon,
-  LocateFixedIcon,
-  Maximize2Icon,
-  MinusIcon,
-  PlusIcon,
-  XIcon,
-} from "lucide-react";
 
 import L from "./leaflet-global";
 import "leaflet.markercluster";
 
-import type { TerritoryArea } from "@/data/communes";
-import type { Weekday } from "@/types";
-import { googleMapsUrls } from "@/lib/maps";
+import { MapControls } from "./map-controls";
+import {
+  escapeHtml,
+  glyphs,
+  popupHtml,
+  type MapViewProps,
+} from "./map-shared";
 
 import "leaflet/dist/leaflet.css";
 import "leaflet.markercluster/dist/MarkerCluster.css";
-
-/** Lugar con coordenadas verificadas, listo para dibujarse en el mapa. */
-export interface MapPlace {
-  id: string;
-  name: string;
-  address: string;
-  category: string;
-  lat: number;
-  lng: number;
-  /** Enlace a la ficha propia dentro de MiComuna360. */
-  href: string;
-  /** Sector y unidad vecinal donde cae el lugar, si la comuna los publica. */
-  sector?: string | null;
-  unit?: string | null;
-  /** Teléfono publicado del lugar, si tiene. */
-  phone?: string | null;
-  /** Días y horario, en palabras (ferias). */
-  schedule?: string | null;
-  /** Días en que funciona (ferias), para el filtro «hoy». */
-  days?: Weekday[];
-  /** Franja que ocupa en la calle [lat, lng] (ferias). */
-  shape?: [number, number][] | null;
-}
-
-interface MapViewProps {
-  places: MapPlace[];
-  center: { lat: number; lng: number };
-  zoom: number;
-  /** Color de marca por categoría, para los marcadores. */
-  colors: Record<string, string>;
-  /** Límite comunal oficial [lat, lng], dibujado como contorno. */
-  boundary?: [number, number][] | null;
-  /** División territorial visible (sectores o unidades vecinales), con rótulos. */
-  areas?: TerritoryArea[];
-  /** Zoom mínimo al que se muestran los rótulos de `areas`. */
-  labelMinZoom?: number;
-  /** Sector destacado (el elegido o el del vecino). */
-  highlight?: TerritoryArea | null;
-  /** Encuadre al filtrar (p. ej. el sector elegido); si no, toda la comuna. */
-  frame?: [number, number][] | null;
-  /** Lugar elegido en la lista: el mapa lo muestra y abre su ficha. */
-  selectedId?: string | null;
-  /** Avisa qué lugar abrió el vecino en el mapa (para marcarlo en la lista). */
-  onSelect?: (id: string | null) => void;
-  /** Posición del vecino («cerca de mí»); solo vive en su navegador. */
-  userPosition?: { lat: number; lng: number } | null;
-  /**
-   * En el celular la ficha del lugar la muestra el padre en una hoja
-   * inferior: el mapa no abre ventanas emergentes, solo avisa la selección.
-   */
-  sheetMode?: boolean;
-  /**
-   * Mapa ampliado a toda la pantalla: ahí un dedo mueve el mapa y la rueda
-   * del mouse acerca, porque ya no hay página que bajar.
-   */
-  expanded?: boolean;
-  onToggleExpanded?: () => void;
-  /** Botón «Mi ubicación» sobre el mapa (el mismo «Cerca de mí»). */
-  onLocate?: () => void;
-  locating?: boolean;
-}
-
-/** Botón redondo sobre el mapa: 44 px, fácil de tocar. */
-const controlClass =
-  "flex size-11 items-center justify-center rounded-lg border bg-white text-[#17375e] shadow-md hover:bg-[#eef3f8] focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-none disabled:opacity-60";
 
 /** Superficie aproximada de un polígono (para ordenar rótulos). */
 function ringArea(ring: [number, number][]): number {
@@ -92,36 +23,6 @@ function ringArea(ring: [number, number][]): number {
     sum += (ring[j][1] + ring[i][1]) * (ring[j][0] - ring[i][0]);
   }
   return Math.abs(sum / 2);
-}
-
-/* Glifo blanco por categoría (trazos simples, 24×24), para no depender
-   solo del color. */
-const glyphs: Record<string, string> = {
-  municipal:
-    '<path d="M3 21h18M5 21V10M19 21V10M9 21V10M15 21V10M2 10h20L12 3z" stroke="#fff" stroke-width="2.2" fill="none" stroke-linejoin="round"/>',
-  salud:
-    '<path d="M12 5v14M5 12h14" stroke="#fff" stroke-width="3.6" stroke-linecap="round"/>',
-  deporte:
-    '<circle cx="12" cy="12" r="7" stroke="#fff" stroke-width="2.4" fill="none"/><path d="M5 12h14M12 5c3 3 3 11 0 14M12 5c-3 3-3 11 0 14" stroke="#fff" stroke-width="1.6" fill="none"/>',
-  seguridad:
-    '<path d="M12 3l7 3v5c0 4.4-3 7.8-7 10-4-2.2-7-5.6-7-10V6z" fill="#fff"/>',
-  /* Toldo de feria. */
-  feria:
-    '<path d="M3 9l2-5h14l2 5c0 1.4-1.1 2.5-2.5 2.5S16 10.4 16 9c0 1.4-1.1 2.5-2.5 2.5S11 10.4 11 9c0 1.4-1.1 2.5-2.5 2.5S6 10.4 6 9c0 1.4-1.1 2.5-2.5 2.5" fill="#fff"/><path d="M5 13v7h14v-7" stroke="#fff" stroke-width="2.2" fill="none" stroke-linejoin="round"/>',
-};
-
-function escapeHtml(text: string): string {
-  return text.replace(
-    /[&<>"']/g,
-    (c) =>
-      ({
-        "&": "&amp;",
-        "<": "&lt;",
-        ">": "&gt;",
-        '"': "&quot;",
-        "'": "&#39;",
-      })[c] ?? c
-  );
 }
 
 /**
@@ -326,29 +227,7 @@ export default function MapView({
         markers.set(place.id, marker);
         continue;
       }
-      const urls = googleMapsUrls(place);
-      marker.bindPopup(
-        `<div style="min-width:200px">
-          <strong style="display:block;font-size:14px">${escapeHtml(place.name)}</strong>
-          <span style="display:block;margin-top:2px;color:#4b5563">${escapeHtml(place.address)}</span>
-          ${
-            place.schedule
-              ? `<span style="display:block;margin-top:4px;font-weight:700;color:#374151">${escapeHtml(place.schedule)}</span>`
-              : ""
-          }
-          ${
-            place.sector
-              ? `<span style="display:block;margin-top:2px;color:#4b5563">Sector ${escapeHtml(place.sector)}${place.unit ? ` · ${escapeHtml(place.unit)}` : ""}</span>`
-              : ""
-          }
-          <span style="display:flex;flex-direction:column;gap:4px;margin-top:8px">
-            <a href="${escapeHtml(place.href)}" style="color:#1e8e89;font-weight:700">Ver ficha en MiComuna360</a>
-            <a href="${urls.llegar}" target="_blank" rel="noopener noreferrer">Cómo llegar ↗</a>
-            <a href="${urls.calle}" target="_blank" rel="noopener noreferrer">Ver la calle (Street View) ↗</a>
-            <a href="${urls.ver}" target="_blank" rel="noopener noreferrer">Ver en Google Maps ↗</a>
-          </span>
-        </div>`
-      );
+      marker.bindPopup(popupHtml(place));
       marker.on("popupopen", () => onSelectRef.current?.(place.id));
       marker.on("popupclose", () => onSelectRef.current?.(null));
       cluster.addLayer(marker);
@@ -478,7 +357,17 @@ export default function MapView({
     const cluster = clusterRef.current;
     if (!marker || !cluster || marker.isPopupOpen()) return;
     cluster.zoomToShowLayer(marker, () => {
-      if (!sheetMode) marker.openPopup();
+      if (!sheetMode) {
+        marker.openPopup();
+        return;
+      }
+      /* La hoja del celular tapa la parte de abajo del mapa: el lugar va en
+         el cuarto superior. */
+      const map = mapRef.current;
+      if (!map) return;
+      const point = map.latLngToContainerPoint(marker.getLatLng());
+      const size = map.getSize();
+      map.panBy([point.x - size.x / 2, point.y - size.y / 4]);
     });
   }, [selectedId, sheetMode]);
 
@@ -555,68 +444,15 @@ export default function MapView({
         {hint}
       </p>
 
-      <div className="absolute top-3 right-3 z-20 flex flex-col items-end gap-2">
-        {onToggleExpanded && (
-          <button
-            type="button"
-            onClick={onToggleExpanded}
-            className="flex min-h-11 items-center gap-1.5 rounded-lg border bg-white px-3 text-sm font-semibold text-[#17375e] shadow-md hover:bg-[#eef3f8] focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-none"
-          >
-            {expanded ? (
-              <>
-                <XIcon aria-hidden="true" className="size-5" />
-                Cerrar mapa
-              </>
-            ) : (
-              <>
-                <Maximize2Icon aria-hidden="true" className="size-4" />
-                Ampliar
-              </>
-            )}
-          </button>
-        )}
-        <div className="flex flex-col gap-1">
-          <button
-            type="button"
-            onClick={() => mapRef.current?.zoomIn()}
-            aria-label="Acercar"
-            title="Acercar"
-            className={controlClass}
-          >
-            <PlusIcon aria-hidden="true" className="size-5" />
-          </button>
-          <button
-            type="button"
-            onClick={() => mapRef.current?.zoomOut()}
-            aria-label="Alejar"
-            title="Alejar"
-            className={controlClass}
-          >
-            <MinusIcon aria-hidden="true" className="size-5" />
-          </button>
-        </div>
-        <button
-          type="button"
-          onClick={showAll}
-          aria-label="Ver toda la comuna"
-          title="Ver toda la comuna"
-          className={controlClass}
-        >
-          <FocusIcon aria-hidden="true" className="size-5" />
-        </button>
-        {onLocate && (
-          <button
-            type="button"
-            onClick={onLocate}
-            disabled={locating}
-            aria-label="Mi ubicación"
-            title="Mi ubicación"
-            className={controlClass}
-          >
-            <LocateFixedIcon aria-hidden="true" className="size-5" />
-          </button>
-        )}
-      </div>
+      <MapControls
+        onZoomIn={() => mapRef.current?.zoomIn()}
+        onZoomOut={() => mapRef.current?.zoomOut()}
+        onShowAll={showAll}
+        expanded={expanded}
+        onToggleExpanded={onToggleExpanded}
+        onLocate={onLocate}
+        locating={locating}
+      />
     </div>
   );
 }

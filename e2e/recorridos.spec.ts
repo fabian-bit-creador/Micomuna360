@@ -62,7 +62,7 @@ test.describe("Portada", () => {
     await expect(page.getByLabel("Lugares del sector")).toHaveValue(
       "sector-centro"
     );
-    await expect(page.getByText(/^Mostrando \d+ de 43 lugares$/)).toBeVisible();
+    await expect(page.getByText(/^Mostrando \d+ de 111 lugares$/)).toBeVisible();
   });
 
   test("la portada dice qué ferias hay hoy y las abre en el mapa", async ({
@@ -318,20 +318,20 @@ test.describe("Mapa", () => {
     page,
   }) => {
     await page.goto("/la-pintana/mapa");
-    await expect(page.getByText(/^43 lugares en el mapa$/)).toBeVisible();
+    await expect(page.getByText(/^111 lugares en el mapa$/)).toBeVisible();
     const select = page.getByLabel("Lugares del sector");
     const option = await select
       .locator("option")
       .filter({ hasText: /^Centro \(/ })
       .getAttribute("value");
     await select.selectOption(option!);
-    const counter = page.getByText(/^Mostrando \d+ de 43 lugares$/);
+    const counter = page.getByText(/^Mostrando \d+ de 111 lugares$/);
     await expect(counter).toBeVisible();
     const shown = Number((await counter.innerText()).match(/\d+/)![0]);
     expect(shown).toBeGreaterThan(0);
-    expect(shown).toBeLessThan(43);
+    expect(shown).toBeLessThan(111);
     await page.getByRole("button", { name: "Quitar filtros" }).click();
-    await expect(page.getByText(/^43 lugares en el mapa$/)).toBeVisible();
+    await expect(page.getByText(/^111 lugares en el mapa$/)).toBeVisible();
     await expect(select).toHaveValue("");
   });
 
@@ -392,9 +392,115 @@ test.describe("Mapa", () => {
     await expect(page.locator(".leaflet-container")).toBeVisible();
     const list = page.getByRole("region", { name: "Lugares" });
     await expect(list.getByRole("listitem")).toHaveCount(5);
-    await list.getByRole("button", { name: "Ver los 43 lugares en una lista" }).click();
+    await list.getByRole("button", { name: "Ver los 111 lugares en una lista" }).click();
     await expect(page.locator(".leaflet-container")).toBeHidden();
-    await expect(list.getByRole("listitem")).toHaveCount(43);
+    await expect(list.getByRole("listitem")).toHaveCount(111);
+  });
+
+  test("los accesos directos abren el lugar, aunque haya un filtro puesto", async ({
+    page,
+    isMobile,
+  }) => {
+    await page.goto("/la-pintana/mapa");
+    await expect(page.locator(".leaflet-container")).toBeVisible();
+    await page.getByRole("button", { name: /^Ferias \(\d+\)$/ }).click();
+    await page
+      .getByRole("group", { name: "Ir directo a" })
+      .getByRole("button", { name: "Urgencia 24 h" })
+      .click();
+    await expect(
+      isMobile ? page.locator("#ficha-lugar") : page.locator(".leaflet-popup")
+    ).toContainText("Santiago de Nueva Extremadura");
+    await expect(page.getByText(/^111 lugares en el mapa$/)).toBeAttached();
+  });
+
+  test("se busca un colegio sin tildes y se ven sus niveles y su costo", async ({
+    page,
+    isMobile,
+  }) => {
+    await page.goto("/la-pintana/mapa");
+    await expect(page.locator(".leaflet-container")).toBeVisible();
+    await page.getByLabel("Buscar en el mapa").fill("colegio iberoamericano");
+    const list = page.getByRole("region", { name: "Lugares" });
+    const item = list.getByRole("listitem").filter({ hasText: "Iberoamericano" });
+    await expect(item).toHaveCount(1);
+    await item.getByRole("button").first().click();
+    const ficha = isMobile
+      ? page.locator('section[aria-labelledby="ficha-lugar"]')
+      : page.locator(".leaflet-popup");
+    await expect(ficha).toContainText(/Enseñanza/);
+    await expect(ficha).toContainText(/gratuito|mensualidad/i);
+    if (isMobile) await page.getByRole("button", { name: "Cerrar ficha" }).click();
+
+    await page.getByLabel("Buscar en el mapa").fill("zzzz");
+    await expect(list.getByText(/que calcen con «zzzz»/)).toBeVisible();
+    await page.getByRole("button", { name: "Quitar filtros" }).click();
+    await expect(page.getByText(/^111 lugares en el mapa$/)).toBeVisible();
+  });
+
+  test("el mapa en 3D muestra los mismos lugares y vuelve a plano", async ({
+    page,
+    isMobile,
+  }) => {
+    // Mapa base mínimo: la prueba no depende de la red ni de las teselas.
+    await page.route("https://tiles.openfreemap.org/**", (route) =>
+      route.request().url().endsWith("/styles/liberty")
+        ? route.fulfill({
+            json: {
+              version: 8,
+              glyphs: "https://tiles.openfreemap.org/fonts/{fontstack}/{range}.pbf",
+              sources: {},
+              layers: [
+                {
+                  id: "fondo",
+                  type: "background",
+                  paint: { "background-color": "#f8f4f0" },
+                },
+              ],
+            },
+            headers: { "access-control-allow-origin": "*" },
+          })
+        : /* Tipografía vacía: los rótulos no importan aquí. */
+          route.fulfill({
+            body: "",
+            contentType: "application/x-protobuf",
+            headers: { "access-control-allow-origin": "*" },
+          })
+    );
+    await page.goto("/la-pintana/mapa");
+    await expect(page.locator(".leaflet-container")).toBeVisible();
+    const tipo = page.getByRole("group", { name: "Tipo de mapa" });
+    await tipo.getByRole("button", { name: "3D" }).click();
+    await expect(page.locator('[data-mapa-3d="listo"]')).toBeVisible({
+      timeout: 20_000,
+    });
+    await expect(page.getByRole("button", { name: "Girar la vista" })).toBeVisible();
+    await page
+      .getByRole("group", { name: "Ir directo a" })
+      .getByRole("button", { name: "Municipalidad" })
+      .click();
+    await expect(
+      isMobile ? page.locator("#ficha-lugar") : page.locator(".maplibregl-popup")
+    ).toContainText("Municipalidad de La Pintana");
+    if (isMobile) await page.getByRole("button", { name: "Cerrar ficha" }).click();
+    await tipo.getByRole("button", { name: "Plano" }).click();
+    await expect(page.locator(".leaflet-container")).toBeVisible();
+  });
+
+  test("si el 3D no se puede cargar, queda el mapa plano con un aviso", async ({
+    page,
+  }) => {
+    await page.route("https://tiles.openfreemap.org/**", (route) =>
+      route.fulfill({
+        body: "fuera de servicio",
+        headers: { "access-control-allow-origin": "*" },
+      })
+    );
+    await page.goto("/la-pintana/mapa");
+    await expect(page.locator(".leaflet-container")).toBeVisible();
+    await page.getByRole("button", { name: "3D", exact: true }).click();
+    await expect(page.getByText(/No pudimos mostrar el mapa en 3D/)).toBeVisible();
+    await expect(page.locator(".leaflet-container")).toBeVisible();
   });
 });
 

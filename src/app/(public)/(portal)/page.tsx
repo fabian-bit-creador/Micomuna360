@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRightIcon } from "lucide-react";
 
+import { BrandIntro } from "@/components/layout/brand-intro";
 import { CommuneSilhouette } from "@/components/shared/commune-silhouette";
 import { listPublicCommunes } from "@/config/communes";
 import { siteConfig } from "@/config/site";
@@ -44,10 +45,13 @@ export default function PortalPage() {
       <section className="bg-brand-navy text-brand-ivory">
         <div className="mx-auto grid max-w-6xl items-center gap-x-14 gap-y-10 px-4 pt-10 pb-12 md:pt-16 md:pb-16 lg:grid-cols-[minmax(0,1fr)_minmax(0,26rem)]">
           <div>
-            <p className="text-sm font-semibold text-brand-ivory/80">
-              {siteConfig.name}
-            </p>
-            <h1 className="mt-2 text-[clamp(2.7rem,10vw,5.5rem)] leading-[0.94] font-extrabold tracking-[-0.02em] text-white [font-stretch:76%]">
+            <div className="flex items-center gap-4">
+              <BrandIntro className="size-20 md:size-24" />
+              <p className="font-display text-2xl font-extrabold text-white md:text-3xl">
+                MiComuna<span className="text-brand-amber">360</span>
+              </p>
+            </div>
+            <h1 className="mt-6 text-[clamp(2.7rem,10vw,5.5rem)] leading-[0.94] font-extrabold tracking-[-0.02em] text-white [font-stretch:76%]">
               Tu comuna en un solo lugar
             </h1>
             <span

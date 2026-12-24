@@ -9,9 +9,11 @@ import {
   NavigationIcon,
   PhoneIcon,
   ScanEyeIcon,
+  SearchIcon,
 } from "lucide-react";
 
 import type { CommuneTerritory } from "@/data/communes";
+import type { KeyPlace } from "@/types";
 import {
   distanceMeters,
   findArea,
@@ -19,11 +21,11 @@ import {
   googleMapsUrls,
 } from "@/lib/maps";
 import { onHashNavigation } from "@/lib/hash";
-import { telHref } from "@/lib/format";
+import { foldText, telHref } from "@/lib/format";
 import { todayInChile } from "@/lib/weekdays";
 import { cn } from "@/lib/utils";
 
-import type { MapPlace } from "./map-view";
+import { glyphs, type MapPlace } from "./map-shared";
 import { PlaceSheet } from "./place-sheet";
 
 /* Leaflet necesita el DOM: se carga solo en el navegador. */
@@ -34,13 +36,25 @@ const MapView = dynamic(() => import("./map-view"), {
   ),
 });
 
+/* La vista 3D pesa más (MapLibre): se descarga solo al presionar «3D». */
+const MapView3D = dynamic(() => import("./map-view-3d"), {
+  ssr: false,
+  loading: () => (
+    <div
+      role="status"
+      className="flex h-[480px] w-full items-center justify-center rounded-xl border bg-muted font-semibold text-muted-foreground md:h-[640px] lg:h-[680px]"
+    >
+      Cargando el mapa en 3D…
+    </div>
+  ),
+});
+
 /*
  * Color por categoría. Los marcadores van sobre el mapa base claro de
  * OpenStreetMap (que no cambia con el tema), así que la paleta se validó en
  * modo claro y con todos los pares (un mapa es un gráfico de dispersión):
- * municipal, salud, deporte, seguridad y ferias pasan las seis
- * comprobaciones del validador de dataviz (peor par para daltonismo:
- * deporte–salud, ΔE 9,2). El resto de categorías aún no aparece en ningún
+ * municipal, salud, deporte, seguridad, ferias y educación pasan el
+ * validador de dataviz (peor par para daltonismo: deporte–salud, ΔE 9,2). El resto de categorías aún no aparece en ningún
  * mapa real; al sumarlas hay que volver a validar. Cada marcador lleva
  * además un glifo propio, así que el color nunca es la única pista.
  */
@@ -50,7 +64,7 @@ const categoryColors: Record<string, string> = {
   salud: "#1baf7a",
   seguridad: "#4a3aa7",
   feria: "#c2398a",
-  educacion: "#eda100",
+  educacion: "#7a5a00",
   comunitario: "#e87ba4",
   medioambiente: "#008300",
 };
@@ -58,7 +72,7 @@ const categoryColors: Record<string, string> = {
 const categoryLabels: Record<string, string> = {
   municipal: "Municipal",
   salud: "Salud",
-  educacion: "Educación",
+  educacion: "Colegios",
   deporte: "Deporte",
   comunitario: "Comunitario",
   medioambiente: "Medioambiente",
@@ -75,6 +89,8 @@ interface CommuneMapProps {
   zoom: number;
   /** Límite comunal oficial [lat, lng]; se dibuja como contorno. */
   boundary?: [number, number][] | null;
+  /** Accesos directos a los lugares más buscados. */
+  keyPlaces?: KeyPlace[];
   /** Sectores y unidades vecinales oficiales, si la comuna los publica. */
   territory?: CommuneTerritory | null;
 }
@@ -148,6 +164,7 @@ export function CommuneMap({
   center,
   zoom,
   boundary = null,
+  keyPlaces = [],
   territory = null,
 }: CommuneMapProps) {
   const categories = useMemo(
@@ -169,6 +186,10 @@ export function CommuneMap({
   const [viewChoice, setViewChoice] = useState<"map" | "list" | null>(null);
   const view = viewChoice ?? (lowData ? "list" : "map");
   const showMap = isDesktop || view === "map";
+  /* Mapa plano (por defecto, más liviano) o en 3D. */
+  const [mode, setMode] = useState<"2d" | "3d">("2d");
+  const [no3d, setNo3d] = useState(false);
+  const [query, setQuery] = useState("");
   /* Mapa a pantalla completa: un dedo lo mueve y la página no se desliza
      debajo. Escape lo cierra. */
   const [expanded, setExpanded] = useState(false);
@@ -201,15 +222,21 @@ export function CommuneMap({
     ? places.filter((p) => p.days?.includes(today)).length
     : 0;
 
-  const inCategory = useMemo(
-    () =>
-      active === TODAY
-        ? places.filter((p) => today && p.days?.includes(today))
-        : active
-          ? places.filter((p) => p.category === active)
-          : places,
-    [places, active, today]
-  );
+  const inCategory = useMemo(() => {
+    const words = foldText(query).split(/\s+/).filter(Boolean);
+    return places.filter((p) => {
+      if (active === TODAY) {
+        if (!today || !p.days?.includes(today)) return false;
+      } else if (active && p.category !== active) return false;
+      if (words.length === 0) return true;
+      const text = foldText(
+        [p.name, p.address, p.sector, p.schedule, categoryLabels[p.category], ...(p.details ?? [])]
+          .filter(Boolean)
+          .join(" ")
+      );
+      return words.every((w) => text.includes(w));
+    });
+  }, [places, active, today, query]);
   const visible = useMemo(
     () =>
       sector ? inCategory.filter((p) => p.sector === sector.name) : inCategory,
@@ -231,11 +258,19 @@ export function CommuneMap({
       .sort((a, b) => a.distance - b.distance);
   }, [visible, position]);
 
-  const filtered = active !== null || sectorId !== null;
+  const filtered = active !== null || sectorId !== null || query.trim() !== "";
   function clearFilters() {
     setActive(null);
     setSectorId(null);
+    setQuery("");
   }
+  /* La vista 3D parte en el edificio municipal: ahí hay volúmenes que ver. */
+  const start = useMemo(() => {
+    const place =
+      places.find((p) => p.category === "municipal" && keyPlaces.some((k) => k.placeId === p.id)) ??
+      center;
+    return { lat: place.lat, lng: place.lng };
+  }, [places, keyPlaces, center]);
   /* En el celular, bajo el mapa van solo los primeros lugares (o los más
      cercanos): una lista larga con su propio scroll dentro de la página
      cuesta manejarla con el dedo. La lista completa está a un toque. */
@@ -264,6 +299,7 @@ export function CommuneMap({
              ese sector, con el mapa encuadrado en él. */
           if (sectors.some((s) => s.id === id)) {
             setActive(null);
+            setQuery("");
             setSelectedId(null);
             setSectorId(id);
             setViewChoice("map");
@@ -274,6 +310,7 @@ export function CommuneMap({
           }
           if (!places.some((p) => p.id === id)) return;
           setActive(null);
+          setQuery("");
           setSectorId(null);
           setViewChoice("map");
           setSelectedId(id);
@@ -314,14 +351,127 @@ export function CommuneMap({
     setSelectedId(id);
     /* Desde la lista del celular, elegir un lugar abre el mapa con su ficha. */
     if (!isDesktop && view === "list") setViewChoice("map");
-    /* En el celular la lista queda bajo el mapa: subir para verlo. */
     document
       .getElementById("mapa-comunal")
       ?.scrollIntoView({ behavior: "smooth", block: "nearest" });
   }
 
+  /* En el celular la hoja tapa la mitad de abajo de la pantalla: el mapa
+     sube hasta el encabezado para que el lugar quede a la vista sobre ella. */
+  useEffect(() => {
+    if (!selectedId || isDesktop || expanded || !showMap) return;
+    document
+      .getElementById("mapa-comunal")
+      ?.scrollIntoView({ behavior: "smooth", block: "start" });
+  }, [selectedId, isDesktop, expanded, showMap]);
+
+  /* Acceso directo: quita los filtros que lo ocultarían y abre el lugar. */
+  function goTo(id: string) {
+    clearFilters();
+    setViewChoice("map");
+    setSelectedId(id);
+    document
+      .getElementById("mapa-comunal")
+      ?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  }
+
+  const mapProps = {
+    places: visible,
+    center,
+    zoom,
+    colors: categoryColors,
+    boundary,
+    areas,
+    labelMinZoom: division === "units" ? 13 : 12,
+    highlight: sector ?? mySector,
+    frame: sector?.ring ?? null,
+    selectedId,
+    onSelect: setSelectedId,
+    userPosition: position,
+    sheetMode: !isDesktop,
+    expanded,
+    onToggleExpanded: () => setExpanded((e) => !e),
+    onLocate: findMe,
+    locating: locate.state === "locating",
+  };
+
+  const locateButton = position ? (
+    <button
+      type="button"
+      onClick={() => setLocate({ state: "idle" })}
+      className="flex min-h-9 items-center gap-2 rounded-full border border-brand-sky/60 bg-brand-sky/15 px-4 py-1.5 text-sm font-semibold text-brand-sky-ink"
+    >
+      <LocateFixedIcon className="size-4" />
+      Dejar de usar mi ubicación
+    </button>
+  ) : (
+    <button
+      type="button"
+      onClick={findMe}
+      disabled={locate.state === "locating"}
+      className="flex min-h-9 items-center gap-2 rounded-full border bg-card px-4 py-1.5 text-sm font-semibold text-brand-teal-ink hover:bg-accent disabled:opacity-60"
+    >
+      <LocateFixedIcon className="size-4" />
+      {locate.state === "locating" ? "Buscando tu ubicación…" : "Cerca de mí"}
+    </button>
+  );
+
   return (
     <div>
+      <div className="mb-4 grid gap-3 lg:grid-cols-[272px_minmax(0,1fr)] lg:gap-4">
+        <div className="relative self-start">
+          <SearchIcon
+            aria-hidden="true"
+            className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground"
+          />
+          <input
+            type="search"
+            value={query}
+            onChange={(e) => {
+              setQuery(e.target.value);
+              setSelectedId(null);
+            }}
+            aria-label="Buscar en el mapa"
+            placeholder="Busca un lugar o una calle"
+            className="h-11 w-full rounded-lg border bg-card pr-3 pl-9 text-base outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50"
+          />
+        </div>
+        {keyPlaces.length > 0 && (
+          <div
+            role="group"
+            aria-label="Ir directo a"
+            className="-mx-4 flex gap-2 overflow-x-auto px-4 [scrollbar-width:none] sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0"
+          >
+            {keyPlaces.map((key) => {
+              const place = places.find((p) => p.id === key.placeId);
+              if (!place) return null;
+              return (
+                <button
+                  key={key.placeId}
+                  type="button"
+                  onClick={() => goTo(key.placeId)}
+                  title={place.name}
+                  className="flex min-h-11 shrink-0 items-center gap-2 rounded-lg border bg-card py-1 pr-3 pl-1.5 text-sm font-semibold whitespace-nowrap text-primary hover:bg-accent"
+                >
+                  <span
+                    aria-hidden="true"
+                    className="flex size-7 items-center justify-center rounded-full"
+                    style={{ background: categoryColors[place.category] ?? "#17375e" }}
+                  >
+                    <svg
+                      viewBox="0 0 24 24"
+                      className="size-4"
+                      dangerouslySetInnerHTML={{ __html: glyphs[place.category] ?? "" }}
+                    />
+                  </span>
+                  {key.label}
+                </button>
+              );
+            })}
+          </div>
+        )}
+      </div>
+
       <div className="mb-4 flex flex-wrap items-center gap-2">
         {/* En el celular, filtros en una fila que se desliza de lado. */}
         <div
@@ -408,63 +558,47 @@ export function CommuneMap({
             </button>
           ))}
         </div>
-        {position ? (
-          <button
-            type="button"
-            onClick={() => setLocate({ state: "idle" })}
-            className="ml-auto flex min-h-9 items-center gap-2 rounded-full border border-brand-sky/60 bg-brand-sky/15 px-4 py-1.5 text-sm font-semibold text-brand-sky-ink"
-          >
-            <LocateFixedIcon className="size-4" />
-            Dejar de usar mi ubicación
-          </button>
-        ) : (
-          <button
-            type="button"
-            onClick={findMe}
-            disabled={locate.state === "locating"}
-            className="ml-auto flex min-h-9 items-center gap-2 rounded-full border bg-card px-4 py-1.5 text-sm font-semibold text-brand-teal-ink hover:bg-accent disabled:opacity-60"
-          >
-            <LocateFixedIcon className="size-4" />
-            {locate.state === "locating" ? "Buscando tu ubicación…" : "Cerca de mí"}
-          </button>
-        )}
+        <div className="ml-auto lg:hidden">{locateButton}</div>
       </div>
 
-      {territory && (
-        /* Dos listas desplegables en una sola fila: el sector filtra los
-           lugares; «Divisiones» solo cambia lo que se dibuja en el mapa. */
-        <div className="mb-3 grid grid-cols-2 gap-3 sm:flex sm:flex-wrap sm:items-center sm:gap-x-5">
-          <label className="grid min-w-0 gap-1 text-xs font-semibold text-muted-foreground sm:flex sm:items-center sm:gap-2 sm:text-sm">
-            Lugares del sector
-            <select
-              value={sectorId ?? ""}
-              onChange={(e) => setSectorId(e.target.value || null)}
-              className="h-11 min-w-0 rounded-lg border bg-card px-2 text-sm font-semibold text-foreground sm:h-9"
-            >
-              <option value="">Todos los sectores</option>
-              {sectors.map((s) => (
-                <option key={s.id} value={s.id}>
-                  {s.name} ({inCategory.filter((p) => p.sector === s.name).length})
-                </option>
-              ))}
-            </select>
-          </label>
-          <label className="grid min-w-0 gap-1 text-xs font-semibold text-muted-foreground sm:flex sm:items-center sm:gap-2 sm:text-sm">
-            Divisiones en el mapa
-            <select
-              value={division}
-              onChange={(e) => setDivision(e.target.value as Division)}
-              className="h-11 min-w-0 rounded-lg border bg-card px-2 text-sm font-semibold text-foreground sm:h-9"
-            >
-              {(["sectors", "units", "none"] as const).map((value) => (
-                <option key={value} value={value}>
-                  {divisionLabels[value]}
-                </option>
-              ))}
-            </select>
-          </label>
-        </div>
-      )}
+      <div className="lg:mb-3 lg:flex lg:items-center lg:justify-between">
+        {territory && (
+          /* Dos listas desplegables en una sola fila: el sector filtra los
+             lugares; «Divisiones» solo cambia lo que se dibuja en el mapa. */
+          <div className="mb-3 grid grid-cols-2 gap-3 sm:flex sm:flex-wrap sm:items-center sm:gap-x-5 lg:mb-0">
+            <label className="grid min-w-0 gap-1 text-xs font-semibold text-muted-foreground sm:flex sm:items-center sm:gap-2 sm:text-sm">
+              Lugares del sector
+              <select
+                value={sectorId ?? ""}
+                onChange={(e) => setSectorId(e.target.value || null)}
+                className="h-11 min-w-0 rounded-lg border bg-card px-2 text-sm font-semibold text-foreground sm:h-9"
+              >
+                <option value="">Todos los sectores</option>
+                {sectors.map((s) => (
+                  <option key={s.id} value={s.id}>
+                    {s.name} ({inCategory.filter((p) => p.sector === s.name).length})
+                  </option>
+                ))}
+              </select>
+            </label>
+            <label className="grid min-w-0 gap-1 text-xs font-semibold text-muted-foreground sm:flex sm:items-center sm:gap-2 sm:text-sm">
+              Divisiones en el mapa
+              <select
+                value={division}
+                onChange={(e) => setDivision(e.target.value as Division)}
+                className="h-11 min-w-0 rounded-lg border bg-card px-2 text-sm font-semibold text-foreground sm:h-9"
+              >
+                {(["sectors", "units", "none"] as const).map((value) => (
+                  <option key={value} value={value}>
+                    {divisionLabels[value]}
+                  </option>
+                ))}
+              </select>
+            </label>
+          </div>
+        )}
+        <div className="ml-auto hidden lg:block">{locateButton}</div>
+      </div>
 
       <div aria-live="polite" className="mb-3 text-sm text-muted-foreground">
         <p className="flex min-h-9 flex-wrap items-center gap-x-3">
@@ -527,31 +661,69 @@ export function CommuneMap({
         <div
           id="mapa-comunal"
           className={cn(
-            "scroll-mt-24 lg:order-2",
+            "scroll-mt-20 lg:order-2",
             !showMap && "hidden",
             expanded && "fixed inset-0 z-50 bg-background"
           )}
         >
+          {/* Se superpone al mapa, arriba a la izquierda, plano o en 3D. */}
           {showMap && (
-            <MapView
-              places={visible}
-              center={center}
-              zoom={zoom}
-              colors={categoryColors}
-              boundary={boundary}
-              areas={areas}
-              labelMinZoom={division === "units" ? 13 : 12}
-              highlight={sector ?? mySector}
-              frame={sector?.ring ?? null}
-              selectedId={selectedId}
-              onSelect={setSelectedId}
-              userPosition={position}
-              sheetMode={!isDesktop}
-              expanded={expanded}
-              onToggleExpanded={() => setExpanded((e) => !e)}
-              onLocate={findMe}
-              locating={locate.state === "locating"}
-            />
+            <div className={cn("relative", expanded && "h-full")}>
+              {mode === "3d" ? (
+                <MapView3D
+                  {...mapProps}
+                  start={start}
+                  onUnavailable={() => {
+                    setMode("2d");
+                    setNo3d(true);
+                  }}
+                />
+              ) : (
+                <MapView {...mapProps} />
+              )}
+              <div
+                role="group"
+                aria-label="Tipo de mapa"
+                className="absolute top-3 left-3 z-20 flex rounded-lg border bg-white p-0.5 shadow-md"
+              >
+                {(
+                  [
+                    ["2d", "Plano"],
+                    ["3d", "3D"],
+                  ] as const
+                ).map(([value, label]) => (
+                  <button
+                    key={value}
+                    type="button"
+                    aria-pressed={mode === value}
+                    onClick={() => {
+                      setMode(value);
+                      setNo3d(false);
+                    }}
+                    className={cn(
+                      "min-h-10 min-w-11 rounded-md px-3 text-sm font-semibold focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-none",
+                      mode === value
+                        ? "bg-primary text-primary-foreground"
+                        : "text-primary hover:bg-accent"
+                    )}
+                  >
+                    {label}
+                  </button>
+                ))}
+              </div>
+            </div>
+          )}
+          {no3d && (
+            <p role="status" className="mt-2 text-sm text-muted-foreground">
+              No pudimos mostrar el mapa en 3D en este equipo o con esta
+              conexión. El mapa plano tiene los mismos lugares.
+            </p>
+          )}
+          {mode === "3d" && !expanded && (
+            <p className="mt-2 text-sm text-muted-foreground">
+              Los edificios vienen de OpenStreetMap: donde nadie registró la
+              altura, el volumen es aproximado.
+            </p>
           )}
         </div>
 
@@ -564,8 +736,9 @@ export function CommuneMap({
           )}
           {listed.length === 0 && (
             <p className="rounded-lg border bg-card px-3 py-3 text-sm text-muted-foreground">
-              No hay lugares{active ? " de esta categoría" : ""} en el sector{" "}
-              {sector?.name}.
+              No hay lugares{active ? " de esta categoría" : ""}
+              {query.trim() && ` que calcen con «${query.trim()}»`}
+              {sector && ` en el sector ${sector.name}`}.
             </p>
           )}
           <ul
@@ -607,8 +780,12 @@ export function CommuneMap({
                       </span>
                     </span>
                     <span className="mt-0.5 block text-xs text-muted-foreground">
-                      {place.address}
-                      {place.sector && !sector && ` · Sector ${place.sector}`}
+                      {[
+                        place.address,
+                        place.sector && !sector ? `Sector ${place.sector}` : null,
+                      ]
+                        .filter(Boolean)
+                        .join(" · ")}
                       {distance !== null && (
                         <>
                           {" · "}
@@ -623,6 +800,14 @@ export function CommuneMap({
                         {place.schedule}
                       </span>
                     )}
+                    {place.details?.map((detail) => (
+                      <span
+                        key={detail}
+                        className="mt-0.5 block text-xs text-foreground"
+                      >
+                        {detail}
+                      </span>
+                    ))}
                   </button>
                   <div className="mt-1 flex flex-wrap items-center gap-x-3 text-xs font-semibold">
                     {place.phone && (
@@ -634,12 +819,14 @@ export function CommuneMap({
                         Llamar
                       </a>
                     )}
-                    <a
-                      href={place.href}
-                      className="inline-flex min-h-8 items-center text-brand-teal-ink hover:underline"
-                    >
-                      Ficha
-                    </a>
+                    {place.href && (
+                      <a
+                        href={place.href}
+                        className="inline-flex min-h-8 items-center text-brand-teal-ink hover:underline"
+                      >
+                        Ficha
+                      </a>
+                    )}
                     <a
                       href={urls.llegar}
                       target="_blank"

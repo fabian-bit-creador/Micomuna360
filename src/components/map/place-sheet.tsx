@@ -13,7 +13,7 @@ import { telHref } from "@/lib/format";
 import { formatDistance, googleMapsUrls } from "@/lib/maps";
 import { cn } from "@/lib/utils";
 
-import type { MapPlace } from "./map-view";
+import type { MapPlace } from "./map-shared";
 
 interface PlaceSheetProps {
   place: MapPlace;
@@ -87,7 +87,7 @@ export function PlaceSheet({
             {place.address}
             {distance !== null && (
               <>
-                {" · "}
+                {place.address && " · "}
                 <strong className="text-foreground">
                   a {formatDistance(distance)}
                 </strong>
@@ -99,6 +99,11 @@ export function PlaceSheet({
               {place.schedule}
             </p>
           )}
+          {place.details?.map((detail) => (
+            <p key={detail} className="mt-1 text-sm text-foreground">
+              {detail}
+            </p>
+          ))}
           {place.sector && (
             <p className="text-sm text-muted-foreground">
               Sector {place.sector}
@@ -140,19 +145,21 @@ export function PlaceSheet({
           href={urls.calle}
           target="_blank"
           rel="noopener noreferrer"
-          className="flex min-h-11 items-center justify-center gap-2 rounded-xl border bg-background px-3 text-sm font-semibold text-brand-teal-ink"
+          className="flex min-h-11 only:col-span-2 items-center justify-center gap-2 rounded-xl border bg-background px-3 text-sm font-semibold text-brand-teal-ink"
         >
           <ScanEyeIcon aria-hidden="true" className="size-4" />
           Ver la calle
         </a>
-        <a
-          href={place.href}
-          onClick={onClose}
-          className="flex min-h-11 items-center justify-center gap-2 rounded-xl border bg-background px-3 text-sm font-semibold text-brand-teal-ink"
-        >
-          <FileTextIcon aria-hidden="true" className="size-4" />
-          Ficha completa
-        </a>
+        {place.href && (
+          <a
+            href={place.href}
+            onClick={onClose}
+            className="flex min-h-11 items-center justify-center gap-2 rounded-xl border bg-background px-3 text-sm font-semibold text-brand-teal-ink"
+          >
+            <FileTextIcon aria-hidden="true" className="size-4" />
+            Ficha completa
+          </a>
+        )}
       </div>
 
       {nearby.length > 0 && (

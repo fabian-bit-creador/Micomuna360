@@ -6,7 +6,8 @@ import type { ContextIndicator, EnrollmentByDependency } from "@/types";
  * GENERADO desde las descargas oficiales del 2026-09-27 (ver
  * docs/fuentes/la-pintana-indicadores-2026-09/): SINIM (datos municipales,
  * Región Metropolitana, 2017–2025) y MINEDUC (resumen de matrícula por
- * establecimiento, 2020–2025). No se editan cifras a mano.
+ * establecimiento, 2020–2026; la fila 2026 sale de
+ * docs/fuentes/la-pintana-colegios-2026-12/). No se editan cifras a mano.
  *
  * Reglas aplicadas al generar:
  * - Un valor «No Recepcionado», vacío, cero o fuera de rango plausible es
@@ -199,6 +200,14 @@ export const enrollment: EnrollmentByDependency[] = [
     year: 2025,
     commune: { slep: 5153, particular_subvencionado: 27553 },
     region: { municipal: 211620, slep: 122152, particular_subvencionado: 780643, particular_pagado: 198808, administracion_delegada: 22138 },
+    schools: 70,
+    slep: "DEL PINO",
+    sourceId: "cl-mineduc-matricula",
+  },
+  {
+    year: 2026,
+    commune: { slep: 4863, particular_subvencionado: 26986 },
+    region: { municipal: 164913, slep: 158580, particular_subvencionado: 765174, particular_pagado: 198862, administracion_delegada: 21753 },
     schools: 70,
     slep: "DEL PINO",
     sourceId: "cl-mineduc-matricula",

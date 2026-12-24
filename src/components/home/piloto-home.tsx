@@ -8,6 +8,7 @@ import {
   TodayMarkets,
   type TodayMarket,
 } from "@/components/home/today-markets";
+import { BrandIntro } from "@/components/layout/brand-intro";
 import { SectionHeader } from "@/components/layout/section-header";
 import { SearchBox } from "@/components/search/search-box";
 import { PhotoFigure } from "@/components/shared/photo-figure";
@@ -113,7 +114,7 @@ function availableFor(commune: CommuneConfig) {
       title: "Mapa y lugares",
       art: "mapa" as SectionIconName,
       description:
-        "Municipio, centros de salud, recintos deportivos y seguridad sobre el mapa, con la ficha de cada lugar y cómo llegar.",
+        "Municipio, centros de salud, colegios, recintos deportivos y seguridad sobre el mapa, con la ficha de cada lugar y cómo llegar.",
       href: "/mapa",
       enabled: features.realMap,
     },
@@ -263,10 +264,16 @@ export async function PilotoHome({ commune }: { commune: CommuneConfig }) {
       <section className="bg-brand-navy text-brand-ivory">
         <div className="mx-auto grid max-w-6xl grid-cols-1 items-center gap-x-14 gap-y-10 px-4 pt-9 pb-10 md:pt-14 md:pb-14 lg:grid-cols-[minmax(0,1fr)_minmax(0,21rem)]">
           <div className="min-w-0">
-            <p className="text-sm font-semibold text-brand-ivory/80">
-              {commune.region}
-            </p>
-            <h1 className="mt-1 text-[clamp(3rem,13vw,6.5rem)] leading-[0.92] font-extrabold tracking-[-0.02em] text-white [font-stretch:76%]">
+            <div className="flex items-center gap-3">
+              <BrandIntro className="size-14 md:size-16" sizes="64px" />
+              <p className="text-sm leading-snug font-semibold text-brand-ivory/80">
+                <span className="block font-display text-lg font-extrabold text-white">
+                  MiComuna<span className="text-brand-amber">360</span>
+                </span>
+                {commune.region}
+              </p>
+            </div>
+            <h1 className="mt-4 text-[clamp(3rem,13vw,6.5rem)] leading-[0.92] font-extrabold tracking-[-0.02em] text-white [font-stretch:76%]">
               {commune.name}
             </h1>
             <span

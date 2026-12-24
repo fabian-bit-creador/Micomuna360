@@ -13,6 +13,8 @@ import type {
   Procedure,
   ProcedureCategory,
   SportsProgram,
+  KeyPlace,
+  School,
   StreetMarket,
   UsefulPhone,
 } from "@/types";
@@ -64,6 +66,16 @@ export async function getStreetMarkets(
   communeId: string
 ): Promise<StreetMarket[]> {
   return [...getCommuneData(communeId).streetMarkets];
+}
+
+/** Colegios en funcionamiento de la comuna. */
+export async function getSchools(communeId: string): Promise<School[]> {
+  return [...getCommuneData(communeId).schools];
+}
+
+/** Accesos directos del mapa a los lugares más buscados. */
+export async function getKeyPlaces(communeId: string): Promise<KeyPlace[]> {
+  return [...getCommuneData(communeId).keyPlaces];
 }
 
 /** Fotos con crédito de la comuna. */

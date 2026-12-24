@@ -55,6 +55,8 @@ const empty: CommuneData = {
   enrollment: [],
   sportsPrograms: [],
   streetMarkets: [],
+  schools: [],
+  keyPlaces: [],
   addressSectors: [],
   photos: [],
   sectionSources: {},

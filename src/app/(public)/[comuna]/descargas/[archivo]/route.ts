@@ -1,22 +1,26 @@
 import { getCommune, listCommunes, type CommuneConfig } from "@/config/communes";
 import { getCommuneData } from "@/data/communes";
 import { findArea } from "@/lib/maps";
+import { schoolCost, schoolLevels } from "@/lib/schools";
 
 /*
  * Datos abiertos para guardar en el teléfono y usar sin internet: lugares
- * (CSV y GeoJSON) y teléfonos útiles (CSV), cada fila con su fuente. Se
+ * (CSV y GeoJSON), colegios (CSV) y teléfonos útiles (CSV), cada fila con su fuente. Se
  * generan en el build; la comuna de ejemplo no tiene descargas porque sus
  * datos son ficticios.
  */
 export const dynamicParams = false;
 
-const files = ["lugares.csv", "lugares.geojson", "telefonos.csv"] as const;
+const files = ["lugares.csv", "lugares.geojson", "colegios.csv", "telefonos.csv"] as const;
 type FileName = (typeof files)[number];
 
 /* Cada archivo existe solo si su sección está activa: lo que no está
    verificado no se publica, tampoco como descarga. */
 function enabled(commune: CommuneConfig, archivo: FileName): boolean {
   if (commune.isDemo) return false;
+  if (archivo === "colegios.csv") {
+    return commune.features.realMap && getCommuneData(commune.id).schools.length > 0;
+  }
   return archivo === "telefonos.csv"
     ? commune.features.phones
     : commune.features.directory;
@@ -103,6 +107,31 @@ export async function GET(
     return new Response(csv([keys, ...places.map((p) => keys.map((k) => p[k]))]), {
       headers: headers("text/csv; charset=utf-8"),
     });
+  }
+
+  if (archivo === "colegios.csv") {
+    const rows = data.schools.map((s) => {
+      const source = sources.get(s.sourceId);
+      return [
+        s.name,
+        s.address,
+        schoolLevels(s),
+        schoolCost(s),
+        s.lat,
+        s.lng,
+        territory ? (findArea(s, territory.sectors)?.name ?? null) : null,
+        source ? `${source.institution} — ${source.pageName}` : null,
+        source?.url ?? null,
+        source?.verifiedAt ?? null,
+      ];
+    });
+    return new Response(
+      csv([
+        ["nombre", "direccion", "niveles", "tipo", "latitud", "longitud", "sector", "fuente", "fuente_url", "verificado"],
+        ...rows,
+      ]),
+      { headers: headers("text/csv; charset=utf-8") }
+    );
   }
 
   const phones = data.phones.map((p) => {

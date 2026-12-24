@@ -18,9 +18,10 @@ indexado por buscadores porque el entorno no alcanzaba estos dominios; la
 re-verificación directa confirmó todos los datos publicados sin cambios.
 Vigencia: 3 meses para sitios municipales y 6 para nacionales.
 
-Dos sitios rechazan conexiones desde fuera de Chile (SmartDIDECO y la Bolsa
-Nacional de Empleo). SmartDIDECO se da por vigente porque dideco.cl lo
-enlaza hoy; conviene abrir ambos desde Chile en la próxima revisión.
+La Bolsa Nacional de Empleo rechaza conexiones desde fuera de Chile:
+conviene abrirla desde Chile en la próxima revisión. SmartDIDECO se retiró
+el 2026-12-24 porque tampoco abre desde Chile; sus enlaces llevan ahora a
+dideco.cl.
 
 | ID | Institución | Página/documento | Estado | Verificado | Vigencia | Observaciones |
 |---|---|---|---|---|---|---|
@@ -31,7 +32,6 @@ enlaza hoy; conviene abrir ambos desde Chile en la próxima revisión.
 | lp-muni-permisos | Municipalidad | [Permisos de circulación](https://pintana.cl/?page_id=7910) | verificado | 2026-12-19 | 2027-03-19 | Ficha del trámite: requisitos, cálculo del valor, traslado en 48 horas, horario y teléfono. Indica Baldomero Lillo N°1666 (la página de licencias dice N°1966). Respaldo en `docs/fuentes/la-pintana-tramites-2026-10/` |
 | lp-muni-licencias | Municipalidad | [Licencias de conducir](https://pintana.cl/?page_id=8115) | verificado | 2026-12-19 | 2027-03-19 | Reserva en plataforma externa; cupos el 1er día hábil del mes. Ficha del trámite: requisitos, horarios y advertencias; el valor no se publica. Respaldo en `docs/fuentes/la-pintana-tramites-2026-10/` |
 | lp-dideco | DIDECO | [dideco.cl](https://www.dideco.cl/) | verificado | 2026-12-19 | 2027-03-19 | — |
-| lp-smartdideco | DIDECO | [SmartDIDECO](https://www.lapintana.smartdideco.cl/) | verificado | 2026-09-27 | 2026-12-27 | Plataforma de programas y atenciones. Vigente según el enlace publicado en dideco.cl; el servidor rechaza conexiones desde fuera de Chile |
 | lp-deportes | Corp. de Deportes | [pintanadeportes.cl](https://www.pintanadeportes.cl/) | verificado | 2026-12-19 | 2027-03-19 | — |
 | lp-deportes-recintos | Corp. de Deportes | Recintos (direcciones) | verificado | 2026-12-19 | 2027-03-19 | Direcciones de 4 recintos, revisadas en la ficha de cada uno el 2026-12-19. Las Rosas: el texto dice «Av. Gabriela N° 03521» y el mapa «Gabriela 3343»; se mantiene 3343, por confirmar |
 | lp-deportes-talleres | Corp. de Deportes | [Talleres deportivos de barrio](https://www.pintanadeportes.cl/) | verificado | 2026-12-21 | 2027-03-31 | 32 talleres de barrio del listado de la portada, idéntico al de septiembre el 2026-12-21. Sin nombres de profesores |
@@ -50,7 +50,9 @@ enlaza hoy; conviene abrir ambos desde Chile en la próxima revisión.
 | lp-geo-ferias | Municipalidad | [GeoPintana — ferias libres y persas](https://services7.arcgis.com/Jc7ZuHKHcN6HGMlG/arcgis/rest/services/FERIAS_LIBRES/FeatureServer/1) | verificado | 2026-12-19 | 2027-03-19 | 16 ferias libres y 3 persas autorizadas (datos de la capa al 2022-12-19). No se publican ampliaciones de cachureo ni zonas no autorizadas. Respaldo en `docs/fuentes/la-pintana-ferias-2026-10/` |
 | osm-la-pintana | OpenStreetMap | [way 1036662021](https://www.openstreetmap.org/way/1036662021) | verificado | 2026-09-27 | 2027-03-27 | Solo coordenadas del Polideportivo (no está en el geoportal). ODbL |
 | cl-sinim | SUBDERE — SINIM | [Datos municipales](https://datos.sinim.gov.cl/datos_municipales.php) | verificado | 2026-09-27 | 2027-03-27 | 6 variables para las 52 comunas de la RM, 2017–2025. Educación municipal descartada tras el traspaso al SLEP (ver `docs/fuentes/la-pintana-indicadores-2026-09/`) |
-| cl-mineduc-matricula | MINEDUC — Datos Abiertos | [Resumen de matrícula por establecimiento](https://datosabiertos.mineduc.cl/resumen-de-matricula-por-establecimiento-educacional/) | verificado | 2026-09-27 | 2027-03-27 | Matrícula 2020–2025 por dependencia; en 2025 los establecimientos públicos figuran bajo el SLEP Del Pino |
+| cl-mineduc-matricula | MINEDUC — Datos Abiertos | [Resumen de matrícula por establecimiento](https://datosabiertos.mineduc.cl/resumen-de-matricula-por-establecimiento-educacional/) | verificado | 2026-12-24 | 2027-11-30 | Matrícula 2020–2026 por dependencia; desde 2025 los establecimientos públicos figuran bajo el SLEP Del Pino |
+| cl-mineduc-directorio | MINEDUC — Datos Abiertos | [Directorio oficial de establecimientos](https://datosabiertos.mineduc.cl/directorio-de-establecimientos-educacionales/) | verificado | 2026-12-24 | 2027-11-30 | 68 colegios en funcionamiento y con estudiantes en 2026: niveles, dependencia y mensualidad. Respaldo en `docs/fuentes/la-pintana-colegios-2026-12` |
+| lp-geo-educacion | Municipalidad | [GeoPintana — equipamiento educacional](https://services7.arcgis.com/Jc7ZuHKHcN6HGMlG/arcgis/rest/services/EQUIPAMIENTO_EDUCACIONAL/FeatureServer/0) | verificado | 2026-12-24 | 2027-06-24 | Dirección y ubicación de los colegios, cruzadas con MINEDUC por RBD |
 | cl-chileatiende | ChileAtiende | [chileatiende.gob.cl](https://www.chileatiende.gob.cl/) | verificado | 2026-09-27 | 2027-03-27 | Sin logo hasta verificar condiciones de uso |
 | cl-registro-social | MDSF | [registrosocial.gob.cl](https://www.registrosocial.gob.cl/) | verificado | 2026-09-27 | 2027-03-27 | — |
 | cl-portal-transparencia | Consejo para la Transparencia | [portaltransparencia.cl](https://www.portaltransparencia.cl/) | verificado | 2026-09-27 | 2027-03-27 | Entrada a Transparencia Activa municipal |
@@ -71,7 +73,7 @@ enlaza hoy; conviene abrir ambos desde Chile en la próxima revisión.
 ## Datos pendientes de verificación (no publicados)
 
 - Teléfono de la mesa central municipal (visto solo en sitios de terceros).
-- Establecimientos educacionales (fuente: directorio oficial MINEDUC).
+- Jardines infantiles de JUNJI e Integra (falta una fuente vigente).
 - Bibliotecas, puntos limpios, ferias libres (el geoportal tiene una capa de ferias; falta contrastarla).
 - Sectores/unidades territoriales con capa geográfica confiable.
 - Organizaciones comunitarias (requieren autorización escrita).
@@ -100,8 +102,8 @@ fuente:
    finanzas (SINIM y MINEDUC, con reglas de validez escritas en
    `docs/fuentes/la-pintana-indicadores-2026-09/metodologia.md`).
 
-Siguen fuera de alcance desde este entorno: SmartDIDECO y la Bolsa Nacional
-de Empleo (rechazan conexiones desde fuera de Chile) y el portal de
+Siguen fuera de alcance desde este entorno: la Bolsa Nacional de Empleo
+(rechaza conexiones desde fuera de Chile) y el portal de
 estadísticas delictuales del CEAD (no responde). Por eso **seguridad sigue
 pendiente**: hace falta el archivo de casos policiales del CEAD descargado
 desde Chile.

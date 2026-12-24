@@ -22,7 +22,8 @@ const isDev = process.env.NODE_ENV === "development";
  * Política de seguridad de contenido. Sin nonces para que las páginas sigan
  * siendo estáticas (ver la guía "Content Security Policy" de Next): scripts y
  * estilos propios más los inline que genera Next; imágenes propias y las
- * teselas de OpenStreetMap; nada de objetos incrustados ni de terceros que
+ * teselas de OpenStreetMap; las conexiones van solo al propio sitio y a
+ * OpenFreeMap (el mapa en 3D, que se descarga cuando el vecino lo pide); nada de objetos incrustados ni de terceros que
  * puedan enmarcar el sitio. En desarrollo se permite 'unsafe-eval' (recarga
  * en caliente).
  */
@@ -32,7 +33,8 @@ const contentSecurityPolicy = [
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data: blob: https://tile.openstreetmap.org",
   "font-src 'self'",
-  "connect-src 'self'",
+  "connect-src 'self' https://tiles.openfreemap.org",
+  "worker-src 'self'",
   "object-src 'none'",
   "base-uri 'self'",
   "form-action 'self'",

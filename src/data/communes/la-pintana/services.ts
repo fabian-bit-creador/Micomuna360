@@ -102,12 +102,12 @@ export const services: CitizenService[] = [
     title: "Acceder a programas y apoyos DIDECO",
     category: "social",
     description:
-      "Programas sociales, apoyos y atenciones de la Dirección de Desarrollo Comunitario, a través de su plataforma digital.",
+      "Programas sociales, apoyos y atenciones de la Dirección de Desarrollo Comunitario, en su sitio oficial.",
     steps: [],
     institution: "DIDECO La Pintana",
-    externalUrl: "https://www.lapintana.smartdideco.cl/",
+    externalUrl: "https://www.dideco.cl/",
     icon: "HandHeart",
-    sourceId: "lp-smartdideco",
+    sourceId: "lp-dideco",
   },
   {
     id: "svc-registro-social",

@@ -24,7 +24,7 @@ La información vieja es el mayor riesgo del sitio.
 |---|---|
 | Agenda | La cartelera cultural se revisa cada mes, mejor a mediados (su fuente vence el 2027-01-15). Las actividades pasadas se ocultan solas; las nuevas se cargan con `capturar.py` y `generar.py` de la última carpeta `docs/fuentes/la-pintana-agenda-*` (habilidad `cargar-fuente`). |
 | Números de emergencia | 131, 132, 133 y 134 confirmados desde Chile el 2026-10-03; se revisan de nuevo antes del 2027-04-03. |
-| Revisión de fuentes | Cada fuente tiene `validUntil`. Deportes vence el 2027-03-31 (inicio del primer semestre) y la mayoría de las fuentes municipales el 2026-12-27. Al vencer, la ficha se muestra como «revisión vencida» sola. |
+| Revisión de fuentes | Cada fuente tiene `validUntil`. Deportes vence el 2027-03-31 (inicio del primer semestre) y la mayoría de las fuentes municipales el 2027-03-19. Al vencer, la ficha se muestra como «revisión vencida» sola. |
 | Controles automáticos | Hecho el 2026-10-03: `.github/workflows/revision.yml` corre lint, validación de datos y build en la rama de producción, en las ramas `propuesta-*` y en cada pull request. Falta proteger la rama de producción en GitHub (Settings → Branches) para que exija esa revisión. |
 | Pruebas de recorridos | Hecho el 2026-10-03: 42 pruebas en escritorio y celular (`e2e/`): buscar, «lo más buscado», emergencias, beneficios, deportes, mapa, sectores, teléfonos, descargas y navegación. Corren completas en GitHub Actions en cada push (no gastan tokens); en local solo las de la sección tocada (ver «Cómo verificar» en `AGENTS.md`). Sumar una prueba por cada sección nueva. |
 | Rendimiento | Medir en un celular de gama media con red móvil. Transparencia es la página más pesada: cargar sus tablas largas bajo demanda. |
@@ -92,6 +92,11 @@ Después, en este orden (de menor a mayor riesgo):
   (publicado el 2026-10-03). Más fácil de manejar (2026-10-09): «Ampliar»
   a pantalla completa, botones grandes, menos filtros a la vista, contador
   con «Quitar filtros» y nombres de sectores que no se tapan.
+- **Mapa en 3D y colegios** (propuesta del 2026-12-24): botón «3D» con los
+  edificios en volumen, buscador de lugares y calles, accesos directos a lo
+  más pedido (urgencia, municipalidad, ayuda social, licencias, comisaría,
+  estadio) y 68 colegios con sus niveles y su costo. Sigue: jardines
+  infantiles, paraderos y áreas verdes, cada uno con su fuente.
 - **Instalable en el celular** (PWA), con teléfonos y direcciones disponibles
   sin conexión.
 - **Portada v2**: buscador arriba con lo más buscado, emergencias a un
