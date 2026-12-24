@@ -92,12 +92,12 @@ Después, en este orden (de menor a mayor riesgo):
   (publicado el 2026-10-03). Más fácil de manejar (2026-10-09): «Ampliar»
   a pantalla completa, botones grandes, menos filtros a la vista, contador
   con «Quitar filtros» y nombres de sectores que no se tapan.
-- **Mapa en 3D y colegios** (propuesta del 2026-12-24): botón «3D» con los
+- **Mapa en 3D y colegios** (publicado el 2026-12-24): botón «3D» con los
   edificios en volumen, buscador de lugares y calles, accesos directos a lo
   más pedido (urgencia, municipalidad, ayuda social, licencias, comisaría,
   estadio) y 68 colegios con sus niveles y su costo. Sigue: jardines
   infantiles, paraderos y áreas verdes, cada uno con su fuente.
-- **Colegios y Balance** (propuesta del 2026-12-24): resultados y estudiantes
+- **Colegios y Balance** (publicado el 2026-12-24): resultados y estudiantes
   de los 68 colegios, y análisis de las finanzas con señales de riesgo,
   causas de la baja recaudación y consejos. Pobreza actualizada a la CASEN
   2024 y población al Censo 2024. Sigue: estados financieros 2025 y ejecución
@@ -109,7 +109,7 @@ Después, en este orden (de menor a mayor riesgo):
   toque, cuatro accesos, foto real y barra inferior en el celular
   (publicada el 2026-10-03).
 - **Directorio y Mapa unidos** en «Mapa y lugares» (2026-10-03): el mapa arriba y la ficha de cada lugar debajo.
-- **Rediseño «señalética comunal»** (propuesta del 2026-12-23): tipografías Archivo y
+- **Rediseño «señalética comunal»** (publicado el 2026-12-24): tipografías Archivo y
   Public Sans, placa azul con el contorno de la comuna y sus sectores,
   tablero de secciones, «Hoy en la comuna» con las ferias del día y «La
   comuna de un vistazo». Sitio solo claro, sin modo oscuro. Gráficos nuevos
