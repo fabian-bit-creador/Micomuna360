@@ -1,0 +1,1717 @@
+codigo,comuna,partida,anio,miles_de_pesos
+13101,Santiago,ingresos,2023,201975940
+13101,Santiago,ingresos,2024,212193218
+13101,Santiago,ingresos,2025,220676681
+13101,Santiago,propios_y_fcm,2023,132790934
+13101,Santiago,propios_y_fcm,2024,138333265
+13101,Santiago,propios_y_fcm,2025,142789584
+13101,Santiago,fcm,2023,11563439
+13101,Santiago,fcm,2024,15170449
+13101,Santiago,fcm,2025,13857084
+13101,Santiago,ipp,2023,121227495
+13101,Santiago,ipp,2024,123162816
+13101,Santiago,ipp,2025,128932500
+13101,Santiago,contribuciones,2023,39397683
+13101,Santiago,contribuciones,2024,41106832
+13101,Santiago,contribuciones,2025,43295909
+13101,Santiago,permisos,2023,5758488
+13101,Santiago,permisos,2024,6239140
+13101,Santiago,permisos,2025,5438174
+13101,Santiago,patentes,2023,25053415
+13101,Santiago,patentes,2024,24768668
+13101,Santiago,patentes,2025,25123925
+13101,Santiago,aseo,2023,8849816
+13101,Santiago,aseo,2024,9282793
+13101,Santiago,aseo,2025,11947567
+13101,Santiago,gastos_corrientes,2023,147201996
+13101,Santiago,gastos_corrientes,2024,160713079
+13101,Santiago,gastos_corrientes,2025,166801252
+13101,Santiago,gastos,2023,211872172
+13101,Santiago,gastos,2024,222127450
+13101,Santiago,gastos,2025,224548486
+13101,Santiago,aporte_salud,2023,1000000
+13101,Santiago,aporte_salud,2024,1000000
+13101,Santiago,aporte_salud,2025,1000000
+13102,Cerrillos,ingresos,2023,30183510
+13102,Cerrillos,ingresos,2024,31335210
+13102,Cerrillos,ingresos,2025,32641180
+13102,Cerrillos,propios_y_fcm,2023,25552116
+13102,Cerrillos,propios_y_fcm,2024,24884624
+13102,Cerrillos,propios_y_fcm,2025,25672995
+13102,Cerrillos,fcm,2023,5491743
+13102,Cerrillos,fcm,2024,5678383
+13102,Cerrillos,fcm,2025,5794478
+13102,Cerrillos,ipp,2023,20060373
+13102,Cerrillos,ipp,2024,19206241
+13102,Cerrillos,ipp,2025,19878517
+13102,Cerrillos,contribuciones,2023,6191220
+13102,Cerrillos,contribuciones,2024,6452731
+13102,Cerrillos,contribuciones,2025,6415843
+13102,Cerrillos,permisos,2023,1275842
+13102,Cerrillos,permisos,2024,1370141
+13102,Cerrillos,permisos,2025,1434903
+13102,Cerrillos,patentes,2023,6754491
+13102,Cerrillos,patentes,2024,7361459
+13102,Cerrillos,patentes,2025,7923221
+13102,Cerrillos,aseo,2023,656216
+13102,Cerrillos,aseo,2024,824377
+13102,Cerrillos,aseo,2025,876112
+13102,Cerrillos,gastos_corrientes,2023,26295464
+13102,Cerrillos,gastos_corrientes,2024,31142636
+13102,Cerrillos,gastos_corrientes,2025,30930829
+13102,Cerrillos,gastos,2023,30626450
+13102,Cerrillos,gastos,2024,36099113
+13102,Cerrillos,gastos,2025,35469655
+13102,Cerrillos,aporte_salud,2023,
+13102,Cerrillos,aporte_salud,2024,
+13102,Cerrillos,aporte_salud,2025,
+13103,Cerro Navia,ingresos,2023,40148469
+13103,Cerro Navia,ingresos,2024,32303324
+13103,Cerro Navia,ingresos,2025,33112608
+13103,Cerro Navia,propios_y_fcm,2023,24372199
+13103,Cerro Navia,propios_y_fcm,2024,26771760
+13103,Cerro Navia,propios_y_fcm,2025,28311647
+13103,Cerro Navia,fcm,2023,21249474
+13103,Cerro Navia,fcm,2024,23246683
+13103,Cerro Navia,fcm,2025,24107546
+13103,Cerro Navia,ipp,2023,3122725
+13103,Cerro Navia,ipp,2024,3525077
+13103,Cerro Navia,ipp,2025,4204101
+13103,Cerro Navia,contribuciones,2023,395197
+13103,Cerro Navia,contribuciones,2024,522895
+13103,Cerro Navia,contribuciones,2025,506949
+13103,Cerro Navia,permisos,2023,678032
+13103,Cerro Navia,permisos,2024,738800
+13103,Cerro Navia,permisos,2025,707160
+13103,Cerro Navia,patentes,2023,508602
+13103,Cerro Navia,patentes,2024,543260
+13103,Cerro Navia,patentes,2025,669065
+13103,Cerro Navia,aseo,2023,412669
+13103,Cerro Navia,aseo,2024,498164
+13103,Cerro Navia,aseo,2025,732868
+13103,Cerro Navia,gastos_corrientes,2023,39335599
+13103,Cerro Navia,gastos_corrientes,2024,28203118
+13103,Cerro Navia,gastos_corrientes,2025,31992443
+13103,Cerro Navia,gastos,2023,43575142
+13103,Cerro Navia,gastos,2024,32387741
+13103,Cerro Navia,gastos,2025,35918734
+13103,Cerro Navia,aporte_salud,2023,0
+13103,Cerro Navia,aporte_salud,2024,0
+13103,Cerro Navia,aporte_salud,2025,0
+13104,Conchalí,ingresos,2023,51837319
+13104,Conchalí,ingresos,2024,55773594
+13104,Conchalí,ingresos,2025,61567355
+13104,Conchalí,propios_y_fcm,2023,23758733
+13104,Conchalí,propios_y_fcm,2024,25841723
+13104,Conchalí,propios_y_fcm,2025,27257663
+13104,Conchalí,fcm,2023,13488266
+13104,Conchalí,fcm,2024,15090128
+13104,Conchalí,fcm,2025,15938756
+13104,Conchalí,ipp,2023,10270467
+13104,Conchalí,ipp,2024,10751595
+13104,Conchalí,ipp,2025,11318907
+13104,Conchalí,contribuciones,2023,1681554
+13104,Conchalí,contribuciones,2024,1775782
+13104,Conchalí,contribuciones,2025,2056376
+13104,Conchalí,permisos,2023,1247035
+13104,Conchalí,permisos,2024,1357887
+13104,Conchalí,permisos,2025,1352857
+13104,Conchalí,patentes,2023,4315445
+13104,Conchalí,patentes,2024,4612197
+13104,Conchalí,patentes,2025,4823517
+13104,Conchalí,aseo,2023,746797
+13104,Conchalí,aseo,2024,778839
+13104,Conchalí,aseo,2025,654619
+13104,Conchalí,gastos_corrientes,2023,43169264
+13104,Conchalí,gastos_corrientes,2024,45115219
+13104,Conchalí,gastos_corrientes,2025,53554432
+13104,Conchalí,gastos,2023,52822906
+13104,Conchalí,gastos,2024,57188478
+13104,Conchalí,gastos,2025,64325214
+13104,Conchalí,aporte_salud,2023,1307272
+13104,Conchalí,aporte_salud,2024,1519019
+13104,Conchalí,aporte_salud,2025,1884635
+13105,El Bosque,ingresos,2023,37765629
+13105,El Bosque,ingresos,2024,39448488
+13105,El Bosque,ingresos,2025,42630617
+13105,El Bosque,propios_y_fcm,2023,31263420
+13105,El Bosque,propios_y_fcm,2024,33242740
+13105,El Bosque,propios_y_fcm,2025,34688234
+13105,El Bosque,fcm,2023,24275596
+13105,El Bosque,fcm,2024,26109982
+13105,El Bosque,fcm,2025,27655578
+13105,El Bosque,ipp,2023,6987824
+13105,El Bosque,ipp,2024,7132758
+13105,El Bosque,ipp,2025,7032656
+13105,El Bosque,contribuciones,2023,814375
+13105,El Bosque,contribuciones,2024,844462
+13105,El Bosque,contribuciones,2025,995043
+13105,El Bosque,permisos,2023,1360669
+13105,El Bosque,permisos,2024,1487156
+13105,El Bosque,permisos,2025,1476946
+13105,El Bosque,patentes,2023,1028422
+13105,El Bosque,patentes,2024,1008269
+13105,El Bosque,patentes,2025,1046641
+13105,El Bosque,aseo,2023,869118
+13105,El Bosque,aseo,2024,562283
+13105,El Bosque,aseo,2025,523458
+13105,El Bosque,gastos_corrientes,2023,28079714
+13105,El Bosque,gastos_corrientes,2024,31155707
+13105,El Bosque,gastos_corrientes,2025,32243709
+13105,El Bosque,gastos,2023,37506738
+13105,El Bosque,gastos,2024,41702503
+13105,El Bosque,gastos,2025,43745853
+13105,El Bosque,aporte_salud,2023,221550
+13105,El Bosque,aporte_salud,2024,232013
+13105,El Bosque,aporte_salud,2025,333882
+13106,Estación Central,ingresos,2023,42968135
+13106,Estación Central,ingresos,2024,49265107
+13106,Estación Central,ingresos,2025,52493655
+13106,Estación Central,propios_y_fcm,2023,32787019
+13106,Estación Central,propios_y_fcm,2024,37408909
+13106,Estación Central,propios_y_fcm,2025,39334000
+13106,Estación Central,fcm,2023,10648046
+13106,Estación Central,fcm,2024,13040166
+13106,Estación Central,fcm,2025,13714837
+13106,Estación Central,ipp,2023,22138973
+13106,Estación Central,ipp,2024,24368743
+13106,Estación Central,ipp,2025,25619163
+13106,Estación Central,contribuciones,2023,5486199
+13106,Estación Central,contribuciones,2024,5766979
+13106,Estación Central,contribuciones,2025,6441408
+13106,Estación Central,permisos,2023,1608701
+13106,Estación Central,permisos,2024,1808508
+13106,Estación Central,permisos,2025,1835612
+13106,Estación Central,patentes,2023,6293409
+13106,Estación Central,patentes,2024,7098353
+13106,Estación Central,patentes,2025,6739207
+13106,Estación Central,aseo,2023,1613426
+13106,Estación Central,aseo,2024,1701883
+13106,Estación Central,aseo,2025,2066438
+13106,Estación Central,gastos_corrientes,2023,35040666
+13106,Estación Central,gastos_corrientes,2024,43470137
+13106,Estación Central,gastos_corrientes,2025,44263418
+13106,Estación Central,gastos,2023,45660540
+13106,Estación Central,gastos,2024,54534656
+13106,Estación Central,gastos,2025,56028164
+13106,Estación Central,aporte_salud,2023,
+13106,Estación Central,aporte_salud,2024,
+13106,Estación Central,aporte_salud,2025,
+13107,Huechuraba,ingresos,2023,53164370
+13107,Huechuraba,ingresos,2024,55783192
+13107,Huechuraba,ingresos,2025,61522131
+13107,Huechuraba,propios_y_fcm,2023,45949468
+13107,Huechuraba,propios_y_fcm,2024,47407020
+13107,Huechuraba,propios_y_fcm,2025,52027547
+13107,Huechuraba,fcm,2023,4021930
+13107,Huechuraba,fcm,2024,4158653
+13107,Huechuraba,fcm,2025,4197555
+13107,Huechuraba,ipp,2023,41927538
+13107,Huechuraba,ipp,2024,43248367
+13107,Huechuraba,ipp,2025,47829992
+13107,Huechuraba,contribuciones,2023,11942226
+13107,Huechuraba,contribuciones,2024,13217365
+13107,Huechuraba,contribuciones,2025,13510979
+13107,Huechuraba,permisos,2023,2698409
+13107,Huechuraba,permisos,2024,2990500
+13107,Huechuraba,permisos,2025,3875008
+13107,Huechuraba,patentes,2023,19571441
+13107,Huechuraba,patentes,2024,20458460
+13107,Huechuraba,patentes,2025,22672537
+13107,Huechuraba,aseo,2023,2217100
+13107,Huechuraba,aseo,2024,2455392
+13107,Huechuraba,aseo,2025,2513379
+13107,Huechuraba,gastos_corrientes,2023,42815296
+13107,Huechuraba,gastos_corrientes,2024,47401198
+13107,Huechuraba,gastos_corrientes,2025,53944707
+13107,Huechuraba,gastos,2023,49837535
+13107,Huechuraba,gastos,2024,57194925
+13107,Huechuraba,gastos,2025,64445293
+13107,Huechuraba,aporte_salud,2023,3500000
+13107,Huechuraba,aporte_salud,2024,3350000
+13107,Huechuraba,aporte_salud,2025,3300000
+13108,Independencia,ingresos,2023,27940024
+13108,Independencia,ingresos,2024,30275554
+13108,Independencia,ingresos,2025,30957108
+13108,Independencia,propios_y_fcm,2023,22845883
+13108,Independencia,propios_y_fcm,2024,25056587
+13108,Independencia,propios_y_fcm,2025,25753811
+13108,Independencia,fcm,2023,9879454
+13108,Independencia,fcm,2024,11479421
+13108,Independencia,fcm,2025,11586805
+13108,Independencia,ipp,2023,12966429
+13108,Independencia,ipp,2024,13577166
+13108,Independencia,ipp,2025,14167006
+13108,Independencia,contribuciones,2023,3341305
+13108,Independencia,contribuciones,2024,3593958
+13108,Independencia,contribuciones,2025,3871860
+13108,Independencia,permisos,2023,1380381
+13108,Independencia,permisos,2024,1335631
+13108,Independencia,permisos,2025,1312128
+13108,Independencia,patentes,2023,2967248
+13108,Independencia,patentes,2024,3171526
+13108,Independencia,patentes,2025,3289465
+13108,Independencia,aseo,2023,1896965
+13108,Independencia,aseo,2024,1950518
+13108,Independencia,aseo,2025,2224214
+13108,Independencia,gastos_corrientes,2023,21126192
+13108,Independencia,gastos_corrientes,2024,23298527
+13108,Independencia,gastos_corrientes,2025,27125745
+13108,Independencia,gastos,2023,27800416
+13108,Independencia,gastos,2024,29312314
+13108,Independencia,gastos,2025,33438601
+13108,Independencia,aporte_salud,2023,0
+13108,Independencia,aporte_salud,2024,0
+13108,Independencia,aporte_salud,2025,0
+13109,La Cisterna,ingresos,2023,24153037
+13109,La Cisterna,ingresos,2024,25945461
+13109,La Cisterna,ingresos,2025,26235192
+13109,La Cisterna,propios_y_fcm,2023,18279717
+13109,La Cisterna,propios_y_fcm,2024,18680410
+13109,La Cisterna,propios_y_fcm,2025,19051084
+13109,La Cisterna,fcm,2023,6637471
+13109,La Cisterna,fcm,2024,7356353
+13109,La Cisterna,fcm,2025,7529240
+13109,La Cisterna,ipp,2023,11642246
+13109,La Cisterna,ipp,2024,11324057
+13109,La Cisterna,ipp,2025,11521844
+13109,La Cisterna,contribuciones,2023,2466585
+13109,La Cisterna,contribuciones,2024,2689950
+13109,La Cisterna,contribuciones,2025,2820524
+13109,La Cisterna,permisos,2023,1307699
+13109,La Cisterna,permisos,2024,1367968
+13109,La Cisterna,permisos,2025,1292462
+13109,La Cisterna,patentes,2023,1751244
+13109,La Cisterna,patentes,2024,1684690
+13109,La Cisterna,patentes,2025,1764525
+13109,La Cisterna,aseo,2023,1763643
+13109,La Cisterna,aseo,2024,1421218
+13109,La Cisterna,aseo,2025,1549946
+13109,La Cisterna,gastos_corrientes,2023,20873658
+13109,La Cisterna,gastos_corrientes,2024,24318916
+13109,La Cisterna,gastos_corrientes,2025,23778729
+13109,La Cisterna,gastos,2023,24883496
+13109,La Cisterna,gastos,2024,30258879
+13109,La Cisterna,gastos,2025,29034718
+13109,La Cisterna,aporte_salud,2023,384372
+13109,La Cisterna,aporte_salud,2024,659192
+13109,La Cisterna,aporte_salud,2025,167703
+13110,La Florida,ingresos,2023,155867778
+13110,La Florida,ingresos,2024,171494137
+13110,La Florida,ingresos,2025,180315117
+13110,La Florida,propios_y_fcm,2023,83127035
+13110,La Florida,propios_y_fcm,2024,86548724
+13110,La Florida,propios_y_fcm,2025,91989935
+13110,La Florida,fcm,2023,37948693
+13110,La Florida,fcm,2024,39317478
+13110,La Florida,fcm,2025,39646198
+13110,La Florida,ipp,2023,45178342
+13110,La Florida,ipp,2024,47231246
+13110,La Florida,ipp,2025,52343737
+13110,La Florida,contribuciones,2023,14225435
+13110,La Florida,contribuciones,2024,15014653
+13110,La Florida,contribuciones,2025,16241848
+13110,La Florida,permisos,2023,4483799
+13110,La Florida,permisos,2024,5058882
+13110,La Florida,permisos,2025,5020205
+13110,La Florida,patentes,2023,13746860
+13110,La Florida,patentes,2024,14947056
+13110,La Florida,patentes,2025,17388240
+13110,La Florida,aseo,2023,3435770
+13110,La Florida,aseo,2024,4000052
+13110,La Florida,aseo,2025,4489372
+13110,La Florida,gastos_corrientes,2023,131127941
+13110,La Florida,gastos_corrientes,2024,152522981
+13110,La Florida,gastos_corrientes,2025,158974470
+13110,La Florida,gastos,2023,157088314
+13110,La Florida,gastos,2024,185288636
+13110,La Florida,gastos,2025,189453711
+13110,La Florida,aporte_salud,2023,5664111
+13110,La Florida,aporte_salud,2024,7992958
+13110,La Florida,aporte_salud,2025,6664684
+13111,La Granja,ingresos,2023,28512474
+13111,La Granja,ingresos,2024,29846844
+13111,La Granja,ingresos,2025,29892856
+13111,La Granja,propios_y_fcm,2023,22775655
+13111,La Granja,propios_y_fcm,2024,24444286
+13111,La Granja,propios_y_fcm,2025,25189484
+13111,La Granja,fcm,2023,17708030
+13111,La Granja,fcm,2024,19172155
+13111,La Granja,fcm,2025,20224807
+13111,La Granja,ipp,2023,5067625
+13111,La Granja,ipp,2024,5272131
+13111,La Granja,ipp,2025,4964677
+13111,La Granja,contribuciones,2023,826297
+13111,La Granja,contribuciones,2024,902527
+13111,La Granja,contribuciones,2025,956629
+13111,La Granja,permisos,2023,749895
+13111,La Granja,permisos,2024,829673
+13111,La Granja,permisos,2025,801684
+13111,La Granja,patentes,2023,943471
+13111,La Granja,patentes,2024,910320
+13111,La Granja,patentes,2025,910793
+13111,La Granja,aseo,2023,678435
+13111,La Granja,aseo,2024,520495
+13111,La Granja,aseo,2025,386492
+13111,La Granja,gastos_corrientes,2023,22488816
+13111,La Granja,gastos_corrientes,2024,25081497
+13111,La Granja,gastos_corrientes,2025,29986489
+13111,La Granja,gastos,2023,26966410
+13111,La Granja,gastos,2024,34985423
+13111,La Granja,gastos,2025,33729290
+13111,La Granja,aporte_salud,2023,0
+13111,La Granja,aporte_salud,2024,260000
+13111,La Granja,aporte_salud,2025,320000
+13112,La Pintana,ingresos,2023,42199812
+13112,La Pintana,ingresos,2024,44902239
+13112,La Pintana,ingresos,2025,50219253
+13112,La Pintana,propios_y_fcm,2023,36199708
+13112,La Pintana,propios_y_fcm,2024,39445678
+13112,La Pintana,propios_y_fcm,2025,42649930
+13112,La Pintana,fcm,2023,30071573
+13112,La Pintana,fcm,2024,32730257
+13112,La Pintana,fcm,2025,34629442
+13112,La Pintana,ipp,2023,6128135
+13112,La Pintana,ipp,2024,6715421
+13112,La Pintana,ipp,2025,8020488
+13112,La Pintana,contribuciones,2023,1237146
+13112,La Pintana,contribuciones,2024,1474519
+13112,La Pintana,contribuciones,2025,1574003
+13112,La Pintana,permisos,2023,980108
+13112,La Pintana,permisos,2024,1036056
+13112,La Pintana,permisos,2025,991535
+13112,La Pintana,patentes,2023,1686769
+13112,La Pintana,patentes,2024,1616174
+13112,La Pintana,patentes,2025,1925715
+13112,La Pintana,aseo,2023,444324
+13112,La Pintana,aseo,2024,472020
+13112,La Pintana,aseo,2025,658160
+13112,La Pintana,gastos_corrientes,2023,32804587
+13112,La Pintana,gastos_corrientes,2024,37530158
+13112,La Pintana,gastos_corrientes,2025,41691870
+13112,La Pintana,gastos,2023,37052907
+13112,La Pintana,gastos,2024,46585777
+13112,La Pintana,gastos,2025,52669458
+13112,La Pintana,aporte_salud,2023,1130352
+13112,La Pintana,aporte_salud,2024,2818330
+13112,La Pintana,aporte_salud,2025,3285175
+13113,La Reina,ingresos,2023,48365723
+13113,La Reina,ingresos,2024,50653865
+13113,La Reina,ingresos,2025,54031610
+13113,La Reina,propios_y_fcm,2023,33048660
+13113,La Reina,propios_y_fcm,2024,33657293
+13113,La Reina,propios_y_fcm,2025,35925570
+13113,La Reina,fcm,2023,2410384
+13113,La Reina,fcm,2024,2637978
+13113,La Reina,fcm,2025,2662656
+13113,La Reina,ipp,2023,30638276
+13113,La Reina,ipp,2024,31019315
+13113,La Reina,ipp,2025,33262914
+13113,La Reina,contribuciones,2023,13213721
+13113,La Reina,contribuciones,2024,13742412
+13113,La Reina,contribuciones,2025,14339887
+13113,La Reina,permisos,2023,2894654
+13113,La Reina,permisos,2024,3100814
+13113,La Reina,permisos,2025,3096192
+13113,La Reina,patentes,2023,7212245
+13113,La Reina,patentes,2024,7088721
+13113,La Reina,patentes,2025,8760456
+13113,La Reina,aseo,2023,2430690
+13113,La Reina,aseo,2024,2610241
+13113,La Reina,aseo,2025,2799037
+13113,La Reina,gastos_corrientes,2023,29208158
+13113,La Reina,gastos_corrientes,2024,30375778
+13113,La Reina,gastos_corrientes,2025,31746661
+13113,La Reina,gastos,2023,56282043
+13113,La Reina,gastos,2024,55738892
+13113,La Reina,gastos,2025,57874772
+13113,La Reina,aporte_salud,2023,10814392
+13113,La Reina,aporte_salud,2024,11974508
+13113,La Reina,aporte_salud,2025,13335681
+13114,Las Condes,ingresos,2023,397028708
+13114,Las Condes,ingresos,2024,432059303
+13114,Las Condes,ingresos,2025,461662511
+13114,Las Condes,propios_y_fcm,2023,211486804
+13114,Las Condes,propios_y_fcm,2024,225525682
+13114,Las Condes,propios_y_fcm,2025,239473289
+13114,Las Condes,fcm,2023,5109962
+13114,Las Condes,fcm,2024,5283672
+13114,Las Condes,fcm,2025,5333099
+13114,Las Condes,ipp,2023,206376842
+13114,Las Condes,ipp,2024,220242010
+13114,Las Condes,ipp,2025,234140190
+13114,Las Condes,contribuciones,2023,80836944
+13114,Las Condes,contribuciones,2024,84776967
+13114,Las Condes,contribuciones,2025,90409813
+13114,Las Condes,permisos,2023,10426271
+13114,Las Condes,permisos,2024,11542239
+13114,Las Condes,permisos,2025,11181662
+13114,Las Condes,patentes,2023,80205049
+13114,Las Condes,patentes,2024,86156134
+13114,Las Condes,patentes,2025,93680444
+13114,Las Condes,aseo,2023,12750461
+13114,Las Condes,aseo,2024,13182177
+13114,Las Condes,aseo,2025,13809627
+13114,Las Condes,gastos_corrientes,2023,180203725
+13114,Las Condes,gastos_corrientes,2024,189975704
+13114,Las Condes,gastos_corrientes,2025,201789255
+13114,Las Condes,gastos,2023,389576780
+13114,Las Condes,gastos,2024,408949236
+13114,Las Condes,gastos,2025,436686826
+13114,Las Condes,aporte_salud,2023,12179496
+13114,Las Condes,aporte_salud,2024,11764900
+13114,Las Condes,aporte_salud,2025,12666880
+13115,Lo Barnechea,ingresos,2023,135673235
+13115,Lo Barnechea,ingresos,2024,142853531
+13115,Lo Barnechea,ingresos,2025,151097119
+13115,Lo Barnechea,propios_y_fcm,2023,115159814
+13115,Lo Barnechea,propios_y_fcm,2024,120842145
+13115,Lo Barnechea,propios_y_fcm,2025,124145663
+13115,Lo Barnechea,fcm,2023,2494378
+13115,Lo Barnechea,fcm,2024,2704102
+13115,Lo Barnechea,fcm,2025,2729398
+13115,Lo Barnechea,ipp,2023,112665436
+13115,Lo Barnechea,ipp,2024,118138043
+13115,Lo Barnechea,ipp,2025,121416265
+13115,Lo Barnechea,contribuciones,2023,46117580
+13115,Lo Barnechea,contribuciones,2024,52357078
+13115,Lo Barnechea,contribuciones,2025,51664518
+13115,Lo Barnechea,permisos,2023,9198595
+13115,Lo Barnechea,permisos,2024,9482102
+13115,Lo Barnechea,permisos,2025,9791288
+13115,Lo Barnechea,patentes,2023,38068365
+13115,Lo Barnechea,patentes,2024,38186612
+13115,Lo Barnechea,patentes,2025,41926095
+13115,Lo Barnechea,aseo,2023,4121564
+13115,Lo Barnechea,aseo,2024,4392912
+13115,Lo Barnechea,aseo,2025,4473943
+13115,Lo Barnechea,gastos_corrientes,2023,93191977
+13115,Lo Barnechea,gastos_corrientes,2024,107411595
+13115,Lo Barnechea,gastos_corrientes,2025,113219439
+13115,Lo Barnechea,gastos,2023,136173979
+13115,Lo Barnechea,gastos,2024,148171663
+13115,Lo Barnechea,gastos,2025,148831181
+13115,Lo Barnechea,aporte_salud,2023,4978476
+13115,Lo Barnechea,aporte_salud,2024,5476324
+13115,Lo Barnechea,aporte_salud,2025,5859667
+13116,Lo Espejo,ingresos,2023,28013346
+13116,Lo Espejo,ingresos,2024,25456155
+13116,Lo Espejo,ingresos,2025,26880820
+13116,Lo Espejo,propios_y_fcm,2023,23893738
+13116,Lo Espejo,propios_y_fcm,2024,20113934
+13116,Lo Espejo,propios_y_fcm,2025,21864543
+13116,Lo Espejo,fcm,2023,19249136
+13116,Lo Espejo,fcm,2024,15844443
+13116,Lo Espejo,fcm,2025,16805785
+13116,Lo Espejo,ipp,2023,4644602
+13116,Lo Espejo,ipp,2024,4269491
+13116,Lo Espejo,ipp,2025,5058758
+13116,Lo Espejo,contribuciones,2023,502515
+13116,Lo Espejo,contribuciones,2024,467114
+13116,Lo Espejo,contribuciones,2025,558775
+13116,Lo Espejo,permisos,2023,630671
+13116,Lo Espejo,permisos,2024,632459
+13116,Lo Espejo,permisos,2025,703965
+13116,Lo Espejo,patentes,2023,829114
+13116,Lo Espejo,patentes,2024,866624
+13116,Lo Espejo,patentes,2025,1036977
+13116,Lo Espejo,aseo,2023,263625
+13116,Lo Espejo,aseo,2024,257239
+13116,Lo Espejo,aseo,2025,297673
+13116,Lo Espejo,gastos_corrientes,2023,24004795
+13116,Lo Espejo,gastos_corrientes,2024,25565441
+13116,Lo Espejo,gastos_corrientes,2025,22358024
+13116,Lo Espejo,gastos,2023,26370764
+13116,Lo Espejo,gastos,2024,28845057
+13116,Lo Espejo,gastos,2025,27316189
+13116,Lo Espejo,aporte_salud,2023,50000
+13116,Lo Espejo,aporte_salud,2024,0
+13116,Lo Espejo,aporte_salud,2025,767000
+13117,Lo Prado,ingresos,2023,50060053
+13117,Lo Prado,ingresos,2024,53689294
+13117,Lo Prado,ingresos,2025,59323736
+13117,Lo Prado,propios_y_fcm,2023,19003896
+13117,Lo Prado,propios_y_fcm,2024,20788920
+13117,Lo Prado,propios_y_fcm,2025,22057175
+13117,Lo Prado,fcm,2023,15444828
+13117,Lo Prado,fcm,2024,17200054
+13117,Lo Prado,fcm,2025,18426472
+13117,Lo Prado,ipp,2023,3559068
+13117,Lo Prado,ipp,2024,3588866
+13117,Lo Prado,ipp,2025,3630703
+13117,Lo Prado,contribuciones,2023,572591
+13117,Lo Prado,contribuciones,2024,543870
+13117,Lo Prado,contribuciones,2025,628866
+13117,Lo Prado,permisos,2023,830297
+13117,Lo Prado,permisos,2024,864416
+13117,Lo Prado,permisos,2025,834353
+13117,Lo Prado,patentes,2023,345892
+13117,Lo Prado,patentes,2024,398241
+13117,Lo Prado,patentes,2025,443874
+13117,Lo Prado,aseo,2023,296848
+13117,Lo Prado,aseo,2024,205370
+13117,Lo Prado,aseo,2025,198403
+13117,Lo Prado,gastos_corrientes,2023,45544756
+13117,Lo Prado,gastos_corrientes,2024,49378418
+13117,Lo Prado,gastos_corrientes,2025,56389915
+13117,Lo Prado,gastos,2023,49632025
+13117,Lo Prado,gastos,2024,54985034
+13117,Lo Prado,gastos,2025,57935831
+13117,Lo Prado,aporte_salud,2023,311095
+13117,Lo Prado,aporte_salud,2024,193625
+13117,Lo Prado,aporte_salud,2025,0
+13118,Macul,ingresos,2023,52630115
+13118,Macul,ingresos,2024,57422162
+13118,Macul,ingresos,2025,59395060
+13118,Macul,propios_y_fcm,2023,23620325
+13118,Macul,propios_y_fcm,2024,25541786
+13118,Macul,propios_y_fcm,2025,26012103
+13118,Macul,fcm,2023,5367725
+13118,Macul,fcm,2024,5877407
+13118,Macul,fcm,2025,5725523
+13118,Macul,ipp,2023,18252600
+13118,Macul,ipp,2024,19664379
+13118,Macul,ipp,2025,20286580
+13118,Macul,contribuciones,2023,4750903
+13118,Macul,contribuciones,2024,5016253
+13118,Macul,contribuciones,2025,5350076
+13118,Macul,permisos,2023,2458911
+13118,Macul,permisos,2024,2704913
+13118,Macul,permisos,2025,2405967
+13118,Macul,patentes,2023,6482523
+13118,Macul,patentes,2024,6870533
+13118,Macul,patentes,2025,7191124
+13118,Macul,aseo,2023,1026307
+13118,Macul,aseo,2024,1164611
+13118,Macul,aseo,2025,1348704
+13118,Macul,gastos_corrientes,2023,44037336
+13118,Macul,gastos_corrientes,2024,50174443
+13118,Macul,gastos_corrientes,2025,53323607
+13118,Macul,gastos,2023,53644371
+13118,Macul,gastos,2024,59021837
+13118,Macul,gastos,2025,61860038
+13118,Macul,aporte_salud,2023,1762500
+13118,Macul,aporte_salud,2024,1250000
+13118,Macul,aporte_salud,2025,1000000
+13119,Maipú,ingresos,2023,166098706
+13119,Maipú,ingresos,2024,174556626
+13119,Maipú,ingresos,2025,181385385
+13119,Maipú,propios_y_fcm,2023,107700854
+13119,Maipú,propios_y_fcm,2024,115968229
+13119,Maipú,propios_y_fcm,2025,122870573
+13119,Maipú,fcm,2023,67790643
+13119,Maipú,fcm,2024,69753528
+13119,Maipú,fcm,2025,74909461
+13119,Maipú,ipp,2023,39910211
+13119,Maipú,ipp,2024,46214701
+13119,Maipú,ipp,2025,47961112
+13119,Maipú,contribuciones,2023,12866708
+13119,Maipú,contribuciones,2024,16451851
+13119,Maipú,contribuciones,2025,15362163
+13119,Maipú,permisos,2023,5610623
+13119,Maipú,permisos,2024,6008328
+13119,Maipú,permisos,2025,5819559
+13119,Maipú,patentes,2023,10018419
+13119,Maipú,patentes,2024,10694916
+13119,Maipú,patentes,2025,11932482
+13119,Maipú,aseo,2023,3148873
+13119,Maipú,aseo,2024,3431383
+13119,Maipú,aseo,2025,3683054
+13119,Maipú,gastos_corrientes,2023,131107231
+13119,Maipú,gastos_corrientes,2024,145566234
+13119,Maipú,gastos_corrientes,2025,155712781
+13119,Maipú,gastos,2023,181703057
+13119,Maipú,gastos,2024,200616361
+13119,Maipú,gastos,2025,198513830
+13119,Maipú,aporte_salud,2023,2204100
+13119,Maipú,aporte_salud,2024,2204100
+13119,Maipú,aporte_salud,2025,2828810
+13120,Ñuñoa,ingresos,2023,77673926
+13120,Ñuñoa,ingresos,2024,84509423
+13120,Ñuñoa,ingresos,2025,89490255
+13120,Ñuñoa,propios_y_fcm,2023,47925320
+13120,Ñuñoa,propios_y_fcm,2024,50873256
+13120,Ñuñoa,propios_y_fcm,2025,54141078
+13120,Ñuñoa,fcm,2023,4337880
+13120,Ñuñoa,fcm,2024,4485344
+13120,Ñuñoa,fcm,2025,4527303
+13120,Ñuñoa,ipp,2023,43587440
+13120,Ñuñoa,ipp,2024,46387912
+13120,Ñuñoa,ipp,2025,49613775
+13120,Ñuñoa,contribuciones,2023,21555398
+13120,Ñuñoa,contribuciones,2024,22940195
+13120,Ñuñoa,contribuciones,2025,24426159
+13120,Ñuñoa,permisos,2023,3466305
+13120,Ñuñoa,permisos,2024,3919981
+13120,Ñuñoa,permisos,2025,4090803
+13120,Ñuñoa,patentes,2023,6708392
+13120,Ñuñoa,patentes,2024,7380741
+13120,Ñuñoa,patentes,2025,7087546
+13120,Ñuñoa,aseo,2023,5101071
+13120,Ñuñoa,aseo,2024,5862499
+13120,Ñuñoa,aseo,2025,6107715
+13120,Ñuñoa,gastos_corrientes,2023,60669585
+13120,Ñuñoa,gastos_corrientes,2024,65466288
+13120,Ñuñoa,gastos_corrientes,2025,67843399
+13120,Ñuñoa,gastos,2023,79908606
+13120,Ñuñoa,gastos,2024,83510484
+13120,Ñuñoa,gastos,2025,87080430
+13120,Ñuñoa,aporte_salud,2023,6387159
+13120,Ñuñoa,aporte_salud,2024,5409488
+13120,Ñuñoa,aporte_salud,2025,5650644
+13121,Pedro Aguirre Cerda,ingresos,2023,23421862
+13121,Pedro Aguirre Cerda,ingresos,2024,27110403
+13121,Pedro Aguirre Cerda,ingresos,2025,28035466
+13121,Pedro Aguirre Cerda,propios_y_fcm,2023,19234513
+13121,Pedro Aguirre Cerda,propios_y_fcm,2024,21197766
+13121,Pedro Aguirre Cerda,propios_y_fcm,2025,21871913
+13121,Pedro Aguirre Cerda,fcm,2023,13316978
+13121,Pedro Aguirre Cerda,fcm,2024,14538464
+13121,Pedro Aguirre Cerda,fcm,2025,15398659
+13121,Pedro Aguirre Cerda,ipp,2023,5917535
+13121,Pedro Aguirre Cerda,ipp,2024,6659302
+13121,Pedro Aguirre Cerda,ipp,2025,6473254
+13121,Pedro Aguirre Cerda,contribuciones,2023,974819
+13121,Pedro Aguirre Cerda,contribuciones,2024,1215993
+13121,Pedro Aguirre Cerda,contribuciones,2025,1218861
+13121,Pedro Aguirre Cerda,permisos,2023,952076
+13121,Pedro Aguirre Cerda,permisos,2024,1027445
+13121,Pedro Aguirre Cerda,permisos,2025,1016271
+13121,Pedro Aguirre Cerda,patentes,2023,1417276
+13121,Pedro Aguirre Cerda,patentes,2024,1579191
+13121,Pedro Aguirre Cerda,patentes,2025,1659110
+13121,Pedro Aguirre Cerda,aseo,2023,545719
+13121,Pedro Aguirre Cerda,aseo,2024,587998
+13121,Pedro Aguirre Cerda,aseo,2025,477981
+13121,Pedro Aguirre Cerda,gastos_corrientes,2023,20804643
+13121,Pedro Aguirre Cerda,gastos_corrientes,2024,25035748
+13121,Pedro Aguirre Cerda,gastos_corrientes,2025,25860014
+13121,Pedro Aguirre Cerda,gastos,2023,23638865
+13121,Pedro Aguirre Cerda,gastos,2024,29666599
+13121,Pedro Aguirre Cerda,gastos,2025,31593196
+13121,Pedro Aguirre Cerda,aporte_salud,2023,385000
+13121,Pedro Aguirre Cerda,aporte_salud,2024,385000
+13121,Pedro Aguirre Cerda,aporte_salud,2025,423000
+13122,Peñalolén,ingresos,2023,117798199
+13122,Peñalolén,ingresos,2024,130058286
+13122,Peñalolén,ingresos,2025,135541425
+13122,Peñalolén,propios_y_fcm,2023,52384797
+13122,Peñalolén,propios_y_fcm,2024,56309237
+13122,Peñalolén,propios_y_fcm,2025,59632773
+13122,Peñalolén,fcm,2023,19039537
+13122,Peñalolén,fcm,2024,19686774
+13122,Peñalolén,fcm,2025,19870937
+13122,Peñalolén,ipp,2023,33345260
+13122,Peñalolén,ipp,2024,36622463
+13122,Peñalolén,ipp,2025,39761836
+13122,Peñalolén,contribuciones,2023,10283389
+13122,Peñalolén,contribuciones,2024,10483755
+13122,Peñalolén,contribuciones,2025,12371127
+13122,Peñalolén,permisos,2023,12147410
+13122,Peñalolén,permisos,2024,14541125
+13122,Peñalolén,permisos,2025,14852049
+13122,Peñalolén,patentes,2023,3105706
+13122,Peñalolén,patentes,2024,3790658
+13122,Peñalolén,patentes,2025,3977852
+13122,Peñalolén,aseo,2023,2487634
+13122,Peñalolén,aseo,2024,2721077
+13122,Peñalolén,aseo,2025,2750616
+13122,Peñalolén,gastos_corrientes,2023,92985570
+13122,Peñalolén,gastos_corrientes,2024,104207629
+13122,Peñalolén,gastos_corrientes,2025,108437015
+13122,Peñalolén,gastos,2023,120947325
+13122,Peñalolén,gastos,2024,136392731
+13122,Peñalolén,gastos,2025,149753955
+13122,Peñalolén,aporte_salud,2023,710633
+13122,Peñalolén,aporte_salud,2024,835986
+13122,Peñalolén,aporte_salud,2025,200000
+13123,Providencia,ingresos,2023,175494453
+13123,Providencia,ingresos,2024,192568040
+13123,Providencia,ingresos,2025,202885363
+13123,Providencia,propios_y_fcm,2023,96267792
+13123,Providencia,propios_y_fcm,2024,103951205
+13123,Providencia,propios_y_fcm,2025,110693163
+13123,Providencia,fcm,2023,3393859
+13123,Providencia,fcm,2024,3509231
+13123,Providencia,fcm,2025,3542058
+13123,Providencia,ipp,2023,92873933
+13123,Providencia,ipp,2024,100441974
+13123,Providencia,ipp,2025,107151105
+13123,Providencia,contribuciones,2023,31971109
+13123,Providencia,contribuciones,2024,33244974
+13123,Providencia,contribuciones,2025,35590985
+13123,Providencia,permisos,2023,9325777
+13123,Providencia,permisos,2024,11032888
+13123,Providencia,permisos,2025,11808685
+13123,Providencia,patentes,2023,22244635
+13123,Providencia,patentes,2024,24530749
+13123,Providencia,patentes,2025,25970605
+13123,Providencia,aseo,2023,8806320
+13123,Providencia,aseo,2024,9245692
+13123,Providencia,aseo,2025,9783994
+13123,Providencia,gastos_corrientes,2023,95084593
+13123,Providencia,gastos_corrientes,2024,102923970
+13123,Providencia,gastos_corrientes,2025,107982255
+13123,Providencia,gastos,2023,179378260
+13123,Providencia,gastos,2024,195454048
+13123,Providencia,gastos,2025,204431196
+13123,Providencia,aporte_salud,2023,3542579
+13123,Providencia,aporte_salud,2024,2549353
+13123,Providencia,aporte_salud,2025,2139586
+13124,Pudahuel,ingresos,2023,114481974
+13124,Pudahuel,ingresos,2024,128650454
+13124,Pudahuel,ingresos,2025,131049085
+13124,Pudahuel,propios_y_fcm,2023,69924616
+13124,Pudahuel,propios_y_fcm,2024,74947992
+13124,Pudahuel,propios_y_fcm,2025,76681737
+13124,Pudahuel,fcm,2023,20427483
+13124,Pudahuel,fcm,2024,21121902
+13124,Pudahuel,fcm,2025,21319488
+13124,Pudahuel,ipp,2023,49497133
+13124,Pudahuel,ipp,2024,53826090
+13124,Pudahuel,ipp,2025,55362249
+13124,Pudahuel,contribuciones,2023,19083725
+13124,Pudahuel,contribuciones,2024,21250364
+13124,Pudahuel,contribuciones,2025,23273874
+13124,Pudahuel,permisos,2023,1984430
+13124,Pudahuel,permisos,2024,2261457
+13124,Pudahuel,permisos,2025,2328137
+13124,Pudahuel,patentes,2023,18005127
+13124,Pudahuel,patentes,2024,20133360
+13124,Pudahuel,patentes,2025,20931468
+13124,Pudahuel,aseo,2023,939293
+13124,Pudahuel,aseo,2024,934197
+13124,Pudahuel,aseo,2025,995411
+13124,Pudahuel,gastos_corrientes,2023,89219079
+13124,Pudahuel,gastos_corrientes,2024,107344268
+13124,Pudahuel,gastos_corrientes,2025,109682027
+13124,Pudahuel,gastos,2023,114214481
+13124,Pudahuel,gastos,2024,138940640
+13124,Pudahuel,gastos,2025,140477727
+13124,Pudahuel,aporte_salud,2023,9193208
+13124,Pudahuel,aporte_salud,2024,8454583
+13124,Pudahuel,aporte_salud,2025,10013353
+13125,Quilicura,ingresos,2023,69550509
+13125,Quilicura,ingresos,2024,72337996
+13125,Quilicura,ingresos,2025,77649574
+13125,Quilicura,propios_y_fcm,2023,60661836
+13125,Quilicura,propios_y_fcm,2024,62718965
+13125,Quilicura,propios_y_fcm,2025,67864965
+13125,Quilicura,fcm,2023,11834438
+13125,Quilicura,fcm,2024,12685272
+13125,Quilicura,fcm,2025,13262936
+13125,Quilicura,ipp,2023,48827398
+13125,Quilicura,ipp,2024,50033693
+13125,Quilicura,ipp,2025,54602029
+13125,Quilicura,contribuciones,2023,14808894
+13125,Quilicura,contribuciones,2024,15037126
+13125,Quilicura,contribuciones,2025,16389188
+13125,Quilicura,permisos,2023,2460132
+13125,Quilicura,permisos,2024,2799781
+13125,Quilicura,permisos,2025,2952053
+13125,Quilicura,patentes,2023,24498211
+13125,Quilicura,patentes,2024,25523447
+13125,Quilicura,patentes,2025,27024823
+13125,Quilicura,aseo,2023,1141582
+13125,Quilicura,aseo,2024,1103147
+13125,Quilicura,aseo,2025,1761984
+13125,Quilicura,gastos_corrientes,2023,54061013
+13125,Quilicura,gastos_corrientes,2024,63329136
+13125,Quilicura,gastos_corrientes,2025,62498527
+13125,Quilicura,gastos,2023,69436982
+13125,Quilicura,gastos,2024,81987489
+13125,Quilicura,gastos,2025,83809725
+13125,Quilicura,aporte_salud,2023,3374000
+13125,Quilicura,aporte_salud,2024,4305228
+13125,Quilicura,aporte_salud,2025,1855191
+13126,Quinta Normal,ingresos,2023,43805915
+13126,Quinta Normal,ingresos,2024,50949515
+13126,Quinta Normal,ingresos,2025,51297406
+13126,Quinta Normal,propios_y_fcm,2023,22807919
+13126,Quinta Normal,propios_y_fcm,2024,24804867
+13126,Quinta Normal,propios_y_fcm,2025,25249429
+13126,Quinta Normal,fcm,2023,10774603
+13126,Quinta Normal,fcm,2024,12004149
+13126,Quinta Normal,fcm,2025,12523659
+13126,Quinta Normal,ipp,2023,12033316
+13126,Quinta Normal,ipp,2024,12800718
+13126,Quinta Normal,ipp,2025,12725770
+13126,Quinta Normal,contribuciones,2023,2960040
+13126,Quinta Normal,contribuciones,2024,3118424
+13126,Quinta Normal,contribuciones,2025,3337775
+13126,Quinta Normal,permisos,2023,1444211
+13126,Quinta Normal,permisos,2024,1567800
+13126,Quinta Normal,permisos,2025,1534879
+13126,Quinta Normal,patentes,2023,3942924
+13126,Quinta Normal,patentes,2024,4136344
+13126,Quinta Normal,patentes,2025,4262384
+13126,Quinta Normal,aseo,2023,801278
+13126,Quinta Normal,aseo,2024,925086
+13126,Quinta Normal,aseo,2025,906321
+13126,Quinta Normal,gastos_corrientes,2023,30967900
+13126,Quinta Normal,gastos_corrientes,2024,37579265
+13126,Quinta Normal,gastos_corrientes,2025,42595202
+13126,Quinta Normal,gastos,2023,38775537
+13126,Quinta Normal,gastos,2024,47647510
+13126,Quinta Normal,gastos,2025,57590855
+13126,Quinta Normal,aporte_salud,2023,1896442
+13126,Quinta Normal,aporte_salud,2024,843915
+13126,Quinta Normal,aporte_salud,2025,557420
+13127,Recoleta,ingresos,2023,42940180
+13127,Recoleta,ingresos,2024,45517650
+13127,Recoleta,ingresos,2025,45224010
+13127,Recoleta,propios_y_fcm,2023,35775059
+13127,Recoleta,propios_y_fcm,2024,37892073
+13127,Recoleta,propios_y_fcm,2025,38615911
+13127,Recoleta,fcm,2023,8004448
+13127,Recoleta,fcm,2024,8717202
+13127,Recoleta,fcm,2025,8484512
+13127,Recoleta,ipp,2023,27770611
+13127,Recoleta,ipp,2024,29174871
+13127,Recoleta,ipp,2025,30131399
+13127,Recoleta,contribuciones,2023,4800439
+13127,Recoleta,contribuciones,2024,5133103
+13127,Recoleta,contribuciones,2025,5344942
+13127,Recoleta,permisos,2023,1261055
+13127,Recoleta,permisos,2024,1261675
+13127,Recoleta,permisos,2025,1232720
+13127,Recoleta,patentes,2023,15734371
+13127,Recoleta,patentes,2024,16737724
+13127,Recoleta,patentes,2025,17384763
+13127,Recoleta,aseo,2023,1533776
+13127,Recoleta,aseo,2024,1620723
+13127,Recoleta,aseo,2025,1715486
+13127,Recoleta,gastos_corrientes,2023,41197769
+13127,Recoleta,gastos_corrientes,2024,46245497
+13127,Recoleta,gastos_corrientes,2025,45011087
+13127,Recoleta,gastos,2023,46886660
+13127,Recoleta,gastos,2024,53683442
+13127,Recoleta,gastos,2025,55035371
+13127,Recoleta,aporte_salud,2023,1885530
+13127,Recoleta,aporte_salud,2024,2914034
+13127,Recoleta,aporte_salud,2025,1000000
+13128,Renca,ingresos,2023,72644801
+13128,Renca,ingresos,2024,82713160
+13128,Renca,ingresos,2025,84451066
+13128,Renca,propios_y_fcm,2023,34031301
+13128,Renca,propios_y_fcm,2024,36894751
+13128,Renca,propios_y_fcm,2025,39222939
+13128,Renca,fcm,2023,9996553
+13128,Renca,fcm,2024,10827871
+13128,Renca,fcm,2025,11215486
+13128,Renca,ipp,2023,24034748
+13128,Renca,ipp,2024,26066880
+13128,Renca,ipp,2025,28007453
+13128,Renca,contribuciones,2023,6401391
+13128,Renca,contribuciones,2024,6456825
+13128,Renca,contribuciones,2025,6986108
+13128,Renca,permisos,2023,3871453
+13128,Renca,permisos,2024,4882704
+13128,Renca,permisos,2025,5253488
+13128,Renca,patentes,2023,9799958
+13128,Renca,patentes,2024,10432803
+13128,Renca,patentes,2025,11533924
+13128,Renca,aseo,2023,269155
+13128,Renca,aseo,2024,269121
+13128,Renca,aseo,2025,298017
+13128,Renca,gastos_corrientes,2023,57120675
+13128,Renca,gastos_corrientes,2024,67299761
+13128,Renca,gastos_corrientes,2025,68937364
+13128,Renca,gastos,2023,68289859
+13128,Renca,gastos,2024,83178957
+13128,Renca,gastos,2025,84381393
+13128,Renca,aporte_salud,2023,1250000
+13128,Renca,aporte_salud,2024,2300000
+13128,Renca,aporte_salud,2025,1250000
+13129,San Joaquín,ingresos,2023,47651941
+13129,San Joaquín,ingresos,2024,51636620
+13129,San Joaquín,ingresos,2025,55285271
+13129,San Joaquín,propios_y_fcm,2023,23409509
+13129,San Joaquín,propios_y_fcm,2024,24749885
+13129,San Joaquín,propios_y_fcm,2025,26358534
+13129,San Joaquín,fcm,2023,5979838
+13129,San Joaquín,fcm,2024,6407239
+13129,San Joaquín,fcm,2025,6497416
+13129,San Joaquín,ipp,2023,17429671
+13129,San Joaquín,ipp,2024,18342646
+13129,San Joaquín,ipp,2025,19861118
+13129,San Joaquín,contribuciones,2023,2575598
+13129,San Joaquín,contribuciones,2024,2776247
+13129,San Joaquín,contribuciones,2025,2718591
+13129,San Joaquín,permisos,2023,1864061
+13129,San Joaquín,permisos,2024,2263201
+13129,San Joaquín,permisos,2025,2380660
+13129,San Joaquín,patentes,2023,8070554
+13129,San Joaquín,patentes,2024,8507885
+13129,San Joaquín,patentes,2025,9383395
+13129,San Joaquín,aseo,2023,1556978
+13129,San Joaquín,aseo,2024,1614993
+13129,San Joaquín,aseo,2025,1885655
+13129,San Joaquín,gastos_corrientes,2023,41991809
+13129,San Joaquín,gastos_corrientes,2024,47577795
+13129,San Joaquín,gastos_corrientes,2025,49314459
+13129,San Joaquín,gastos,2023,47967650
+13129,San Joaquín,gastos,2024,55027493
+13129,San Joaquín,gastos,2025,55366316
+13129,San Joaquín,aporte_salud,2023,1361427
+13129,San Joaquín,aporte_salud,2024,1323685
+13129,San Joaquín,aporte_salud,2025,1286000
+13130,San Miguel,ingresos,2023,41763246
+13130,San Miguel,ingresos,2024,46895669
+13130,San Miguel,ingresos,2025,49288369
+13130,San Miguel,propios_y_fcm,2023,20496938
+13130,San Miguel,propios_y_fcm,2024,21179419
+13130,San Miguel,propios_y_fcm,2025,22973004
+13130,San Miguel,fcm,2023,3154770
+13130,San Miguel,fcm,2024,3857878
+13130,San Miguel,fcm,2025,3950173
+13130,San Miguel,ipp,2023,17342168
+13130,San Miguel,ipp,2024,17321541
+13130,San Miguel,ipp,2025,19022831
+13130,San Miguel,contribuciones,2023,6816930
+13130,San Miguel,contribuciones,2024,7003167
+13130,San Miguel,contribuciones,2025,7312241
+13130,San Miguel,permisos,2023,1686469
+13130,San Miguel,permisos,2024,1818806
+13130,San Miguel,permisos,2025,1792826
+13130,San Miguel,patentes,2023,3074746
+13130,San Miguel,patentes,2024,3479202
+13130,San Miguel,patentes,2025,4094683
+13130,San Miguel,aseo,2023,1628536
+13130,San Miguel,aseo,2024,1682889
+13130,San Miguel,aseo,2025,1818865
+13130,San Miguel,gastos_corrientes,2023,33788184
+13130,San Miguel,gastos_corrientes,2024,38694420
+13130,San Miguel,gastos_corrientes,2025,43124213
+13130,San Miguel,gastos,2023,43092313
+13130,San Miguel,gastos,2024,48290724
+13130,San Miguel,gastos,2025,51753494
+13130,San Miguel,aporte_salud,2023,414078
+13130,San Miguel,aporte_salud,2024,1193444
+13130,San Miguel,aporte_salud,2025,691051
+13131,San Ramón,ingresos,2023,20362080
+13131,San Ramón,ingresos,2024,22708919
+13131,San Ramón,ingresos,2025,24483838
+13131,San Ramón,propios_y_fcm,2023,16857961
+13131,San Ramón,propios_y_fcm,2024,17972235
+13131,San Ramón,propios_y_fcm,2025,19112434
+13131,San Ramón,fcm,2023,12796526
+13131,San Ramón,fcm,2024,13865687
+13131,San Ramón,fcm,2025,14697904
+13131,San Ramón,ipp,2023,4061435
+13131,San Ramón,ipp,2024,4106548
+13131,San Ramón,ipp,2025,4414530
+13131,San Ramón,contribuciones,2023,313865
+13131,San Ramón,contribuciones,2024,333974
+13131,San Ramón,contribuciones,2025,365192
+13131,San Ramón,permisos,2023,1175195
+13131,San Ramón,permisos,2024,1279170
+13131,San Ramón,permisos,2025,1268469
+13131,San Ramón,patentes,2023,284979
+13131,San Ramón,patentes,2024,279030
+13131,San Ramón,patentes,2025,315001
+13131,San Ramón,aseo,2023,334662
+13131,San Ramón,aseo,2024,376907
+13131,San Ramón,aseo,2025,452748
+13131,San Ramón,gastos_corrientes,2023,19479573
+13131,San Ramón,gastos_corrientes,2024,21449654
+13131,San Ramón,gastos_corrientes,2025,21158820
+13131,San Ramón,gastos,2023,22478402
+13131,San Ramón,gastos,2024,24843274
+13131,San Ramón,gastos,2025,24884133
+13131,San Ramón,aporte_salud,2023,50000
+13131,San Ramón,aporte_salud,2024,0
+13131,San Ramón,aporte_salud,2025,0
+13132,Vitacura,ingresos,2023,137032883
+13132,Vitacura,ingresos,2024,141175515
+13132,Vitacura,ingresos,2025,142829876
+13132,Vitacura,propios_y_fcm,2023,86419464
+13132,Vitacura,propios_y_fcm,2024,89020760
+13132,Vitacura,propios_y_fcm,2025,92291009
+13132,Vitacura,fcm,2023,2424098
+13132,Vitacura,fcm,2024,2506503
+13132,Vitacura,fcm,2025,2529950
+13132,Vitacura,ipp,2023,83995366
+13132,Vitacura,ipp,2024,86514257
+13132,Vitacura,ipp,2025,89761059
+13132,Vitacura,contribuciones,2023,36328012
+13132,Vitacura,contribuciones,2024,38679745
+13132,Vitacura,contribuciones,2025,40800321
+13132,Vitacura,permisos,2023,10315842
+13132,Vitacura,permisos,2024,10634978
+13132,Vitacura,permisos,2025,9487391
+13132,Vitacura,patentes,2023,12993402
+13132,Vitacura,patentes,2024,13619683
+13132,Vitacura,patentes,2025,15156453
+13132,Vitacura,aseo,2023,6266160
+13132,Vitacura,aseo,2024,6169391
+13132,Vitacura,aseo,2025,6448545
+13132,Vitacura,gastos_corrientes,2023,73353679
+13132,Vitacura,gastos_corrientes,2024,80852138
+13132,Vitacura,gastos_corrientes,2025,83470767
+13132,Vitacura,gastos,2023,138186370
+13132,Vitacura,gastos,2024,149389609
+13132,Vitacura,gastos,2025,151146282
+13132,Vitacura,aporte_salud,2023,2027484
+13132,Vitacura,aporte_salud,2024,2575000
+13132,Vitacura,aporte_salud,2025,2750000
+13201,Puente Alto,ingresos,2023,127416955
+13201,Puente Alto,ingresos,2024,137016072
+13201,Puente Alto,ingresos,2025,143954318
+13201,Puente Alto,propios_y_fcm,2023,110180834
+13201,Puente Alto,propios_y_fcm,2024,119365415
+13201,Puente Alto,propios_y_fcm,2025,126448923
+13201,Puente Alto,fcm,2023,82467207
+13201,Puente Alto,fcm,2024,88491173
+13201,Puente Alto,fcm,2025,93544162
+13201,Puente Alto,ipp,2023,27713627
+13201,Puente Alto,ipp,2024,30874242
+13201,Puente Alto,ipp,2025,32904761
+13201,Puente Alto,contribuciones,2023,9721732
+13201,Puente Alto,contribuciones,2024,9813142
+13201,Puente Alto,contribuciones,2025,11336548
+13201,Puente Alto,permisos,2023,5932263
+13201,Puente Alto,permisos,2024,6261259
+13201,Puente Alto,permisos,2025,5862900
+13201,Puente Alto,patentes,2023,4549142
+13201,Puente Alto,patentes,2024,4672253
+13201,Puente Alto,patentes,2025,4907669
+13201,Puente Alto,aseo,2023,2556506
+13201,Puente Alto,aseo,2024,3597247
+13201,Puente Alto,aseo,2025,3358040
+13201,Puente Alto,gastos_corrientes,2023,103666740
+13201,Puente Alto,gastos_corrientes,2024,124363054
+13201,Puente Alto,gastos_corrientes,2025,122371318
+13201,Puente Alto,gastos,2023,124563333
+13201,Puente Alto,gastos,2024,148987606
+13201,Puente Alto,gastos,2025,148486897
+13201,Puente Alto,aporte_salud,2023,1549407
+13201,Puente Alto,aporte_salud,2024,2952532
+13201,Puente Alto,aporte_salud,2025,2616881
+13202,Pirque,ingresos,2023,12467310
+13202,Pirque,ingresos,2024,13429414
+13202,Pirque,ingresos,2025,15390178
+13202,Pirque,propios_y_fcm,2023,8978396
+13202,Pirque,propios_y_fcm,2024,9737370
+13202,Pirque,propios_y_fcm,2025,11337972
+13202,Pirque,fcm,2023,2075937
+13202,Pirque,fcm,2024,2464226
+13202,Pirque,fcm,2025,2705018
+13202,Pirque,ipp,2023,6902459
+13202,Pirque,ipp,2024,7273144
+13202,Pirque,ipp,2025,8632954
+13202,Pirque,contribuciones,2023,1664116
+13202,Pirque,contribuciones,2024,1806431
+13202,Pirque,contribuciones,2025,2041528
+13202,Pirque,permisos,2023,927306
+13202,Pirque,permisos,2024,1014698
+13202,Pirque,permisos,2025,1054808
+13202,Pirque,patentes,2023,2641479
+13202,Pirque,patentes,2024,2824771
+13202,Pirque,patentes,2025,3361931
+13202,Pirque,aseo,2023,272164
+13202,Pirque,aseo,2024,288159
+13202,Pirque,aseo,2025,311408
+13202,Pirque,gastos_corrientes,2023,6808635
+13202,Pirque,gastos_corrientes,2024,7901072
+13202,Pirque,gastos_corrientes,2025,9104489
+13202,Pirque,gastos,2023,12228098
+13202,Pirque,gastos,2024,13592065
+13202,Pirque,gastos,2025,15057364
+13202,Pirque,aporte_salud,2023,1012180
+13202,Pirque,aporte_salud,2024,1320000
+13202,Pirque,aporte_salud,2025,1492513
+13203,San José de Maipo,ingresos,2023,7836018
+13203,San José de Maipo,ingresos,2024,8723469
+13203,San José de Maipo,ingresos,2025,9362535
+13203,San José de Maipo,propios_y_fcm,2023,5417798
+13203,San José de Maipo,propios_y_fcm,2024,6168476
+13203,San José de Maipo,propios_y_fcm,2025,6708162
+13203,San José de Maipo,fcm,2023,2005542
+13203,San José de Maipo,fcm,2024,2239085
+13203,San José de Maipo,fcm,2025,2800564
+13203,San José de Maipo,ipp,2023,3412256
+13203,San José de Maipo,ipp,2024,3929391
+13203,San José de Maipo,ipp,2025,3907598
+13203,San José de Maipo,contribuciones,2023,1000575
+13203,San José de Maipo,contribuciones,2024,1007605
+13203,San José de Maipo,contribuciones,2025,987033
+13203,San José de Maipo,permisos,2023,407157
+13203,San José de Maipo,permisos,2024,455714
+13203,San José de Maipo,permisos,2025,463213
+13203,San José de Maipo,patentes,2023,643693
+13203,San José de Maipo,patentes,2024,892528
+13203,San José de Maipo,patentes,2025,940066
+13203,San José de Maipo,aseo,2023,295781
+13203,San José de Maipo,aseo,2024,377594
+13203,San José de Maipo,aseo,2025,446216
+13203,San José de Maipo,gastos_corrientes,2023,6178260
+13203,San José de Maipo,gastos_corrientes,2024,6982163
+13203,San José de Maipo,gastos_corrientes,2025,7756803
+13203,San José de Maipo,gastos,2023,8285820
+13203,San José de Maipo,gastos,2024,9084634
+13203,San José de Maipo,gastos,2025,10193849
+13203,San José de Maipo,aporte_salud,2023,38176
+13203,San José de Maipo,aporte_salud,2024,252000
+13203,San José de Maipo,aporte_salud,2025,254399
+13301,Colina,ingresos,2023,80605292
+13301,Colina,ingresos,2024,90974473
+13301,Colina,ingresos,2025,97705024
+13301,Colina,propios_y_fcm,2023,48158511
+13301,Colina,propios_y_fcm,2024,55560645
+13301,Colina,propios_y_fcm,2025,59267137
+13301,Colina,fcm,2023,6166244
+13301,Colina,fcm,2024,6740648
+13301,Colina,fcm,2025,7046003
+13301,Colina,ipp,2023,41992267
+13301,Colina,ipp,2024,48819997
+13301,Colina,ipp,2025,52221134
+13301,Colina,contribuciones,2023,20987499
+13301,Colina,contribuciones,2024,26160086
+13301,Colina,contribuciones,2025,28706608
+13301,Colina,permisos,2023,4508242
+13301,Colina,permisos,2024,5045416
+13301,Colina,permisos,2025,5224010
+13301,Colina,patentes,2023,7372792
+13301,Colina,patentes,2024,7309619
+13301,Colina,patentes,2025,7832177
+13301,Colina,aseo,2023,2305828
+13301,Colina,aseo,2024,2601534
+13301,Colina,aseo,2025,2789096
+13301,Colina,gastos_corrientes,2023,60182903
+13301,Colina,gastos_corrientes,2024,70716985
+13301,Colina,gastos_corrientes,2025,77140096
+13301,Colina,gastos,2023,78705155
+13301,Colina,gastos,2024,91689403
+13301,Colina,gastos,2025,103852654
+13301,Colina,aporte_salud,2023,3400000
+13301,Colina,aporte_salud,2024,4117000
+13301,Colina,aporte_salud,2025,4752700
+13302,Lampa,ingresos,2023,49895580
+13302,Lampa,ingresos,2024,56981022
+13302,Lampa,ingresos,2025,62414342
+13302,Lampa,propios_y_fcm,2023,29630212
+13302,Lampa,propios_y_fcm,2024,34416429
+13302,Lampa,propios_y_fcm,2025,36430965
+13302,Lampa,fcm,2023,5486299
+13302,Lampa,fcm,2024,6029270
+13302,Lampa,fcm,2025,6210082
+13302,Lampa,ipp,2023,24143913
+13302,Lampa,ipp,2024,28387159
+13302,Lampa,ipp,2025,30220883
+13302,Lampa,contribuciones,2023,7953634
+13302,Lampa,contribuciones,2024,8854368
+13302,Lampa,contribuciones,2025,10142052
+13302,Lampa,permisos,2023,1493430
+13302,Lampa,permisos,2024,1609691
+13302,Lampa,permisos,2025,1629937
+13302,Lampa,patentes,2023,10854787
+13302,Lampa,patentes,2024,12009422
+13302,Lampa,patentes,2025,12979035
+13302,Lampa,aseo,2023,592913
+13302,Lampa,aseo,2024,648239
+13302,Lampa,aseo,2025,625304
+13302,Lampa,gastos_corrientes,2023,42986136
+13302,Lampa,gastos_corrientes,2024,47271661
+13302,Lampa,gastos_corrientes,2025,51102603
+13302,Lampa,gastos,2023,50823900
+13302,Lampa,gastos,2024,58709797
+13302,Lampa,gastos,2025,59688640
+13302,Lampa,aporte_salud,2023,2070000
+13302,Lampa,aporte_salud,2024,2730000
+13302,Lampa,aporte_salud,2025,3000000
+13303,Tiltil,ingresos,2023,9967159
+13303,Tiltil,ingresos,2024,10880449
+13303,Tiltil,ingresos,2025,12201801
+13303,Tiltil,propios_y_fcm,2023,5232960
+13303,Tiltil,propios_y_fcm,2024,5613769
+13303,Tiltil,propios_y_fcm,2025,6192846
+13303,Tiltil,fcm,2023,2313971
+13303,Tiltil,fcm,2024,2664345
+13303,Tiltil,fcm,2025,2980517
+13303,Tiltil,ipp,2023,2918989
+13303,Tiltil,ipp,2024,2949424
+13303,Tiltil,ipp,2025,3212329
+13303,Tiltil,contribuciones,2023,825906
+13303,Tiltil,contribuciones,2024,764742
+13303,Tiltil,contribuciones,2025,999707
+13303,Tiltil,permisos,2023,534664
+13303,Tiltil,permisos,2024,522456
+13303,Tiltil,permisos,2025,562984
+13303,Tiltil,patentes,2023,700868
+13303,Tiltil,patentes,2024,669486
+13303,Tiltil,patentes,2025,681353
+13303,Tiltil,aseo,2023,59652
+13303,Tiltil,aseo,2024,58796
+13303,Tiltil,aseo,2025,73057
+13303,Tiltil,gastos_corrientes,2023,8067340
+13303,Tiltil,gastos_corrientes,2024,8642021
+13303,Tiltil,gastos_corrientes,2025,10612471
+13303,Tiltil,gastos,2023,10233395
+13303,Tiltil,gastos,2024,10755764
+13303,Tiltil,gastos,2025,12549465
+13303,Tiltil,aporte_salud,2023,100250
+13303,Tiltil,aporte_salud,2024,121200
+13303,Tiltil,aporte_salud,2025,88700
+13401,San Bernardo,ingresos,2023,120528456
+13401,San Bernardo,ingresos,2024,130698845
+13401,San Bernardo,ingresos,2025,134467256
+13401,San Bernardo,propios_y_fcm,2023,65415677
+13401,San Bernardo,propios_y_fcm,2024,70663333
+13401,San Bernardo,propios_y_fcm,2025,72394221
+13401,San Bernardo,fcm,2023,25654095
+13401,San Bernardo,fcm,2024,25620483
+13401,San Bernardo,fcm,2025,25804754
+13401,San Bernardo,ipp,2023,39761582
+13401,San Bernardo,ipp,2024,45042850
+13401,San Bernardo,ipp,2025,46589467
+13401,San Bernardo,contribuciones,2023,13198473
+13401,San Bernardo,contribuciones,2024,14865376
+13401,San Bernardo,contribuciones,2025,14288201
+13401,San Bernardo,permisos,2023,2758499
+13401,San Bernardo,permisos,2024,3004997
+13401,San Bernardo,permisos,2025,3031237
+13401,San Bernardo,patentes,2023,12666493
+13401,San Bernardo,patentes,2024,13928556
+13401,San Bernardo,patentes,2025,15478390
+13401,San Bernardo,aseo,2023,2040402
+13401,San Bernardo,aseo,2024,2179098
+13401,San Bernardo,aseo,2025,2493488
+13401,San Bernardo,gastos_corrientes,2023,100490189
+13401,San Bernardo,gastos_corrientes,2024,110078973
+13401,San Bernardo,gastos_corrientes,2025,117115126
+13401,San Bernardo,gastos,2023,125629019
+13401,San Bernardo,gastos,2024,139317824
+13401,San Bernardo,gastos,2025,136644983
+13401,San Bernardo,aporte_salud,2023,3176632
+13401,San Bernardo,aporte_salud,2024,5067937
+13401,San Bernardo,aporte_salud,2025,4607344
+13402,Buin,ingresos,2023,39620969
+13402,Buin,ingresos,2024,44223676
+13402,Buin,ingresos,2025,47102601
+13402,Buin,propios_y_fcm,2023,17754083
+13402,Buin,propios_y_fcm,2024,19818872
+13402,Buin,propios_y_fcm,2025,21198199
+13402,Buin,fcm,2023,5345572
+13402,Buin,fcm,2024,6200499
+13402,Buin,fcm,2025,6654131
+13402,Buin,ipp,2023,12408511
+13402,Buin,ipp,2024,13618373
+13402,Buin,ipp,2025,14544068
+13402,Buin,contribuciones,2023,4230947
+13402,Buin,contribuciones,2024,4307642
+13402,Buin,contribuciones,2025,5129431
+13402,Buin,permisos,2023,1825371
+13402,Buin,permisos,2024,1894960
+13402,Buin,permisos,2025,1861477
+13402,Buin,patentes,2023,2682658
+13402,Buin,patentes,2024,2893420
+13402,Buin,patentes,2025,2984908
+13402,Buin,aseo,2023,865680
+13402,Buin,aseo,2024,943951
+13402,Buin,aseo,2025,958875
+13402,Buin,gastos_corrientes,2023,33061025
+13402,Buin,gastos_corrientes,2024,37960368
+13402,Buin,gastos_corrientes,2025,41088919
+13402,Buin,gastos,2023,39059439
+13402,Buin,gastos,2024,44663333
+13402,Buin,gastos,2025,47937747
+13402,Buin,aporte_salud,2023,70000
+13402,Buin,aporte_salud,2024,100000
+13402,Buin,aporte_salud,2025,165000
+13403,Calera de Tango,ingresos,2023,14553423
+13403,Calera de Tango,ingresos,2024,16145750
+13403,Calera de Tango,ingresos,2025,17339121
+13403,Calera de Tango,propios_y_fcm,2023,7134152
+13403,Calera de Tango,propios_y_fcm,2024,7961382
+13403,Calera de Tango,propios_y_fcm,2025,8924617
+13403,Calera de Tango,fcm,2023,2049977
+13403,Calera de Tango,fcm,2024,2448997
+13403,Calera de Tango,fcm,2025,2714861
+13403,Calera de Tango,ipp,2023,5084175
+13403,Calera de Tango,ipp,2024,5512385
+13403,Calera de Tango,ipp,2025,6209756
+13403,Calera de Tango,contribuciones,2023,1634218
+13403,Calera de Tango,contribuciones,2024,1880908
+13403,Calera de Tango,contribuciones,2025,2117859
+13403,Calera de Tango,permisos,2023,1076938
+13403,Calera de Tango,permisos,2024,1164808
+13403,Calera de Tango,permisos,2025,1168470
+13403,Calera de Tango,patentes,2023,489335
+13403,Calera de Tango,patentes,2024,473476
+13403,Calera de Tango,patentes,2025,554537
+13403,Calera de Tango,aseo,2023,476016
+13403,Calera de Tango,aseo,2024,529258
+13403,Calera de Tango,aseo,2025,508934
+13403,Calera de Tango,gastos_corrientes,2023,11037388
+13403,Calera de Tango,gastos_corrientes,2024,12860026
+13403,Calera de Tango,gastos_corrientes,2025,13337087
+13403,Calera de Tango,gastos,2023,14865659
+13403,Calera de Tango,gastos,2024,16117737
+13403,Calera de Tango,gastos,2025,16748228
+13403,Calera de Tango,aporte_salud,2023,4209309
+13403,Calera de Tango,aporte_salud,2024,4521819
+13403,Calera de Tango,aporte_salud,2025,167000
+13404,Paine,ingresos,2023,21431603
+13404,Paine,ingresos,2024,24972407
+13404,Paine,ingresos,2025,29086848
+13404,Paine,propios_y_fcm,2023,15964925
+13404,Paine,propios_y_fcm,2024,16734581
+13404,Paine,propios_y_fcm,2025,19547418
+13404,Paine,fcm,2023,5257478
+13404,Paine,fcm,2024,5671058
+13404,Paine,fcm,2025,6011180
+13404,Paine,ipp,2023,10707447
+13404,Paine,ipp,2024,11063523
+13404,Paine,ipp,2025,13536238
+13404,Paine,contribuciones,2023,2551838
+13404,Paine,contribuciones,2024,2947395
+13404,Paine,contribuciones,2025,3872173
+13404,Paine,permisos,2023,1401364
+13404,Paine,permisos,2024,1551737
+13404,Paine,permisos,2025,1536818
+13404,Paine,patentes,2023,3058859
+13404,Paine,patentes,2024,2910375
+13404,Paine,patentes,2025,3216169
+13404,Paine,aseo,2023,389189
+13404,Paine,aseo,2024,310862
+13404,Paine,aseo,2025,436470
+13404,Paine,gastos_corrientes,2023,18815927
+13404,Paine,gastos_corrientes,2024,24806318
+13404,Paine,gastos_corrientes,2025,25987828
+13404,Paine,gastos,2023,22847431
+13404,Paine,gastos,2024,29587607
+13404,Paine,gastos,2025,31504922
+13404,Paine,aporte_salud,2023,90000
+13404,Paine,aporte_salud,2024,190000
+13404,Paine,aporte_salud,2025,203000
+13501,Melipilla,ingresos,2023,57839080
+13501,Melipilla,ingresos,2024,64148905
+13501,Melipilla,ingresos,2025,73145281
+13501,Melipilla,propios_y_fcm,2023,25899637
+13501,Melipilla,propios_y_fcm,2024,29698227
+13501,Melipilla,propios_y_fcm,2025,34356391
+13501,Melipilla,fcm,2023,17615578
+13501,Melipilla,fcm,2024,20262713
+13501,Melipilla,fcm,2025,24265427
+13501,Melipilla,ipp,2023,8284059
+13501,Melipilla,ipp,2024,9435514
+13501,Melipilla,ipp,2025,10090964
+13501,Melipilla,contribuciones,2023,2434598
+13501,Melipilla,contribuciones,2024,3009991
+13501,Melipilla,contribuciones,2025,3306717
+13501,Melipilla,permisos,2023,1411501
+13501,Melipilla,permisos,2024,1590676
+13501,Melipilla,permisos,2025,1706436
+13501,Melipilla,patentes,2023,1273269
+13501,Melipilla,patentes,2024,1500356
+13501,Melipilla,patentes,2025,1523221
+13501,Melipilla,aseo,2023,362917
+13501,Melipilla,aseo,2024,434884
+13501,Melipilla,aseo,2025,482505
+13501,Melipilla,gastos_corrientes,2023,51522292
+13501,Melipilla,gastos_corrientes,2024,58919299
+13501,Melipilla,gastos_corrientes,2025,64049863
+13501,Melipilla,gastos,2023,59550755
+13501,Melipilla,gastos,2024,67259077
+13501,Melipilla,gastos,2025,74461575
+13501,Melipilla,aporte_salud,2023,346610
+13501,Melipilla,aporte_salud,2024,530945
+13501,Melipilla,aporte_salud,2025,574104
+13502,Alhué,ingresos,2023,21128418
+13502,Alhué,ingresos,2024,29906140
+13502,Alhué,ingresos,2025,34603464
+13502,Alhué,propios_y_fcm,2023,9598636
+13502,Alhué,propios_y_fcm,2024,12856190
+13502,Alhué,propios_y_fcm,2025,14428012
+13502,Alhué,fcm,2023,2003432
+13502,Alhué,fcm,2024,2243630
+13502,Alhué,fcm,2025,2572480
+13502,Alhué,ipp,2023,7595204
+13502,Alhué,ipp,2024,10612560
+13502,Alhué,ipp,2025,11855532
+13502,Alhué,contribuciones,2023,124389
+13502,Alhué,contribuciones,2024,159822
+13502,Alhué,contribuciones,2025,175146
+13502,Alhué,permisos,2023,6483981
+13502,Alhué,permisos,2024,9417160
+13502,Alhué,permisos,2025,10656479
+13502,Alhué,patentes,2023,434321
+13502,Alhué,patentes,2024,352808
+13502,Alhué,patentes,2025,475414
+13502,Alhué,aseo,2023,2354
+13502,Alhué,aseo,2024,2938
+13502,Alhué,aseo,2025,2522
+13502,Alhué,gastos_corrientes,2023,7959709
+13502,Alhué,gastos_corrientes,2024,10817915
+13502,Alhué,gastos_corrientes,2025,13733963
+13502,Alhué,gastos,2023,23870388
+13502,Alhué,gastos,2024,27364882
+13502,Alhué,gastos,2025,32733232
+13502,Alhué,aporte_salud,2023,273700
+13502,Alhué,aporte_salud,2024,571083
+13502,Alhué,aporte_salud,2025,1460122
+13503,Curacaví,ingresos,2023,10966436
+13503,Curacaví,ingresos,2024,12993088
+13503,Curacaví,ingresos,2025,13662597
+13503,Curacaví,propios_y_fcm,2023,8738624
+13503,Curacaví,propios_y_fcm,2024,9556311
+13503,Curacaví,propios_y_fcm,2025,10362910
+13503,Curacaví,fcm,2023,3595432
+13503,Curacaví,fcm,2024,3887115
+13503,Curacaví,fcm,2025,4145269
+13503,Curacaví,ipp,2023,5143192
+13503,Curacaví,ipp,2024,5669196
+13503,Curacaví,ipp,2025,6217641
+13503,Curacaví,contribuciones,2023,1219922
+13503,Curacaví,contribuciones,2024,1326305
+13503,Curacaví,contribuciones,2025,1405968
+13503,Curacaví,permisos,2023,602171
+13503,Curacaví,permisos,2024,678182
+13503,Curacaví,permisos,2025,709747
+13503,Curacaví,patentes,2023,1269902
+13503,Curacaví,patentes,2024,1299511
+13503,Curacaví,patentes,2025,1493619
+13503,Curacaví,aseo,2023,336952
+13503,Curacaví,aseo,2024,327520
+13503,Curacaví,aseo,2025,347944
+13503,Curacaví,gastos_corrientes,2023,8926537
+13503,Curacaví,gastos_corrientes,2024,9971935
+13503,Curacaví,gastos_corrientes,2025,10979816
+13503,Curacaví,gastos,2023,11237930
+13503,Curacaví,gastos,2024,13767667
+13503,Curacaví,gastos,2025,13829377
+13503,Curacaví,aporte_salud,2023,
+13503,Curacaví,aporte_salud,2024,
+13503,Curacaví,aporte_salud,2025,
+13504,María Pinto,ingresos,2023,12370959
+13504,María Pinto,ingresos,2024,12405659
+13504,María Pinto,ingresos,2025,12699752
+13504,María Pinto,propios_y_fcm,2023,5456327
+13504,María Pinto,propios_y_fcm,2024,5597830
+13504,María Pinto,propios_y_fcm,2025,5630310
+13504,María Pinto,fcm,2023,2285598
+13504,María Pinto,fcm,2024,2602931
+13504,María Pinto,fcm,2025,2898921
+13504,María Pinto,ipp,2023,3170729
+13504,María Pinto,ipp,2024,2994899
+13504,María Pinto,ipp,2025,2731389
+13504,María Pinto,contribuciones,2023,382939
+13504,María Pinto,contribuciones,2024,472974
+13504,María Pinto,contribuciones,2025,433802
+13504,María Pinto,permisos,2023,1397104
+13504,María Pinto,permisos,2024,972633
+13504,María Pinto,permisos,2025,668312
+13504,María Pinto,patentes,2023,693615
+13504,María Pinto,patentes,2024,872795
+13504,María Pinto,patentes,2025,1029196
+13504,María Pinto,aseo,2023,31381
+13504,María Pinto,aseo,2024,34237
+13504,María Pinto,aseo,2025,35530
+13504,María Pinto,gastos_corrientes,2023,7836554
+13504,María Pinto,gastos_corrientes,2024,8932922
+13504,María Pinto,gastos_corrientes,2025,9334771
+13504,María Pinto,gastos,2023,11796386
+13504,María Pinto,gastos,2024,13024824
+13504,María Pinto,gastos,2025,13163139
+13504,María Pinto,aporte_salud,2023,470179
+13504,María Pinto,aporte_salud,2024,502184
+13504,María Pinto,aporte_salud,2025,541600
+13505,San Pedro,ingresos,2023,4322447
+13505,San Pedro,ingresos,2024,5377495
+13505,San Pedro,ingresos,2025,6277308
+13505,San Pedro,propios_y_fcm,2023,3677216
+13505,San Pedro,propios_y_fcm,2024,4244237
+13505,San Pedro,propios_y_fcm,2025,4570413
+13505,San Pedro,fcm,2023,2607155
+13505,San Pedro,fcm,2024,2847353
+13505,San Pedro,fcm,2025,3261333
+13505,San Pedro,ipp,2023,1070061
+13505,San Pedro,ipp,2024,1396884
+13505,San Pedro,ipp,2025,1309080
+13505,San Pedro,contribuciones,2023,255199
+13505,San Pedro,contribuciones,2024,470083
+13505,San Pedro,contribuciones,2025,363508
+13505,San Pedro,permisos,2023,268720
+13505,San Pedro,permisos,2024,310006
+13505,San Pedro,permisos,2025,311983
+13505,San Pedro,patentes,2023,199080
+13505,San Pedro,patentes,2024,250113
+13505,San Pedro,patentes,2025,295938
+13505,San Pedro,aseo,2023,2495
+13505,San Pedro,aseo,2024,2474
+13505,San Pedro,aseo,2025,2464
+13505,San Pedro,gastos_corrientes,2023,4151174
+13505,San Pedro,gastos_corrientes,2024,4718848
+13505,San Pedro,gastos_corrientes,2025,5161197
+13505,San Pedro,gastos,2023,5225769
+13505,San Pedro,gastos,2024,5742246
+13505,San Pedro,gastos,2025,7043653
+13505,San Pedro,aporte_salud,2023,80000
+13505,San Pedro,aporte_salud,2024,150457
+13505,San Pedro,aporte_salud,2025,75000
+13601,Talagante,ingresos,2023,18335731
+13601,Talagante,ingresos,2024,21418123
+13601,Talagante,ingresos,2025,23904454
+13601,Talagante,propios_y_fcm,2023,14554155
+13601,Talagante,propios_y_fcm,2024,16341278
+13601,Talagante,propios_y_fcm,2025,17201814
+13601,Talagante,fcm,2023,8185239
+13601,Talagante,fcm,2024,8990586
+13601,Talagante,fcm,2025,9517527
+13601,Talagante,ipp,2023,6368916
+13601,Talagante,ipp,2024,7350692
+13601,Talagante,ipp,2025,7684287
+13601,Talagante,contribuciones,2023,2544900
+13601,Talagante,contribuciones,2024,2733881
+13601,Talagante,contribuciones,2025,3132804
+13601,Talagante,permisos,2023,1161898
+13601,Talagante,permisos,2024,1314132
+13601,Talagante,permisos,2025,1311031
+13601,Talagante,patentes,2023,1066312
+13601,Talagante,patentes,2024,1569908
+13601,Talagante,patentes,2025,1302981
+13601,Talagante,aseo,2023,151850
+13601,Talagante,aseo,2024,263939
+13601,Talagante,aseo,2025,215156
+13601,Talagante,gastos_corrientes,2023,14777988
+13601,Talagante,gastos_corrientes,2024,16148535
+13601,Talagante,gastos_corrientes,2025,18666110
+13601,Talagante,gastos,2023,18035584
+13601,Talagante,gastos,2024,20312049
+13601,Talagante,gastos,2025,26269505
+13601,Talagante,aporte_salud,2023,0
+13601,Talagante,aporte_salud,2024,0
+13601,Talagante,aporte_salud,2025,78000
+13602,El Monte,ingresos,2023,10723209
+13602,El Monte,ingresos,2024,11405404
+13602,El Monte,ingresos,2025,11936428
+13602,El Monte,propios_y_fcm,2023,8104329
+13602,El Monte,propios_y_fcm,2024,8743919
+13602,El Monte,propios_y_fcm,2025,9711253
+13602,El Monte,fcm,2023,4452483
+13602,El Monte,fcm,2024,5223602
+13602,El Monte,fcm,2025,6025745
+13602,El Monte,ipp,2023,3651846
+13602,El Monte,ipp,2024,3520317
+13602,El Monte,ipp,2025,3685508
+13602,El Monte,contribuciones,2023,526512
+13602,El Monte,contribuciones,2024,591631
+13602,El Monte,contribuciones,2025,615817
+13602,El Monte,permisos,2023,1029522
+13602,El Monte,permisos,2024,772895
+13602,El Monte,permisos,2025,674966
+13602,El Monte,patentes,2023,755170
+13602,El Monte,patentes,2024,836330
+13602,El Monte,patentes,2025,948028
+13602,El Monte,aseo,2023,179282
+13602,El Monte,aseo,2024,168634
+13602,El Monte,aseo,2025,173791
+13602,El Monte,gastos_corrientes,2023,8133912
+13602,El Monte,gastos_corrientes,2024,8529769
+13602,El Monte,gastos_corrientes,2025,9643712
+13602,El Monte,gastos,2023,11725931
+13602,El Monte,gastos,2024,12389888
+13602,El Monte,gastos,2025,13708613
+13602,El Monte,aporte_salud,2023,0
+13602,El Monte,aporte_salud,2024,0
+13602,El Monte,aporte_salud,2025,0
+13603,Isla de Maipo,ingresos,2023,9944289
+13603,Isla de Maipo,ingresos,2024,11168839
+13603,Isla de Maipo,ingresos,2025,12232788
+13603,Isla de Maipo,propios_y_fcm,2023,7929568
+13603,Isla de Maipo,propios_y_fcm,2024,8881898
+13603,Isla de Maipo,propios_y_fcm,2025,9987133
+13603,Isla de Maipo,fcm,2023,3973207
+13603,Isla de Maipo,fcm,2024,4278474
+13603,Isla de Maipo,fcm,2025,4588686
+13603,Isla de Maipo,ipp,2023,3956361
+13603,Isla de Maipo,ipp,2024,4603424
+13603,Isla de Maipo,ipp,2025,5398447
+13603,Isla de Maipo,contribuciones,2023,1525039
+13603,Isla de Maipo,contribuciones,2024,1716580
+13603,Isla de Maipo,contribuciones,2025,1996906
+13603,Isla de Maipo,permisos,2023,661653
+13603,Isla de Maipo,permisos,2024,769671
+13603,Isla de Maipo,permisos,2025,738769
+13603,Isla de Maipo,patentes,2023,744410
+13603,Isla de Maipo,patentes,2024,1012297
+13603,Isla de Maipo,patentes,2025,1205049
+13603,Isla de Maipo,aseo,2023,203465
+13603,Isla de Maipo,aseo,2024,211175
+13603,Isla de Maipo,aseo,2025,231377
+13603,Isla de Maipo,gastos_corrientes,2023,8377785
+13603,Isla de Maipo,gastos_corrientes,2024,9091181
+13603,Isla de Maipo,gastos_corrientes,2025,9358179
+13603,Isla de Maipo,gastos,2023,11334919
+13603,Isla de Maipo,gastos,2024,11880540
+13603,Isla de Maipo,gastos,2025,12400723
+13603,Isla de Maipo,aporte_salud,2023,124764
+13603,Isla de Maipo,aporte_salud,2024,126367
+13603,Isla de Maipo,aporte_salud,2025,85922
+13604,Padre Hurtado,ingresos,2023,20185341
+13604,Padre Hurtado,ingresos,2024,21754673
+13604,Padre Hurtado,ingresos,2025,27681951
+13604,Padre Hurtado,propios_y_fcm,2023,15434694
+13604,Padre Hurtado,propios_y_fcm,2024,17196478
+13604,Padre Hurtado,propios_y_fcm,2025,22833043
+13604,Padre Hurtado,fcm,2023,7096721
+13604,Padre Hurtado,fcm,2024,7592040
+13604,Padre Hurtado,fcm,2025,15905584
+13604,Padre Hurtado,ipp,2023,8337973
+13604,Padre Hurtado,ipp,2024,9604438
+13604,Padre Hurtado,ipp,2025,6927459
+13604,Padre Hurtado,contribuciones,2023,3134231
+13604,Padre Hurtado,contribuciones,2024,3365436
+13604,Padre Hurtado,contribuciones,2025,922353
+13604,Padre Hurtado,permisos,2023,1482831
+13604,Padre Hurtado,permisos,2024,1616508
+13604,Padre Hurtado,permisos,2025,1718701
+13604,Padre Hurtado,patentes,2023,1397011
+13604,Padre Hurtado,patentes,2024,1691129
+13604,Padre Hurtado,patentes,2025,1614949
+13604,Padre Hurtado,aseo,2023,568816
+13604,Padre Hurtado,aseo,2024,795756
+13604,Padre Hurtado,aseo,2025,391895
+13604,Padre Hurtado,gastos_corrientes,2023,14444165
+13604,Padre Hurtado,gastos_corrientes,2024,18262664
+13604,Padre Hurtado,gastos_corrientes,2025,20480461
+13604,Padre Hurtado,gastos,2023,18583520
+13604,Padre Hurtado,gastos,2024,22447430
+13604,Padre Hurtado,gastos,2025,25290292
+13604,Padre Hurtado,aporte_salud,2023,400000
+13604,Padre Hurtado,aporte_salud,2024,990000
+13604,Padre Hurtado,aporte_salud,2025,660000
+13605,Peñaflor,ingresos,2023,21711693
+13605,Peñaflor,ingresos,2024,24436535
+13605,Peñaflor,ingresos,2025,26027931
+13605,Peñaflor,propios_y_fcm,2023,17667227
+13605,Peñaflor,propios_y_fcm,2024,19474253
+13605,Peñaflor,propios_y_fcm,2025,21010330
+13605,Peñaflor,fcm,2023,10641220
+13605,Peñaflor,fcm,2024,11653399
+13605,Peñaflor,fcm,2025,12395762
+13605,Peñaflor,ipp,2023,7026007
+13605,Peñaflor,ipp,2024,7820854
+13605,Peñaflor,ipp,2025,8614568
+13605,Peñaflor,contribuciones,2023,2393593
+13605,Peñaflor,contribuciones,2024,2614658
+13605,Peñaflor,contribuciones,2025,3018935
+13605,Peñaflor,permisos,2023,1176905
+13605,Peñaflor,permisos,2024,1270022
+13605,Peñaflor,permisos,2025,1281069
+13605,Peñaflor,patentes,2023,1254159
+13605,Peñaflor,patentes,2024,1550835
+13605,Peñaflor,patentes,2025,1529547
+13605,Peñaflor,aseo,2023,501633
+13605,Peñaflor,aseo,2024,602650
+13605,Peñaflor,aseo,2025,713543
+13605,Peñaflor,gastos_corrientes,2023,18955309
+13605,Peñaflor,gastos_corrientes,2024,20736658
+13605,Peñaflor,gastos_corrientes,2025,22479521
+13605,Peñaflor,gastos,2023,22313371
+13605,Peñaflor,gastos,2024,25119653
+13605,Peñaflor,gastos,2025,27372770
+13605,Peñaflor,aporte_salud,2023,113014
+13605,Peñaflor,aporte_salud,2024,127421
+13605,Peñaflor,aporte_salud,2025,391419

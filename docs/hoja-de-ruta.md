@@ -97,6 +97,12 @@ Después, en este orden (de menor a mayor riesgo):
   más pedido (urgencia, municipalidad, ayuda social, licencias, comisaría,
   estadio) y 68 colegios con sus niveles y su costo. Sigue: jardines
   infantiles, paraderos y áreas verdes, cada uno con su fuente.
+- **Colegios y Balance** (propuesta del 2026-12-24): resultados y estudiantes
+  de los 68 colegios, y análisis de las finanzas con señales de riesgo,
+  causas de la baja recaudación y consejos. Pobreza actualizada a la CASEN
+  2024 y población al Censo 2024. Sigue: estados financieros 2025 y ejecución
+  posterior a junio, cuando el municipio renueve el certificado de
+  `cloud.pintana.cl`.
 - **Instalable en el celular** (PWA), con teléfonos y direcciones disponibles
   sin conexión.
 - **Portada v2**: buscador arriba con lo más buscado, emergencias a un
@@ -109,8 +115,7 @@ Después, en este orden (de menor a mayor riesgo):
   comuna de un vistazo». Sitio solo claro, sin modo oscuro. Gráficos nuevos
   en Datos y Transparencia, con escala, resumen de cifras y «En esta página».
   Detalle en `DESIGN.md`.
-- **Por decidir**: qué comparar en el mapa en salud y educación (hoy la
-  regla es contexto sin rankings) y de dónde sacar qué vende cada feria
+- **Por decidir**: qué comparar en el mapa en salud, y de dónde sacar qué vende cada feria
   (GeoPintana solo trae días, horario, tramo y número de puestos).
 
 ## Auditoría de septiembre de 2026

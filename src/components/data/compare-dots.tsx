@@ -3,7 +3,7 @@ import { cn } from "@/lib/utils";
 export interface CompareRow {
   id: string;
   label: string;
-  /** Valores entre 0 y `max`. */
+  /** Valores entre `min` y `max`. */
   commune: number;
   region: number;
 }
@@ -16,6 +16,7 @@ export interface CompareRow {
  */
 export function CompareDots({
   rows,
+  min = 0,
   max = 100,
   format,
   communeName,
@@ -25,6 +26,8 @@ export function CompareDots({
   className,
 }: {
   rows: CompareRow[];
+  /** Inicio de la escala: en puntajes (Simce) el cero no existe. */
+  min?: number;
   max?: number;
   format: (value: number) => string;
   communeName: string;
@@ -34,7 +37,7 @@ export function CompareDots({
   caption: string;
   className?: string;
 }) {
-  const at = (v: number) => `${Math.min(Math.max(v / max, 0), 1) * 100}%`;
+  const at = (v: number) => `${Math.min(Math.max((v - min) / (max - min), 0), 1) * 100}%`;
   return (
     <table className={cn("w-full border-collapse text-sm", className)}>
       <caption className="sr-only">{caption}</caption>

@@ -416,7 +416,142 @@ export const sources: DataSource[] = [
     status: "verificado",
     validUntil: "2027-11-30",
     notes:
-      "Directorio 2026: 68 colegios de la comuna en funcionamiento y con estudiantes. No se publican el RUT del sostenedor ni resultados de pruebas. Respaldo en docs/fuentes/la-pintana-colegios-2026-12.",
+      "Directorio 2026: 68 colegios de la comuna en funcionamiento y con estudiantes. No se publica el RUT del sostenedor. Respaldo en docs/fuentes/la-pintana-colegios-2026-12.",
+  },
+  {
+    id: "cl-agencia-simce",
+    institution: "Agencia de Calidad de la Educación",
+    pageName: "Resultados Simce e indicadores de desarrollo personal y social",
+    description:
+      "Resultados Simce por colegio, comuna y región, con su comparación oficial entre colegios de alumnado similar.",
+    featured: false,
+    url: "https://informacionestadistica.agenciaeducacion.cl/",
+    publishedAt: "2026-09-02",
+    verifiedAt: "2026-12-24",
+    status: "verificado",
+    validUntil: "2027-09-30",
+    notes:
+      "Bases públicas por establecimiento 2023, 2024 y 2025 (4° básico, 8° básico y 2° medio). Solo promedios oficiales; sin resultados de estudiantes. El análisis del sitio es propio y no compromete a la Agencia. Respaldo en docs/fuentes/la-pintana-resultados-escolares-2026-12.",
+  },
+  {
+    id: "cl-mineduc-rendimiento",
+    institution: "Ministerio de Educación — Datos Abiertos",
+    pageName: "Rendimiento, asistencia, docentes y SNED por establecimiento",
+    description:
+      "Aprobación, retiro y asistencia de cada colegio, sus docentes, estudiantes prioritarios y reconocimiento SNED.",
+    featured: false,
+    url: "https://datosabiertos.mineduc.cl/resumen-de-rendimiento-por-unidad-educativa/",
+    publishedAt: null,
+    verifiedAt: "2026-12-24",
+    status: "verificado",
+    validUntil: "2027-06-30",
+    notes:
+      "Rendimiento y asistencia 2025, estudiantes prioritarios 2025, docentes de aula 2026 y SNED 2026-2027. Respaldo en docs/fuentes/la-pintana-resultados-escolares-2026-12.",
+  },
+  {
+    id: "cl-mineduc-paes",
+    institution: "Ministerio de Educación — Datos Abiertos",
+    pageName: "Pruebas de admisión a la educación superior (PAES 2026)",
+    description:
+      "Puntajes de la PAES del proceso de admisión 2026.",
+    featured: false,
+    url: "https://datosabiertos.mineduc.cl/pruebas-de-admision-a-la-educacion-superior/",
+    publishedAt: null,
+    verifiedAt: "2026-12-24",
+    status: "verificado",
+    validUntil: "2027-08-31",
+    notes:
+      "Promedio de Competencia Lectora y Matemática 1 de quienes egresaron en 2025, solo en colegios con 10 o más. Los datos por estudiante no se guardan ni se publican. Respaldo en docs/fuentes/la-pintana-resultados-escolares-2026-12.",
+  },
+  {
+    id: "bcn-reporte-comunal",
+    institution: "Biblioteca del Congreso Nacional",
+    pageName: "Reporte comunal 2026",
+    description:
+      "Resumen oficial de cada comuna: Censo 2024, pobreza, educación y finanzas municipales de SINIM.",
+    featured: false,
+    url: "https://www.bcn.cl/siit/reportescomunales/comunas_v.html?anno=2026&idcom=13112",
+    publishedAt: null,
+    verifiedAt: "2026-12-24",
+    status: "verificado",
+    validUntil: "2027-06-30",
+    notes:
+      "Finanzas municipales 2023–2025 de las 52 comunas de la región (la BCN cita a SINIM) y población de los censos 2017 y 2024. Respaldo en docs/fuentes/la-pintana-balance-2026-12.",
+  },
+  {
+    id: "cl-mds-pobreza",
+    institution: "Ministerio de Desarrollo Social y Familia",
+    pageName: "Estimaciones comunales de pobreza 2024",
+    description:
+      "Pobreza por ingresos y multidimensional de cada comuna, estimada con la CASEN 2024.",
+    featured: false,
+    url: "https://observatorio.ministeriodesarrollosocial.gob.cl/pobreza-comunal",
+    publishedAt: null,
+    verifiedAt: "2026-12-24",
+    status: "verificado",
+    validUntil: "2027-12-31",
+    notes:
+      "Estimación de área pequeña (SAE) con su intervalo. El ministerio advierte que no es comparable entre años. Respaldo en docs/fuentes/la-pintana-balance-2026-12.",
+  },
+  {
+    id: "cl-sii-empresas",
+    institution: "Servicio de Impuestos Internos",
+    pageName: "Estadísticas de empresas por comuna",
+    description:
+      "Empresas, ventas y trabajadores dependientes por comuna.",
+    featured: false,
+    url: "https://www.sii.cl/sobre_el_sii/estadisticas_de_empresas.html",
+    publishedAt: null,
+    verifiedAt: "2026-12-24",
+    status: "verificado",
+    validUntil: "2027-10-31",
+    notes:
+      "Año comercial 2025. Cada empresa cuenta en la comuna de su casa matriz, aunque trabaje en otra. Respaldo en docs/fuentes/la-pintana-balance-2026-12.",
+  },
+  {
+    id: "cl-ine-conmutacion",
+    institution: "Instituto Nacional de Estadísticas",
+    pageName: "Conmutación laboral, censos 2002 y 2024",
+    description:
+      "Cuántas personas trabajan en una comuna distinta de la que viven.",
+    featured: false,
+    url: "https://conmutacion-laboral.ine.gob.cl",
+    publishedAt: "2026-11-16",
+    verifiedAt: "2026-12-24",
+    status: "verificado",
+    validUntil: "2027-12-31",
+    notes:
+      "Área Metropolitana de Santiago. Respaldo en docs/fuentes/la-pintana-balance-2026-12.",
+  },
+  {
+    id: "cl-ine-ene-rm",
+    institution: "Instituto Nacional de Estadísticas",
+    pageName: "Empleo en la Región Metropolitana, agosto-octubre 2026",
+    description:
+      "Boletín regional de empleo, con la tasa de ocupación informal.",
+    featured: false,
+    url: "https://www.ine.gob.cl/docs/default-source/ocupacion-y-desocupacion/boletines/2026/rm/ene-rm-125.pdf",
+    publishedAt: null,
+    verifiedAt: "2026-12-24",
+    status: "verificado",
+    validUntil: "2027-03-31",
+    notes:
+      "Ocupación informal: 24,0 % en la región. No existe una cifra oficial por comuna.",
+  },
+  {
+    id: "cl-sii-territorial",
+    institution: "Servicio de Impuestos Internos",
+    pageName: "Minuta sobre el impuesto territorial (2025)",
+    description:
+      "Cuántas propiedades del país pagan contribuciones y cuántas están exentas.",
+    featured: false,
+    url: "https://www.sii.cl/noticias/2025/minuta_impuesto_territorial.pdf",
+    publishedAt: null,
+    verifiedAt: "2026-12-24",
+    status: "verificado",
+    validUntil: "2027-06-30",
+    notes:
+      "El 77 % de las viviendas del país está exento de contribuciones (antes del reavalúo de 2026). No hay cifra oficial por comuna.",
   },
   {
     id: "cl-chileatiende",

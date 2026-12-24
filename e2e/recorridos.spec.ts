@@ -318,6 +318,7 @@ test.describe("Mapa", () => {
     page,
   }) => {
     await page.goto("/la-pintana/mapa");
+    await expect(page.locator(".leaflet-container")).toBeVisible();
     await expect(page.getByText(/^111 lugares en el mapa$/)).toBeVisible();
     const select = page.getByLabel("Lugares del sector");
     const option = await select
@@ -666,6 +667,8 @@ test.describe("Navegación", () => {
     "/telefonos",
     "/mapa",
     "/transparencia",
+    "/colegios",
+    "/balance",
     "/datos",
   ];
 
@@ -729,12 +732,63 @@ test.describe("Aspecto y gráficos", () => {
     }
   });
 
+  test("Colegios: se busca uno y se ven sus estudiantes y resultados", async ({
+    page,
+  }) => {
+    await page.goto("/la-pintana/colegios");
+    const main = page.getByRole("main");
+    await expect(main.getByText("31.849")).toBeVisible();
+    await page.getByLabel("Buscar un colegio").fill("marcelino");
+    const cards = main.locator("details[id^='lp-col-']");
+    await expect(cards).toHaveCount(1);
+    await cards.first().locator("summary").click();
+    const simce = cards.first().getByRole("table", { name: /Simce 2025/ });
+    await expect(simce.getByRole("row")).not.toHaveCount(1);
+    await expect(simce).toContainText(/Más alto|Similar|Más bajo/);
+    await expect(cards.first()).toContainText("Asistencia promedio (2025)");
+
+    await page.getByRole("button", { name: "Quitar filtros" }).click();
+    await expect(cards).toHaveCount(68);
+    await page.getByRole("button", { name: "Especial" }).click();
+    await expect(cards).not.toHaveCount(68);
+  });
+
+  test("Colegios: un enlace directo abre la ficha y lleva al mapa", async ({
+    page,
+  }) => {
+    await page.goto("/la-pintana/colegios#lp-col-9634");
+    const card = page.locator("#lp-col-9634");
+    await expect(card).toHaveAttribute("open", "");
+    await expect(
+      card.getByRole("link", { name: /Ver en el mapa/ })
+    ).toHaveAttribute("href", "/la-pintana/mapa#lp-col-9634");
+  });
+
+  test("Balance explica el riesgo, la recaudación y los consejos", async ({
+    page,
+  }) => {
+    await page.goto("/la-pintana/balance");
+    const main = page.getByRole("main");
+    await expect(main.getByText("Medio-alto", { exact: true })).toBeVisible();
+    await expect(main.locator("#senales li")).toHaveCount(6);
+    await expect(main.locator("#recaudacion")).toContainText(
+      "$42.480 por habitante"
+    );
+    await expect(main.locator("#recaudacion")).toContainText(
+      "No es lo que gana cada vecino"
+    );
+    await expect(
+      main.getByRole("heading", { name: "Ponerle una regla al gasto" })
+    ).toBeVisible();
+    await expect(main.locator("#metodo")).toContainText("SINIM");
+  });
+
   test("Datos resume sus cifras y cada una baja a su detalle", async ({
     page,
   }) => {
     await page.goto("/la-pintana/datos");
     const summary = page.getByRole("region", { name: "De un vistazo" });
-    await expect(summary.getByRole("listitem")).toHaveCount(6);
+    await expect(summary.getByRole("listitem")).toHaveCount(8);
     await summary.getByRole("link", { name: /Pobreza por ingresos/ }).click();
     await expect(page).toHaveURL(/#comuna-pobreza$/);
     await expect(page.locator("#comuna-pobreza")).toBeInViewport();

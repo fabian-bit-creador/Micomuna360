@@ -1,7 +1,7 @@
 import { getCommune, listCommunes, type CommuneConfig } from "@/config/communes";
 import { getCommuneData } from "@/data/communes";
 import { findArea } from "@/lib/maps";
-import { schoolCost, schoolLevels } from "@/lib/schools";
+import { schoolCost, schoolGrades, schoolLevels } from "@/lib/schools";
 
 /*
  * Datos abiertos para guardar en el teléfono y usar sin internet: lugares
@@ -110,7 +110,18 @@ export async function GET(
   }
 
   if (archivo === "colegios.csv") {
+    const results = new Map(data.schoolResults.map((r) => [r.schoolId, r]));
+    const resultSources = data.schoolReference
+      ? [data.schoolReference.simceSourceId, data.schoolReference.sourceId]
+          .map((id) => sources.get(id)?.institution)
+          .join("; ")
+      : null;
     const rows = data.schools.map((s) => {
+      const r = results.get(s.id);
+      const simce = schoolGrades.flatMap((grade) => {
+        const test = r?.simce.find((t) => t.grade === grade);
+        return [test?.reading?.score, test?.math?.score];
+      });
       const source = sources.get(s.sourceId);
       return [
         s.name,
@@ -123,11 +134,24 @@ export async function GET(
         source ? `${source.institution} — ${source.pageName}` : null,
         source?.url ?? null,
         source?.verifiedAt ?? null,
+        r?.students,
+        r?.attendancePct,
+        r?.approvalPct,
+        r?.dropoutPct,
+        ...simce,
+        r?.paes?.average,
+        r ? (r.excellence ? "sí" : "no") : null,
+        r ? resultSources : null,
       ];
     });
     return new Response(
       csv([
-        ["nombre", "direccion", "niveles", "tipo", "latitud", "longitud", "sector", "fuente", "fuente_url", "verificado"],
+        [
+          "nombre", "direccion", "niveles", "tipo", "latitud", "longitud", "sector", "fuente", "fuente_url", "verificado",
+          "estudiantes_2026", "asistencia_2025", "aprobacion_2025", "retiro_2025",
+          "simce_2025_lectura_4b", "simce_2025_matematica_4b", "simce_2025_lectura_8b", "simce_2025_matematica_8b",
+          "simce_2025_lectura_2m", "simce_2025_matematica_2m", "paes_2026", "excelencia_sned", "fuente_resultados",
+        ],
         ...rows,
       ]),
       { headers: headers("text/csv; charset=utf-8") }

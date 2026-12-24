@@ -1,0 +1,274 @@
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+
+import { CompareDots } from "@/components/data/compare-dots";
+import { WholeBar } from "@/components/data/whole-bar";
+import { FeatureUnavailable } from "@/components/layout/feature-unavailable";
+import { PageIndex } from "@/components/layout/page-index";
+import { SectionHeader } from "@/components/layout/section-header";
+import { SchoolExplorer } from "@/components/schools/school-explorer";
+import { SourceBadge } from "@/components/shared/source-badge";
+import { getCommune } from "@/config/communes";
+import { formatNumber } from "@/lib/format";
+import { findArea } from "@/lib/maps";
+import {
+  getCommuneTerritory,
+  getDataSource,
+  getSchoolResults,
+  getSchools,
+} from "@/lib/repositories";
+import { compareWithSimilar, gradeLabels } from "@/lib/schools";
+import { communeMetadata } from "@/lib/seo";
+
+export async function generateMetadata({
+  params,
+}: PageProps<"/[comuna]/colegios">): Promise<Metadata> {
+  const { comuna } = await params;
+  return communeMetadata(comuna, {
+    path: "/colegios",
+    title: "Colegios y sus resultados",
+    description:
+      "Cuántos estudiantes tiene cada colegio, su puntaje Simce, asistencia, convivencia y excelencia, con lo que significa cada dato.",
+    feature: "schools",
+  });
+}
+
+/** Qué mirar al elegir: un puntaje solo no dice si un colegio es bueno. */
+const tips = [
+  {
+    title: "La comparación, más que el puntaje",
+    body: "El puntaje depende mucho de la situación de las familias. «Más alto» frente a colegios similares dice más del trabajo del colegio que un número solo.",
+  },
+  {
+    title: "Varios años, no uno",
+    body: "Un curso chico puede subir o bajar mucho de un año a otro. Fíjate en si se mantiene.",
+  },
+  {
+    title: "Cómo se vive",
+    body: "Convivencia, participación y autoestima salen de lo que responden estudiantes, familias y docentes. Pesan tanto como la prueba.",
+  },
+  {
+    title: "Asistencia y retiro",
+    body: "Un colegio que retiene a sus estudiantes está haciendo algo bien, aunque no aparezca en el puntaje.",
+  },
+];
+
+export default async function ColegiosPage({
+  params,
+}: PageProps<"/[comuna]/colegios">) {
+  const { comuna } = await params;
+  const commune = getCommune(comuna);
+  if (!commune) notFound();
+  const { results, reference } = await getSchoolResults(commune.id);
+  if (!commune.features.schools || !reference) {
+    return <FeatureUnavailable commune={commune} title="Colegios" />;
+  }
+
+  const [schools, territory, simceSource, paesSource, source] =
+    await Promise.all([
+      getSchools(commune.id),
+      getCommuneTerritory(commune.id),
+      getDataSource(commune.id, reference.simceSourceId),
+      getDataSource(commune.id, reference.paesSourceId),
+      getDataSource(commune.id, reference.sourceId),
+    ]);
+  const byId = new Map(results.map((r) => [r.schoolId, r]));
+  const cards = schools
+    .flatMap((school) => {
+      const own = byId.get(school.id);
+      return own
+        ? [
+            {
+              school,
+              results: own,
+              sector: territory
+                ? (findArea(school, territory.sectors)?.name ?? null)
+                : null,
+            },
+          ]
+        : [];
+    })
+    .sort((a, b) => a.school.name.localeCompare(b.school.name, "es"));
+
+  const students = results.reduce((sum, r) => sum + r.students, 0);
+  const free = schools.filter((s) => s.monthlyFee === "gratuito").length;
+  const awarded = results.filter((r) => r.excellence).length;
+  const similar = compareWithSimilar(results);
+  const measured = similar.mayor + similar.similar + similar.menor;
+  const gaps = reference.simce.map((s) => s.region - s.commune);
+  const { commune: paesCommune, region: paesRegion } = reference.paes;
+
+  return (
+    <div className="mx-auto max-w-6xl px-4 py-12">
+      <SectionHeader
+        level="h1"
+        icon="colegios"
+        eyebrow="Educación"
+        title={`Los colegios de ${commune.name}`}
+        description="Cuántos estudiantes tienen, cómo les va y cómo se vive en cada uno, con los datos oficiales y lo que significan."
+      />
+      <PageIndex
+        items={[
+          { href: "#resumen", label: "La comuna completa" },
+          { href: "#que-mirar", label: "Qué mirar" },
+          { href: "#buscar", label: "Busca tu colegio" },
+          { href: "#fuentes", label: "Fuentes y límites" },
+        ]}
+      />
+
+      <section id="resumen" className="scroll-mt-24">
+        <h2 className="text-2xl font-bold md:text-3xl">La comuna completa</h2>
+        <dl className="mt-4 -mb-px grid grid-cols-2 overflow-hidden rounded-lg border bg-card lg:grid-cols-4">
+          {[
+            [formatNumber(students), "estudiantes en 2026"],
+            [String(schools.length), "colegios funcionando"],
+            [String(free), "gratuitos"],
+            [String(awarded), "con excelencia académica"],
+          ].map(([value, label], i) => (
+            <div
+              key={label}
+              className={`flex flex-col-reverse justify-end px-5 py-4 ${i % 2 ? "" : "border-r"} ${i < 2 ? "border-b lg:border-b-0" : ""} lg:border-r lg:last:border-r-0`}
+            >
+              <dt className="text-sm text-muted-foreground">{label}</dt>
+              <dd className="text-3xl font-semibold text-primary">{value}</dd>
+            </div>
+          ))}
+        </dl>
+
+        <div className="mt-6 grid items-start gap-6 lg:grid-cols-2">
+          <div className="rounded-lg border bg-card p-5 sm:p-6">
+            <h3 className="text-xl font-bold text-primary">
+              ¿Cómo le va a la comuna en el Simce?
+            </h3>
+            <p className="mt-2 text-sm text-muted-foreground">
+              En {reference.simceYear} quedó entre {Math.min(...gaps)} y{" "}
+              {Math.max(...gaps)} puntos bajo el promedio de la{" "}
+              {commune.region}, en todos los cursos y pruebas.
+            </p>
+            <CompareDots
+              className="mt-3"
+              rowHeader="Curso y prueba"
+              communeName={commune.name}
+              regionLabel="Región"
+              caption={`Puntaje Simce ${reference.simceYear} de ${commune.name} y de la ${commune.region}.`}
+              format={(v) => String(v)}
+              min={200}
+              max={300}
+              rows={reference.simce.map((s) => ({
+                id: `${s.grade}-${s.subject}`,
+                label: `${s.subject === "reading" ? "Lectura" : "Matemática"} ${gradeLabels[s.grade]}`,
+                commune: s.commune,
+                region: s.region,
+              }))}
+            />
+            <p className="mt-2 text-xs text-muted-foreground">
+              La escala del dibujo va de 200 a 300 puntos.
+            </p>
+          </div>
+
+          <div className="space-y-6">
+            <div className="rounded-lg border bg-card p-5 sm:p-6">
+              <h3 className="text-xl font-bold text-primary">
+                ¿Y frente a colegios con familias parecidas?
+              </h3>
+              <p className="mt-2 text-sm text-muted-foreground">
+                Aquí la foto cambia. Hay colegios que logran más que otros en
+                la misma situación, y otros que necesitan apoyo.
+              </p>
+              <WholeBar
+                className="mt-4"
+                caption={`Resultados Simce ${reference.simceYear} de los colegios de la comuna frente a colegios del mismo grupo socioeconómico.`}
+                parts={[
+                  { id: "mayor", label: "Más alto que colegios similares", value: similar.mayor, amount: `${similar.mayor} resultados` },
+                  { id: "similar", label: "Similar", value: similar.similar, amount: `${similar.similar} resultados` },
+                  { id: "menor", label: "Más bajo", value: similar.menor, amount: `${similar.menor} resultados` },
+                ]}
+              />
+              <p className="mt-2 text-xs text-muted-foreground">
+                {measured} resultados: cada curso y prueba de cada colegio
+                cuenta por separado. La comparación la hace la Agencia de
+                Calidad.
+              </p>
+            </div>
+            <div className="rounded-lg border bg-card p-5 sm:p-6">
+              <h3 className="text-xl font-bold text-primary">
+                Prueba de admisión (PAES {reference.paesYear})
+              </h3>
+              <p className="mt-2 text-sm text-muted-foreground">
+                {formatNumber(paesCommune.students)} jóvenes que egresaron de
+                colegios de la comuna promediaron{" "}
+                <strong className="text-foreground">
+                  {paesCommune.average} puntos
+                </strong>{" "}
+                entre lectura y matemática. En la región fueron{" "}
+                {paesRegion.average} y en el país{" "}
+                {reference.paes.country.average}.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="que-mirar" className="mt-14 scroll-mt-24">
+        <h2 className="text-2xl font-bold md:text-3xl">
+          Qué mirar para saber si es un buen colegio
+        </h2>
+        <ul className="mt-4 grid gap-x-10 gap-y-5 sm:grid-cols-2">
+          {tips.map((tip) => (
+            <li key={tip.title} className="border-l-4 border-brand-amber pl-4">
+              <h3 className="font-bold text-primary">{tip.title}</h3>
+              <p className="mt-1 text-sm text-muted-foreground">{tip.body}</p>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section id="buscar" className="mt-14 scroll-mt-24">
+        <h2 className="mb-4 text-2xl font-bold md:text-3xl">Busca tu colegio</h2>
+        <SchoolExplorer
+          cards={cards}
+          simceYear={reference.simceYear}
+          paesYear={reference.paesYear}
+          mapBase={commune.features.realMap ? `/${commune.id}/mapa` : null}
+        />
+      </section>
+
+      <section id="fuentes" className="mt-14 scroll-mt-24">
+        <h2 className="text-2xl font-bold md:text-3xl">Fuentes y límites</h2>
+        <ul className="mt-3 max-w-3xl list-disc space-y-1.5 pl-5 text-sm text-muted-foreground">
+          <li>
+            No ordenamos los colegios por puntaje ni les ponemos nota. La
+            lectura de los datos es de MiComuna360 y no compromete a la Agencia
+            de Calidad ni al Ministerio de Educación.
+          </li>
+          <li>
+            Un puntaje no aparece si lo rindieron muy pocos estudiantes o si la
+            Agencia lo marcó como no representativo. La PAES se muestra desde
+            10 egresados.
+          </li>
+          <li>
+            «Excelencia académica» es el reconocimiento SNED del ministerio
+            para 2026-2027. «Estudiantes prioritarios» son los que reciben la
+            subvención preferencial por la situación de su familia.
+          </li>
+          <li>
+            La categoría de desempeño que asigna la Agencia no está disponible
+            como dato abierto reciente; consúltala en el sitio de la Agencia.
+          </li>
+        </ul>
+        <div className="mt-4 space-y-1">
+          {[simceSource, source, paesSource].map(
+            (s) => s && <SourceBadge key={s.id} source={s} />
+          )}
+        </div>
+        <a
+          href={`/${commune.id}/descargas/colegios.csv`}
+          download
+          className="mt-3 inline-flex min-h-11 items-center text-sm font-semibold text-brand-teal-ink underline underline-offset-4"
+        >
+          Descargar todos los colegios (CSV)
+        </a>
+      </section>
+    </div>
+  );
+}

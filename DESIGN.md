@@ -20,7 +20,9 @@ confiable; nunca burocrático. Se presenta como producto en uso.
    verificación junto al dato, no escondidos.
 3. **Simple en un celular de gama media.** Páginas livianas, texto legible,
    objetivos táctiles cómodos.
-4. **Neutral.** Sin menciones políticas, sin rankings ni notas a la comuna.
+4. **Neutral.** Sin menciones políticas ni rankings. Las señales de riesgo
+   del balance describen las finanzas con una regla pública; van con ícono y
+   palabra, nunca solo con color.
 
 ## Dirección visual: señalética comunal
 

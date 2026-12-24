@@ -29,8 +29,9 @@ porque traen el RUT de los sostenedores):
 - **Mensualidad**: tal como la informa MINEDUC. «Sin información» queda en
   `null` y no se muestra.
 - **No se publican** el RUT del sostenedor, correos, teléfonos (la capa trae
-  celulares y no dice de quién son), ni resultados SIMCE: el sitio no compara
-  ni califica colegios.
+  celulares y no dice de quién son).
+- **Resultados** (Simce, PAES, asistencia): se cargan aparte, en
+  `../la-pintana-resultados-escolares-2026-12/`.
 - **Jardines infantiles** (JUNJI e Integra): están en la capa municipal, pero
   falta una fuente vigente que los confirme. Quedan pendientes.
 

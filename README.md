@@ -28,6 +28,8 @@ comuna tiene su configuración y su propio conjunto de datos:
 | Deportes | `/deportes` | Escuelas y talleres deportivos con días, horario, lugar y cómo inscribirse; filtro por deporte, día, tipo y sector |
 | Mapa y lugares | `/mapa` | Municipio, centros de salud, colegios, recintos deportivos y seguridad sobre OpenStreetMap, en plano o en 3D (buscador, accesos directos, límite comunal, sectores, marcadores agrupados, lista sincronizada, «cerca de mí», Street View) y, debajo, las ferias libres y persas de cada día y la ficha de cada lugar con horario, teléfono, fuente y cómo llegar. `/directorio` redirige aquí; solo la comuna de ejemplo, sin mapa real, lo mantiene como página propia |
 | Transparencia | `/transparencia` | Derecho de acceso a la información, ejecución presupuestaria, informes mensuales, pasivos, balance y estados financieros |
+| Colegios | `/colegios` | Estudiantes, Simce, PAES, asistencia, convivencia y excelencia de cada colegio, con la comparación entre colegios similares, qué mirar para elegir y buscador por nombre, sector, tipo y enseñanza |
+| Balance | `/balance` | Seis señales de riesgo financiero, lo que entró y se gastó, por qué se recauda poco por habitante, consejos y qué preguntar al municipio |
 | Datos | `/datos` | Indicadores de la comuna (población, salud, educación, finanzas municipales) comparados con su historia y con el promedio regional |
 | Buscar | `/buscar` | Buscador sobre el contenido de la comuna |
 | Agenda | `/actividades` | Teatro, deporte y actividades con fecha, lugar y cómo entrar; las pasadas se ocultan solas |

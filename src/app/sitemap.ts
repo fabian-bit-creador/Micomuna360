@@ -42,6 +42,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       [features.procedures, "tramites", 0.8],
       [features.phones, "telefonos", 0.8],
       [features.dataPage, "datos", 0.6],
+      [features.schools, "colegios", 0.8],
+      [features.balance, "balance", 0.7],
       [features.community, "comunidad", 0.7],
       [features.community, "comunidad/organizaciones", 0.6],
       [features.reports, "reportar", 0.6],

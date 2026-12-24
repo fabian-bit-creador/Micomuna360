@@ -19,6 +19,10 @@ export interface CommuneFeatures {
   phones: boolean;
   /** Indicadores comunales. */
   dataPage: boolean;
+  /** Colegios con sus estudiantes y resultados oficiales. */
+  schools: boolean;
+  /** Balance de la comuna: finanzas y señales de riesgo. */
+  balance: boolean;
   /** Hub comunidad (organizaciones, buenas noticias). */
   community: boolean;
   /** Directorio territorial de lugares. */

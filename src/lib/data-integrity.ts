@@ -687,6 +687,66 @@ export function validateCommuneData(
     }
   }
 
+  // Resultados: uno por colegio, con puntajes y porcentajes posibles.
+  const schoolIds = new Set(data.schools.map((s) => s.id));
+  for (const dup of duplicates(data.schoolResults.map((r) => r.schoolId))) {
+    fail(`resultados repetidos del colegio "${dup}"`);
+  }
+  for (const row of data.schoolResults) {
+    const at = `resultados de "${row.schoolId}"`;
+    if (!schoolIds.has(row.schoolId)) fail(`${at}: no existe ese colegio`);
+    if (row.students <= 0) fail(`${at}: sin estudiantes`);
+    const percents = [row.priorityPct, row.approvalPct, row.dropoutPct, row.attendancePct];
+    if (percents.some((p) => p !== null && (p < 0 || p > 100))) {
+      fail(`${at}: porcentaje fuera de 0 a 100`);
+    }
+    const scores = row.simce.flatMap((t) => [t.reading, t.math]);
+    if (scores.some((s) => s && (s.score < 100 || s.score > 400 || s.students < 1))) {
+      fail(`${at}: puntaje Simce imposible`);
+    }
+    if (row.paes && (row.paes.average < 100 || row.paes.average > 1000 || row.paes.students < 10)) {
+      fail(`${at}: PAES imposible o con menos de 10 estudiantes`);
+    }
+  }
+  if (data.schoolResults.length > 0) {
+    if (data.schoolResults.length !== data.schools.length) {
+      fail(`hay ${data.schoolResults.length} resultados para ${data.schools.length} colegios`);
+    }
+    if (!data.schoolReference) fail("hay resultados de colegios sin promedios de referencia");
+    // La suma por colegio tiene que dar la matrícula publicada del mismo año.
+    const last = data.enrollment.at(-1);
+    const total = data.schoolResults.reduce((sum, r) => sum + r.students, 0);
+    const published = last
+      ? Object.values(last.commune).reduce((sum, n) => sum + (n ?? 0), 0)
+      : total;
+    if (total !== published) {
+      fail(`los colegios suman ${total} estudiantes y la matrícula dice ${published}`);
+    }
+  }
+  if (data.schoolReference) {
+    const { simceSourceId, paesSourceId, sourceId } = data.schoolReference;
+    for (const id of [simceSourceId, paesSourceId, sourceId]) {
+      if (!sourceIds.has(id)) fail(`resultados de colegios: no existe la fuente "${id}"`);
+    }
+  }
+
+  // Balance: el nivel de cada señal tiene que salir de sus propios cortes.
+  const balance = data.communeBalance;
+  if (balance) {
+    for (const id of Object.values(balance.sourceIds)) {
+      if (!sourceIds.has(id)) fail(`balance: no existe la fuente "${id}"`);
+    }
+    for (const s of balance.signals) {
+      const level =
+        s.value >= s.highCut ? "alto" : s.value < s.lowCut ? "bajo" : "medio";
+      if (level !== s.level) fail(`señal "${s.id}": dice ${s.level} y sus cortes dan ${level}`);
+    }
+    const parts = balance.ownIncome.parts.reduce((sum, p) => sum + p.commune, 0);
+    if (Math.abs(parts - balance.ownIncome.commune) > 5) {
+      fail("balance: las partes del ingreso propio no suman el total");
+    }
+  }
+
   // Accesos directos del mapa: apuntan a lugares que se pueden abrir en él.
   for (const dup of duplicates(data.keyPlaces.map((k) => k.placeId))) {
     fail(`acceso directo del mapa repetido: ${dup}`);

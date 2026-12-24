@@ -585,6 +585,146 @@ export interface School {
   sourceId: string;
 }
 
+/** Comparación oficial de un resultado Simce: ¿la diferencia es significativa? */
+export type SimceComparison = "mayor" | "similar" | "menor";
+
+/** 4° básico, 8° básico o 2° medio. */
+export type SimceGrade = "4b" | "8b" | "2m";
+
+export interface SimceResult {
+  /** Puntaje promedio del último año. */
+  score: number;
+  /** Estudiantes que rindieron. */
+  students: number;
+  /** Frente a colegios del mismo grupo socioeconómico; null si no se informa. */
+  vsGroup: SimceComparison | null;
+  /** Frente a la evaluación anterior del mismo colegio. */
+  vsPrevious: SimceComparison | null;
+  history: { year: number; score: number }[];
+}
+
+/** Estudiantes y resultados oficiales de un colegio (mismo id que `School`). */
+export interface SchoolResults {
+  schoolId: string;
+  /** Matrícula del último año y del anterior. */
+  students: number;
+  studentsPrevious: number | null;
+  /** Docentes de aula. */
+  teachers: number | null;
+  /** Estudiantes prioritarios (subvención escolar preferencial). */
+  priorityPct: number | null;
+  /** Grupo socioeconómico de la Agencia: 1 bajo a 5 alto. */
+  socioeconomicGroup: number | null;
+  approvalPct: number | null;
+  dropoutPct: number | null;
+  attendancePct: number | null;
+  /** Reconocido por excelencia académica (SNED) en el período vigente. */
+  excellence: boolean;
+  /** Promedio PAES (lectura y matemática) si rindieron 10 o más egresados. */
+  paes: { students: number; average: number } | null;
+  simce: {
+    grade: SimceGrade;
+    reading: SimceResult | null;
+    math: SimceResult | null;
+  }[];
+  /** Indicadores de desarrollo personal y social, de 0 a 100. */
+  wellbeing: {
+    grade: SimceGrade;
+    selfEsteem: number | null;
+    climate: number | null;
+    participation: number | null;
+    habits: number | null;
+  }[];
+}
+
+/** Promedios de la comuna y la región para leer los resultados. */
+export interface SchoolReference {
+  simceYear: number;
+  simce: {
+    grade: SimceGrade;
+    subject: "reading" | "math";
+    commune: number;
+    region: number;
+    history: { year: number; score: number }[];
+  }[];
+  paesYear: number;
+  paes: Record<"commune" | "region" | "country", { students: number; average: number }>;
+  simceSourceId: string;
+  paesSourceId: string;
+  /** Matrícula, rendimiento, docentes, prioritarios y SNED. */
+  sourceId: string;
+}
+
+export type RiskLevel = "bajo" | "medio" | "alto";
+
+/** Señal de riesgo financiero: un número más alto es más exposición. */
+export interface BalanceSignal {
+  id: "dependencia" | "ritmo" | "salud" | "resultado" | "rigidez" | "recaudacion";
+  value: number;
+  regionalMedian: number;
+  /** Bajo este valor está el cuarto de comunas menos expuesto. */
+  lowCut: number;
+  /** Desde este valor está el cuarto de comunas más expuesto. */
+  highCut: number;
+  /** Comunas con dato. */
+  communes: number;
+  level: RiskLevel;
+}
+
+interface PerPerson {
+  commune: number;
+  region: number;
+  median: number;
+}
+
+/** Balance de la comuna: finanzas, economía local y señales de riesgo. */
+export interface CommuneBalance {
+  year: number;
+  /** Lectura general; intermedia si depende de una sola señal. */
+  overall: RiskLevel | "medio_alto" | "medio_bajo";
+  signals: BalanceSignal[];
+  /** Montos en miles de pesos de cada año. */
+  accounts: {
+    year: number;
+    incomeK: number;
+    spendingK: number;
+    ownIncomeK: number;
+    healthK: number;
+  }[];
+  communesInDeficit: number;
+  communes: number;
+  /** Pesos por habitante: comuna, promedio simple y mediana de comunas. */
+  ownIncome: PerPerson & {
+    parts: {
+      id: "contribuciones" | "patentes" | "permisos" | "aseo" | "otros";
+      commune: number;
+      region: number;
+    }[];
+  };
+  commonFund: PerPerson;
+  totalIncome: PerPerson;
+  economy: {
+    year: number;
+    companies: number;
+    employees: number;
+    companiesPer1000: { commune: number; median: number };
+    employeesPer1000: { commune: number; median: number };
+  };
+  commuting: { year: number; workers: number; jobs: number; outsidePct: number }[];
+  destinations: { name: string; people: number }[];
+  /** Ocupación informal: solo existe dato regional. */
+  informality: { region: number; period: string };
+  /** Viviendas del país que no pagan contribuciones. */
+  exemptHomesPct: number;
+  sourceIds: {
+    finances: string;
+    economy: string;
+    commuting: string;
+    informality: string;
+    property: string;
+  };
+}
+
 /** Acceso directo del mapa a un lugar muy buscado, con una palabra corta. */
 export interface KeyPlace {
   placeId: string;

@@ -101,9 +101,9 @@ export async function ContextDataView({
       <p className="mb-10 flex max-w-3xl items-start gap-2 rounded-lg border border-brand-sky/40 bg-brand-sky/10 px-4 py-3 text-sm">
         <ScaleIcon className="mt-0.5 size-4 shrink-0 text-brand-navy" />
         <span>
-          <strong>Contexto, no puntaje.</strong> No hacemos rankings ni ponemos
-          notas: las cifras de una comuna dependen de su población, su historia
-          y sus recursos. Cada dato dice qué mide, qué no mide y de dónde viene.
+          <strong>Datos con contexto.</strong> No ordenamos comunas de mejor a
+          peor: sus cifras dependen de su población, su historia y sus recursos.
+          Cada dato dice qué mide, qué no mide y de dónde viene.
         </span>
       </p>
 
@@ -133,6 +133,15 @@ export async function ContextDataView({
               regionLabel={regionLabel}
               source={sources.get(enrollment[0].sourceId) ?? null}
             />
+            {commune.features.schools && (
+              <Link
+                href={`/${commune.id}/colegios`}
+                className="mt-4 inline-flex min-h-9 items-center gap-1.5 text-sm font-semibold text-brand-teal-ink hover:text-primary"
+              >
+                Ver los estudiantes y resultados de cada colegio
+                <ArrowRightIcon className="size-4" />
+              </Link>
+            )}
           </section>
         )}
 
@@ -143,6 +152,15 @@ export async function ContextDataView({
               {sections[2].intro}
             </p>
             {renderArea("finanzas")}
+            {commune.features.balance && (
+              <Link
+                href={`/${commune.id}/balance`}
+                className="mt-4 mr-6 inline-flex items-center gap-1.5 text-sm font-semibold text-brand-teal-ink hover:text-primary"
+              >
+                Balance: riesgos y por qué se recauda poco por habitante
+                <ArrowRightIcon className="size-4" />
+              </Link>
+            )}
             {commune.features.transparency && (
               <Link
                 href={`/${commune.id}/transparencia#presupuesto`}

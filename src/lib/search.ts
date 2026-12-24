@@ -119,6 +119,33 @@ export function buildSearchIndex(commune: CommuneConfig): SearchEntry[] {
       });
     }
   }
+  if (commune.features.schools && data.schoolResults.length > 0) {
+    entries.push({
+      title: "Resultados de los colegios: Simce, asistencia y PAES",
+      description: "Puntajes oficiales de cada colegio y qué mirar al elegir",
+      href: `${base}/colegios`,
+      group: "Colegios",
+      external: false,
+    });
+  }
+  if (commune.features.balance && data.communeBalance) {
+    entries.push(
+      {
+        title: "¿Cómo está la plata del municipio? Riesgos y consejos",
+        description: "Balance con seis señales de riesgo financiero",
+        href: `${base}/balance`,
+        group: "Datos",
+        external: false,
+      },
+      {
+        title: "¿Por qué el municipio recauda poco por habitante?",
+        description: "Contribuciones, patentes, trabajo en otras comunas e informalidad",
+        href: `${base}/balance#recaudacion`,
+        group: "Datos",
+        external: false,
+      }
+    );
+  }
   if (commune.features.directory) {
     for (const p of data.places) {
       const href = placeHref(commune, p);
@@ -148,7 +175,9 @@ export function buildSearchIndex(commune: CommuneConfig): SearchEntry[] {
         description: [school.address, schoolLevels(school), schoolCost(school)]
           .filter(Boolean)
           .join(" · "),
-        href: `${base}/mapa#${school.id}`,
+        href: commune.features.schools
+          ? `${base}/colegios#${school.id}`
+          : `${base}/mapa#${school.id}`,
         group: "Colegios",
         external: false,
       });

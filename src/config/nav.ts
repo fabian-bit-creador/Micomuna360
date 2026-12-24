@@ -110,6 +110,20 @@ export function communeNav(commune: CommuneConfig): NavItem[] {
       enabled: commune.features.phones,
     },
     {
+      title: "Colegios",
+      href: `${base}/colegios`,
+      icon: "colegios",
+      description: "Estudiantes, Simce y otros resultados",
+      enabled: commune.features.schools,
+    },
+    {
+      title: "Balance",
+      href: `${base}/balance`,
+      icon: "balance",
+      description: "Cómo está la plata de la comuna y sus riesgos",
+      enabled: commune.features.balance,
+    },
+    {
       title: "Datos",
       href: `${base}/datos`,
       icon: "datos",

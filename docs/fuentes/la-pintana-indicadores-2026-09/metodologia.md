@@ -58,6 +58,10 @@ rango plausible se trata como **sin dato** (null), nunca como cero:
 
 ## Resultado (valores del último año)
 
+> **2026-12-24**: la pobreza de esta tabla se reemplazó por la CASEN 2024
+> (23,3 % por ingresos y 36,9 % multidimensional) y se agregó el Censo 2024.
+> Ver `../la-pintana-balance-2026-12/metodologia.md`.
+
 | Indicador | La Pintana | Promedio comunas RM |
 |---|---|---|
 | Población estimada INE (2025) | 188.806 | — |

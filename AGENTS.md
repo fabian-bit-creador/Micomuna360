@@ -53,7 +53,19 @@ indicadores) con la fuente y la fecha de verificación de cada dato. El
   de fuentes en `docs/fuentes-la-pintana.md`. Para cargar o renovar una
   fuente se sigue la habilidad `.claude/skills/cargar-fuente/`.
 - **Indicadores**: se presentan como contexto (historia propia y promedio
-  regional), sin rankings ni calificaciones.
+  regional), sin rankings de comunas.
+- **Colegios** (`/colegios`, `school-results.ts`): sí se publican sus
+  resultados oficiales (Simce, PAES, asistencia, convivencia, SNED), siempre
+  con la comparación entre colegios de alumnado similar, en orden alfabético
+  y sin opción de ordenar por puntaje. La PAES, desde 10 egresados; nunca
+  filas de estudiantes en el repositorio.
+- **Balance** (`/balance`, `balance.ts`, textos en `src/lib/balance.ts`):
+  seis señales de riesgo financiero con la misma regla para las 52 comunas
+  de la región (cuarto más expuesto = alto). Se rotula como lectura de
+  MiComuna360, no evalúa gestiones ni personas, y si la lectura general
+  depende de una sola señal se publica el nivel intermedio. Los consejos
+  salen de las señales. Regla completa en
+  `docs/fuentes/la-pintana-balance-2026-12/metodologia.md`.
 - **Privacidad** (Ley 21.719): no se piden ni publican datos personales ni
   nombres de funcionarios. Lo que el vecino marca en herramientas como el
   orientador de beneficios se procesa en el navegador; los parámetros que
@@ -111,7 +123,8 @@ indicadores) con la fuente y la fecha de verificación de cada dato. El
   como categoría «Ferias», con la franja de calle que ocupan, y en una
   sección semanal bajo el mapa; «hoy» se calcula en el navegador con la
   hora de Chile (`todayInChile`). Los colegios (`schools.ts`, generado
-  desde MINEDUC) van solo en el mapa y su lista, sin ficha aparte. Los
+  desde MINEDUC) van en el mapa y su lista; su ficha está en
+  `/colegios#<id>`. Los
   accesos directos salen de `keyPlaces` de cada comuna. El mapa en 3D
   (`map-view-3d.tsx`, MapLibre sobre OpenFreeMap, sin clave) se descarga
   solo al presionar «3D», recibe las mismas propiedades que el plano

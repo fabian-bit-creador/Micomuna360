@@ -7,14 +7,16 @@ import type { ContextIndicator, EnrollmentByDependency } from "@/types";
  * docs/fuentes/la-pintana-indicadores-2026-09/): SINIM (datos municipales,
  * Región Metropolitana, 2017–2025) y MINEDUC (resumen de matrícula por
  * establecimiento, 2020–2026; la fila 2026 sale de
- * docs/fuentes/la-pintana-colegios-2026-12/). No se editan cifras a mano.
+ * docs/fuentes/la-pintana-colegios-2026-12/). El Censo y la pobreza 2024
+ * salen de docs/fuentes/la-pintana-balance-2026-12/. No se editan cifras a
+ * mano.
  *
  * Reglas aplicadas al generar:
  * - Un valor «No Recepcionado», vacío, cero o fuera de rango plausible es
  *   null: se muestra como año sin dato, nunca como cero.
  * - El promedio regional es el promedio simple de las comunas de la región
  *   con dato válido ese año; se guarda cuántas son.
- * - Contexto, no puntaje: no se calculan posiciones ni calificaciones.
+ * - Contexto: no se calculan posiciones entre comunas.
  * - Educación municipal de SINIM NO se usa: desde el traspaso al Servicio
  *   Local de Educación Pública sus valores dejaron de ser válidos (0 o
  *   cifras imposibles). La matrícula sale de MINEDUC.
@@ -36,21 +38,49 @@ export const contextIndicators: ContextIndicator[] = [
     sourceId: "cl-sinim",
   },
   {
+    id: "comuna-censo",
+    area: "comuna",
+    question: "¿Cuántas personas contó el último Censo?",
+    title: "Población censada",
+    unit: "people",
+    headline: "El Censo de {year} contó {value} personas en la comuna.",
+    series: [{ year: 2017, value: 177335 }, { year: 2024, value: 175421 }],
+    regional: null,
+    reading:
+      "Es el conteo casa por casa. En 2017 fueron 177.335 personas, así que la población casi no cambió en siete años. Es menor que la proyección porque esa se calculó antes de tener los resultados de este Censo.",
+    caveat: "Las cifras «por habitante» de esta página usan la proyección, que es la que ocupan SINIM y los municipios para repartir recursos.",
+    sourceCode: null,
+    sourceId: "bcn-reporte-comunal",
+  },
+  {
     id: "comuna-pobreza",
     area: "comuna",
     question: "¿Cuántas personas viven en situación de pobreza por ingresos?",
     title: "Pobreza por ingresos",
     unit: "percent",
-    headline: "Según la última encuesta CASEN vigente, el {value} de las personas de la comuna vive en situación de pobreza por ingresos.",
-    series: [{ year: 2025, value: 9.3 }],
-    regional: [
-      { year: 2025, value: 5, communes: 52 },
-    ],
+    headline: "Según la CASEN {year}, el {value} de las personas de la comuna vive en un hogar cuyos ingresos no alcanzan para lo básico.",
+    series: [{ year: 2024, value: 23.3 }],
+    regional: [{ year: 2024, value: 14.5, communes: 52 }],
     reading:
-      "La encuesta CASEN del Ministerio de Desarrollo Social considera en pobreza a quienes viven en hogares cuyos ingresos no alcanzan para cubrir las necesidades básicas. A nivel de comuna es una estimación estadística, con margen de error.",
-    caveat: "El dato cambia solo cuando se publica una nueva CASEN: SINIM repite la última estimación vigente en los años intermedios.",
-    sourceCode: "ISOC001",
-    sourceId: "cl-sinim",
+      "Es una estimación estadística del Ministerio de Desarrollo Social: el valor real está, con alta probabilidad, entre 18,6 % y 28,0 %. Son cerca de 44.000 personas.",
+    caveat: "No se puede comparar con el 9,3 % que mostrábamos antes: la CASEN 2024 cambió la forma de medir la pobreza y el ministerio advierte que las estimaciones comunales de distintos años no son comparables. El salto no significa que la pobreza se haya más que duplicado.",
+    sourceCode: null,
+    sourceId: "cl-mds-pobreza",
+  },
+  {
+    id: "comuna-pobreza-multidimensional",
+    area: "comuna",
+    question: "¿Y si se mira más que la plata?",
+    title: "Pobreza multidimensional",
+    unit: "percent",
+    headline: "En {year}, el {value} de las personas de la comuna vive en un hogar con varias carencias a la vez.",
+    series: [{ year: 2024, value: 36.9 }],
+    regional: [{ year: 2024, value: 20.5, communes: 52 }],
+    reading:
+      "Junta educación, salud, trabajo, vivienda, entorno y redes: un hogar puede tener ingresos sobre la línea de la pobreza y aun así acumular carencias. También es una estimación: el valor real está, con alta probabilidad, entre 31,2 % y 42,5 %.",
+    caveat: "Tampoco se compara con años anteriores.",
+    sourceCode: null,
+    sourceId: "cl-mds-pobreza",
   },
   {
     id: "salud-cobertura",

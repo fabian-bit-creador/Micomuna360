@@ -94,6 +94,22 @@ function availableFor(commune: CommuneConfig) {
       enabled: features.transparency,
     },
     {
+      title: "Colegios y sus resultados",
+      art: "colegios" as SectionIconName,
+      description:
+        "Cuántos estudiantes tiene cada colegio, su Simce, asistencia y convivencia, con lo que significa cada dato.",
+      href: "/colegios",
+      enabled: features.schools,
+    },
+    {
+      title: "Balance de la comuna",
+      art: "balance" as SectionIconName,
+      description:
+        "Cómo está la plata del municipio, qué riesgos hay y por qué se recauda poco por habitante.",
+      href: "/balance",
+      enabled: features.balance,
+    },
+    {
       title: `${commune.name} en cifras`,
       art: "datos" as SectionIconName,
       description:
@@ -210,7 +226,7 @@ async function communeFacts(commune: CommuneConfig): Promise<Fact[]> {
       value: formatNumber(students),
       label: "estudiantes",
       detail: `en ${school.schools} colegios (matrícula ${school.year})`,
-      href: `${base}/datos`,
+      href: features.schools ? `${base}/colegios` : `${base}/datos`,
     });
   }
   return facts;

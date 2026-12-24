@@ -20,6 +20,8 @@ export const losAromos: CommuneConfig = {
     procedures: true,
     phones: true,
     dataPage: true,
+    schools: false,
+    balance: false,
     community: true,
     directory: true,
     services: false,

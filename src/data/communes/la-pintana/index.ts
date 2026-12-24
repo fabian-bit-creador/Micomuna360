@@ -1,4 +1,5 @@
 import type { CommuneData } from "../types";
+import { balance } from "./balance";
 import { events } from "./events";
 import { phones } from "./phones";
 import { photos } from "./photos";
@@ -11,6 +12,7 @@ import { accountingBalance } from "./transparency/accounting-balance";
 import { budgetExecution } from "./transparency/budget-execution";
 import { budgetDocumentIndex } from "./transparency/budget-index";
 import { reportedLiabilities } from "./transparency/liabilities";
+import { schoolReference, schoolResults } from "./school-results";
 import { schools } from "./schools";
 import { services } from "./services";
 import { sources } from "./sources";
@@ -55,6 +57,9 @@ export const laPintanaData: CommuneData = {
   sportsPrograms,
   streetMarkets,
   schools,
+  schoolResults,
+  schoolReference,
+  communeBalance: balance,
   keyPlaces,
   addressSectors,
   photos,

@@ -3,6 +3,8 @@ import {
   BookOpenIcon,
   CalendarDaysIcon,
   FileTextIcon,
+  GaugeIcon,
+  GraduationCapIcon,
   HandCoinsIcon,
   MapPinnedIcon,
   PhoneIcon,
@@ -15,7 +17,9 @@ import { cn } from "@/lib/utils";
 
 export type SectionIconName =
   | "agenda"
+  | "balance"
   | "beneficios"
+  | "colegios"
   | "datos"
   | "deportes"
   | "directorio"
@@ -26,7 +30,9 @@ export type SectionIconName =
 
 const glyphs: Record<SectionIconName, LucideIcon> = {
   agenda: CalendarDaysIcon,
+  balance: GaugeIcon,
   beneficios: HandCoinsIcon,
+  colegios: GraduationCapIcon,
   datos: BarChart3Icon,
   deportes: VolleyballIcon,
   directorio: BookOpenIcon,

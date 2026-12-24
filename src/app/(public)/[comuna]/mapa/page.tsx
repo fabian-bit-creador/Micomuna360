@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import { DownloadIcon, MapPinnedIcon } from "lucide-react";
 
@@ -113,8 +114,7 @@ export default async function MapaPage({
       ...areasOf(point),
     };
   });
-  /* Los colegios no tienen ficha aparte: todo lo que se publica de cada uno
-     cabe en el mapa y en su lista. */
+  /* La ficha de cada colegio, con sus resultados, vive en su propia página. */
   const schoolPlaces: MapPlace[] = schools.map((s) => ({
     id: s.id,
     name: s.name,
@@ -122,7 +122,9 @@ export default async function MapaPage({
     category: "educacion",
     lat: s.lat,
     lng: s.lng,
-    href: null,
+    href: commune.features.schools
+      ? `/${commune.id}/colegios#${s.id}`
+      : null,
     details: [schoolLevels(s), schoolCost(s)],
     ...areasOf(s),
   }));
@@ -169,6 +171,17 @@ export default async function MapaPage({
                 {schools.length} colegios en funcionamiento, con sus niveles y
                 su mensualidad según el directorio oficial del Ministerio de
                 Educación.
+                {commune.features.schools && (
+                  <>
+                    {" "}
+                    <Link
+                      href={`/${commune.id}/colegios`}
+                      className="font-semibold text-brand-teal-ink underline underline-offset-4"
+                    >
+                      Ver sus estudiantes y resultados
+                    </Link>
+                  </>
+                )}
               </p>
               <SourceBadge source={schoolsSource} className="mt-1" />
             </div>

@@ -22,7 +22,10 @@ import type {
   Profile,
   SportsProgram,
   KeyPlace,
+  CommuneBalance,
   School,
+  SchoolReference,
+  SchoolResults,
   StreetMarket,
   UsefulPhone,
 } from "@/types";
@@ -110,6 +113,12 @@ export interface CommuneData {
   streetMarkets: StreetMarket[];
   /** Colegios en funcionamiento, para el mapa. */
   schools: School[];
+  /** Estudiantes y resultados de cada colegio (mismos ids que `schools`). */
+  schoolResults: SchoolResults[];
+  /** Promedios de la comuna y la región; null si no hay resultados. */
+  schoolReference: SchoolReference | null;
+  /** Finanzas, economía local y señales de riesgo; null si no hay datos. */
+  communeBalance: CommuneBalance | null;
   /** Accesos directos del mapa, en el orden en que se muestran. */
   keyPlaces: KeyPlace[];
   /** Fotos reales con crédito (lugares y portadas de sección). */

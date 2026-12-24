@@ -2,6 +2,7 @@ import { getCommune } from "@/config/communes";
 import { getCommuneData } from "@/data/communes";
 import type {
   CommunalEvent,
+  CommuneBalance,
   ContextIndicator,
   EnrollmentByDependency,
   Indicator,
@@ -22,6 +23,13 @@ export async function getContextIndicators(
   communeId: string
 ): Promise<ContextIndicator[]> {
   return [...getCommuneData(communeId).contextIndicators];
+}
+
+/** Balance de la comuna con sus señales de riesgo, o null si no hay datos. */
+export async function getCommuneBalance(
+  communeId: string
+): Promise<CommuneBalance | null> {
+  return getCommuneData(communeId).communeBalance;
 }
 
 /** Matrícula escolar por dependencia, en orden cronológico. */

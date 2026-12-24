@@ -15,6 +15,8 @@ import type {
   SportsProgram,
   KeyPlace,
   School,
+  SchoolReference,
+  SchoolResults,
   StreetMarket,
   UsefulPhone,
 } from "@/types";
@@ -71,6 +73,14 @@ export async function getStreetMarkets(
 /** Colegios en funcionamiento de la comuna. */
 export async function getSchools(communeId: string): Promise<School[]> {
   return [...getCommuneData(communeId).schools];
+}
+
+/** Estudiantes y resultados oficiales de cada colegio, con su referencia. */
+export async function getSchoolResults(
+  communeId: string
+): Promise<{ results: SchoolResults[]; reference: SchoolReference | null }> {
+  const data = getCommuneData(communeId);
+  return { results: [...data.schoolResults], reference: data.schoolReference };
 }
 
 /** Accesos directos del mapa a los lugares más buscados. */
