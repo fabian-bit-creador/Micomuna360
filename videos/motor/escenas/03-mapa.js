@@ -33,7 +33,7 @@ escena("gancho", { fondo: "marino", nota: "Registro municipal de ferias (dic. 20
 escena("mapa", { fondo: "papel", nota: "Capas oficiales: GeoPintana y MINEDUC" }, (s) => {
   const h = s.pon(`<div class="abs fila" style="left:90px;top:240px;gap:26px;color:var(--marino)"><div class="num" style="font-size:190px"></div><div class="h2">lugares<br>en el mapa</div></div>`);
   entra(h, s.t("111") - 0.3);
-  cuenta($(".num", h), s.t("111") - 0.2, 111, { d: 1.2 });
+  cuenta($(".num", h), s.t("111") - 0.35, 111, { d: 0.7 });
   const m = mapa(s.el, { alto: 920, x: 440, y: 450 });
   m.dibuja(s.t0 + 0.4, 1.6);
   const cats = [["salud", "centros"], ["colegios", "colegios"], ["deporte", "canchas"], ["seguridad", "seguridad"], ["ferias", "ferias"], ["municipal", "ferias"]];
@@ -91,7 +91,7 @@ escena("deporte", { fondo: "marino", nota: "Programación 2026: Corporación Mun
   [["75", "horarios", "75"], ["23", "deportes", "23"]].forEach(([v, x, w]) => {
     const c = pon(n, `<div><div class="num" style="font-size:230px"></div><div class="h2" style="margin-top:16px">${x}</div></div>`);
     if (w === "23") entra(c, s.t(w) - 0.15, "der");
-    cuenta($(".num", c), s.t(w) - 0.1, +v, { d: 0.7 });
+    cuenta($(".num", c), s.t(w) - 0.2, +v, { d: 0.45 });
     fx("toque", s.t(w), 0.8);
   });
   const ch = s.pon(`<div class="abs" style="left:90px;top:1060px;width:900px;display:flex;flex-wrap:wrap;gap:20px"></div>`);

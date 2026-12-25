@@ -19,8 +19,8 @@ escena("gancho", { fondo: "marino" }, (s) => {
 });
 
 escena("orienta", { fondo: "verde" }, (s) => fichaTel(s, "¿A qué puedo postular?", "hand-heart", "#136a66", (tel) => {
-  const p = tel.pagina("beneficios", 0, 1500).en(130);
-  p.ve(395, s.t("marcas") - 0.5, 0.9);
+  const p = tel.pagina("beneficios", 0, 1500).en(660);
+  p.ve(395, s.t("orientador") - 0.3, 1.8);
   [["persona", 447, 44], ["estudiando", 499, 44], ["trabajo", 551, 62], ["cuesta", 691, 62]].forEach(([w, y, h]) => {
     const t = s.t(w) + 0.1;
     p.toca(52, y + h / 2, t);

@@ -71,11 +71,16 @@ for ev in sorted(info["efectos"], key=lambda x: x["t"]):
         fx[a:z] += s[: z - a] * db(EFECTO_DB[ev["nombre"]]) * ev["vol"]
 
 mez = voz + mus + fx
-mez *= db(-14.5 - sonoridad(mez)[0])
-# Limitador suave por encima de -4 dB para no pasar de -2 dB.
-u, m = db(-4), db(-2.2)
-a = np.abs(mez)
-mez = np.where(a > u, np.sign(mez) * (u + (m - u) * np.tanh((a - u) / (m - u))), mez)
+mez *= db(-15 - sonoridad(mez)[0])
+# Limitador con anticipación (5 ms): baja el volumen un instante antes del
+# golpe en vez de deformarlo. El tope deja margen para la compresión AAC.
+ms = HZ // 1000
+tope = np.pad(np.abs(mez).max(1), (0, -n % ms)).reshape(-1, ms).max(1)
+gan = np.minimum(1, db(-3.2) / np.maximum(tope, 1e-9))
+gan = np.lib.stride_tricks.sliding_window_view(np.pad(gan, 5, mode="edge"), 11).min(1)
+gan = np.convolve(np.pad(gan, 2, mode="edge"), np.ones(5) / 5, "valid")
+gan = np.interp(np.arange(n), np.arange(len(gan)) * ms + ms / 2, gan)
+mez = mez * gan[:, None]
 i, p = sonoridad(mez)
 subprocess.run(["ffmpeg", "-y", "-v", "error", "-f", "f32le", "-ar", str(HZ), "-ac", "2", "-i", "-", "-c:a", "aac", "-b:a", "192k", salida],
                input=mez.astype(np.float32).tobytes(), check=True)

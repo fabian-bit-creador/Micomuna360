@@ -18,7 +18,7 @@ escena("intro", { fondo: "papel" }, (s) => {
   const t = s.ini + 0.75;
   const l = s.pon(`<svg class="abs" width="1080" height="1400" style="left:0;top:0"><path d="M205 650V1270" fill="none" stroke="#17375e" stroke-width="10"/></svg>`);
   traza(l, t, 1.6);
-  PASOS.forEach(([i, x], k) => {
+  PASOS.forEach(([, x], k) => {
     const f = s.pon(`<div class="abs fila" style="left:130px;top:${570 + k * 200}px;gap:44px;color:var(--marino)"><div class="icp" style="width:150px;height:150px;font:800 100px/1 Archivo">${k + 1}</div><div class="h2" style="font-size:88px">${x}</div></div>`);
     entra(f, t + k * 0.42, "izq", 0.4);
     fx("toque", t + k * 0.42, 0.8);
@@ -72,7 +72,7 @@ escena("paso2", { fondo: "cielo", paso: "lado", nota: "Fuente: SINIM (SUBDERE), 
     const e = s.pon(`<div class="abs" style="left:${x}px;top:${base - alto(v)}px;width:250px;height:${alto(v)}px;background:${c};border-radius:14px 14px 0 0;transform-origin:50% 100%"></div>`);
     tl.fromTo(e, { scaleY: 0 }, { scaleY: 1, duration: 0.7, ease: "power3.out" }, t);
     const n = s.pon(`<div class="abs c" style="left:${x - 90}px;width:430px;top:${base - alto(v) - 124}px"><div class="h1" style="font-size:118px;color:var(--marino)"></div></div>`);
-    cuenta(n.firstElementChild, t, v, { f: (z) => Math.round(z) + " %" });
+    cuenta(n.firstElementChild, t, v, { d: 0.55, f: (z) => Math.round(z) + " %" });
     entra(n, t);
     entra(s.pon(`<div class="abs c h3" style="left:${x - 90}px;width:430px;top:${base + 24}px;font-size:46px">${nom}</div>`), t);
     fx("toque", t + 0.1, 0.8);
@@ -133,7 +133,7 @@ escena("practica", { fondo: "papel", nota: "Fuente: CASEN 2024, Ministerio de De
   entra(pon(a, `<div class="abs txt" style="left:90px;top:410px;font-size:46px;color:var(--gris)">Pobreza por ingresos, La Pintana, 2024</div>`), s.t("pobreza") - 0.2);
   const n = pon(a, `<div class="abs num" style="left:80px;top:510px;font-size:300px;color:var(--marino)"></div>`);
   entra(n, s.t("23,3") - 0.1);
-  cuenta(n, s.t("23,3") - 0.1, 23.3, { f: (v) => v.toFixed(1).replace(".", ",") + " %" });
+  cuenta(n, s.t("23,3") - 0.2, 23.3, { d: 0.5, f: (v) => v.toFixed(1).replace(".", ",") + " %" });
   const li = pon(a, `<div class="abs" style="left:350px;top:640px;color:var(--marino)">${ic("notebook-pen", 380, 1.3)}</div>`);
   entra(li, s.t0 + 0.4);
   sale(li, s.t("23,3") - 0.35, 0.25);

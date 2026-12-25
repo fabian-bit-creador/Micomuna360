@@ -1,11 +1,11 @@
 /* Render de un video: cuadros en paralelo → ffmpeg → mezcla de audio → MP4 y SRT.
-   Uso: node videos/motor/render.cjs <video> [v|h] [cuadros por segundo] */
+   Uso: node render.cjs <video> [v|h] [audio]   («audio» rehace solo la mezcla) */
 const { chromium } = require("playwright");
 const { spawn, execFileSync } = require("child_process");
 const fs = require("fs");
 const path = require("path");
-const [, , id, f = "v", fpsTxt = "30"] = process.argv;
-const FPS = +fpsTxt;
+const [, , id, f = "v", solo] = process.argv;
+const FPS = 30;
 const PARTES = 4;
 const [w, h] = f === "h" ? [1920, 1080] : [1080, 1920];
 const tmp = path.join(__dirname, "salida", `${id}-${f}`);
@@ -38,7 +38,8 @@ const hms = (t) => new Date(Math.round(t * 1000)).toISOString().slice(11, 23).re
     await listo;
     await p.close();
   };
-  await Promise.all([0, 1, 2, 3].map(parte));
+  if (solo === "audio") info = JSON.parse(fs.readFileSync(path.join(tmp, "info.json")));
+  else await Promise.all([0, 1, 2, 3].map(parte));
   await b.close();
   fs.writeFileSync(path.join(tmp, "info.json"), JSON.stringify(info));
   fs.writeFileSync(path.join(tmp, "partes.txt"), [0, 1, 2, 3].map((k) => `file 'p${k}.mp4'`).join("\n"));

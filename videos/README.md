@@ -42,6 +42,7 @@ node capturar.cjs                         # captura las pantallas del sitio
 npx tsx --tsconfig ../../tsconfig.json preparar.mjs
 node cuadros.cjs 03-mapa v hoja.png cada=2   # hoja de cuadros para revisar
 node render.cjs 03-mapa v                 # v = vertical, h = horizontal
+node render.cjs 03-mapa v audio           # rehace solo la mezcla de sonido
 ```
 
 El resultado queda en `videos/entrega/` (MP4 y subtítulos SRT), que no se sube

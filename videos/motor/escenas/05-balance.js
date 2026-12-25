@@ -35,7 +35,7 @@ escena("contexto", { fondo: "papel", nota: "Fuente: SINIM (SUBDERE), 2025 · Reg
   }
   const n = s.pon(`<div class="abs fila" style="left:90px;top:900px;gap:40px;color:var(--marino);align-items:flex-end"><div class="num" style="font-size:270px"></div><div class="h2" style="padding-bottom:6px;font-size:68px">de 52 comunas<br>también gastaron<br>más</div></div>`);
   entra(n, t);
-  cuenta($(".num", n), t, 42, { d: 1 });
+  cuenta($(".num", n), t, 42, { d: 0.6 });
   fx("toque", t + 0.9, 1);
   const e = s.pon(`<div class="abs txt fila" style="left:90px;top:1240px;gap:20px;font-weight:700">${`<i style="width:44px;height:44px;border-radius:10px;background:var(--senal)"></i>`}La Pintana es una de ellas</div>`);
   entra(e, s.t("solo") - 0.6);
@@ -95,7 +95,7 @@ escena("favor", { fondo: "verde", paso: "lado", nota: "Fuente: SINIM (SUBDERE), 
   const a = s.pon(`<div class="abs h1" style="left:90px;top:258px;color:var(--marino);font-size:100px">Dos al medio</div>`);
   entra(a, s.t0 + 0.2);
   [["wallet", "Gasto sobre<br>los ingresos"], ["receipt-text", "Gastos fijos"]].forEach(([i, x], k) => {
-    const e = s.pon(`<div class="abs tarj" style="left:${90 + k * 460}px;top:400px;width:440px;height:330px;padding:32px 34px">${icp(i, 100)}<div class="h3" style="margin-top:20px;font-size:46px;color:var(--marino);height:104px">${x}</div><span class="etq medio">${ic("circle-help", 34, 2.4)}Medio</span></div>`);
+    const e = s.pon(`<div class="abs tarj" style="left:${90 + k * 460}px;top:400px;width:440px;height:330px;padding:26px 34px">${icp(i, 88)}<div class="h3" style="margin-top:16px;font-size:44px;color:var(--marino);height:104px">${x}</div><span class="etq medio">${ic("circle-help", 34, 2.4)}Medio</span></div>`);
     entra(e, s.t("dos", 1) + k * 0.18);
     fx("toque", s.t("dos", 1) + k * 0.18, 0.7);
   });
@@ -103,7 +103,7 @@ escena("favor", { fondo: "verde", paso: "lado", nota: "Fuente: SINIM (SUBDERE), 
   const c = s.pon(`<div class="abs" style="left:90px;right:90px;top:780px;height:580px;background:#136a66;color:#fff;border-radius:44px;padding:46px 56px"><div class="h2" style="font-size:72px">Una a favor</div><div class="num" style="font-size:260px;margin-top:52px"></div><div class="h3" style="margin-top:34px">más recaudado en la comuna<br>en dos años</div><svg class="abs" width="250" height="150" viewBox="0 0 300 180" style="right:56px;top:44px;overflow:visible"><path d="M10 170L100 105L165 130L280 15" fill="none" stroke="#f2bd27" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/></svg></div>`);
   entra(c, t);
   traza($("svg", c), s.t("recauda") - 0.2, 1);
-  cuenta($(".num", c), s.t("31") - 0.3, 31, { d: 0.8, f: (v) => "+" + Math.round(v) + " %" });
+  cuenta($(".num", c), s.t("31") - 0.35, 31, { d: 0.5, f: (v) => "+" + Math.round(v) + " %" });
   tl.fromTo($(".num", c), { opacity: 0 }, { opacity: 1, duration: 0.2 }, s.t("crecio") - 0.2);
   fx("toque", s.t("31") + 0.2, 1);
 });
@@ -164,7 +164,7 @@ escena("derecho", { fondo: "marfil", paso: "lado", nota: "Ley de Transparencia. 
   const t = s.t("20") - 0.3;
   const c = s.pon(`<div class="abs tarj" style="left:90px;right:90px;top:910px;height:440px;padding:36px 40px;color:var(--marino);display:flex;gap:40px;align-items:center"><div><div class="num" style="font-size:240px"></div><div class="h3" style="margin-top:18px">días hábiles<br>para responder</div></div><div class="rj" style="flex:1;display:grid;grid-template-columns:repeat(5,1fr);gap:14px"></div></div>`);
   entra(c, t);
-  cuenta($(".num", c), t + 0.1, 20, { d: 1.2 });
+  cuenta($(".num", c), t, 20, { d: 0.6 });
   for (let k = 0; k < 20; k++) {
     const x = pon($(".rj", c), `<i style="aspect-ratio:1;border-radius:14px;background:var(--tenue)"></i>`);
     tl.to(x, { backgroundColor: "#1e8e89", duration: 0.1 }, t + 0.2 + k * 0.055);

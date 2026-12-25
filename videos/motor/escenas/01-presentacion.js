@@ -9,7 +9,7 @@ escena("gancho", { fondo: "marino" }, (s) => {
     const t = k ? s.t(w) - 0.05 : 0.0;
     if (k) entra(f, t, "izq", 0.45);
     else tl.fromTo(f, { scale: 1.08, transformOrigin: "0 50%" }, { scale: 1, duration: 0.5, ease: "power3.out" }, 0);
-    cuenta($(".num", f), t, +n, { d: 0.8, de: k ? 0 : +n });
+    cuenta($(".num", f), t - 0.1, +n, { d: 0.45, de: k ? 0 : +n });
     if (k) fx("toque", t, 0.8);
   });
   const p = s.t("cuantos");
@@ -104,7 +104,7 @@ escena("confianza", { fondo: "papel" }, (s) => {
   const c = s.pon(`<div class="abs tarj" style="left:90px;top:660px;width:900px;padding:46px 50px 50px"></div>`);
   entra(c, d);
   c.innerHTML = `<div class="txt" style="color:var(--gris);font-size:32px">¿Cuántas personas viven en la comuna?</div><div class="num" style="font-size:190px;margin:26px 0 34px;color:var(--marino)"></div>`;
-  cuenta($(".num", c), d + 0.1, 188806, { d: 1 });
+  cuenta($(".num", c), d + 0.1, 188806, { d: 0.7 });
   const v = pon(c, `<div class="fila" style="gap:20px;color:var(--verde-t);font:700 38px/1.2 'Public Sans'">${ic("circle-check", 54, 2.4)}<span>Verificado</span></div>`);
   const de = pon(c, `<div class="txt" style="margin-top:20px;font-size:36px;color:var(--tinta)"><b>Fuente:</b> SUBDERE, datos municipales (SINIM)</div>`);
   const cu = pon(c, `<div class="txt" style="margin-top:10px;font-size:36px;color:var(--tinta)"><b>Consultado:</b> 27 de septiembre de 2026</div>`);
@@ -134,7 +134,7 @@ escena("independiente", { fondo: "marfil" }, (s) => {
 });
 
 escena("cierre", { fondo: "marino" }, (s) => {
-  const c = cierre(s, { t: s.t0 + 0.2, frase: "El punto de encuentro de La Pintana" });
+  cierre(s, { t: s.t0 + 0.2, frase: "El punto de encuentro de La Pintana" });
   const v = s.t("mandaselo") - 0.2;
   const p = s.pon(`<div class="abs pastilla" style="left:50%;top:1240px;translate:-50% 0;background:var(--senal);border-color:var(--senal);color:var(--marino);font-size:40px">${ic("send", 44, 2.2)}Mándaselo a un vecino</div>`);
   pop(p, v, 1);

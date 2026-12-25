@@ -24,7 +24,7 @@ escena("gancho", { fondo: "marino", nota: "Ejemplo ilustrativo, no son colegios 
 escena("porque", { fondo: "cielo", nota: "Fuente: Agencia de Calidad de la Educación" }, (s) => {
   /* El puntaje es lo que se ve; debajo está casi todo lo demás. */
   const agua = 640;
-  const mar = s.pon(`<div class="abs" style="left:-500px;right:-500px;top:${agua}px;bottom:0;background:#b9dce8"></div>`);
+  s.pon(`<div class="abs" style="left:-500px;right:-500px;top:${agua}px;bottom:0;background:#b9dce8"></div>`);
   const hielo = s.pon(`<svg class="abs" width="1080" height="1400" style="left:0;top:0"><path d="M480 ${agua}L550 440L660 330L740 430L800 ${agua}Z" fill="#fff" stroke="#17375e" stroke-width="7" stroke-linejoin="round"/><path class="ab" d="M160 ${agua}H930L980 860L860 1130L620 1340L400 1280L190 1090L110 850Z" fill="#eef7fa" stroke="#17375e" stroke-width="7" stroke-linejoin="round"/></svg>`);
   tl.fromTo(hielo, { y: 60, opacity: 0 }, { y: 0, opacity: 1, duration: 0.5, ease: "back.out(1.4)" }, s.t0 + 0.2);
   tl.fromTo($(".ab", hielo), { opacity: 0 }, { opacity: 1, duration: 0.6 }, s.t("depende") - 0.2);
@@ -45,7 +45,7 @@ const MIRAR = [["scale", "Comparación justa"], ["history", "Varios años"], ["s
 escena("intro", { fondo: "papel", nota: "Colegios: directorio oficial MINEDUC, 2026" }, (s) => {
   const h = s.pon(`<div class="abs fila" style="left:90px;top:240px;gap:30px;color:var(--marino)"><div class="num" style="font-size:240px"></div><div class="h2">colegios de<br>La Pintana</div></div>`);
   entra(h, s.t0 + 0.3);
-  cuenta($(".num", h), s.t0 + 0.4, 68, { d: 1.8 });
+  cuenta($(".num", h), s.t0 + 0.35, 68, { d: 0.7 });
   const m = mapa(s.el, { alto: 840, x: 400, y: 500 });
   m.dibuja(s.t0 + 0.2, 0.9);
   m.puntos("colegios", s.t0 + 0.7, 1.6, 18);
@@ -149,7 +149,7 @@ escena("ranking", { fondo: "papel", nota: "Fuente: MINEDUC, 2026" }, (s) => {
   const mk = (x, n, txt, tt, c) => {
     const e = s.pon(`<div class="abs c" style="left:${x}px;top:262px;width:440px;height:330px;border-radius:40px;background:${c};color:#fff;padding-top:48px"><div class="num" style="font-size:190px"></div><div class="h3" style="margin-top:26px;font-size:48px">${txt}</div></div>`);
     pop(e, tt, 1);
-    cuenta($(".num", e), tt, n, { d: 0.7 });
+    cuenta($(".num", e), tt - 0.05, n, { d: 0.45 });
   };
   mk(90, 61, "gratuitos", s.t("61") - 0.1, "#17375e");
   mk(550, 19, "con excelencia", s.t("19") - 0.1, "#136a66");
