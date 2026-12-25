@@ -1,0 +1,6 @@
+{
+  "name": "micomuna360-videos",
+  "private": true,
+  "description": "Motor de los videos explicativos de MiComuna360 (ver README.md).",
+  "dependencies": { "gsap": "^3.13.0" }
+}

@@ -1,0 +1,91 @@
+/* Señalética comunal (DESIGN.md) llevada al video: campos planos, placa azul
+   abajo para los subtítulos, amarillo señal solo para lo activo. */
+:root {
+  --marino: #17375e; --verde: #1e8e89; --senal: #f2bd27; --terra: #c95b5b; --cielo: #67b7d1;
+  --marfil: #f7f7f2; --papel: #f2f4f6; --blanco: #fff; --tenue: #e8ecf0; --borde: #d2d9e0;
+  --tinta: #1f2937; --gris: #566170;
+  --verde-t: #136a66; --cielo-t: #236887; --terra-t: #a43e3e; --senal-t: #7a5200;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { background: #000; overflow: hidden; }
+body { font-family: "Public Sans", sans-serif; color: var(--tinta); -webkit-font-smoothing: antialiased; }
+#lienzo { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: var(--marino); }
+#escenas { position: absolute; left: 0; top: 0; width: 1080px; height: 1400px; overflow: hidden; }
+.escena { position: absolute; inset: 0; visibility: hidden; overflow: hidden; }
+.escena > .esc { position: absolute; left: 50%; top: 0; width: 1080px; height: 1400px; margin-left: -540px; transform-origin: 50% 0; }
+.escena.marino { background: var(--marino); color: var(--marfil); }
+.escena.papel { background: var(--papel); }
+.escena.marfil { background: var(--marfil); }
+.escena.verde { background: #d8eceb; }
+.escena.cielo { background: #dcedf3; }
+.escena.terra { background: #f5e3e3; }
+.escena > .canto { position: absolute; background: var(--senal); }
+#placa { position: absolute; left: 0; top: 1400px; width: 1080px; height: 520px; background: var(--marino); color: var(--marfil); }
+#subtitulos { position: absolute; left: 60px; right: 60px; top: 44px; height: 170px; }
+.sub { position: absolute; inset: 0; display: none; align-items: center; justify-content: center; text-align: center;
+  font: 750 62px/1.24 Archivo; font-stretch: 90%; letter-spacing: -0.005em; }
+.sub > div { text-wrap: balance; }
+.sub span { padding: 0 9px; border-radius: 10px; white-space: nowrap; }
+.sub span.on { background: var(--senal); color: var(--marino); }
+.sub span.fu { opacity: .62; }
+#nota { position: absolute; left: 70px; right: 70px; top: 224px; text-align: center; font: 500 25px/1.35 "Public Sans"; color: #c3d2e0; }
+#nota div { position: absolute; inset: 0 0 auto 0; }
+#pie { position: absolute; left: 0; right: 0; top: 350px; display: flex; align-items: center; justify-content: center; gap: 16px; font: 700 32px/1 Archivo; font-stretch: 90%; }
+#pie small { font: 500 27px/1 "Public Sans"; color: #a9bfd3; margin-left: 6px; }
+#pie b { color: var(--senal); font-weight: 700; }
+#cabecera { position: absolute; z-index: 9; left: 60px; top: 108px; right: 60px; }
+#avance { display: flex; gap: 8px; }
+#avance i { flex: 1; height: 8px; border-radius: 4px; background: rgba(120, 140, 160, .38); overflow: hidden; }
+#avance i::before { content: ""; display: block; width: 100%; height: 100%; background: var(--senal); transform-origin: 0 50%; transform: scaleX(var(--p, 0)); }
+#chapa { display: inline-flex; align-items: center; gap: 14px; margin-top: 22px; background: var(--marino); color: var(--marfil); border-radius: 14px; padding: 11px 22px 11px 14px; font: 700 28px/1 Archivo; font-stretch: 90%; outline: 2px solid rgba(255, 255, 255, .34); outline-offset: -7px; box-shadow: 0 0 0 3px var(--marino); }
+
+/* Horizontal: la placa pasa a la izquierda y la escena a la derecha. */
+.h #lienzo { width: 1920px; height: 1080px; }
+.h #placa { left: 0; top: 0; width: 740px; height: 1080px; }
+.h #escenas { left: 740px; width: 1180px; height: 1080px; }
+.h .escena > .esc { transform: translateY(-104px) scale(.846); }
+.h #cabecera { left: 60px; top: 60px; right: auto; width: 620px; }
+.h #chapa { background: none; outline: none; box-shadow: none; padding-left: 0; }
+.h #subtitulos { top: 330px; height: 400px; left: 46px; right: 46px; }
+.h .sub { justify-content: flex-start; text-align: left; font-size: 70px; }
+.h #nota { top: 800px; text-align: left; left: 60px; right: 50px; }
+.h #pie { top: 976px; justify-content: flex-start; left: 60px; }
+
+/* Piezas */
+.abs { position: absolute; }
+.h1 { font: 800 104px/1 Archivo; font-stretch: 86%; letter-spacing: -.015em; }
+.h2 { font: 800 76px/1.04 Archivo; font-stretch: 88%; letter-spacing: -.012em; }
+.h3 { font: 750 50px/1.12 Archivo; font-stretch: 90%; }
+.txt { font: 500 38px/1.35 "Public Sans"; }
+.num { font: 800 210px/.86 Archivo; font-stretch: 80%; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+.c { text-align: center; }
+.ic { display: block; fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; }
+.icp { display: grid; place-items: center; background: var(--marino); color: #fff; border-radius: 22%; position: relative; flex: none; }
+.icp::after { content: ""; position: absolute; inset: 6%; border-radius: 17%; border: 3px solid rgba(255, 255, 255, .38); }
+.tarj { background: var(--blanco); border: 3px solid var(--borde); border-radius: 26px; color: var(--tinta); }
+.fila { display: flex; align-items: center; gap: 30px; }
+.sangra { position: absolute; left: -500px; right: -500px; }
+.pastilla { display: inline-flex; align-items: center; gap: 14px; border-radius: 99px; padding: 16px 30px; font: 700 36px/1 "Public Sans"; background: #fff; border: 3px solid var(--borde); color: var(--tinta); white-space: nowrap; }
+.pastilla.act { background: var(--marino); border-color: var(--marino); color: #fff; }
+
+.tel { position: absolute; background: #0f2747; border-radius: 74px; padding: 18px; }
+.tel .pant { position: relative; overflow: hidden; border-radius: 58px; background: var(--papel); }
+.tel .pag { position: absolute; left: 0; top: 0; width: 100%; }
+.tel .pag img { position: absolute; left: 0; width: 100%; display: block; }
+.tel .cab { position: absolute; left: 0; top: 0; width: 100%; z-index: 5; display: block; }
+.toque { position: absolute; width: 96px; height: 96px; margin: -48px 0 0 -48px; border-radius: 50%; border: 8px solid var(--senal); background: rgba(242, 189, 39, .28); opacity: 0; z-index: 4; }
+.marca { position: absolute; border: 8px solid var(--senal); border-radius: 26px; opacity: 0; z-index: 3; }
+
+.foto { position: absolute; overflow: hidden; isolation: isolate; }
+.foto img { position: absolute; left: 50%; top: 50%; height: 100%; }
+.credito { position: absolute; right: 60px; bottom: 26px; background: rgba(23, 55, 94, .92); color: #fff; font: 600 25px/1 "Public Sans"; padding: 12px 18px; border-radius: 10px; z-index: 5; }
+
+.paso { position: absolute; left: 90px; top: 246px; right: 90px; display: flex; align-items: center; gap: 30px; color: var(--marino); }
+.paso .n { width: 128px; height: 128px; font: 800 88px/1 Archivo; font-stretch: 86%; }
+.etq { display: inline-flex; align-items: center; gap: 12px; border-radius: 12px; padding: 12px 20px; font: 700 32px/1 "Public Sans"; white-space: nowrap; }
+.etq.alto { background: #f5e3e3; color: var(--terra-t); }
+.etq.medio { background: #fcf1cf; color: var(--senal-t); }
+.etq.bajo { background: #d8eceb; color: var(--verde-t); }
+.parche { position: absolute; overflow: hidden; }
+.parche img { position: absolute; left: 0; }
+.burbuja { position: absolute; background: #fff; border: 3px solid var(--borde); border-radius: 40px; padding: 38px 46px; color: var(--tinta); }

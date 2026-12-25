@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Taller de videos: scripts sueltos y escenas de navegador, fuera del sitio.
+    "videos/**",
   ]),
 ]);
 

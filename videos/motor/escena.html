@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="es-CL">
+<head>
+<meta charset="utf-8" />
+<title>MiComuna360 · videos</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Public+Sans:wght@400..800&display=block" />
+<link rel="stylesheet" href="estilo.css" />
+</head>
+<body>
+<div id="lienzo">
+  <div id="escenas"></div>
+  <div id="cabecera"></div>
+  <div id="placa"><div id="subtitulos"></div><div id="nota"></div><div id="pie"></div></div>
+</div>
+<script src="../node_modules/gsap/dist/gsap.min.js"></script>
+<script src="salida/datos.js"></script>
+<script src="biblioteca.js"></script>
+<script>
+  /* escena.html?v=01-presentacion&f=v (vertical) o f=h (horizontal) */
+  document.write('<script src="escenas/' + VIDEO.id + '.js"><\/script>');
+  document.write("<script>arrancar()<\/script>");
+</script>
+</body>
+</html>
