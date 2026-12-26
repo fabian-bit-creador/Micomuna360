@@ -1,21 +1,31 @@
 # Guiones de los videos
 
-Texto que se escucha, por escena. Se genera desde `guiones.json`; las cifras
-y sus fuentes están en el `README.md` de esta carpeta.
+Texto que se escucha, por escena. Se genera desde `guiones.json`. En los
+videos con tabla, cada cifra lleva su fuente y el archivo de datos de donde
+sale (`src/data/communes/la-pintana/`).
 
 ## 1. Lo que ya es tuyo
 
 Sección del sitio: Presentación
 
 - **gancho** — En La Pintana hay 16 ferias libres, 10 centros de salud y 75 horarios de deporte. ¿Cuántos estás usando?
-- **problema** — Los talleres, los beneficios y las oportunidades existen. Lo que pasa es que la información está repartida: un papel en una oficina, una publicación perdida, una página que nadie te contó.
+- **problema** — Los talleres, los beneficios y las oportunidades existen. Pero la información está repartida: un papel en una oficina, una publicación perdida, una página que nadie te contó.
 - **encuentro** — MiComuna360 es el punto de encuentro. Aquí se junta lo que la comuna ya tiene... con la persona que lo necesita: tú.
 - **resolver** — ¿Tienes que resolver algo? Están los trámites, los teléfonos y un orientador de beneficios.
-- **salir** — ¿Quieres salir? Está el mapa, con las ferias de cada día y el deporte de tu barrio.
-- **entender** — ¿Quieres entender? Están los colegios, la plata del municipio y las cifras de la comuna, explicadas en simple.
+- **salir** — ¿Quieres salir? Está el mapa, con las ferias, el comercio, las micros y el deporte de tu barrio.
+- **colegio** — ¿Buscas colegio? Puedes poner dos lado a lado, y ver qué cambia para tu hijo o hija.
+- **entender** — ¿Quieres entender? Está la plata del municipio y las cifras de la comuna, explicadas en simple.
+- **calle** — ¿Y tu calle? Está en la historia de la comuna, dibujada calle por calle.
 - **confianza** — Sin cuenta y sin clave. Y cada dato te dice de dónde salió y cuándo se revisó.
 - **independiente** — No es el sitio de la municipalidad: es un sitio ciudadano, independiente, para que uses lo que ya es tuyo.
 - **cierre** — Entra hoy a MiComuna360. Y si te sirvió, mándaselo a un vecino.
+
+| Cifra | Fuente y año | Archivo |
+|---|---|---|
+| 16 ferias libres | GeoPintana, Municipalidad de La Pintana (datos de 2022) | `street-markets.ts` |
+| 10 centros de salud | Municipalidad de La Pintana, 2026 | `places.ts` |
+| 75 horarios de deporte | Municipalidad de La Pintana, 2026 | `sports.ts` |
+| 175.421 personas (solo en pantalla) | Censo 2024, en el Reporte comunal 2026 de la Biblioteca del Congreso | `indicators.ts`, `history.ts` |
 
 ## 2. Que no se te pase un beneficio
 
@@ -32,15 +42,28 @@ Sección del sitio: Beneficios, trámites y teléfonos
 
 ## 3. Tu barrio, en el mapa
 
-Sección del sitio: Mapa, ferias y deporte
+Sección del sitio: Mapa, ferias, micros y deporte
 
 - **gancho** — De martes a domingo hay feria en La Pintana. ¿Sabes cuál te queda más cerca?
-- **mapa** — Abre el mapa de MiComuna360. Hay 111 lugares: centros de salud, colegios, canchas, seguridad y ferias, con la calle donde se instalan y su horario.
+- **mapa** — Abre el mapa de MiComuna360. Hay 180 lugares: ferias, canchas, centros de salud, 68 colegios... y ahora también 38 jardines infantiles y 31 locales de comercio.
 - **cerca** — Toca «Cerca de mí», y te muestra lo que tienes al lado. Tu ubicación no se guarda ni se envía.
 - **ficha** — Toca un lugar: ahí está la dirección, cómo llegar y, si está confirmado, el teléfono y el horario.
-- **deporte** — ¿Te quieres mover? Hay 75 horarios de 23 deportes: fútbol, boxeo, yoga, zumba, escalada... Filtra por deporte, por día o por sector, y elige el que te acomoda.
+- **paraderos** — ¿Vas en micro? Prende los paraderos: son 391, con las micros que pasan por cada uno y hacia dónde van.
+- **verdes** — ¿Quieres aire libre? Prende las áreas verdes: hay 353.
+- **relieve** — Y si te cuesta ubicarte, toca «3D»: los edificios se levantan, y reconoces tu cuadra.
+- **deporte** — ¿Te quieres mover? Hay 75 horarios de 23 deportes: fútbol, boxeo, yoga, zumba... Elige por día o por sector.
 - **encuentro** — Porque la feria, la cancha y la plaza son donde una comuna se encuentra. El mapa solo te acerca.
 - **cierre** — Elige un lugar que no conozcas, y anda esta semana. Está más cerca de lo que crees.
+
+| Cifra | Fuente y año | Archivo |
+|---|---|---|
+| 180 lugares | Suma de lo publicado: 24 servicios, 19 ferias y persas, 68 colegios, 38 jardines y 31 locales | `places.ts`, `street-markets.ts`, `schools.ts`, `nurseries.ts`, `commerce.ts` |
+| 38 jardines infantiles | Matrícula en educación parvularia 2025, MINEDUC | `nurseries.ts` |
+| 31 locales de comercio | GeoPintana, Municipalidad de La Pintana (4 de diciembre de 2025) | `commerce.ts` |
+| 391 paraderos | Directorio de Transporte Público Metropolitano, 2026. Se revisa antes del 31 de enero de 2027 | `bus-network.ts` |
+| 353 áreas verdes | GeoPintana, Municipalidad de La Pintana (23 de noviembre de 2026) | `green-areas.ts` |
+| 75 horarios, 23 deportes | Municipalidad de La Pintana, 2026 | `sports.ts` |
+| Martes a domingo | GeoPintana, Municipalidad de La Pintana (datos de 2022) | `street-markets.ts` |
 
 ## 4. Cómo leer un dato en 4 pasos
 
@@ -87,3 +110,85 @@ Sección del sitio: Colegios
 - **comparar** — ¿Dudas entre dos? Ponlos lado a lado. Eliges el curso, y ves los cupos, la jornada y los talleres. Con «Mostrar solo las diferencias», queda lo que cambia. Toca «Compartir», y toda la familia ve lo mismo.
 - **ranking** — No vas a encontrar un ranking, y es a propósito.
 - **cierre** — Elige dos o tres, anota tus preguntas y anda a conocerlos. El mejor colegio es el que le sirve a tu hijo o hija.
+
+| Cifra | Fuente y año | Archivo |
+|---|---|---|
+| 68 colegios | Directorio oficial de establecimientos, MINEDUC, 2026 | `schools.ts` |
+| 48 con categoría, 20 sin ella | Categoría de Desempeño 2026, Agencia de Calidad (9 de diciembre de 2026). Los 20: 18 escuelas especiales y 2 de adultos | `school-categories.ts` |
+| 3 en categoría Alto: 2 en básica y 1 en media | Categoría de Desempeño 2026, Agencia de Calidad | `school-categories.ts` |
+| Los cuatro niveles y qué significan | Agencia de Calidad, 2026 | `src/lib/schools.ts` |
+| Cupos, jornada y talleres del comparador | Sistema de Admisión Escolar para 2026, matrícula 2026 y vitrina 2027, MINEDUC | `school-profiles.ts` |
+
+## 7. ¿Cómo consigo un cupo?
+
+Sección del sitio: Postular a un colegio
+
+De «lista» a «cinco» van los pasos de «Anótate en la Lista» para 2027: vencen el 31 de marzo de 2027.
+Tienen su propia grabación (`audio/partes/07-cupo.2.mp3`).
+
+- **gancho** — ¿Vas a poner un solo colegio en la postulación? Mira esto antes.
+- **prekinder** — De quienes pidieron prekínder en La Pintana para 2026, 93 de cada 100 entraron al colegio que pusieron primero.
+- **primero** — ¿Y en 1° medio? 44 de cada 100. Menos de la mitad.
+- **varias** — Por eso: pon varias opciones, y anda a ver más de un colegio.
+- **ficha** — ¿Cuáles? En MiComuna360, cada ficha muestra cuántos cupos tuvo cada curso en esa postulación, y cuántos lo pidieron.
+- **lista** — ¿No quedaste, o se te pasó la fecha? Queda una puerta: «Anótate en la Lista». Los cupos que quedan se entregan por orden de llegada.
+- **uno** — Uno: mira dónde quedan cupos, en el buscador del ministerio. Se actualiza cada día.
+- **dos** — Dos: entra al sitio de admisión con tu cuenta. No es la misma con que postulaste.
+- **tres** — Tres: anótate en todos los que quieras, y toca «Pedir número». Si solo lo guardas, no tienes lugar.
+- **cuatro** — Cuatro: sigue tu lugar. Si hay muchas familias antes, anótate en otros.
+- **cinco** — Cinco: responde a tiempo. Tienes 2 días hábiles para aceptar. Si no, el cupo pasa a la familia siguiente.
+- **cierre** — Los pasos y los enlaces oficiales están en MiComuna360, en «Colegios». Mándaselo a quien esté buscando.
+
+| Cifra | Fuente y año | Archivo |
+|---|---|---|
+| 93 %: 758 de 814, prekínder | Sistema de Admisión Escolar, postulación para 2026, MINEDUC | `school-profiles.ts` |
+| 44 %: 304 de 698, 1° medio | Sistema de Admisión Escolar, postulación para 2026, MINEDUC | `school-profiles.ts` |
+| Los cinco pasos, 2 días hábiles y teléfono | Sistema de Admisión Escolar, «¿Qué es Anótate en la Lista?», revisado el 26 de diciembre de 2026 | `enrollment-guide.ts` |
+
+## 8. ¿Y después de 4° medio?
+
+Sección del sitio: Estudiar o trabajar
+
+En «convenio» van los convenios de la admisión 2027: vencen el 31 de marzo de 2027.
+Tienen su propia grabación (`audio/partes/08-despues.2.mp3`).
+
+- **gancho** — Se termina 4° medio. ¿Y ahora qué? Hay más de un camino.
+- **siguen** — De cada 100 jóvenes que egresaron en La Pintana en 2025, 56 siguieron estudiando al año siguiente. En la región fueron 55.
+- **antes** — De los que egresaron en 2022, habían sido 50.
+- **donde** — De esos 56, la mitad entró a la universidad. La otra mitad, a un instituto o a un centro de formación técnica.
+- **especialidad** — Otro camino parte en el colegio. 14 colegios de la comuna enseñan una especialidad: enfermería, electrónica, gastronomía, mecánica, programación...
+- **practica** — Para titularse, hacen una práctica. En 2024 y 2025 se titularon 1.776 jóvenes. Practicaron en 424 empresas e instituciones.
+- **convenio** — ¿Y seguir estudiando después? 10 de esos colegios tienen convenio con INACAP, y 5 con Duoc UC: con buen promedio, entras a una carrera afín con ramos ya aprobados.
+- **sitio** — En MiComuna360, cada colegio muestra qué enseña, dónde practican sus estudiantes y cuántos siguen estudiando.
+- **caminos** — ¿Y trabajar, prepararse o entrar más tarde? También son caminos. Ningún porcentaje decide por ti.
+- **cierre** — Conversen en la casa, miren más de una opción, y pregunten en el colegio. Hay tiempo para elegir bien.
+
+| Cifra | Fuente y año | Archivo |
+|---|---|---|
+| 56 y 55 de cada 100 (55,9 % y 55,3 %); 50 en 2022 (49,8 %) | Egresados 2022 a 2025 y matrícula en educación superior 2023 a 2026, MINEDUC. Cálculo de MiComuna360 con el método del SIES. No incluye educación de adultos | `graduate-outcomes.ts` |
+| 28 universidad y 28 instituto o CFT | La misma: 473 y 477 de 1.700 egresados de 2025 | `graduate-outcomes.ts` |
+| 14 colegios con especialidad | Directorio oficial de establecimientos, MINEDUC, 2026 | `schools.ts` |
+| 1.776 titulados y 424 empresas e instituciones | Practicantes y titulados técnico-profesional 2024 y 2025, MINEDUC. 76 practicaron en su mismo colegio | `technical-links.ts` |
+| 10 con INACAP y 5 con Duoc UC | Articulación INACAP y acuerdo Duoc UC con MINEDUC, admisión 2027 | `technical-links.ts` |
+
+## 9. La Pintana, calle por calle
+
+Sección del sitio: Historia de la comuna
+
+- **gancho** — ¿Reconoces este dibujo? Son las 1.178 calles y pasajes de La Pintana. La tuya está ahí.
+- **huertos** — A mediados de los años 40 nacen los huertos: parcelas con casa y tierra para cultivar. Por eso, ahí las calles van tan separadas.
+- **rafael** — En los 60, pobladores toman terrenos del fundo San Rafael. Y aparece la primera zona de calles y pasajes.
+- **nace** — El 17 de marzo de 1981 nace la comuna, con la parte sur de La Granja.
+- **llegan** — Desde 1983 llegan miles de familias, trasladadas desde campamentos del sector oriente. Entre un censo y el siguiente, se pasa de 74 mil a casi 170 mil personas.
+- **noventa** — En los 90 se ocupan los últimos terrenos. El Roble, El Castillo y Santo Tomás se completan.
+- **nombres** — Y las calles también cambian de nombre. En 2013, los vecinos de una avenida votaron cómo llamarla. Ganó Violeta Parra: 149 votos contra 68.
+- **tuya** — ¿Y la tuya? Búscala en MiComuna360. Te dice en qué barrio está, cuándo se pobló, y si antes tuvo otro nombre.
+- **cierre** — Después, pregunta en tu casa quién llegó primero. Esa parte de la historia la tienen ustedes.
+
+| Cifra | Fuente y año | Archivo |
+|---|---|---|
+| 1.178 calles y pasajes | GeoPintana, Municipalidad de La Pintana (18 de diciembre de 2026) | `street-map.ts` |
+| Huertos, San Rafael, traslados desde 1983 y años 90 | Memoria explicativa La Platina, Ministerio de Vivienda (2018); huertos, además, Revista Mundo Agrario | `history.ts` |
+| 17 de marzo de 1981 | DFL 1-3.260 de 1981, Biblioteca del Congreso | `history.ts` |
+| 73.932 y 169.640 personas | Censos de 1982 y 1992, INE, en Memoria Chilena | `history.ts` |
+| 149 votos contra 68 | El Ciudadano, 21 de mayo de 2013 | `history.ts` |

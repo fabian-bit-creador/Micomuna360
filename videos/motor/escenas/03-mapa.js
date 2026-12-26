@@ -30,26 +30,26 @@ escena("gancho", { fondo: "marino", nota: "Registro municipal de ferias (dic. 20
   entra(p, s.t("cual") - 0.1);
 });
 
-escena("mapa", { fondo: "papel", nota: "Capas oficiales: GeoPintana y MINEDUC" }, (s) => {
+const GRUPOS = [["ferias", "ferias", "store"], ["deporte", "canchas", "volleyball"], ["salud", "centros", "heart-pulse"], ["colegios", "68", "school"], ["jardines", "38", "baby"], ["comercio", "31", "shopping-bag"]];
+escena("mapa", { fondo: "papel", nota: "Lugares: Municipalidad de La Pintana (GeoPintana) y MINEDUC, 2025 y 2026" }, (s) => {
   const h = s.pon(`<div class="abs fila" style="left:90px;top:240px;gap:26px;color:var(--marino)"><div class="num" style="font-size:190px"></div><div class="h2">lugares<br>en el mapa</div></div>`);
-  entra(h, s.t("111") - 0.3);
-  cuenta($(".num", h), s.t("111") - 0.35, 111, { d: 0.7 });
-  const m = mapa(s.el, { alto: 920, x: 440, y: 450 });
+  const u = s.t("180");
+  const h0 = s.pon(`<div class="abs h1" style="left:90px;top:262px;font-size:110px;color:var(--marino)">Abre el mapa</div>`);
+  entra(h0, s.t0 + 0.25);
+  sale(h0, u - 0.5, 0.2);
+  entra(h, u - 0.3);
+  cuenta($(".num", h), u - 0.35, 180, { d: 0.7 });
+  const m = mapa(s.el, { alto: 920, x: 400, y: 450 });
   m.dibuja(s.t0 + 0.4, 1.6);
-  const cats = [["salud", "centros"], ["colegios", "colegios"], ["deporte", "canchas"], ["seguridad", "seguridad"], ["ferias", "ferias"], ["municipal", "ferias"]];
-  cats.forEach(([c, w], k) => {
-    const t = s.t(w) - 0.1 + (c === "municipal" ? 0.3 : 0);
-    const n = m.puntos(c, t, c === "colegios" ? 0.7 : 0.4, c === "colegios" ? 13 : 19).length;
-    if (c === "municipal") return;
-    const e = s.pon(`<div class="abs pastilla" style="right:40px;top:${985 + k * 80}px;padding:13px 24px;font-size:34px"><i style="width:28px;height:28px;border-radius:50%;background:${COLOR[c]}"></i>${NOMBRE[c]} <b style="font-weight:800">${n}</b></div>`);
+  /* Los diez que no se nombran: municipalidad y seguridad. */
+  m.puntos((p) => p.c === "municipal" || p.c === "seguridad", u + 0.2, 0.5, 17);
+  GRUPOS.forEach(([c, w, i], k) => {
+    const t = s.t(w) - 0.1, muchos = c === "colegios" || c === "jardines" || c === "comercio";
+    const n = m.puntos(c, t, muchos ? 1 : 0.4, muchos ? 13 : 19).length;
+    const e = s.pon(`<div class="abs fila" style="right:40px;top:${842 + k * 90}px;height:80px;padding:0 26px 0 12px;gap:16px;border-radius:40px;background:#fff;border:3px solid var(--borde);font:700 34px/1 'Public Sans';color:var(--tinta)"><span style="width:58px;height:58px;border-radius:50%;background:${COLOR[c]};color:#fff;display:grid;place-items:center">${ic(i, 36, 2.2)}</span>${c === "salud" ? "Salud" : NOMBRE[c]} <b style="font-weight:800">${n}</b></div>`);
     entra(e, t, "der", 0.4);
     fx("toque", t, 0.7);
   });
-  const f = D.puntos.find((p) => p.n === "21 de Mayo");
-  const u = s.t("calle") - 0.35;
-  const z = s.pon(`<div class="abs tarj" style="left:90px;right:90px;top:500px;padding:40px 46px;border-width:6px;border-color:${COLOR.ferias}"><div class="fila" style="gap:26px">${icp("store", 110, COLOR.ferias)}<div><div class="h2" style="color:var(--marino)">Feria ${f.n}</div></div></div><div class="txt" style="margin-top:28px;display:flex;gap:20px">${ic("map-pin", 48)}<span>General Bernardino Parada, entre José Toribio Medina y Profesor Julio Chávez</span></div><div class="txt hor" style="margin-top:18px;display:flex;gap:20px;font-weight:700">${ic("clock", 48)}<span>Martes, viernes y domingo<br>09:00 a 14:45</span></div></div>`);
-  pop(z, u, 1);
-  tl.fromTo($(".hor", z), { opacity: 0, x: -40 }, { opacity: 1, x: 0, duration: 0.35 }, s.t("horario") - 0.2);
 });
 
 escena("cerca", { fondo: "cielo", paso: "lado", nota: "Mapa: © colaboradores de OpenStreetMap" }, (s) => {
@@ -83,6 +83,74 @@ escena("ficha", { fondo: "verde" }, (s) => {
   p.marca(76, y0 + 119, 290, 86, d);
 });
 
+escena("paraderos", { fondo: "cielo", nota: "Paraderos y recorridos: Directorio de Transporte Público Metropolitano, 2026" }, (s) => {
+  const g = s.pon(`<div class="abs" style="inset:0"></div>`);
+  const h = pon(g, `<div class="abs fila" style="left:90px;top:240px;gap:30px;color:var(--marino)"><div class="num" style="font-size:200px"></div><div class="h2">paraderos</div></div>`);
+  const h0 = pon(g, `<div class="abs h1" style="left:90px;top:262px;font-size:110px;color:var(--marino)">¿Vas en micro?</div>`);
+  entra(h0, s.t0 + 0.25);
+  sale(h0, s.t("paraderos") - 0.35, 0.2);
+  entra(h, s.t("paraderos") - 0.15);
+  cuenta($(".num", h), s.t("391") - 0.45, 391, { d: 0.8 });
+  const m = mapa(g, { alto: 900, y: 465 });
+  gsap.set($(".sect", m.el), { opacity: 0.6 });
+  /* De norte a sur, como si la micro bajara por la comuna. */
+  [...D.paraderos].sort((a, b) => a[1] - b[1]).forEach((p, i, l) => {
+    const c = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+    Object.entries({ cx: p[0], cy: p[1], r: 8.5, fill: "#17375e", stroke: "#fff", "stroke-width": 2.5 }).forEach(([a, b]) => c.setAttribute(a, b));
+    m.g.appendChild(c);
+    tl.fromTo(c, { scale: 0, svgOrigin: p.join(" ") }, { scale: 1, duration: 0.3, ease: "back.out(3)" }, s.t("prende") + 0.15 + (i / l.length) * 2);
+  });
+  const bus = pon(g, `<div class="abs" style="left:800px;top:930px">${icp("bus-front", 190, "#17375e")}</div>`);
+  pop(bus, s.t("micro") - 0.2, 0.9);
+  fx("marca", s.t("391"), 0.6);
+  const t = s.t("micros") - 0.75;
+  const tel = telefono(s, { y: 262, t });
+  sale(g, t + 0.35, 0.2);
+  const p = tel.pagina("paradero", 0, 844).en(260);
+  p.marca(8, 391, 60, 150, s.t("micros") - 0.1, s.t("hacia") - 0.15);
+  p.marca(68, 391, 312, 150, s.t("hacia") - 0.05);
+});
+
+escena("verdes", { fondo: "verde", paso: "lado", nota: "Áreas verdes: GeoPintana, Municipalidad de La Pintana, 2026" }, (s) => {
+  const h = s.pon(`<div class="abs fila" style="left:90px;top:240px;gap:30px;color:var(--marino)"><div class="num" style="font-size:200px"></div><div class="h2">áreas<br>verdes</div></div>`);
+  const h0 = s.pon(`<div class="abs h1" style="left:90px;top:262px;font-size:100px;color:var(--marino)">¿Aire libre?</div>`);
+  entra(h0, s.t0 + 0.25);
+  sale(h0, s.t("areas") - 0.35, 0.2);
+  entra(h, s.t("areas") - 0.15);
+  cuenta($(".num", h), s.t("353") - 0.6, 353, { d: 0.7 });
+  const m = mapa(s.el, { alto: 900, y: 465 });
+  const vs = [...D.verdes].sort((a, b) => a.p[1] - b.p[1]);
+  vs.forEach((v, i) => {
+    const z = document.createElementNS("http://www.w3.org/2000/svg", "path");
+    Object.entries({ d: v.d, fill: "#0a9a2c", stroke: "#0a9a2c", "stroke-width": 7, "stroke-linejoin": "round" }).forEach(([a, b]) => z.setAttribute(a, b));
+    m.g.appendChild(z);
+    tl.fromTo(z, { opacity: 0, scale: 0.2, svgOrigin: v.p.join(" ") }, { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(2)" }, s.t("prende") + 0.1 + (i / vs.length) * 1.5);
+  });
+  pop(s.pon(`<div class="abs" style="left:800px;top:930px">${icp("trees", 190, "#008300")}</div>`), s.t("aire") - 0.1, 0.9);
+  fx("marca", s.t("353"), 0.6);
+});
+
+/* El mapa del sitio en 3D, grabado cuadro a cuadro (relieve.cjs). */
+escena("relieve", { fondo: "marfil", paso: "lado", nota: "Mapa en 3D: OpenFreeMap © OpenMapTiles, con datos de OpenStreetMap" }, (s) => {
+  const tel = telefono(s, { y: 262 });
+  $(".cab", tel.el).remove();
+  const e = 2.25, N = 48;
+  const img = (n) => pon(tel.pant, `<img class="abs" src="salida/relieve/${n}.jpg" style="left:0;top:0;width:${390 * e}px;visibility:hidden">`);
+  const plano = img("plano"), cuadros = Array.from({ length: N }, (_, i) => img(String(i).padStart(2, "0")));
+  const a = s.t("3d") + 0.1, b = s.t("edificios") - 0.5, z = s.t("cuadra") + 0.1;
+  cada((t) => {
+    const u = sujeta((t - b) / (z - b)), v = u * u * (3 - 2 * u), k = Math.round(v * (N - 1));
+    plano.style.visibility = t < a ? "inherit" : "hidden";
+    cuadros.forEach((c, i) => { c.style.visibility = t >= a && i === k ? "inherit" : "hidden"; });
+  });
+  const x = 98 * e, y = 35 * e;
+  const c = pon(tel.pant, `<div class="toque" style="left:${x}px;top:${y}px"></div>`);
+  tl.fromTo(c, { scale: 1.7, opacity: 0 }, { scale: 0.8, opacity: 1, duration: 0.25, ease: "power2.in" }, a - 0.3);
+  tl.to(c, { scale: 1.7, opacity: 0, duration: 0.45, ease: "power2.out" }, a);
+  fx("toque", a - 0.05, 1);
+  fx("marca", s.t("levantan") - 0.2, 0.8);
+});
+
 escena("deporte", { fondo: "marino", nota: "Programación 2026: Corporación Municipal de Deportes" }, (s) => {
   const f1 = foto(s.el, "estadio-municipal", { t: s.t0, d: 7, estilo: "left:-500px;right:-500px;top:0;height:650px" });
   $(".credito", f1).style.right = "530px";
@@ -95,20 +163,17 @@ escena("deporte", { fondo: "marino", nota: "Programación 2026: Corporación Mun
     fx("toque", s.t(w), 0.8);
   });
   const ch = s.pon(`<div class="abs" style="left:90px;top:1060px;width:900px;display:flex;flex-wrap:wrap;gap:20px"></div>`);
-  [["Fútbol", "futbol"], ["Boxeo", "boxeo"], ["Yoga", "yoga"], ["Zumba", "zumba"], ["Escalada", "escalada"]].forEach(([x, w]) => {
+  [["Fútbol", "futbol"], ["Boxeo", "boxeo"], ["Yoga", "yoga"], ["Zumba", "zumba"]].forEach(([x, w]) => {
     const c = pon(ch, `<div class="pastilla" style="font-size:48px;padding:24px 40px">${x}</div>`);
     pop(c, s.t(w) - 0.08, 0.8);
   });
-  const t = s.t("filtra") - 0.4;
+  const t = s.t("elige") - 0.45;
   const g = s.pon(`<div class="abs" style="left:-500px;right:-500px;top:0;height:1400px;background:#fbe6dc"></div>`);
-  tl.fromTo(g, { clipPath: "inset(100% 0 0 0)" }, { clipPath: "inset(0% 0 0 0)", duration: 0.45, ease: "power3.inOut" }, t);
-  const tel = telefono(s, { y: 262, t: t + 0.1 });
+  tl.fromTo(g, { clipPath: "inset(100% 0 0 0)" }, { clipPath: "inset(0% 0 0 0)", duration: 0.4, ease: "power3.inOut" }, t);
+  const tel = telefono(s, { y: 262, t: t + 0.05 });
   const p = tel.pagina("deportes", 1000, 3300).en(1290);
-  p.marca(29, 1326, 332, 84, s.t("deporte", 1) > t ? s.t("deporte") : s.t("deporte", 2), s.t("dia") - 0.15);
-  p.marca(29, 1588, 332, 84, s.t("dia") - 0.05, s.t("sector") - 0.2);
-  p.marca(29, 1416, 332, 84, s.t("sector") - 0.1, s.t("elige") - 0.3);
-  p.ve(1690, s.t("elige") - 0.3, 0.7);
-  p.toca(195, 1990, s.t("acomoda") - 0.1);
+  p.marca(29, 1588, 332, 84, s.t("dia") - 0.1, s.t("sector") - 0.1);
+  p.marca(29, 1416, 332, 84, s.t("sector") - 0.05);
 });
 
 escena("encuentro", { fondo: "marino" }, (s) => {
@@ -141,5 +206,5 @@ escena("cierre", { fondo: "marino" }, (s) => {
   ruta.forEach((_, i) => fx("toque", t0 + (i + 0.55) * paso1, 0.7));
   const t = s.t("esta", 2) - 0.45;
   sale(a, t - 0.05, 0.3);
-  cierre(s, { t: t + 0.1, frase: "Mapa, ferias y deporte de La Pintana" });
+  cierre(s, { t: t + 0.1, frase: "Mapa, ferias, micros y deporte" });
 });

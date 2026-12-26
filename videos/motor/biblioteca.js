@@ -223,8 +223,9 @@ function calles(padre, { alto = 1080, x = 540, y = 280, color = "#f7f7f2", ejes 
     <path class="ejes" d="${C.ejes}" stroke="${ejes}" stroke-width="${grosor * 1.2}"/>
     <g stroke-width="${grosor}">${barrios.map((b, i) => `<path class="barrio" data-i="${i}" d="${b.d}" stroke="${color}"/>`).join("")}</g></svg>`);
   const nodos = [...el.querySelectorAll(".barrio")];
+  barrios.forEach((b, i) => { b.nodo = nodos[i]; });
   const m = {
-    el, k,
+    el, k, barrios,
     dibuja(t, d = 3) {
       traza($(".borde", el), t, d * 0.5);
       traza($(".ejes", el), t + d * 0.1, d * 0.6);

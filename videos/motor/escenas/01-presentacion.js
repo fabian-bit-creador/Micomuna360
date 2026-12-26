@@ -84,14 +84,40 @@ escena("resolver", { fondo: "verde", paso: "lado", entra: 0.1 }, (s) => fichaTel
 }));
 escena("salir", { fondo: "cielo", paso: "lado", nota: "Mapa: © colaboradores de OpenStreetMap" }, (s) => fichaTel(s, "Salir", "map", "#236887", (tel) => {
   tel.pagina("mapa", 0, 1700).en(560).ve(620, s.t0 + 0.7, 1.2);
-  tel.pagina("inicio", 1500, 2600, { en: s.t("ferias") - 0.2 }).en(1880);
-  tel.pagina("deportes", 1200, 3000, { en: s.t("deporte") - 0.2 }).en(1500).ve(1850, s.t("barrio") - 0.2, 0.9);
+  const f = D.pos.mapa["#ferias"];
+  tel.pagina("mapa", f, f + 1100, { en: s.t("ferias") - 0.2 }).en(f + 205);
+  tel.pagina("comercio", 800, 2000, { en: s.t("comercio") - 0.2 }).en(985);
+  tel.pagina("mapa-paraderos", 400, 1500, { en: s.t("micros") - 0.2 }).en(590);
+  tel.pagina("deportes", 1200, 3000, { en: s.t("deporte") - 0.2 }).en(1690).ve(1850, s.t("barrio") - 0.2, 0.9);
+}));
+escena("colegio", { fondo: "marfil", paso: "lado", nota: "Dos colegios de ejemplo. Datos: MINEDUC, postulación para 2026" }, (s) => fichaTel(s, "Comparar", "scale", "#7a5200", (tel) => {
+  pop(s.pon(`<div class="abs etq" style="left:775px;top:262px;background:var(--senal);color:var(--marino);font-size:36px;padding:18px 24px">Ejemplo</div>`), s.t0 + 0.6, 0.6);
+  const p = tel.pagina("comparar", 280, 1500).en(360);
+  const c = D.pos.comparar.cajas;
+  p.toca(200, 424, s.t("poner"));
+  p.toca(200, 510, s.t("lado", 2) + 0.05);
+  const [x, y, w, h] = c["¿A qué curso"];
+  p.marca(x - 8, y - 6, w + 16, h + 12, s.t("ver") - 0.35);
+  const a = s.t("cambia") - 0.25;
+  tel.pagina("comparar", 1700, 2900, { en: a }).en(1930 - 62).ve(2010 - 62, a + 0.6, 1.4);
+  const barra = pon(tel.pant, `<img class="abs" src="salida/trozos/comparar-nombres.png" style="left:${16 * 2.25}px;top:${64 * 2.25}px;width:${358 * 2.25}px;z-index:4;opacity:0">`);
+  tl.set(barra, { opacity: 1 }, a + 0.3);
 }));
 escena("entender", { fondo: "terra", paso: "lado" }, (s) => fichaTel(s, "Entender", "chart-line", "#a43e3e", (tel) => {
-  tel.pagina("colegios", 0, 1600).en(390).ve(700, s.t("colegios") + 0.1, 1);
-  tel.pagina("transparencia", 1000, 2500, { en: s.t("plata") - 0.2 }).en(1270).ve(1420, s.t("municipio") - 0.1, 0.9);
+  tel.pagina("transparencia", 1000, 2500).en(1270).ve(1420, s.t("municipio") - 0.1, 0.9);
   tel.pagina("datos", 1500, 3600, { en: s.t("cifras") - 0.2 }).en(1730).ve(2440, s.t("explicadas") - 0.2, 1);
 }));
+escena("calle", { fondo: "marino", nota: "Calles: GeoPintana, Municipalidad de La Pintana, 2026" }, (s) => {
+  entra(s.pon(`<div class="abs h1" style="left:90px;top:252px;font-size:128px">¿Y tu calle?</div>`), s.ini - 0.1);
+  const c = calles(s.el, { alto: 960, y: 410 });
+  c.dibuja(s.t0 + 0.2, 3.4);
+  /* Una calle cualquiera, para mostrar que se puede buscar. */
+  const v = document.createElementNS("http://www.w3.org/2000/svg", "path");
+  v.setAttribute("d", D.calles.paicavi); v.setAttribute("stroke", "#f2bd27"); v.setAttribute("stroke-width", 13);
+  c.el.appendChild(v);
+  traza(v, s.t("dibujada") - 0.1, 1);
+  fx("marca", s.t("dibujada"), 0.6);
+});
 
 escena("confianza", { fondo: "papel" }, (s) => {
   const mk = (i, x, w, k) => {
@@ -103,11 +129,11 @@ escena("confianza", { fondo: "papel" }, (s) => {
   const d = s.t("cada") - 0.15;
   const c = s.pon(`<div class="abs tarj" style="left:90px;top:660px;width:900px;padding:46px 50px 50px"></div>`);
   entra(c, d);
-  c.innerHTML = `<div class="txt" style="color:var(--gris);font-size:32px">¿Cuántas personas viven en la comuna?</div><div class="num" style="font-size:190px;margin:26px 0 34px;color:var(--marino)"></div>`;
-  cuenta($(".num", c), d + 0.1, 188806, { d: 0.7 });
+  c.innerHTML = `<div class="txt" style="color:var(--gris);font-size:32px">¿Cuántas personas contó el último Censo?</div><div class="num" style="font-size:190px;margin:26px 0 34px;color:var(--marino)"></div>`;
+  cuenta($(".num", c), d + 0.1, 175421, { d: 0.7 });
   const v = pon(c, `<div class="fila" style="gap:20px;color:var(--verde-t);font:700 38px/1.2 'Public Sans'">${ic("circle-check", 54, 2.4)}<span>Verificado</span></div>`);
-  const de = pon(c, `<div class="txt" style="margin-top:20px;font-size:36px;color:var(--tinta)"><b>Fuente:</b> SUBDERE, datos municipales (SINIM)</div>`);
-  const cu = pon(c, `<div class="txt" style="margin-top:10px;font-size:36px;color:var(--tinta)"><b>Consultado:</b> 27 de septiembre de 2026</div>`);
+  const de = pon(c, `<div class="txt" style="margin-top:20px;font-size:36px;color:var(--tinta)"><b>Fuente:</b> Reporte comunal 2026,<br>Biblioteca del Congreso</div>`);
+  const cu = pon(c, `<div class="txt" style="margin-top:10px;font-size:36px;color:var(--tinta)"><b>Consultado:</b> 24 de diciembre de 2026</div>`);
   entra(v, d + 0.6, "izq");
   entra(de, s.t("salio") - 0.5, "izq");
   entra(cu, s.t("reviso") - 0.5, "izq");

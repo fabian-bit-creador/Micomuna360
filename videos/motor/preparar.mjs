@@ -51,6 +51,7 @@ siren signpost smartphone smile sparkles store sun target ticket trees trending-
 triangle-alert trophy user user-round user-x users users-round volleyball wallet x zap ruler history
 circle-x locate-fixed square-check percent ambulance hand circle-dollar-sign heart banknote-arrow-down split
 list-ordered bus-front hammer chef-hat wrench circuit-board code-xml stethoscope box mail user-check pen-line pencil
+shopping-bag log-in arrow-right save bell-ring clock-alert tree-pine languages refresh-cw calendar-x door-closed trending-up hand-helping timer pointer
 sprout hourglass route milestone signpost-big university fuel pill vote`.split(/\s+/);
 const iconos = {};
 const faltan = [];
