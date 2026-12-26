@@ -3,6 +3,8 @@ import { cn } from "@/lib/utils";
 export interface CompareRow {
   id: string;
   label: string;
+  /** Precisión breve bajo el nombre. */
+  detail?: string;
   /** Valores entre `min` y `max`. */
   commune: number;
   region: number;
@@ -67,6 +69,11 @@ export function CompareDots({
           <tr key={r.id} className="border-b last:border-0">
             <th scope="row" className="py-3 text-left font-semibold">
               {r.label}
+              {r.detail && (
+                <span className="block text-xs font-normal text-muted-foreground">
+                  {r.detail}
+                </span>
+              )}
               <span
                 aria-hidden="true"
                 className="relative mt-2 mr-1.5 ml-1.5 block h-3"

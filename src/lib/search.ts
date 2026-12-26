@@ -4,6 +4,7 @@ import { shopKinds } from "@/lib/commerce";
 import { foldText } from "@/lib/format";
 import { nurseryLevels } from "@/lib/nurseries";
 import { schoolCost, schoolLevels } from "@/lib/schools";
+import { todayInChile } from "@/lib/sources";
 import { formatMarketSchedule } from "@/lib/weekdays";
 import { placeHref } from "@/lib/maps";
 
@@ -129,6 +130,27 @@ export function buildSearchIndex(commune: CommuneConfig): SearchEntry[] {
       group: "Colegios",
       external: false,
     });
+    if (data.graduateOutcomes) {
+      entries.push({
+        title: "¿Cuántos siguen estudiando después de 4° medio?",
+        description:
+          "Ingreso a la universidad, instituto o CFT, PAES y título técnico de cada colegio",
+        href: `${base}/colegios#despues`,
+        group: "Colegios",
+        external: false,
+      });
+    }
+    const today = todayInChile();
+    if (data.admission?.dates.some((d) => d.end >= today)) {
+      entries.push({
+        title: "Fechas de la PAES, la postulación y la matrícula",
+        description:
+          "Admisión a la educación superior: resultados, gratuidad y becas",
+        href: `${base}/colegios#fechas`,
+        group: "Colegios",
+        external: false,
+      });
+    }
   }
   if (commune.features.balance && data.communeBalance) {
     entries.push(
@@ -239,7 +261,12 @@ export function buildSearchIndex(commune: CommuneConfig): SearchEntry[] {
     for (const school of data.schools) {
       entries.push({
         title: school.name,
-        description: [school.address, schoolLevels(school), schoolCost(school)]
+        description: [
+          school.address,
+          schoolLevels(school),
+          schoolCost(school),
+          school.specialties.join(", "),
+        ]
           .filter(Boolean)
           .join(" · "),
         href: commune.features.schools

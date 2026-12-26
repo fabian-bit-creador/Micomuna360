@@ -41,6 +41,8 @@ export const losAromosData: CommuneData = {
   schools: [],
   schoolResults: [],
   schoolReference: null,
+  graduateOutcomes: null,
+  admission: null,
   nurseries: [],
   busNetwork: null,
   greenAreas: [],

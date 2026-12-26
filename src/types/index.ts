@@ -578,6 +578,12 @@ export interface School {
   dependency: SchoolDependency;
   /** «gratuito» o el tramo que informa MINEDUC; null si no lo informa. */
   monthlyFee: string | null;
+  /** Especialidades técnico-profesionales que imparte. */
+  specialties: string[];
+  /** Tiene convenio del Programa de Integración Escolar (PIE). */
+  integration: boolean;
+  /** Participa en el Programa de Acceso a la Educación Superior (PACE). */
+  pace: boolean;
   lat: number;
   lng: number;
   /** Fuente de la dirección y la ubicación. */
@@ -812,8 +818,6 @@ export interface SchoolResults {
   attendancePct: number | null;
   /** Reconocido por excelencia académica (SNED) en el período vigente. */
   excellence: boolean;
-  /** Promedio PAES (lectura y matemática) si rindieron 10 o más egresados. */
-  paes: { students: number; average: number } | null;
   simce: {
     grade: SimceGrade;
     reading: SimceResult | null;
@@ -829,6 +833,115 @@ export interface SchoolResults {
   }[];
 }
 
+/**
+ * Qué pasó con quienes egresaron de un colegio, por tipo de enseñanza. Suma
+ * varias generaciones, porque una sola varía demasiado.
+ */
+export interface GraduateOutcome {
+  /** Mismo id que `School`. */
+  schoolId: string;
+  program: "media" | "media_tp";
+  graduates: number;
+  /** Se matricularon en la educación superior al año siguiente. */
+  enteredPct: number;
+  /** De todos los egresados, cuántos entraron a una universidad. */
+  universityPct: number;
+  /** Colegios de la región con igual enseñanza y grupo socioeconómico. */
+  similarPct: number;
+  vsSimilar: SimceComparison;
+  /** Egresados técnicos que obtuvieron su título al año siguiente. */
+  titled: {
+    graduates: number;
+    pct: number;
+    similarPct: number;
+    vsSimilar: SimceComparison;
+  } | null;
+}
+
+/**
+ * PAES de los últimos egresados de un colegio, frente a colegios similares.
+ * Solo si la rindieron 10 o más.
+ */
+export interface SchoolPaes {
+  schoolId: string;
+  /** De todos los egresados, cuántos rindieron las dos pruebas obligatorias. */
+  tookPct: number;
+  similarTookPct: number;
+  vsSimilarTook: SimceComparison;
+  /** Promedio de Competencia Lectora y Matemática 1. */
+  average: number;
+  similarAverage: number;
+  vsSimilarAverage: SimceComparison;
+}
+
+interface CommuneAndRegion {
+  commune: number;
+  region: number;
+}
+
+interface CohortTotals {
+  graduates: number;
+  entered: number;
+  university: number;
+}
+
+/** Qué pasa después de 4° medio: la comuna, la región y cada colegio. */
+export interface GraduateOutcomes {
+  /** Año de egreso de la última generación. */
+  cohort: number;
+  /** Primera y última generación que se suman por colegio. */
+  pooledCohorts: [number, number];
+  /** Lo mismo para el título técnico, que se conoce un año después. */
+  titledCohorts: [number, number];
+  commune: CohortTotals;
+  region: CohortTotals;
+  /** % que entró a la educación superior al año siguiente, por generación. */
+  trend: ({ cohort: number } & CommuneAndRegion)[];
+  byProgram: Record<"media" | "media_tp", CommuneAndRegion>;
+  adults: CommuneAndRegion;
+  /** Proceso de admisión que rindió la última generación. */
+  paesYear: number;
+  /** Quienes rindieron lectura y matemática, y su promedio. */
+  paes: Record<"commune" | "region" | "country", { students: number; average: number }>;
+  tookPaes: CommuneAndRegion;
+  /** Cumplieron para postular a las universidades de la admisión central. */
+  eligible: CommuneAndRegion;
+  /** De quienes entraron, siguen matriculados un año después. */
+  stayed: CommuneAndRegion;
+  tuitionFree: CommuneAndRegion;
+  titled: CommuneAndRegion;
+  /** Áreas más elegidas, de mayor a menor. */
+  areas: ({ name: string } & CommuneAndRegion)[];
+  sourceIds: Record<
+    "graduates" | "enrollment" | "paes" | "titled" | "aid" | "method",
+    string
+  >;
+  /** Uno por colegio y tipo de enseñanza, desde 30 egresados. */
+  schools: GraduateOutcome[];
+  schoolPaes: SchoolPaes[];
+}
+
+/** Proceso de admisión a la educación superior que viene. */
+export interface AdmissionProcess {
+  year: number;
+  /** Qué se pide para postular a las universidades de la admisión central. */
+  requirement: string;
+  requirementSourceId: string;
+  dates: AdmissionDate[];
+}
+
+/** Hito del proceso de admisión a la educación superior. */
+export interface AdmissionDate {
+  id: string;
+  /** Primer y último día (iguales si dura uno). */
+  start: string;
+  end: string;
+  title: string;
+  /** Hora de Chile continental u otra precisión de la fuente. */
+  detail: string | null;
+  sourceId: string;
+}
+
 /** Promedios de la comuna y la región para leer los resultados. */
 export interface SchoolReference {
   simceYear: number;
@@ -839,10 +952,7 @@ export interface SchoolReference {
     region: number;
     history: { year: number; score: number }[];
   }[];
-  paesYear: number;
-  paes: Record<"commune" | "region" | "country", { students: number; average: number }>;
   simceSourceId: string;
-  paesSourceId: string;
   /** Matrícula, rendimiento, docentes, prioritarios y SNED. */
   sourceId: string;
 }

@@ -1,30 +1,28 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
+import { flushSync } from "react-dom";
 import Link from "next/link";
-import {
-  AwardIcon,
-  ChevronDownIcon,
-  EqualIcon,
-  MapPinIcon,
-  TrendingDownIcon,
-  TrendingUpIcon,
-} from "lucide-react";
+import { AwardIcon, ChevronDownIcon, MapPinIcon } from "lucide-react";
 
+import { Comparison } from "@/components/schools/comparison";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { foldText, formatNumber } from "@/lib/format";
+import { foldText, formatNumber, formatPercent, listInSpanish } from "@/lib/format";
 import {
-  comparisonLabels,
   gradeLabels,
   groupLabels,
+  programLabels,
   schoolCost,
   schoolLevels,
 } from "@/lib/schools";
 import { cn } from "@/lib/utils";
 import type {
+  GraduateOutcome,
+  GraduateOutcomes,
   School,
   SchoolLevel,
+  SchoolPaes,
   SchoolResults,
   SimceComparison,
   SimceResult,
@@ -34,7 +32,16 @@ export interface SchoolCard {
   school: School;
   results: SchoolResults;
   sector: string | null;
+  /** Qué pasó con sus egresados, por tipo de enseñanza. */
+  outcomes: GraduateOutcome[];
+  paes: SchoolPaes | null;
 }
+
+/** Años a los que se refieren los datos de las fichas. */
+export type SchoolYears = { simce: number } & Pick<
+  GraduateOutcomes,
+  "cohort" | "pooledCohorts" | "titledCohorts" | "paesYear"
+>;
 
 const levelFilters: { value: SchoolLevel; label: string }[] = [
   { value: "parvularia", label: "Parvularia" },
@@ -45,28 +52,8 @@ const levelFilters: { value: SchoolLevel; label: string }[] = [
   { value: "adultos", label: "Adultos" },
 ];
 
-const comparisonStyle: Record<
-  SimceComparison,
-  { icon: typeof EqualIcon; className: string }
-> = {
-  mayor: { icon: TrendingUpIcon, className: "text-brand-teal-ink" },
-  similar: { icon: EqualIcon, className: "text-muted-foreground" },
-  menor: { icon: TrendingDownIcon, className: "text-brand-terracotta-ink" },
-};
-
 const percent = (value: number) =>
   `${value.toLocaleString("es-CL", { maximumFractionDigits: 1 })} %`;
-
-function Comparison({ value }: { value: SimceComparison | null }) {
-  if (!value) return <span className="text-muted-foreground">Sin comparación</span>;
-  const { icon: Icon, className } = comparisonStyle[value];
-  return (
-    <span className={cn("inline-flex items-center gap-1 font-semibold", className)}>
-      <Icon aria-hidden="true" className="size-4 shrink-0" />
-      {comparisonLabels[value]}
-    </span>
-  );
-}
 
 function SimceTable({ results, year }: { results: SchoolResults; year: number }) {
   const rows = results.simce.flatMap((t) =>
@@ -114,6 +101,106 @@ function SimceTable({ results, year }: { results: SchoolResults; year: number })
             </tr>
           );
         })}
+      </tbody>
+    </table>
+  );
+}
+
+/** Qué pasa después de 4° medio con los egresados del colegio. */
+function OutcomesTable({
+  card: { outcomes, paes },
+  years,
+}: {
+  card: SchoolCard;
+  years: SchoolYears;
+}) {
+  const span = ([from, to]: [number, number]) => `${from} a ${to}`;
+  const rows: {
+    id: string;
+    label: string;
+    detail: string;
+    value: string;
+    similar: string;
+    versus: SimceComparison;
+  }[] = [
+    ...outcomes.flatMap((o) => [
+      {
+        id: `${o.program}-ingreso`,
+        label: "Siguió estudiando al año siguiente",
+        detail: `${o.graduates} egresados de ${span(years.pooledCohorts)}${
+          outcomes.length > 1 ? `, enseñanza ${programLabels[o.program]}` : ""
+        }. ${formatPercent(o.universityPct)} entró a la universidad`,
+        value: formatPercent(o.enteredPct),
+        similar: formatPercent(o.similarPct),
+        versus: o.vsSimilar,
+      },
+      ...(o.titled
+        ? [
+            {
+              id: `${o.program}-titulo`,
+              label: "Obtuvo su título técnico al año siguiente",
+              detail: `${o.titled.graduates} egresados de ${span(years.titledCohorts)}`,
+              value: formatPercent(o.titled.pct),
+              similar: formatPercent(o.titled.similarPct),
+              versus: o.titled.vsSimilar,
+            },
+          ]
+        : []),
+    ]),
+    ...(paes
+      ? [
+          {
+            id: "paes-rinden",
+            label: `Rindió la PAES ${years.paesYear}`,
+            detail: `Egresados de ${years.cohort}`,
+            value: formatPercent(paes.tookPct),
+            similar: formatPercent(paes.similarTookPct),
+            versus: paes.vsSimilarTook,
+          },
+          {
+            id: "paes-promedio",
+            label: `Promedio PAES ${years.paesYear}`,
+            detail: "Lectura y matemática, de 100 a 1.000",
+            value: String(paes.average),
+            similar: String(paes.similarAverage),
+            versus: paes.vsSimilarAverage,
+          },
+        ]
+      : []),
+  ];
+  return (
+    <table className="w-full border-collapse text-sm">
+      <caption className="sr-only">
+        Qué pasa con los egresados después de 4° medio y comparación con
+        colegios de alumnado similar
+      </caption>
+      <thead>
+        <tr className="border-b text-left text-xs text-muted-foreground">
+          <th scope="col" className="py-2 pr-2 font-semibold">De sus egresados</th>
+          <th scope="col" className="px-2 py-2 text-right font-semibold">Colegio</th>
+          <th scope="col" className="py-2 pl-2 font-semibold">
+            Frente a colegios similares
+          </th>
+        </tr>
+      </thead>
+      <tbody>
+        {rows.map((r) => (
+          <tr key={r.id} className="border-b last:border-0">
+            <th scope="row" className="py-2 pr-2 text-left font-normal">
+              <span className="font-semibold text-foreground">{r.label}</span>
+              <span className="block text-xs text-muted-foreground">{r.detail}</span>
+            </th>
+            <td className="px-2 py-2 text-right align-top text-lg leading-5 font-bold whitespace-nowrap text-primary tabular-nums">
+              {r.value}
+            </td>
+            <td className="py-2 pl-2 align-top">
+              <Comparison value={r.versus} />
+              <span className="block text-xs text-muted-foreground">
+                similares: {r.similar}
+              </span>
+            </td>
+          </tr>
+        ))}
       </tbody>
     </table>
   );
@@ -176,16 +263,17 @@ function Fact({ label, value }: { label: string; value: string }) {
 }
 
 function SchoolDetails({
-  card: { school, results: r },
-  simceYear,
-  paesYear,
+  card,
+  years,
   mapHref,
 }: {
   card: SchoolCard;
-  simceYear: number;
-  paesYear: number;
+  years: SchoolYears;
   mapHref: string | null;
 }) {
+  const { school, results: r, outcomes, paes } = card;
+  const teachesYouth =
+    school.levels.includes("media") || school.levels.includes("media_tp");
   const change =
     r.studentsPrevious !== null ? r.students - r.studentsPrevious : null;
   const facts: [string, string][] = [
@@ -210,22 +298,48 @@ function SchoolDetails({
     ...(r.socioeconomicGroup !== null
       ? [["Grupo socioeconómico de las familias", groupLabels[r.socioeconomicGroup]] as [string, string]]
       : []),
-    ...(r.paes
-      ? [[`PAES ${paesYear} (rindieron ${r.paes.students})`, `${r.paes.average} puntos`] as [string, string]]
-      : []),
+    ["Programa de Integración Escolar (PIE)", school.integration ? "Sí" : "No"],
   ];
   return (
     <div className="border-t px-4 pt-4 pb-5 sm:px-5">
       <div className="grid gap-x-10 gap-y-6 lg:grid-cols-2">
-        <div>
-          <h4 className="font-bold text-foreground">Simce {simceYear}</h4>
-          {r.simce.length > 0 ? (
-            <SimceTable results={r} year={simceYear} />
-          ) : (
-            <p className="mt-2 text-sm text-muted-foreground">
-              No tiene puntajes publicados: no imparte los cursos que rinden la
-              prueba o la rindieron muy pocos estudiantes.
-            </p>
+        <div className="space-y-6">
+          <div>
+            <h4 className="font-bold text-foreground">Simce {years.simce}</h4>
+            {r.simce.length > 0 ? (
+              <SimceTable results={r} year={years.simce} />
+            ) : (
+              <p className="mt-2 text-sm text-muted-foreground">
+                No tiene puntajes publicados: no imparte los cursos que rinden
+                la prueba o la rindieron muy pocos estudiantes.
+              </p>
+            )}
+          </div>
+          {teachesYouth && (
+            <div>
+              <h4 className="font-bold text-foreground">Después de 4° medio</h4>
+              {outcomes.length > 0 || paes ? (
+                <>
+                  <OutcomesTable card={card} years={years} />
+                  <p className="mt-2 text-xs text-muted-foreground">
+                    Dice «Similar» si la diferencia es chica o si, por ser pocos
+                    egresados, puede ser azar.
+                  </p>
+                </>
+              ) : (
+                <p className="mt-2 text-sm text-muted-foreground">
+                  Aún no hay datos: entre {years.pooledCohorts[0]} y{" "}
+                  {years.pooledCohorts[1]} egresaron menos de 30 jóvenes.
+                </p>
+              )}
+              {school.pace && (
+                <p className="mt-3 text-sm text-muted-foreground">
+                  <strong className="text-foreground">Participa en el PACE:</strong>{" "}
+                  prepara a estudiantes de 3° y 4° medio y reserva cupos en la
+                  educación superior para quienes tienen mejores notas.
+                </p>
+              )}
+            </div>
           )}
         </div>
         <div className="space-y-6">
@@ -267,13 +381,11 @@ function SchoolDetails({
  */
 export function SchoolExplorer({
   cards,
-  simceYear,
-  paesYear,
+  years,
   mapBase,
 }: {
   cards: SchoolCard[];
-  simceYear: number;
-  paesYear: number;
+  years: SchoolYears;
   /** Página del mapa, si la comuna la tiene. */
   mapBase: string | null;
 }) {
@@ -281,6 +393,8 @@ export function SchoolExplorer({
   const [level, setLevel] = useState<SchoolLevel | "">("");
   const [sector, setSector] = useState("");
   const [kind, setKind] = useState<"" | "publico" | "subvencionado">("");
+  const [specialty, setSpecialty] = useState("");
+  const [integration, setIntegration] = useState(false);
 
   const sectors = useMemo(
     () =>
@@ -289,27 +403,43 @@ export function SchoolExplorer({
       ),
     [cards]
   );
+  const specialties = useMemo(
+    () =>
+      [...new Set(cards.flatMap((c) => c.school.specialties))].sort((a, b) =>
+        a.localeCompare(b, "es")
+      ),
+    [cards]
+  );
   const isPublic = (s: School) =>
     s.dependency === "slep" || s.dependency === "municipal";
   const words = foldText(query).split(/\s+/).filter(Boolean);
   const visible = cards.filter(({ school, sector: own }) => {
-    const text = foldText(`${school.name} ${school.address ?? ""}`);
+    const text = foldText(
+      `${school.name} ${school.address ?? ""} ${school.specialties.join(" ")}`
+    );
     return (
       words.every((w) => text.includes(w)) &&
       (!level || school.levels.includes(level)) &&
       (!sector || own === sector) &&
-      (!kind || (kind === "publico") === isPublic(school))
+      (!kind || (kind === "publico") === isPublic(school)) &&
+      (!specialty || school.specialties.includes(specialty)) &&
+      (!integration || school.integration)
     );
   });
-  const filtered = Boolean(query || level || sector || kind);
+  const filtered = Boolean(
+    query || level || sector || kind || specialty || integration
+  );
   const reset = () => {
     setQuery("");
     setLevel("");
     setSector("");
     setKind("");
+    setSpecialty("");
+    setIntegration(false);
   };
 
-  /* Un enlace a #<id> (mapa, buscador) abre esa ficha y baja hasta ella. */
+  /* Un enlace a #<id> (mapa, buscador, lista de egresados) abre esa ficha y
+     baja hasta ella; si un filtro la escondía, primero se quitan. */
   useEffect(() => {
     const open = () => {
       const id = decodeURIComponent(window.location.hash.slice(1));
@@ -319,10 +449,17 @@ export function SchoolExplorer({
         card.scrollIntoView({ block: "start" });
       }
     };
+    const change = () => {
+      const id = decodeURIComponent(window.location.hash.slice(1));
+      if (cards.some((c) => c.school.id === id) && !document.getElementById(id)) {
+        flushSync(reset);
+      }
+      open();
+    };
     open();
-    window.addEventListener("hashchange", open);
-    return () => window.removeEventListener("hashchange", open);
-  }, []);
+    window.addEventListener("hashchange", change);
+    return () => window.removeEventListener("hashchange", change);
+  }, [cards]);
 
   const selectClass =
     "h-11 w-full rounded-lg border bg-background px-3 text-base font-normal text-foreground focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-none";
@@ -330,7 +467,7 @@ export function SchoolExplorer({
   return (
     <div>
       <div className="grid gap-4 rounded-lg border bg-card p-4 sm:p-5">
-        <div className="grid gap-4 md:grid-cols-[minmax(0,2fr)_minmax(0,1fr)_minmax(0,1fr)]">
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)_minmax(0,1fr)_minmax(0,1.4fr)]">
           <label className="grid gap-1.5 text-sm font-semibold text-primary">
             Buscar un colegio
             <Input
@@ -366,6 +503,21 @@ export function SchoolExplorer({
               <option value="subvencionado">Particulares subvencionados</option>
             </select>
           </label>
+          {specialties.length > 0 && (
+            <label className="grid gap-1.5 text-sm font-semibold text-primary">
+              Especialidad técnica
+              <select
+                value={specialty}
+                onChange={(e) => setSpecialty(e.target.value)}
+                className={selectClass}
+              >
+                <option value="">Cualquiera</option>
+                {specialties.map((s) => (
+                  <option key={s} value={s}>{s}</option>
+                ))}
+              </select>
+            </label>
+          )}
         </div>
         <fieldset>
           <legend className="mb-1.5 text-sm font-semibold text-primary">
@@ -390,6 +542,15 @@ export function SchoolExplorer({
             ))}
           </div>
         </fieldset>
+        <label className="flex min-h-11 w-fit cursor-pointer items-center gap-3 text-sm font-semibold text-primary">
+          <input
+            type="checkbox"
+            checked={integration}
+            onChange={(e) => setIntegration(e.target.checked)}
+            className="size-5 accent-primary"
+          />
+          Con Programa de Integración Escolar (PIE)
+        </label>
       </div>
 
       <div
@@ -424,13 +585,23 @@ export function SchoolExplorer({
                 >
                   <summary className="flex min-h-16 cursor-pointer list-none items-center gap-3 rounded-lg px-4 py-3 hover:bg-accent sm:px-5 [&::-webkit-details-marker]:hidden">
                     <span className="min-w-0 flex-1">
-                      <span className="block font-display text-lg leading-snug font-bold text-primary">
+                      <span
+                        role="heading"
+                        aria-level={3}
+                        className="block font-display text-lg leading-snug font-bold text-primary"
+                      >
                         {school.name}
                       </span>
                       <span className="mt-0.5 block text-sm text-muted-foreground">
                         {schoolLevels(school)} · {schoolCost(school)}
                         {own && ` · Sector ${own}`}
                       </span>
+                      {school.specialties.length > 0 && (
+                        <span className="mt-0.5 block text-sm text-muted-foreground">
+                          {school.specialties.length > 1 ? "Especialidades" : "Especialidad"}:{" "}
+                          {listInSpanish(school.specialties)}
+                        </span>
+                      )}
                       {results.excellence && (
                         <span className="mt-1 inline-flex items-center gap-1 text-sm font-semibold text-brand-amber-ink">
                           <AwardIcon aria-hidden="true" className="size-4" />
@@ -453,8 +624,7 @@ export function SchoolExplorer({
                   </summary>
                   <SchoolDetails
                     card={card}
-                    simceYear={simceYear}
-                    paesYear={paesYear}
+                    years={years}
                     mapHref={mapBase ? `${mapBase}#${school.id}` : null}
                   />
                 </details>

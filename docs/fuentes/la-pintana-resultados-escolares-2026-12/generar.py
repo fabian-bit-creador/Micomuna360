@@ -24,9 +24,6 @@ SCHOOLS = ROOT / "docs/fuentes/la-pintana-colegios-2026-12/colegios.csv"
 COMMUNE = "13112"
 REGION = "13"
 GRADES = ("4b", "8b", "2m")
-MIN_PAES = 10
-# Enseñanza media de jóvenes: humanista-científica y técnico-profesional.
-YOUTH = {"310", "410", "510", "610", "710", "810", "910"}
 
 
 def read(path):
@@ -123,28 +120,6 @@ def extract(folder):
           [[k, m.get(2025, ""), m.get(2026, ""), prio.get(k, ""), teach.get(k, ""), sned.get(k, "")]
            for k, m in sorted(mat.items(), key=lambda x: int(x[0]))])
 
-    # El archivo de la PAES viene por estudiante (con identificador
-    # enmascarado): aquí solo se guardan promedios por colegio.
-    groups = {}
-    with open(folder / "paes2026.csv", encoding="latin1", newline="") as f:
-        for r in csv.DictReader(f, delimiter=";"):
-            if r["ANYO_DE_EGRESO"] != "2025" or r["CODIGO_ENS"] not in YOUTH:
-                continue
-            a, b = num(r["CLEC_REG_ACTUAL"]), num(r["MATE1_REG_ACTUAL"])
-            if not a or not b:
-                continue
-            keys = ["pais"]
-            if r["CODIGO_REGION_EGRESO"] == REGION:
-                keys.append("region")
-            if r["CODIGO_COMUNA_EGRESO"] == COMMUNE:
-                keys += ["comuna", r["RBD"]]
-            for k in keys:
-                t = groups.setdefault(k, [0, 0.0])
-                t[0] += 1
-                t[1] += (a + b) / 2
-    write("paes-2026.csv", ["ambito", "rinden", "promedio"],
-          [[k, n, round(total / n)] for k, (n, total) in sorted(groups.items()) if n >= MIN_PAES])
-
 
 def local(name):
     with open(HERE / name, encoding="utf-8", newline="") as f:
@@ -165,7 +140,6 @@ def main():
     idps = local("idps-colegios-2025.csv")
     base = {r["rbd"]: r for r in local("colegios-2025-2026.csv")}
     ends = {r["rbd"]: r for r in local("rendimiento-2025.csv")}
-    paes = {r["ambito"]: r for r in local("paes-2026.csv")}
     with open(SCHOOLS, encoding="utf-8", newline="") as f:
         ids = [r["id"] for r in csv.DictReader(f)]
 
@@ -205,7 +179,6 @@ def main():
                                   for k, i in (("selfEsteem", "1"), ("climate", "2"), ("participation", "3"), ("habits", "4"))}})
         e = ends.get(rbd)
         done = sum(int(e[k]) for k in ("aprobados", "reprobados", "retirados")) if e else 0
-        p = paes.get(rbd)
         m25 = num(b["matricula_2025"])
         out.append({
             "schoolId": sid,
@@ -218,7 +191,6 @@ def main():
             "dropoutPct": round(int(e["retirados"]) / done * 100, 1) if done else None,
             "attendancePct": num(e["asistencia"]) if done else None,
             "excellence": b["sned_2026_2027"] in ("1", "2"),
-            "paes": {"students": int(p["rinden"]), "average": int(p["promedio"])} if p else None,
             "simce": tests,
             "wellbeing": wellbeing,
         })
@@ -231,16 +203,12 @@ def main():
                    "commune": pick("2025", g, "comuna", s), "region": pick("2025", g, "region", s),
                    "history": [{"year": int(y), "score": pick(y, g, "comuna", s)} for y in ("2023", "2024", "2025") if pick(y, g, "comuna", s)]}
                   for g in GRADES for key, s in (("reading", "lect"), ("math", "mate"))],
-        "paesYear": 2026,
-        "paes": {k: {"students": int(paes[t]["rinden"]), "average": int(paes[t]["promedio"])}
-                 for k, t in (("commune", "comuna"), ("region", "region"), ("country", "pais"))},
         "simceSourceId": "cl-agencia-simce",
-        "paesSourceId": "cl-mineduc-paes",
         "sourceId": "cl-mineduc-rendimiento",
     }
 
     print(len(out), "colegios;", sum(s["students"] for s in out), "estudiantes 2026;",
-          sum(bool(s["simce"]) for s in out), "con Simce;", sum(bool(s["paes"]) for s in out), "con PAES;",
+          sum(bool(s["simce"]) for s in out), "con Simce;",
           sum(s["excellence"] for s in out), "con excelencia")
 
     def ts(value):

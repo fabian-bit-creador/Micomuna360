@@ -113,6 +113,7 @@ Cada gráfico responde una pregunta y se elige por lo que tiene que mostrar:
 | Avance por partida | `execution-meter` | La misma escala de tonos, una fila por partida |
 | Montos comparados | `bar-ranking` | Barras desde una misma línea base |
 | Conteos con dos partes | `split-bars` | Una barra por rubro, dividida en dos tonos, con el total y el detalle escritos |
+| Dos partes de un 100 % en varios grupos | `share-bars` | Una barra de 100 % por fila; el resto en gris, el total escrito a la derecha y, si hay con qué comparar, una marca vertical que nunca tapa una cifra |
 | Un conteo en pocos años | `history/census-chart` | Una columna por censo, a la distancia real que los separa en el tiempo y con su cifra encima |
 
 - Una sola serie o una magnitud: turquesa `chart-2`; sus etapas, tonos más

@@ -843,9 +843,6 @@ export function validateCommuneData(
     if (scores.some((s) => s && (s.score < 100 || s.score > 400 || s.students < 1))) {
       fail(`${at}: puntaje Simce imposible`);
     }
-    if (row.paes && (row.paes.average < 100 || row.paes.average > 1000 || row.paes.students < 10)) {
-      fail(`${at}: PAES imposible o con menos de 10 estudiantes`);
-    }
   }
   if (data.schoolResults.length > 0) {
     if (data.schoolResults.length !== data.schools.length) {
@@ -863,11 +860,68 @@ export function validateCommuneData(
     }
   }
   if (data.schoolReference) {
-    const { simceSourceId, paesSourceId, sourceId } = data.schoolReference;
-    for (const id of [simceSourceId, paesSourceId, sourceId]) {
+    const { simceSourceId, sourceId } = data.schoolReference;
+    for (const id of [simceSourceId, sourceId]) {
       if (!sourceIds.has(id)) fail(`resultados de colegios: no existe la fuente "${id}"`);
     }
   }
+
+  // Después de 4° medio: partes que caben en su total y nunca con pocos casos.
+  const outcomes = data.graduateOutcomes;
+  if (outcomes) {
+    for (const id of Object.values(outcomes.sourceIds)) {
+      if (!sourceIds.has(id)) fail(`egresados: no existe la fuente "${id}"`);
+    }
+    for (const t of [outcomes.commune, outcomes.region]) {
+      if (t.entered > t.graduates || t.university > t.entered) {
+        fail("egresados: ingresaron más jóvenes de los que egresaron");
+      }
+    }
+    const last = outcomes.trend.at(-1);
+    const rate = (outcomes.commune.entered / outcomes.commune.graduates) * 100;
+    if (last?.cohort !== outcomes.cohort || Math.abs(last.commune - rate) > 0.05) {
+      fail("egresados: la última generación de la serie no es la que se publica");
+    }
+    const isPercent = (n: number) => n >= 0 && n <= 100;
+    for (const dup of duplicates(outcomes.schools.map((o) => `${o.schoolId} ${o.program}`))) {
+      fail(`egresados repetidos de "${dup}"`);
+    }
+    for (const o of outcomes.schools) {
+      const at = `egresados de "${o.schoolId}"`;
+      const school = data.schools.find((s) => s.id === o.schoolId);
+      if (!school) fail(`${at}: no existe ese colegio`);
+      if (o.graduates < 30 || (o.titled && o.titled.graduates < 30)) {
+        fail(`${at}: con menos de 30 egresados no se publica`);
+      }
+      if (![o.enteredPct, o.similarPct, o.titled?.pct ?? 0].every(isPercent)) {
+        fail(`${at}: porcentaje fuera de 0 a 100`);
+      }
+      if (o.universityPct > o.enteredPct) fail(`${at}: más universitarios que ingresos`);
+      if (o.titled && o.program !== "media_tp") {
+        fail(`${at}: solo la enseñanza técnica entrega título`);
+      }
+    }
+    for (const dup of duplicates(outcomes.schoolPaes.map((p) => p.schoolId))) {
+      fail(`PAES repetida del colegio "${dup}"`);
+    }
+    for (const p of outcomes.schoolPaes) {
+      if (!schoolIds.has(p.schoolId)) fail(`PAES de "${p.schoolId}": no existe ese colegio`);
+      if (!isPercent(p.tookPct) || p.average < 100 || p.average > 1000) {
+        fail(`PAES de "${p.schoolId}": dato imposible`);
+      }
+    }
+  }
+  const admission = data.admission;
+  if (admission && !sourceIds.has(admission.requirementSourceId)) {
+    fail(`admisión: no existe la fuente "${admission.requirementSourceId}"`);
+  }
+  admission?.dates.forEach((d, i) => {
+    const at = `fecha de admisión "${d.id}"`;
+    if (![d.start, d.end].every((v) => isoDate.safeParse(v).success)) fail(`${at}: fecha inválida`);
+    if (d.end < d.start) fail(`${at}: termina antes de empezar`);
+    if (i > 0 && d.start < admission.dates[i - 1].start) fail(`${at}: fuera de orden`);
+    if (!sourceIds.has(d.sourceId)) fail(`${at}: no existe la fuente "${d.sourceId}"`);
+  });
 
   // Balance: el nivel de cada señal tiene que salir de sus propios cortes.
   const balance = data.communeBalance;

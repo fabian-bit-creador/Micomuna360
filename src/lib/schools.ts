@@ -54,6 +54,12 @@ export const comparisonLabels: Record<SimceComparison, string> = {
   menor: "Más bajo",
 };
 
+/** Los dos tipos de enseñanza media de jóvenes. */
+export const programLabels: Record<"media" | "media_tp", string> = {
+  media: "científico-humanista",
+  media_tp: "técnico-profesional",
+};
+
 /** Grupo socioeconómico de las familias, según la Agencia de Calidad. */
 export const groupLabels: Record<number, string> = {
   1: "bajo",

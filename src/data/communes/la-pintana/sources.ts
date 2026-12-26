@@ -472,7 +472,7 @@ export const sources: DataSource[] = [
     status: "verificado",
     validUntil: "2027-11-30",
     notes:
-      "Directorio 2026: 68 colegios de la comuna en funcionamiento y con estudiantes. No se publica el RUT del sostenedor. Respaldo en docs/fuentes/la-pintana-colegios-2026-12.",
+      "Directorio 2026: 68 colegios de la comuna en funcionamiento y con estudiantes, con sus especialidades técnicas, convenio de integración (PIE) y participación en el PACE. No se publica el RUT del sostenedor. Respaldo en docs/fuentes/la-pintana-colegios-2026-12.",
   },
   {
     id: "cl-mineduc-parvularia",
@@ -539,7 +539,7 @@ export const sources: DataSource[] = [
     institution: "Ministerio de Educación — Datos Abiertos",
     pageName: "Pruebas de admisión a la educación superior (PAES 2026)",
     description:
-      "Puntajes de la PAES del proceso de admisión 2026.",
+      "Puntajes de la PAES del proceso de admisión 2026 y quiénes quedaron habilitados para postular.",
     featured: false,
     url: "https://datosabiertos.mineduc.cl/pruebas-de-admision-a-la-educacion-superior/",
     publishedAt: null,
@@ -547,7 +547,143 @@ export const sources: DataSource[] = [
     status: "verificado",
     validUntil: "2027-08-31",
     notes:
-      "Promedio de Competencia Lectora y Matemática 1 de quienes egresaron en 2025, solo en colegios con 10 o más. Los datos por estudiante no se guardan ni se publican. Respaldo en docs/fuentes/la-pintana-resultados-escolares-2026-12.",
+      "Aplicación regular. Promedio de Competencia Lectora y Matemática 1 de quienes egresaron en 2025, solo en colegios con 10 o más. Los datos por estudiante no se guardan ni se publican. Respaldo en docs/fuentes/la-pintana-egresados-2026-12.",
+  },
+  {
+    id: "cl-mineduc-egresados",
+    institution: "Ministerio de Educación — Datos Abiertos",
+    pageName: "Notas y egresados de enseñanza media",
+    description:
+      "Registro oficial de quienes egresan cada año de 4° medio, con su colegio y tipo de enseñanza.",
+    featured: false,
+    url: "https://datosabiertos.mineduc.cl/notas-y-egresados-de-ensenanza-media/",
+    publishedAt: null,
+    verifiedAt: "2026-12-26",
+    status: "verificado",
+    validUntil: "2027-06-30",
+    notes:
+      "Egresados de 2022 a 2025 (archivos de mayo de 2026). Se une con la matrícula de educación superior por un identificador enmascarado; ninguna fila de estudiantes se guarda. Respaldo en docs/fuentes/la-pintana-egresados-2026-12.",
+  },
+  {
+    id: "cl-mineduc-matricula-superior",
+    institution: "Ministerio de Educación — Datos Abiertos",
+    pageName: "Matrícula en educación superior",
+    description:
+      "Estudiantes de universidades, institutos profesionales y centros de formación técnica de cada año.",
+    featured: false,
+    url: "https://datosabiertos.mineduc.cl/matricula-en-educacion-superior/",
+    publishedAt: null,
+    verifiedAt: "2026-12-26",
+    status: "verificado",
+    validUntil: "2027-09-30",
+    notes:
+      "Matrícula de pregrado de 2023 a 2026 (archivos de septiembre de 2026). Dice cuántos egresados siguieron estudiando al año siguiente, dónde, en qué área y si seguían un año después. INACAP informa su centro de formación técnica como instituto desde 2026: por eso ambos se muestran juntos.",
+  },
+  {
+    id: "cl-mineduc-titulados-tp",
+    institution: "Ministerio de Educación — Datos Abiertos",
+    pageName: "Practicantes y titulados técnico-profesional",
+    description:
+      "Quiénes obtienen cada año su título de técnico de nivel medio.",
+    featured: false,
+    url: "https://datosabiertos.mineduc.cl/practicantes-y-titulados-tecnico-profesional/",
+    publishedAt: null,
+    verifiedAt: "2026-12-26",
+    status: "verificado",
+    validUntil: "2027-06-30",
+    notes:
+      "Titulados de 2024 y 2025. Se cuentan los egresados técnicos que se titularon al año siguiente de salir del colegio.",
+  },
+  {
+    id: "cl-mineduc-becas",
+    institution: "Ministerio de Educación — Datos Abiertos",
+    pageName: "Asignación de becas y créditos en educación superior",
+    description:
+      "Quiénes estudian con gratuidad, becas o créditos del Estado.",
+    featured: false,
+    url: "https://datosabiertos.mineduc.cl/asignaciones-de-becas-y-creditos-en-educacion-superior/",
+    publishedAt: null,
+    verifiedAt: "2026-12-26",
+    status: "verificado",
+    validUntil: "2027-06-30",
+    notes:
+      "Asignación 2025. Se usa solo para saber qué parte de quienes egresaron en 2024 y entraron en 2025 estudió con gratuidad.",
+  },
+  {
+    id: "cl-sies-acceso",
+    institution:
+      "Servicio de Información de Educación Superior (SIES), de la Subsecretaría de Educación Superior",
+    pageName: "Informe de Acceso a la Educación Superior 2026",
+    description:
+      "Informe oficial con la proporción de egresados que entra a la educación superior al año siguiente.",
+    featured: false,
+    url: "https://www.mifuturo.cl/informe-acceso-a-educacion-superior/",
+    publishedAt: null,
+    verifiedAt: "2026-12-26",
+    status: "verificado",
+    validUntil: "2027-11-30",
+    notes:
+      "Informe de octubre de 2026. No trae cifras por colegio ni por comuna: de aquí salen el método (acceso inmediato) y la cifra nacional con que se contrasta el cálculo. El sitio da 56,5 % para los jóvenes que egresaron en 2025 y el informe, 57,0 %.",
+  },
+  {
+    id: "cl-demre-calendario",
+    institution: "DEMRE, Universidad de Chile",
+    pageName: "Calendario del proceso de admisión 2027",
+    description:
+      "Fechas oficiales de resultados de la PAES, postulación, selección y matrícula en las universidades.",
+    featured: false,
+    url: "https://demre.cl/calendario/calendario-proceso-2027",
+    publishedAt: null,
+    verifiedAt: "2026-12-26",
+    status: "verificado",
+    validUntil: "2027-01-28",
+    notes:
+      "Las horas son de Chile continental. Al pasar cada fecha deja de mostrarse. Hay que cargar el calendario 2028 cuando el DEMRE lo publique.",
+  },
+  {
+    id: "cl-mineduc-acceso",
+    institution: "Ministerio de Educación (MINEDUC)",
+    pageName: "Admisión centralizada a las universidades",
+    description:
+      "Qué se necesita para postular a las universidades del sistema centralizado en la admisión 2027.",
+    featured: false,
+    url: "https://acceso.mineduc.cl/postulacioncentralizada/",
+    publishedAt: null,
+    verifiedAt: "2026-12-26",
+    status: "verificado",
+    validUntil: "2027-01-28",
+    notes:
+      "Promedio de 458 puntos entre Competencia Lectora y Matemática 1, o notas en el 10 % superior de la promoción; una prueba electiva; y Matemática 2 en algunas carreras. La página del DEMRE para postular dice lo mismo (demre.cl, «Paso 1: Datos académicos»).",
+  },
+  {
+    id: "cl-chileatiende-gratuidad",
+    institution: "ChileAtiende",
+    pageName: "Gratuidad en la educación superior",
+    description:
+      "Requisitos de la gratuidad y fechas de sus resultados para la admisión 2027.",
+    featured: false,
+    url: "https://www.chileatiende.gob.cl/fichas/43203-gratuidad-en-la-educacion-superior",
+    publishedAt: "2026-12-17",
+    verifiedAt: "2026-12-26",
+    status: "verificado",
+    validUntil: "2027-03-23",
+    notes:
+      "Preselección el 14 de enero y asignación el 9 de marzo de 2027, igual que en las fichas de la Beca Bicentenario y del Fondo Solidario. La prensa de octubre daba un día más (15 de enero y 10 de marzo): se usa la ficha oficial, que es posterior. No hay fechas oficiales del segundo período.",
+  },
+  {
+    id: "cl-chileatiende-pace",
+    institution: "ChileAtiende",
+    pageName: "Programa de Acceso a la Educación Superior (PACE)",
+    description:
+      "Cómo funciona el programa que acompaña a estudiantes de liceos públicos y les reserva cupos.",
+    featured: false,
+    url: "https://www.chileatiende.gob.cl/fichas/36618-programa-de-acceso-a-la-educacion-superior-pace",
+    publishedAt: null,
+    verifiedAt: "2026-12-26",
+    status: "verificado",
+    validUntil: "2027-06-30",
+    notes:
+      "Describe los criterios de la admisión 2026 y 2027. Qué colegios participan sale del directorio de MINEDUC 2026.",
   },
   {
     id: "bcn-reporte-comunal",

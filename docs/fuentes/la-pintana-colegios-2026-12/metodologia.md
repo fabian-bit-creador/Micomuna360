@@ -7,7 +7,7 @@ la matrícula en `indicators.ts`.
 
 | Fuente | Qué se usó | Respaldo |
 |---|---|---|
-| MINEDUC, Directorio Oficial de Establecimientos 2026 (archivo del 2026-10-13, datos al 30 de abril) | Nombre, dependencia, niveles con estudiantes, mensualidad y ubicación | `mineduc-directorio-2026.csv` |
+| MINEDUC, Directorio Oficial de Establecimientos 2026 (archivo del 2026-10-13, datos al 30 de abril) | Nombre, dependencia, niveles con estudiantes, mensualidad, ubicación, especialidades técnicas, integración (PIE) y PACE | `mineduc-directorio-2026.csv` |
 | MINEDUC, Resumen de Matrícula 2026 (archivo del 2026-10-16, datos al 30 de abril) | Matrícula por dependencia, en la comuna y la región | `mineduc-matricula-2026.csv` |
 | GeoPintana, capa EQUIPAMIENTO_EDUCACIONAL (editada el 2025-11-24, 118 puntos) | Dirección y ubicación, cruzadas por RBD | `geoportal-educacion.csv` |
 
@@ -28,10 +28,16 @@ porque traen el RUT de los sostenedores):
 - **Niveles**: los que tienen al menos un estudiante en 2026.
 - **Mensualidad**: tal como la informa MINEDUC. «Sin información» queda en
   `null` y no se muestra.
+- **Especialidades**: las técnicas que el colegio imparte en 2026, con el
+  nombre del diccionario de la enseñanza técnico-profesional (`SPECIALTIES`
+  en el generador): 14 especialidades en 14 colegios.
+- **PIE y PACE**: si el colegio tiene convenio de integración escolar (44) y
+  si participa en el programa de acceso a la educación superior (2).
 - **No se publican** el RUT del sostenedor, correos, teléfonos (la capa trae
   celulares y no dice de quién son).
-- **Resultados** (Simce, PAES, asistencia): se cargan aparte, en
-  `../la-pintana-resultados-escolares-2026-12/`.
+- **Resultados** (Simce, asistencia, convivencia): se cargan aparte, en
+  `../la-pintana-resultados-escolares-2026-12/`. La PAES y lo que pasa
+  después de 4° medio, en `../la-pintana-egresados-2026-12/`.
 - **Jardines infantiles** (JUNJI e Integra): se cargan aparte, en
   `../la-pintana-jardines-2026-12/`.
 

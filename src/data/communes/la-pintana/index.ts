@@ -1,4 +1,5 @@
 import type { CommuneData } from "../types";
+import { admission } from "./admission";
 import { balance } from "./balance";
 import { events } from "./events";
 import { phones } from "./phones";
@@ -9,6 +10,7 @@ import { boundary } from "./boundary";
 import { busNetwork } from "./bus-network";
 import { commerce, shops } from "./commerce";
 import { financialReports } from "./financial-reports";
+import { graduateOutcomes } from "./graduate-outcomes";
 import { greenAreas } from "./green-areas";
 import { history } from "./history";
 import { contextIndicators, enrollment } from "./indicators";
@@ -65,6 +67,8 @@ export const laPintanaData: CommuneData = {
   schools,
   schoolResults,
   schoolReference,
+  graduateOutcomes,
+  admission,
   nurseries,
   busNetwork,
   greenAreas,

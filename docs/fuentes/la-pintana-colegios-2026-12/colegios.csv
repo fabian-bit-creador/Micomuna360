@@ -1,69 +1,69 @@
-id,name,address,levels,dependency,monthlyFee,lat,lng,coordsSourceId,sourceId
-lp-col-24689,Centro Educacional Católico Didascalio Santa María,Avenida Santa Rosa N° 14326,parvularia|basica|media|media_tp,particular_subvencionado,gratuito,-33.59834,-70.62611,lp-geo-educacion,cl-mineduc-directorio
-lp-col-9583,Centro Educacional Municipal Mariano Latorre,Punta de Horcón N° 12346,media_tp|adultos,slep,gratuito,-33.57855,-70.6417,lp-geo-educacion,cl-mineduc-directorio
-lp-col-9665,Centro Educacional Santa Rosa del Sur,Avenida Santa Rosa N° 12910,parvularia|basica|media|media_tp,particular_subvencionado,gratuito,-33.58467,-70.62812,lp-geo-educacion,cl-mineduc-directorio
-lp-col-9636,Chilean Eagles College La Pintana,Venancia Leiva N° 1741,parvularia|basica,particular_subvencionado,gratuito,-33.55647,-70.64777,lp-geo-educacion,cl-mineduc-directorio
-lp-col-25462,Colegio Alto Gabriela,Gabriela N° 03250 - 03260,parvularia|basica|media,particular_subvencionado,gratuito,-33.58353,-70.61639,lp-geo-educacion,cl-mineduc-directorio
-lp-col-25365,Colegio Australia,Los Plátanos N° 0385,basica,particular_subvencionado,gratuito,-33.61881,-70.62798,lp-geo-educacion,cl-mineduc-directorio
-lp-col-25082,Colegio Bicentenario Aprender,Santo Tomás N° 0963,parvularia|basica|media|media_tp,particular_subvencionado,gratuito,-33.5572,-70.61756,lp-geo-educacion,cl-mineduc-directorio
-lp-col-25114,Colegio Iberoamericano La Pintana,Rosa Ester N° 02510,parvularia|basica|media|adultos,particular_subvencionado,gratuito,-33.58281,-70.62744,lp-geo-educacion,cl-mineduc-directorio
-lp-col-24946,Colegio Jorge Huneeus Zegers,"Avenida Santa Rosa N° 10920, parcela 31",parvularia|basica|media|media_tp,particular_subvencionado,gratuito,-33.56445,-70.62945,lp-geo-educacion,cl-mineduc-directorio
-lp-col-24885,Colegio King School Cordillera,Los Plátanos N° 0535,parvularia|basica|media|media_tp,particular_subvencionado,gratuito,-33.62177,-70.62852,lp-geo-educacion,cl-mineduc-directorio
-lp-col-9634,Colegio Marista Marcelino Champagnat,Sexto de Línea N° 13540,parvularia|basica|media_tp,particular_subvencionado,gratuito,-33.58811,-70.61524,lp-geo-educacion,cl-mineduc-directorio
-lp-col-11979,Colegio Miguel Ángel,Miguel Ángel N° 02561,parvularia|basica,particular_subvencionado,gratuito,-33.58791,-70.62593,lp-geo-educacion,cl-mineduc-directorio
-lp-col-9602,Colegio Neruda,Profesor Julio Chávez N° 12919,parvularia|basica,slep,gratuito,-33.57983,-70.65803,lp-geo-educacion,cl-mineduc-directorio
-lp-col-25250,Colegio Polivalente Almendral de La Pintana,La Primavera N° 2925,parvularia|basica|media|media_tp,particular_subvencionado,gratuito,-33.59624,-70.62039,lp-geo-educacion,cl-mineduc-directorio
-lp-col-25779,Colegio Polivalente Cardenal José María Caro,San Leandro N° 0368,parvularia|basica|media|media_tp,particular_subvencionado,gratuito,-33.56437,-70.62521,lp-geo-educacion,cl-mineduc-directorio
-lp-col-11805,Colegio Polivalente Inglés,Los Duraznos N° 0128,parvularia|basica|media|media_tp,particular_subvencionado,$10.001 a $25.000,-33.61294,-70.6373,lp-geo-educacion,cl-mineduc-directorio
-lp-col-25027,Colegio Polivalente Nueva Nazaret,Gabriela N° 03290,parvularia|basica|media|media_tp,particular_subvencionado,gratuito,-33.58277,-70.61537,lp-geo-educacion,cl-mineduc-directorio
-lp-col-25671,Colegio San Martín de Porres de La Pintana,Los Cipreces N° 02769,media|media_tp,particular_subvencionado,gratuito,-33.6248,-70.63193,lp-geo-educacion,cl-mineduc-directorio
-lp-col-31274,Colegio Santa Sofía,Gabriela N° 03370,parvularia|basica|media,particular_subvencionado,gratuito,-33.5833,-70.61478,lp-geo-educacion,cl-mineduc-directorio
-lp-col-24714,Colegio Santo Tomás,Santo Tomás N° 0255,parvularia|basica|media,particular_subvencionado,gratuito,-33.55938,-70.62779,lp-geo-educacion,cl-mineduc-directorio
-lp-col-24403,Colegio Simón Bolívar,El Ombú N° 02669,parvularia|basica|media|adultos,slep,gratuito,-33.59595,-70.62575,lp-geo-educacion,cl-mineduc-directorio
-lp-col-24956,Colegio Técnico Profesional Nocedal,La Primavera N° 03187,parvularia|basica|media_tp,particular_subvencionado,gratuito,-33.59544,-70.61497,lp-geo-educacion,cl-mineduc-directorio
-lp-col-26063,Colegio de Adultos Instituto Humboldt,Los Plátanos N° 0565,adultos,particular_subvencionado,gratuito,-33.62217,-70.6285,lp-geo-educacion,cl-mineduc-directorio
-lp-col-9668,Colegio Óscar Salinas,Miguel Ángel N° 03231,parvularia|basica|media,particular_subvencionado,gratuito,-33.58677,-70.61562,lp-geo-educacion,cl-mineduc-directorio
-lp-col-9680,Complejo Educacional Santa Rita de Casia (anexo 1),Batallón Chacabuco N° 02971,parvularia|basica,particular_subvencionado,gratuito,-33.59131,-70.61982,lp-geo-educacion,cl-mineduc-directorio
-lp-col-24428,Escuela Básica Arcángel de María,Los Pomelos N° 0573,parvularia|basica,particular_subvencionado,gratuito,-33.62132,-70.64267,lp-geo-educacion,cl-mineduc-directorio
-lp-col-25287,Escuela Básica Esjelavi,El Olivar N° 2334 / Los Granados N° 0185,parvularia|basica,particular_subvencionado,gratuito,-33.61364,-70.6433,lp-geo-educacion,cl-mineduc-directorio
-lp-col-11998,Escuela Básica Hueñecito,Tucapel N° 2025,parvularia|basica,particular_subvencionado,gratuito,-33.58887,-70.64953,lp-geo-educacion,cl-mineduc-directorio
-lp-col-9620,Escuela Básica Juan de Dios Aldea,Miguel Ángel N° 03680,parvularia|basica,slep,gratuito,-33.58656,-70.61263,lp-geo-educacion,cl-mineduc-directorio
-lp-col-26250,Escuela Básica Misionero de Agostini,Los Plátanos N° 0779,parvularia|basica|media,particular_subvencionado,gratuito,-33.62608,-70.62893,lp-geo-educacion,cl-mineduc-directorio
-lp-col-12105,Escuela Básica N° 1343 Cedel Integración,General Bernardino Parada N° 0945,parvularia|basica|especial,particular_subvencionado,gratuito,-33.57903,-70.64958,lp-geo-educacion,cl-mineduc-directorio
-lp-col-24876,Escuela Básica Profesora Aurelia Rojas Burgos,Aníbal Huneeus N° 0820,parvularia|basica|adultos,slep,gratuito,-33.56035,-70.61992,lp-geo-educacion,cl-mineduc-directorio
-lp-col-24508,Escuela Básica San Javier (anexo),El Olivar N° 2769,parvularia|basica,particular_subvencionado,gratuito,-33.61542,-70.63068,lp-geo-educacion,cl-mineduc-directorio
-lp-col-25562,Escuela Básica San José de la Familia,Avenida Santa Rosa N° 10939,parvularia|basica|media,particular_subvencionado,gratuito,-33.56184,-70.63085,lp-geo-educacion,cl-mineduc-directorio
-lp-col-26044,Escuela Básica y Especial Likan-Ray de La Pintana,Los Plátanos N° 035,parvularia|basica|especial,particular_subvencionado,gratuito,-33.61226,-70.62714,lp-geo-educacion,cl-mineduc-directorio
-lp-col-12126,Escuela Básica y Especial N° 352 Lautraru,Miguel Ángel N° 02981,especial,particular_subvencionado,,-33.58738,-70.61949,lp-geo-educacion,cl-mineduc-directorio
-lp-col-9595,Escuela Capitán Ávalos,Teniente Montt Salamanca N° 12220,parvularia|basica,slep,gratuito,-33.5763,-70.65643,lp-geo-educacion,cl-mineduc-directorio
-lp-col-9666,Escuela Celestin Freinet,Venancia Leiva N° 1949,parvularia|basica|media|adultos,particular_subvencionado,gratuito,-33.55754,-70.64103,lp-geo-educacion,cl-mineduc-directorio
-lp-col-26231,Escuela Especial Alegría de Niños,Profesor Julio Chávez N° 13278,especial,particular_subvencionado,gratuito,-33.58561,-70.65826,lp-geo-educacion,cl-mineduc-directorio
-lp-col-24879,Escuela Especial Arnold Gesell II,Lautaro N° 2690,basica|especial,particular_subvencionado,gratuito,-33.59228,-70.63082,lp-geo-educacion,cl-mineduc-directorio
-lp-col-25425,Escuela Especial El Olivar,El Olivar N° 2339,especial,particular_subvencionado,gratuito,-33.61447,-70.64284,lp-geo-educacion,cl-mineduc-directorio
-lp-col-25191,Escuela Especial Hernán Larraín Peró,Gabriela N° 03256,especial,particular_subvencionado,gratuito,-33.583,-70.6158,lp-geo-educacion,cl-mineduc-directorio
-lp-col-26013,Escuela Especial José Maza Fernández,Los Olmos N° 2568,especial,particular_subvencionado,gratuito,-33.62205,-70.63698,lp-geo-educacion,cl-mineduc-directorio
-lp-col-11800,Escuela Especial Las Rosas,Rosa Ester N° 02650,especial,particular_subvencionado,gratuito,-33.58228,-70.62507,lp-geo-educacion,cl-mineduc-directorio
-lp-col-11804,Escuela Especial Nueva Alborada,Cautín N° 12595,especial,particular_subvencionado,gratuito,-33.57984,-70.64517,lp-geo-educacion,cl-mineduc-directorio
-lp-col-31433,Escuela Especial N° 2045 The Almond School,Celanova N° 1893,especial,particular_subvencionado,gratuito,-33.5595,-70.64392,lp-geo-educacion,cl-mineduc-directorio
-lp-col-16823,Escuela Especial N° 2433 Los Músicos de Bremen,El Nogal N° 10675,especial,particular_subvencionado,,-33.55806,-70.64234,lp-geo-educacion,cl-mineduc-directorio
-lp-col-16893,Escuela Especial N° 2443 Arcoíris,Los Manzanos N° 2812,especial,particular_subvencionado,,-33.62066,-70.62997,lp-geo-educacion,cl-mineduc-directorio
-lp-col-16963,Escuela Especial N° 2453 The Almond School II,Río Cachapoal N° 0743,especial,particular_subvencionado,,-33.57625,-70.65581,lp-geo-educacion,cl-mineduc-directorio
-lp-col-20429,Escuela Especial N° 2470 Árbol de Colores,La Primavera N° 03516,especial,particular_subvencionado,,-33.59459,-70.61212,lp-geo-educacion,cl-mineduc-directorio
-lp-col-31176,Escuela Especial Pioneritos,Violeta Parra N° 1576,especial,particular_subvencionado,gratuito,-33.55992,-70.65196,lp-geo-educacion,cl-mineduc-directorio
-lp-col-24957,Escuela Especial Planeta de los Niños,Rosa Ester N° 02520,especial,particular_subvencionado,gratuito,-33.58285,-70.62689,lp-geo-educacion,cl-mineduc-directorio
-lp-col-20313,Escuela Especial Rigoberta Menchú II,Los Plátanos N° 485,especial,particular_subvencionado,,-33.62081,-70.62833,lp-geo-educacion,cl-mineduc-directorio
-lp-col-25415,Escuela Especial Tiempo Nuevo,Tucapel N° 2630,parvularia|especial,particular_subvencionado,gratuito,-33.58959,-70.63192,lp-geo-educacion,cl-mineduc-directorio
-lp-col-26410,Escuela Especial Vivan los Niños,Los Nogales N° 02599,parvularia|especial,particular_subvencionado,gratuito,-33.61671,-70.63548,lp-geo-educacion,cl-mineduc-directorio
-lp-col-25544,Escuela Especial y Básica Francés de La Pintana,Los Duraznos N° 0384,basica|especial,particular_subvencionado,gratuito,-33.61792,-70.63817,lp-geo-educacion,cl-mineduc-directorio
-lp-col-9598,Escuela Municipal Violeta Parra,Pedro Prado N° 12371,parvularia|basica,slep,gratuito,-33.57726,-70.64953,lp-geo-educacion,cl-mineduc-directorio
-lp-col-9597,Escuela Pablo de Rokha,José Toribio Medina N° 12816,parvularia|basica,slep,gratuito,-33.58061,-70.65093,lp-geo-educacion,cl-mineduc-directorio
-lp-col-9656,Escuela Presidente José Joaquín Prieto,Lo Martínez N° 1991,parvularia|basica|media,particular_subvencionado,gratuito,-33.57755,-70.63014,lp-geo-educacion,cl-mineduc-directorio
-lp-col-25845,Escuela San Marcelo N° 3,Los Olmos N° 2734,parvularia|basica,particular_subvencionado,gratuito,-33.62229,-70.63323,lp-geo-educacion,cl-mineduc-directorio
-lp-col-25573,Escuela de Párvulos y Especial Centilen,Los Plátanos N° 0679,basica|especial,particular_subvencionado,gratuito,-33.62398,-70.62859,lp-geo-educacion,cl-mineduc-directorio
-lp-col-9604,Liceo Centro Educacional La Pintana,Padre Hurtado N° 13132,parvularia|basica,slep,gratuito,-33.58414,-70.65342,lp-geo-educacion,cl-mineduc-directorio
-lp-col-24445,Liceo Municipal El Roble,Avenida El Observatorio N° 1753,parvularia|basica|adultos,slep,gratuito,-33.56376,-70.64984,lp-geo-educacion,cl-mineduc-directorio
-lp-col-9591,Liceo N° 523 Parque Las Américas,General Belgrano N° 12389,parvularia|basica,slep,gratuito,-33.57759,-70.63649,lp-geo-educacion,cl-mineduc-directorio
-lp-col-25824,Liceo Sergio Silva Bascuñán,Avenida El Observatorio N° 1885,media|media_tp,slep,gratuito,-33.56436,-70.64478,lp-geo-educacion,cl-mineduc-directorio
-lp-col-9616,Liceo Víctor Jara,El Raulí N° 12951,parvularia|basica,slep,gratuito,-33.58336,-70.64264,lp-geo-educacion,cl-mineduc-directorio
-lp-col-25938,Liceo de Adultos CEIA de La Pintana,Pío X N° 10739,adultos,slep,gratuito,-33.55994,-70.62841,lp-geo-educacion,cl-mineduc-directorio
-lp-col-26323,The Almond School III,,especial,particular_subvencionado,gratuito,-33.55846,-70.65228,cl-mineduc-directorio,cl-mineduc-directorio
+id,name,address,levels,dependency,monthlyFee,specialties,integration,pace,lat,lng,coordsSourceId,sourceId
+lp-col-24689,Centro Educacional Católico Didascalio Santa María,Avenida Santa Rosa N° 14326,parvularia|basica|media|media_tp,particular_subvencionado,gratuito,Atención de Párvulos|Construcciones Metálicas,False,False,-33.59834,-70.62611,lp-geo-educacion,cl-mineduc-directorio
+lp-col-9583,Centro Educacional Municipal Mariano Latorre,Punta de Horcón N° 12346,media_tp|adultos,slep,gratuito,Atención de Párvulos|Contabilidad|Gastronomía|Mecánica Automotriz|Servicio de Alimentación Colectiva,True,True,-33.57855,-70.6417,lp-geo-educacion,cl-mineduc-directorio
+lp-col-9665,Centro Educacional Santa Rosa del Sur,Avenida Santa Rosa N° 12910,parvularia|basica|media|media_tp,particular_subvencionado,gratuito,Administración|Contabilidad|Gráfica,True,False,-33.58467,-70.62812,lp-geo-educacion,cl-mineduc-directorio
+lp-col-9636,Chilean Eagles College La Pintana,Venancia Leiva N° 1741,parvularia|basica,particular_subvencionado,gratuito,,True,False,-33.55647,-70.64777,lp-geo-educacion,cl-mineduc-directorio
+lp-col-25462,Colegio Alto Gabriela,Gabriela N° 03250 - 03260,parvularia|basica|media,particular_subvencionado,gratuito,,True,False,-33.58353,-70.61639,lp-geo-educacion,cl-mineduc-directorio
+lp-col-25365,Colegio Australia,Los Plátanos N° 0385,basica,particular_subvencionado,gratuito,,True,False,-33.61881,-70.62798,lp-geo-educacion,cl-mineduc-directorio
+lp-col-25082,Colegio Bicentenario Aprender,Santo Tomás N° 0963,parvularia|basica|media|media_tp,particular_subvencionado,gratuito,Conectividad y Redes|Contabilidad,False,False,-33.5572,-70.61756,lp-geo-educacion,cl-mineduc-directorio
+lp-col-25114,Colegio Iberoamericano La Pintana,Rosa Ester N° 02510,parvularia|basica|media|adultos,particular_subvencionado,gratuito,,True,False,-33.58281,-70.62744,lp-geo-educacion,cl-mineduc-directorio
+lp-col-24946,Colegio Jorge Huneeus Zegers,"Avenida Santa Rosa N° 10920, parcela 31",parvularia|basica|media|media_tp,particular_subvencionado,gratuito,Atención de Enfermería|Atención de Párvulos|Contabilidad,True,False,-33.56445,-70.62945,lp-geo-educacion,cl-mineduc-directorio
+lp-col-24885,Colegio King School Cordillera,Los Plátanos N° 0535,parvularia|basica|media|media_tp,particular_subvencionado,gratuito,Administración|Atención de Enfermería|Gastronomía|Telecomunicaciones,True,False,-33.62177,-70.62852,lp-geo-educacion,cl-mineduc-directorio
+lp-col-9634,Colegio Marista Marcelino Champagnat,Sexto de Línea N° 13540,parvularia|basica|media_tp,particular_subvencionado,gratuito,Administración|Conectividad y Redes|Construcciones Metálicas|Electrónica|Gastronomía|Programación,True,False,-33.58811,-70.61524,lp-geo-educacion,cl-mineduc-directorio
+lp-col-11979,Colegio Miguel Ángel,Miguel Ángel N° 02561,parvularia|basica,particular_subvencionado,gratuito,,True,False,-33.58791,-70.62593,lp-geo-educacion,cl-mineduc-directorio
+lp-col-9602,Colegio Neruda,Profesor Julio Chávez N° 12919,parvularia|basica,slep,gratuito,,True,False,-33.57983,-70.65803,lp-geo-educacion,cl-mineduc-directorio
+lp-col-25250,Colegio Polivalente Almendral de La Pintana,La Primavera N° 2925,parvularia|basica|media|media_tp,particular_subvencionado,gratuito,Administración|Atención de Enfermería,True,False,-33.59624,-70.62039,lp-geo-educacion,cl-mineduc-directorio
+lp-col-25779,Colegio Polivalente Cardenal José María Caro,San Leandro N° 0368,parvularia|basica|media|media_tp,particular_subvencionado,gratuito,Administración|Electrónica|Telecomunicaciones,True,False,-33.56437,-70.62521,lp-geo-educacion,cl-mineduc-directorio
+lp-col-11805,Colegio Polivalente Inglés,Los Duraznos N° 0128,parvularia|basica|media|media_tp,particular_subvencionado,$10.001 a $25.000,Administración,True,False,-33.61294,-70.6373,lp-geo-educacion,cl-mineduc-directorio
+lp-col-25027,Colegio Polivalente Nueva Nazaret,Gabriela N° 03290,parvularia|basica|media|media_tp,particular_subvencionado,gratuito,Atención de Enfermería|Gastronomía,False,False,-33.58277,-70.61537,lp-geo-educacion,cl-mineduc-directorio
+lp-col-25671,Colegio San Martín de Porres de La Pintana,Los Cipreces N° 02769,media|media_tp,particular_subvencionado,gratuito,Administración|Atención de Párvulos,True,False,-33.6248,-70.63193,lp-geo-educacion,cl-mineduc-directorio
+lp-col-31274,Colegio Santa Sofía,Gabriela N° 03370,parvularia|basica|media,particular_subvencionado,gratuito,,False,False,-33.5833,-70.61478,lp-geo-educacion,cl-mineduc-directorio
+lp-col-24714,Colegio Santo Tomás,Santo Tomás N° 0255,parvularia|basica|media,particular_subvencionado,gratuito,,True,False,-33.55938,-70.62779,lp-geo-educacion,cl-mineduc-directorio
+lp-col-24403,Colegio Simón Bolívar,El Ombú N° 02669,parvularia|basica|media|adultos,slep,gratuito,,True,True,-33.59595,-70.62575,lp-geo-educacion,cl-mineduc-directorio
+lp-col-24956,Colegio Técnico Profesional Nocedal,La Primavera N° 03187,parvularia|basica|media_tp,particular_subvencionado,gratuito,Electrónica|Telecomunicaciones,True,False,-33.59544,-70.61497,lp-geo-educacion,cl-mineduc-directorio
+lp-col-26063,Colegio de Adultos Instituto Humboldt,Los Plátanos N° 0565,adultos,particular_subvencionado,gratuito,,False,False,-33.62217,-70.6285,lp-geo-educacion,cl-mineduc-directorio
+lp-col-9668,Colegio Óscar Salinas,Miguel Ángel N° 03231,parvularia|basica|media,particular_subvencionado,gratuito,,True,False,-33.58677,-70.61562,lp-geo-educacion,cl-mineduc-directorio
+lp-col-9680,Complejo Educacional Santa Rita de Casia (anexo 1),Batallón Chacabuco N° 02971,parvularia|basica,particular_subvencionado,gratuito,,True,False,-33.59131,-70.61982,lp-geo-educacion,cl-mineduc-directorio
+lp-col-24428,Escuela Básica Arcángel de María,Los Pomelos N° 0573,parvularia|basica,particular_subvencionado,gratuito,,True,False,-33.62132,-70.64267,lp-geo-educacion,cl-mineduc-directorio
+lp-col-25287,Escuela Básica Esjelavi,El Olivar N° 2334 / Los Granados N° 0185,parvularia|basica,particular_subvencionado,gratuito,,True,False,-33.61364,-70.6433,lp-geo-educacion,cl-mineduc-directorio
+lp-col-11998,Escuela Básica Hueñecito,Tucapel N° 2025,parvularia|basica,particular_subvencionado,gratuito,,True,False,-33.58887,-70.64953,lp-geo-educacion,cl-mineduc-directorio
+lp-col-9620,Escuela Básica Juan de Dios Aldea,Miguel Ángel N° 03680,parvularia|basica,slep,gratuito,,True,False,-33.58656,-70.61263,lp-geo-educacion,cl-mineduc-directorio
+lp-col-26250,Escuela Básica Misionero de Agostini,Los Plátanos N° 0779,parvularia|basica|media,particular_subvencionado,gratuito,,False,False,-33.62608,-70.62893,lp-geo-educacion,cl-mineduc-directorio
+lp-col-12105,Escuela Básica N° 1343 Cedel Integración,General Bernardino Parada N° 0945,parvularia|basica|especial,particular_subvencionado,gratuito,,True,False,-33.57903,-70.64958,lp-geo-educacion,cl-mineduc-directorio
+lp-col-24876,Escuela Básica Profesora Aurelia Rojas Burgos,Aníbal Huneeus N° 0820,parvularia|basica|adultos,slep,gratuito,,True,False,-33.56035,-70.61992,lp-geo-educacion,cl-mineduc-directorio
+lp-col-24508,Escuela Básica San Javier (anexo),El Olivar N° 2769,parvularia|basica,particular_subvencionado,gratuito,,True,False,-33.61542,-70.63068,lp-geo-educacion,cl-mineduc-directorio
+lp-col-25562,Escuela Básica San José de la Familia,Avenida Santa Rosa N° 10939,parvularia|basica|media,particular_subvencionado,gratuito,,True,False,-33.56184,-70.63085,lp-geo-educacion,cl-mineduc-directorio
+lp-col-26044,Escuela Básica y Especial Likan-Ray de La Pintana,Los Plátanos N° 035,parvularia|basica|especial,particular_subvencionado,gratuito,,True,False,-33.61226,-70.62714,lp-geo-educacion,cl-mineduc-directorio
+lp-col-12126,Escuela Básica y Especial N° 352 Lautraru,Miguel Ángel N° 02981,especial,particular_subvencionado,,,False,False,-33.58738,-70.61949,lp-geo-educacion,cl-mineduc-directorio
+lp-col-9595,Escuela Capitán Ávalos,Teniente Montt Salamanca N° 12220,parvularia|basica,slep,gratuito,,True,False,-33.5763,-70.65643,lp-geo-educacion,cl-mineduc-directorio
+lp-col-9666,Escuela Celestin Freinet,Venancia Leiva N° 1949,parvularia|basica|media|adultos,particular_subvencionado,gratuito,,True,False,-33.55754,-70.64103,lp-geo-educacion,cl-mineduc-directorio
+lp-col-26231,Escuela Especial Alegría de Niños,Profesor Julio Chávez N° 13278,especial,particular_subvencionado,gratuito,,False,False,-33.58561,-70.65826,lp-geo-educacion,cl-mineduc-directorio
+lp-col-24879,Escuela Especial Arnold Gesell II,Lautaro N° 2690,basica|especial,particular_subvencionado,gratuito,,True,False,-33.59228,-70.63082,lp-geo-educacion,cl-mineduc-directorio
+lp-col-25425,Escuela Especial El Olivar,El Olivar N° 2339,especial,particular_subvencionado,gratuito,,False,False,-33.61447,-70.64284,lp-geo-educacion,cl-mineduc-directorio
+lp-col-25191,Escuela Especial Hernán Larraín Peró,Gabriela N° 03256,especial,particular_subvencionado,gratuito,,False,False,-33.583,-70.6158,lp-geo-educacion,cl-mineduc-directorio
+lp-col-26013,Escuela Especial José Maza Fernández,Los Olmos N° 2568,especial,particular_subvencionado,gratuito,,False,False,-33.62205,-70.63698,lp-geo-educacion,cl-mineduc-directorio
+lp-col-11800,Escuela Especial Las Rosas,Rosa Ester N° 02650,especial,particular_subvencionado,gratuito,,False,False,-33.58228,-70.62507,lp-geo-educacion,cl-mineduc-directorio
+lp-col-11804,Escuela Especial Nueva Alborada,Cautín N° 12595,especial,particular_subvencionado,gratuito,,False,False,-33.57984,-70.64517,lp-geo-educacion,cl-mineduc-directorio
+lp-col-31433,Escuela Especial N° 2045 The Almond School,Celanova N° 1893,especial,particular_subvencionado,gratuito,,False,False,-33.5595,-70.64392,lp-geo-educacion,cl-mineduc-directorio
+lp-col-16823,Escuela Especial N° 2433 Los Músicos de Bremen,El Nogal N° 10675,especial,particular_subvencionado,,,False,False,-33.55806,-70.64234,lp-geo-educacion,cl-mineduc-directorio
+lp-col-16893,Escuela Especial N° 2443 Arcoíris,Los Manzanos N° 2812,especial,particular_subvencionado,,,False,False,-33.62066,-70.62997,lp-geo-educacion,cl-mineduc-directorio
+lp-col-16963,Escuela Especial N° 2453 The Almond School II,Río Cachapoal N° 0743,especial,particular_subvencionado,,,False,False,-33.57625,-70.65581,lp-geo-educacion,cl-mineduc-directorio
+lp-col-20429,Escuela Especial N° 2470 Árbol de Colores,La Primavera N° 03516,especial,particular_subvencionado,,,False,False,-33.59459,-70.61212,lp-geo-educacion,cl-mineduc-directorio
+lp-col-31176,Escuela Especial Pioneritos,Violeta Parra N° 1576,especial,particular_subvencionado,gratuito,,False,False,-33.55992,-70.65196,lp-geo-educacion,cl-mineduc-directorio
+lp-col-24957,Escuela Especial Planeta de los Niños,Rosa Ester N° 02520,especial,particular_subvencionado,gratuito,,False,False,-33.58285,-70.62689,lp-geo-educacion,cl-mineduc-directorio
+lp-col-20313,Escuela Especial Rigoberta Menchú II,Los Plátanos N° 485,especial,particular_subvencionado,,,False,False,-33.62081,-70.62833,lp-geo-educacion,cl-mineduc-directorio
+lp-col-25415,Escuela Especial Tiempo Nuevo,Tucapel N° 2630,parvularia|especial,particular_subvencionado,gratuito,,False,False,-33.58959,-70.63192,lp-geo-educacion,cl-mineduc-directorio
+lp-col-26410,Escuela Especial Vivan los Niños,Los Nogales N° 02599,parvularia|especial,particular_subvencionado,gratuito,,False,False,-33.61671,-70.63548,lp-geo-educacion,cl-mineduc-directorio
+lp-col-25544,Escuela Especial y Básica Francés de La Pintana,Los Duraznos N° 0384,basica|especial,particular_subvencionado,gratuito,,True,False,-33.61792,-70.63817,lp-geo-educacion,cl-mineduc-directorio
+lp-col-9598,Escuela Municipal Violeta Parra,Pedro Prado N° 12371,parvularia|basica,slep,gratuito,,True,False,-33.57726,-70.64953,lp-geo-educacion,cl-mineduc-directorio
+lp-col-9597,Escuela Pablo de Rokha,José Toribio Medina N° 12816,parvularia|basica,slep,gratuito,,True,False,-33.58061,-70.65093,lp-geo-educacion,cl-mineduc-directorio
+lp-col-9656,Escuela Presidente José Joaquín Prieto,Lo Martínez N° 1991,parvularia|basica|media,particular_subvencionado,gratuito,,True,False,-33.57755,-70.63014,lp-geo-educacion,cl-mineduc-directorio
+lp-col-25845,Escuela San Marcelo N° 3,Los Olmos N° 2734,parvularia|basica,particular_subvencionado,gratuito,,True,False,-33.62229,-70.63323,lp-geo-educacion,cl-mineduc-directorio
+lp-col-25573,Escuela de Párvulos y Especial Centilen,Los Plátanos N° 0679,basica|especial,particular_subvencionado,gratuito,,True,False,-33.62398,-70.62859,lp-geo-educacion,cl-mineduc-directorio
+lp-col-9604,Liceo Centro Educacional La Pintana,Padre Hurtado N° 13132,parvularia|basica,slep,gratuito,,True,False,-33.58414,-70.65342,lp-geo-educacion,cl-mineduc-directorio
+lp-col-24445,Liceo Municipal El Roble,Avenida El Observatorio N° 1753,parvularia|basica|adultos,slep,gratuito,,True,False,-33.56376,-70.64984,lp-geo-educacion,cl-mineduc-directorio
+lp-col-9591,Liceo N° 523 Parque Las Américas,General Belgrano N° 12389,parvularia|basica,slep,gratuito,,True,False,-33.57759,-70.63649,lp-geo-educacion,cl-mineduc-directorio
+lp-col-25824,Liceo Sergio Silva Bascuñán,Avenida El Observatorio N° 1885,media|media_tp,slep,gratuito,Administración|Electrónica|Refrigeración y Climatización,True,False,-33.56436,-70.64478,lp-geo-educacion,cl-mineduc-directorio
+lp-col-9616,Liceo Víctor Jara,El Raulí N° 12951,parvularia|basica,slep,gratuito,,True,False,-33.58336,-70.64264,lp-geo-educacion,cl-mineduc-directorio
+lp-col-25938,Liceo de Adultos CEIA de La Pintana,Pío X N° 10739,adultos,slep,gratuito,,True,False,-33.55994,-70.62841,lp-geo-educacion,cl-mineduc-directorio
+lp-col-26323,The Almond School III,,especial,particular_subvencionado,gratuito,,False,False,-33.55846,-70.65228,cl-mineduc-directorio,cl-mineduc-directorio

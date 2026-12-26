@@ -96,7 +96,7 @@ Después, en este orden (de menor a mayor riesgo):
   edificios en volumen, buscador de lugares y calles, accesos directos a lo
   más pedido (urgencia, municipalidad, ayuda social, licencias, comisaría,
   estadio) y 68 colegios con sus niveles y su costo.
-- **Mapa más completo, comercio e historia** (propuesta del 2026-12-24):
+- **Mapa más completo, comercio e historia** (publicado el 2026-12-26):
   - 38 jardines infantiles, 31 locales principales, 391 paraderos con sus
     micros y 353 áreas verdes. Cada lugar dice qué micros pasan a menos de
     300 metros.
@@ -114,6 +114,12 @@ Después, en este orden (de menor a mayor riesgo):
   2024 y población al Censo 2024. Sigue: estados financieros 2025 y ejecución
   posterior a junio, cuando el municipio renueve el certificado de
   `cloud.pintana.cl`.
+- **Después de 4° medio** (publicado el 2026-12-26): en Colegios, cuántos
+  jóvenes siguen estudiando en la comuna y en cada colegio, la PAES, el título
+  técnico, las especialidades, la integración (PIE) y las fechas de la
+  admisión 2027. Sigue: comparar dos colegios lado a lado, los cupos y la
+  demanda de cada uno (Sistema de Admisión Escolar) y el calendario 2028
+  cuando lo publique el DEMRE.
 - **Instalable en el celular** (PWA), con teléfonos y direcciones disponibles
   sin conexión.
 - **Portada v2**: buscador arriba con lo más buscado, emergencias a un

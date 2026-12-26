@@ -99,7 +99,7 @@ function availableFor(commune: CommuneConfig) {
       title: "Colegios y sus resultados",
       art: "colegios" as SectionIconName,
       description:
-        "Cuántos estudiantes tiene cada colegio, su Simce, asistencia y convivencia, con lo que significa cada dato.",
+        "El Simce, la PAES, la asistencia y cuántos siguen estudiando después de 4° medio, colegio por colegio.",
       href: "/colegios",
       enabled: features.schools,
     },

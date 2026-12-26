@@ -106,6 +106,16 @@ export function formatPeriod(period: string): string {
   return name ? `${name} de ${year}` : period;
 }
 
+/** "Gastronomía, Gráfica y Programación". */
+export function listInSpanish(items: string[]): string {
+  return new Intl.ListFormat("es", { type: "conjunction" }).format(items);
+}
+
+/** "56 %": sin decimales y con un espacio que no se corta entre líneas. */
+export function formatPercent(value: number): string {
+  return `${Math.round(value)}\u00a0%`;
+}
+
 export type IndicatorUnit = "percent" | "clp" | "people" | "index";
 
 /**

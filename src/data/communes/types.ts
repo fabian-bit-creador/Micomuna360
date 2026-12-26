@@ -1,8 +1,10 @@
 import type {
   AccountingBalanceRow,
+  AdmissionProcess,
   BusNetwork,
   CommerceProfile,
   CommuneHistory,
+  GraduateOutcomes,
   GreenArea,
   Nursery,
   Shop,
@@ -124,6 +126,10 @@ export interface CommuneData {
   schoolResults: SchoolResults[];
   /** Promedios de la comuna y la región; null si no hay resultados. */
   schoolReference: SchoolReference | null;
+  /** Qué pasa después de 4° medio; null si no hay datos. */
+  graduateOutcomes: GraduateOutcomes | null;
+  /** Fechas de la admisión a la educación superior, en orden. */
+  admission: AdmissionProcess | null;
   /** Jardines infantiles y salas cuna públicos. */
   nurseries: Nursery[];
   /** Paraderos y recorridos de micros; null si no hay datos. */

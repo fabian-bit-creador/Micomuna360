@@ -58,7 +58,11 @@ indicadores) con la fuente y la fecha de verificación de cada dato. El
   resultados oficiales (Simce, PAES, asistencia, convivencia, SNED), siempre
   con la comparación entre colegios de alumnado similar, en orden alfabético
   y sin opción de ordenar por puntaje. La PAES, desde 10 egresados; nunca
-  filas de estudiantes en el repositorio.
+  filas de estudiantes en el repositorio. Cuántos siguen estudiando
+  (`graduate-outcomes.ts`, generado) es un cálculo propio con el método del
+  SIES: suma tres generaciones, se publica desde 30 egresados y marca «más
+  alto» o «más bajo» solo si la diferencia no se explica por azar. Las fechas
+  de admisión (`admission.ts`, a mano) se ocultan solas al pasar.
 - **Balance** (`/balance`, `balance.ts`, textos en `src/lib/balance.ts`):
   seis señales de riesgo financiero con la misma regla para las 52 comunas
   de la región (cuarto más expuesto = alto). Se rotula como lectura de

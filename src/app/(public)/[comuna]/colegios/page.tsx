@@ -6,14 +6,17 @@ import { WholeBar } from "@/components/data/whole-bar";
 import { FeatureUnavailable } from "@/components/layout/feature-unavailable";
 import { PageIndex } from "@/components/layout/page-index";
 import { SectionHeader } from "@/components/layout/section-header";
+import { AfterSchool } from "@/components/schools/after-school";
 import { SchoolExplorer } from "@/components/schools/school-explorer";
 import { SourceBadge } from "@/components/shared/source-badge";
 import { getCommune } from "@/config/communes";
-import { formatNumber } from "@/lib/format";
+import { formatNumber, formatPercent, listInSpanish } from "@/lib/format";
 import { findArea } from "@/lib/maps";
 import {
+  getAdmission,
   getCommuneTerritory,
   getDataSource,
+  getGraduateOutcomes,
   getSchoolResults,
   getSchools,
 } from "@/lib/repositories";
@@ -28,7 +31,7 @@ export async function generateMetadata({
     path: "/colegios",
     title: "Colegios y sus resultados",
     description:
-      "Cuántos estudiantes tiene cada colegio, su puntaje Simce, asistencia, convivencia y excelencia, con lo que significa cada dato.",
+      "Simce, PAES, asistencia, convivencia y cuántos siguen estudiando después de 4° medio en cada colegio, con lo que significa cada dato.",
     feature: "schools",
   });
 }
@@ -51,6 +54,14 @@ const tips = [
     title: "Asistencia y retiro",
     body: "Un colegio que retiene a sus estudiantes está haciendo algo bien, aunque no aparezca en el puntaje.",
   },
+  {
+    title: "Qué pasa después de 4° medio",
+    body: "Mira cuántos siguen estudiando y, en los colegios técnicos, cuántos obtienen su título. También aquí importa la comparación con colegios similares.",
+  },
+  {
+    title: "Apoyos y especialidades",
+    body: "Si tu hija o hijo necesita apoyos para aprender, pregunta por el Programa de Integración Escolar (PIE). Si le interesa un oficio, busca los colegios por especialidad.",
+  },
 ];
 
 export default async function ColegiosPage({
@@ -59,19 +70,56 @@ export default async function ColegiosPage({
   const { comuna } = await params;
   const commune = getCommune(comuna);
   if (!commune) notFound();
-  const { results, reference } = await getSchoolResults(commune.id);
-  if (!commune.features.schools || !reference) {
+  const [{ results, reference }, outcomes] = await Promise.all([
+    getSchoolResults(commune.id),
+    getGraduateOutcomes(commune.id),
+  ]);
+  if (!commune.features.schools || !reference || !outcomes) {
     return <FeatureUnavailable commune={commune} title="Colegios" />;
   }
 
-  const [schools, territory, simceSource, paesSource, source] =
-    await Promise.all([
-      getSchools(commune.id),
-      getCommuneTerritory(commune.id),
-      getDataSource(commune.id, reference.simceSourceId),
-      getDataSource(commune.id, reference.paesSourceId),
-      getDataSource(commune.id, reference.sourceId),
-    ]);
+  const [schools, territory, admission] = await Promise.all([
+    getSchools(commune.id),
+    getCommuneTerritory(commune.id),
+    getAdmission(commune.id),
+  ]);
+  const { sourceIds } = outcomes;
+  const sourceGroups = await Promise.all(
+    [
+      {
+        title: "Colegios y resultados",
+        ids: [reference.simceSourceId, reference.sourceId, schools[0]?.sourceId],
+      },
+      {
+        title: "Después de 4° medio",
+        ids: [
+          sourceIds.graduates,
+          sourceIds.enrollment,
+          sourceIds.method,
+          sourceIds.paes,
+          sourceIds.titled,
+          sourceIds.aid,
+          "cl-chileatiende-pace",
+        ],
+      },
+      {
+        title: "Fechas de admisión",
+        ids: admission
+          ? [
+              ...new Set([
+                ...admission.dates.map((d) => d.sourceId),
+                admission.requirementSourceId,
+              ]),
+            ]
+          : [],
+      },
+    ].map(async ({ title, ids }) => ({
+      title,
+      sources: (
+        await Promise.all(ids.map((id) => getDataSource(commune.id, id)))
+      ).filter((s) => s !== null),
+    }))
+  );
   const byId = new Map(results.map((r) => [r.schoolId, r]));
   const cards = schools
     .flatMap((school) => {
@@ -84,6 +132,9 @@ export default async function ColegiosPage({
               sector: territory
                 ? (findArea(school, territory.sectors)?.name ?? null)
                 : null,
+              outcomes: outcomes.schools.filter((o) => o.schoolId === school.id),
+              paes:
+                outcomes.schoolPaes.find((p) => p.schoolId === school.id) ?? null,
             },
           ]
         : [];
@@ -96,7 +147,10 @@ export default async function ColegiosPage({
   const similar = compareWithSimilar(results);
   const measured = similar.mayor + similar.similar + similar.menor;
   const gaps = reference.simce.map((s) => s.region - s.commune);
-  const { commune: paesCommune, region: paesRegion } = reference.paes;
+  const technical = schools.filter((s) => s.specialties.length > 0);
+  const specialties = [...new Set(technical.flatMap((s) => s.specialties))].sort(
+    (a, b) => a.localeCompare(b, "es")
+  );
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-12">
@@ -110,6 +164,10 @@ export default async function ColegiosPage({
       <PageIndex
         items={[
           { href: "#resumen", label: "La comuna completa" },
+          { href: "#despues", label: "Después de 4° medio" },
+          ...(admission
+            ? [{ href: "#fechas", label: "Fechas de admisión" }]
+            : []),
           { href: "#que-mirar", label: "Qué mirar" },
           { href: "#buscar", label: "Busca tu colegio" },
           { href: "#fuentes", label: "Fuentes y límites" },
@@ -135,7 +193,7 @@ export default async function ColegiosPage({
           ))}
         </dl>
 
-        <div className="mt-6 grid items-start gap-6 lg:grid-cols-2">
+        <div className="mt-6 grid grid-cols-1 items-start gap-6 lg:grid-cols-2">
           <div className="rounded-lg border bg-card p-5 sm:p-6">
             <h3 className="text-xl font-bold text-primary">
               ¿Cómo le va a la comuna en el Simce?
@@ -172,8 +230,8 @@ export default async function ColegiosPage({
                 ¿Y frente a colegios con familias parecidas?
               </h3>
               <p className="mt-2 text-sm text-muted-foreground">
-                Aquí la foto cambia. Hay colegios que logran más que otros en
-                la misma situación, y otros que necesitan apoyo.
+                Aquí la foto cambia. Hay colegios que logran más que otros en la
+                misma situación, y otros que necesitan apoyo.
               </p>
               <WholeBar
                 className="mt-4"
@@ -185,29 +243,41 @@ export default async function ColegiosPage({
                 ]}
               />
               <p className="mt-2 text-xs text-muted-foreground">
-                {measured} resultados: cada curso y prueba de cada colegio
-                cuenta por separado. La comparación la hace la Agencia de
-                Calidad.
+                {measured} resultados: cada curso y prueba de cada colegio cuenta
+                por separado. La comparación la hace la Agencia de Calidad.
               </p>
             </div>
             <div className="rounded-lg border bg-card p-5 sm:p-6">
               <h3 className="text-xl font-bold text-primary">
-                Prueba de admisión (PAES {reference.paesYear})
+                Apoyos y especialidades
               </h3>
               <p className="mt-2 text-sm text-muted-foreground">
-                {formatNumber(paesCommune.students)} jóvenes que egresaron de
-                colegios de la comuna promediaron{" "}
                 <strong className="text-foreground">
-                  {paesCommune.average} puntos
+                  {schools.filter((s) => s.integration).length} colegios
                 </strong>{" "}
-                entre lectura y matemática. En la región fueron{" "}
-                {paesRegion.average} y en el país{" "}
-                {reference.paes.country.average}.
+                tienen Programa de Integración Escolar (PIE), con apoyos para
+                aprender.{" "}
+                <strong className="text-foreground">{technical.length}</strong>{" "}
+                enseñan una especialidad técnica: {listInSpanish(specialties)}.
               </p>
+              <a
+                href="#buscar"
+                className="mt-2 inline-flex min-h-11 items-center text-sm font-semibold text-brand-teal-ink underline underline-offset-4"
+              >
+                Buscar un colegio por especialidad
+              </a>
             </div>
           </div>
         </div>
       </section>
+
+      <AfterSchool
+        outcomes={outcomes}
+        schools={schools}
+        admission={admission}
+        communeName={commune.name}
+        regionName={commune.region}
+      />
 
       <section id="que-mirar" className="mt-14 scroll-mt-24">
         <h2 className="text-2xl font-bold md:text-3xl">
@@ -227,8 +297,13 @@ export default async function ColegiosPage({
         <h2 className="mb-4 text-2xl font-bold md:text-3xl">Busca tu colegio</h2>
         <SchoolExplorer
           cards={cards}
-          simceYear={reference.simceYear}
-          paesYear={reference.paesYear}
+          years={{
+            simce: reference.simceYear,
+            cohort: outcomes.cohort,
+            pooledCohorts: outcomes.pooledCohorts,
+            titledCohorts: outcomes.titledCohorts,
+            paesYear: outcomes.paesYear,
+          }}
           mapBase={commune.features.realMap ? `/${commune.id}/mapa` : null}
         />
       </section>
@@ -247,6 +322,24 @@ export default async function ColegiosPage({
             10 egresados.
           </li>
           <li>
+            Cuántos siguen estudiando es un cálculo de MiComuna360 con las
+            bases públicas del ministerio y el método del informe oficial del
+            SIES; no es una cifra oficial por colegio. Cuenta a quienes se
+            matricularon en una carrera al año siguiente de egresar, y se
+            publica desde 30 egresados.
+          </li>
+          <li>
+            Ahí «más alto» y «más bajo» se comparan con colegios de la región
+            con la misma enseñanza y el mismo grupo socioeconómico, y aparecen
+            solo si la diferencia es mayor que la que daría el azar.
+          </li>
+          <li>
+            La educación de adultos va aparte: de quienes egresaron en{" "}
+            {outcomes.cohort}, siguió estudiando el{" "}
+            {formatPercent(outcomes.adults.commune)} (
+            {formatPercent(outcomes.adults.region)} en la región).
+          </li>
+          <li>
             «Excelencia académica» es el reconocimiento SNED del ministerio
             para 2026-2027. «Estudiantes prioritarios» son los que reciben la
             subvención preferencial por la situación de su familia.
@@ -256,9 +349,21 @@ export default async function ColegiosPage({
             como dato abierto reciente; consúltala en el sitio de la Agencia.
           </li>
         </ul>
-        <div className="mt-4 space-y-1">
-          {[simceSource, source, paesSource].map(
-            (s) => s && <SourceBadge key={s.id} source={s} />
+        <div className="mt-5 grid gap-x-10 gap-y-4 md:grid-cols-2">
+          {sourceGroups.map(
+            (group) =>
+              group.sources.length > 0 && (
+                <div key={group.title}>
+                  <h3 className="mb-1 text-sm font-bold text-primary">
+                    {group.title}
+                  </h3>
+                  <div className="space-y-1">
+                    {group.sources.map((s) => (
+                      <SourceBadge key={s.id} source={s} />
+                    ))}
+                  </div>
+                </div>
+              )
           )}
         </div>
         <a

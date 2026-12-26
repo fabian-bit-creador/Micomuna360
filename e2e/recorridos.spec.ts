@@ -844,6 +844,39 @@ test.describe("Aspecto y gráficos", () => {
     ).toHaveAttribute("href", "/la-pintana/mapa#lp-col-9634");
   });
 
+  test("Colegios: cuántos siguen estudiando, en la comuna y en cada colegio", async ({
+    page,
+  }) => {
+    await page.goto("/la-pintana/colegios#despues");
+    const section = page.locator("#despues");
+    await expect(section).toContainText("56 entraron a la educación superior");
+    await expect(section).toContainText("577 puntos");
+    const technical = section.getByRole("figure", {
+      name: /enseñanza técnico-profesional/,
+    });
+    await expect(technical.getByRole("listitem")).toHaveCount(14);
+
+    /* Las fechas de la admisión 2027 salen solas al pasar la última. */
+    await expect(page.locator("#fechas")).toHaveCount(
+      new Date() < new Date("2027-03-10T03:00:00Z") ? 1 : 0
+    );
+
+    /* Un filtro puede esconder la ficha: el enlace lo quita y la abre. */
+    const cards = page.locator("details[id^='lp-col-']");
+    await page.getByLabel("Especialidad técnica").selectOption("Gastronomía");
+    await expect(cards).toHaveCount(4);
+    await technical
+      .getByRole("link", { name: "Colegio Técnico Profesional Nocedal" })
+      .click();
+    await expect(cards).toHaveCount(68);
+    const card = page.locator("#lp-col-24956");
+    await expect(card).toHaveAttribute("open", "");
+    const outcomes = card.getByRole("table", { name: /después de 4° medio/ });
+    await expect(outcomes).toContainText("73 %");
+    await expect(outcomes).toContainText("Obtuvo su título técnico");
+    await expect(outcomes).toContainText("Promedio PAES 2026");
+  });
+
   test("Balance explica el riesgo, la recaudación y los consejos", async ({
     page,
   }) => {

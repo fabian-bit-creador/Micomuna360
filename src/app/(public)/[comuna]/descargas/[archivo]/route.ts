@@ -321,8 +321,13 @@ export async function GET(
           .map((id) => sources.get(id)?.institution)
           .join("; ")
       : null;
+    const outcomes = data.graduateOutcomes;
+    const paes = new Map(outcomes?.schoolPaes.map((p) => [p.schoolId, p]));
     const rows = data.schools.map((s) => {
       const r = results.get(s.id);
+      const own = (["media", "media_tp"] as const).map((program) =>
+        outcomes?.schools.find((o) => o.schoolId === s.id && o.program === program)
+      );
       const simce = schoolGrades.flatMap((grade) => {
         const test = r?.simce.find((t) => t.grade === grade);
         return [test?.reading?.score, test?.math?.score];
@@ -344,9 +349,15 @@ export async function GET(
         r?.approvalPct,
         r?.dropoutPct,
         ...simce,
-        r?.paes?.average,
+        paes.get(s.id)?.average,
         r ? (r.excellence ? "sí" : "no") : null,
         r ? resultSources : null,
+        s.specialties.join(", "),
+        s.integration ? "sí" : "no",
+        s.pace ? "sí" : "no",
+        paes.get(s.id)?.tookPct,
+        ...own.flatMap((o) => [o?.graduates, o?.enteredPct, o?.universityPct, o?.similarPct]),
+        own[1]?.titled?.pct,
       ];
     });
     return new Response(
@@ -356,6 +367,10 @@ export async function GET(
           "estudiantes_2026", "asistencia_2025", "aprobacion_2025", "retiro_2025",
           "simce_2025_lectura_4b", "simce_2025_matematica_4b", "simce_2025_lectura_8b", "simce_2025_matematica_8b",
           "simce_2025_lectura_2m", "simce_2025_matematica_2m", "paes_2026", "excelencia_sned", "fuente_resultados",
+          "especialidades", "integracion_pie", "pace", "paes_2026_rinden_pct",
+          "egresados_2023_2025_ch", "educacion_superior_ch_pct", "universidad_ch_pct", "similares_ch_pct",
+          "egresados_2023_2025_tp", "educacion_superior_tp_pct", "universidad_tp_pct", "similares_tp_pct",
+          "titulo_tecnico_pct",
         ],
         ...rows,
       ]),
