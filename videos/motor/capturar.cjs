@@ -20,6 +20,29 @@ const nombresFijos = (p) => p.evaluate(() => {
   for (const el of document.querySelectorAll("body *")) if (getComputedStyle(el).position === "fixed") el.style.setProperty("opacity", "0", "important");
 });
 
+/* Ficha de un colegio de ejemplo, sola: la página entera mide 32.000 px. */
+const ficha = (id) => async (p) => {
+  await p.locator(`#${id} summary`).first().click();
+  await p.evaluate((id) => {
+    const f = document.getElementById(id);
+    document.body.replaceChildren(f);
+    document.body.style.cssText = "display:block;min-height:0;padding:80px 16px 24px;background:#f2f4f6";
+    for (const h of f.querySelectorAll("h3, h4, h5")) if (!h.id) h.id = "f-" + h.textContent.trim().toLowerCase().normalize("NFD").replace(/[^a-z0-9]+/g, "-").slice(0, 28);
+    document.body.insertAdjacentHTML("afterbegin", "<main hidden></main>");
+    document.querySelector("main").replaceWith(Object.assign(document.createElement("main"), { style: "display:contents" }));
+    document.querySelector("main").append(f);
+  }, id);
+};
+const tuCalle = async (p, elige) => {
+  await p.getByRole("button", { name: "Tu calle" }).click();
+  await p.waitForTimeout(700);
+  await p.getByPlaceholder("Ej.: Los Zorzales").fill("Paicaví");
+  await p.waitForTimeout(300);
+  if (elige) await p.keyboard.press("Enter");
+  await p.evaluate(() => document.activeElement.blur());
+  await p.waitForTimeout(400);
+};
+
 /* Cada captura: ruta, nombre, y qué hacer antes de la foto. */
 const jobs = [
   ["inicio", "/la-pintana"],
@@ -40,6 +63,21 @@ const jobs = [
     await p.waitForTimeout(300);
   }],
   ["mapa", "/la-pintana/mapa"],
+  ["mapa-paraderos", "/la-pintana/mapa#paraderos"],
+  ["mapa-verdes", "/la-pintana/mapa#areas-verdes"],
+  /* La ficha de un paradero se abre en la hoja de abajo: va la pantalla tal cual. */
+  ["paradero", "/la-pintana/mapa#paraderos", async (p) => {
+    await p.waitForTimeout(3000);
+    await p.getByRole("button", { name: "Violeta Parra / esq. Santa Pilar" }).first().click();
+  }, "pantalla"],
+  ["comercio", "/la-pintana/comercio"],
+  ["historia", "/la-pintana/historia"],
+  ["historia-busca", "/la-pintana/historia", (p) => tuCalle(p)],
+  ["historia-calle", "/la-pintana/historia", (p) => tuCalle(p, true)],
+  /* Ejemplos: iguales a sus similares en la Agencia y en cuántos siguen
+     estudiando, para que ninguno quede como el mejor. */
+  ["ficha-cupos", "/la-pintana/colegios", ficha("lp-col-25462")],
+  ["ficha-tecnico", "/la-pintana/colegios", ficha("lp-col-24946")],
   ["comparar-vacio", "/la-pintana/colegios/comparar"],
   ["comparar", PAR, async (p) => {
     await nombresFijos(p);
@@ -64,15 +102,22 @@ const registro = path.join(out, "posiciones.json");
   await Promise.all([0, 1, 2, 3].map(async (w) => {
     const ctx = await browser.newContext({ viewport: VIEW, deviceScaleFactor: 3, isMobile: true, hasTouch: true, locale: "es-CL", timezoneId: "America/Santiago", reducedMotion: "reduce" });
     for (let i = w; i < pedidos.length; i += 4) {
-      const [name, url, prep] = pedidos[i];
+      const [name, url, prep, modo] = pedidos[i];
       const p = await ctx.newPage();
       /* Un sábado cualquiera, para que «Hoy» muestre un día con ferias que no
          sea festivo. */
       await p.clock.install({ time: new Date("2026-12-19T11:00:00-03:00") });
       try {
-        await p.goto(base + url, { waitUntil: "networkidle", timeout: 20000 });
+        await p.goto(base + url, { waitUntil: url.includes("/mapa") ? "load" : "networkidle", timeout: 20000 });
         if (prep) await prep(p);
-        await p.waitForTimeout(name === "mapa" ? 2500 : 500);
+        await p.waitForTimeout(url.includes("/mapa") ? 4500 : 500);
+        if (modo === "pantalla") {
+          await p.screenshot({ path: path.join(out, name + ".png") });
+          pos[name] = { alto: VIEW.height };
+          console.log("ok", name, "pantalla");
+          await p.close();
+          continue;
+        }
         /* La cabecera y la barra inferior van fijas: se guardan una vez y se
            ocultan para que la página larga quede limpia. */
         if (name === "inicio") {
@@ -90,7 +135,7 @@ const registro = path.join(out, "posiciones.json");
           const r = { alto: document.documentElement.scrollHeight };
           for (const el of document.querySelectorAll("main h1, main h2, main h3, main [id]")) {
             const k = (el.id ? "#" + el.id : el.textContent.trim().slice(0, 48));
-            if (k && !(k in r)) r[k] = y(el);
+            if (k && !k.startsWith("#_R_") && !(k in r)) r[k] = y(el);
           }
           /* Controles y filas del comparador: [x, y, ancho, alto]. */
           if (document.querySelector("#grupo-basico, main select")) {

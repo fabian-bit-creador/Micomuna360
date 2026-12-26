@@ -6,11 +6,13 @@
       "id": "01-presentacion", "numero": 1, "titulo": "Lo que ya es tuyo", "tema": "Presentación", "icono": "pin", "ruta": "la-pintana",
       "segmentos": [
         ["gancho", "[curious] En La Pintana hay 16 ferias libres, 10 centros de salud y 75 horarios de deporte. [pause] ¿Cuántos estás usando?"],
-        ["problema", "[warmly] Los talleres, los beneficios y las oportunidades existen. Lo que pasa es que la información está repartida: un papel en una oficina, una publicación perdida, una página que nadie te contó."],
+        ["problema", "[warmly] Los talleres, los beneficios y las oportunidades existen. Pero la información está repartida: un papel en una oficina, una publicación perdida, una página que nadie te contó."],
         ["encuentro", "{MiComuna360|MiComuna tres sesenta} es el punto de encuentro. Aquí se junta lo que la comuna ya tiene... con la persona que lo necesita: tú."],
         ["resolver", "¿Tienes que resolver algo? Están los trámites, los teléfonos y un orientador de beneficios."],
-        ["salir", "¿Quieres salir? Está el mapa, con las ferias de cada día y el deporte de tu barrio."],
-        ["entender", "¿Quieres entender? Están los colegios, la plata del municipio y las cifras de la comuna, explicadas en simple."],
+        ["salir", "¿Quieres salir? Está el mapa, con las ferias, el comercio, las micros y el deporte de tu barrio."],
+        ["colegio", "¿Buscas colegio? Puedes poner dos lado a lado, y ver qué cambia para tu hijo o hija."],
+        ["entender", "¿Quieres entender? Está la plata del municipio y las cifras de la comuna, explicadas en simple."],
+        ["calle", "¿Y tu calle? Está en la historia de la comuna, dibujada calle por calle."],
         ["confianza", "Sin cuenta y sin clave. Y cada dato te dice de dónde salió y cuándo se revisó."],
         ["independiente", "No es el sitio de la municipalidad: es un sitio ciudadano, independiente, para que uses lo que ya es tuyo."],
         ["cierre", "[warmly] Entra hoy a {MiComuna360|MiComuna tres sesenta}. Y si te sirvió, mándaselo a un vecino."]
@@ -30,13 +32,16 @@
       ]
     },
     {
-      "id": "03-mapa", "numero": 3, "titulo": "Tu barrio, en el mapa", "tema": "Mapa, ferias y deporte", "icono": "mapa", "ruta": "la-pintana/mapa",
+      "id": "03-mapa", "numero": 3, "titulo": "Tu barrio, en el mapa", "tema": "Mapa, ferias, micros y deporte", "icono": "mapa", "ruta": "la-pintana/mapa",
       "segmentos": [
         ["gancho", "[curious] De martes a domingo hay feria en La Pintana. [pause] ¿Sabes cuál te queda más cerca?"],
-        ["mapa", "Abre el mapa de {MiComuna360|MiComuna tres sesenta}. Hay 111 lugares: centros de salud, colegios, canchas, seguridad y ferias, con la calle donde se instalan y su horario."],
+        ["mapa", "Abre el mapa de {MiComuna360|MiComuna tres sesenta}. Hay 180 lugares: ferias, canchas, centros de salud, 68 colegios... y ahora también 38 jardines infantiles y 31 locales de comercio."],
         ["cerca", "Toca «Cerca de mí», y te muestra lo que tienes al lado. Tu ubicación no se guarda ni se envía."],
         ["ficha", "Toca un lugar: ahí está la dirección, cómo llegar y, si está confirmado, el teléfono y el horario."],
-        ["deporte", "¿Te quieres mover? Hay 75 horarios de 23 deportes: fútbol, boxeo, yoga, zumba, escalada... Filtra por deporte, por día o por sector, y elige el que te acomoda."],
+        ["paraderos", "¿Vas en micro? Prende los paraderos: son 391, con las micros que pasan por cada uno y hacia dónde van."],
+        ["verdes", "¿Quieres aire libre? Prende las áreas verdes: hay 353."],
+        ["relieve", "Y si te cuesta ubicarte, toca «3D»: los edificios se levantan, y reconoces tu cuadra."],
+        ["deporte", "¿Te quieres mover? Hay 75 horarios de 23 deportes: fútbol, boxeo, yoga, zumba... Elige por día o por sector."],
         ["encuentro", "Porque la feria, la cancha y la plaza son donde una comuna se encuentra. El mapa solo te acerca."],
         ["cierre", "Elige un lugar que no conozcas, y anda esta semana. [warmly] Está más cerca de lo que crees."]
       ]
@@ -85,6 +90,52 @@
         ["comparar", "¿Dudas entre dos? Ponlos lado a lado. Eliges el curso, y ves los cupos, la jornada y los talleres. Con «Mostrar solo las diferencias», queda lo que cambia. Toca «Compartir», y toda la familia ve lo mismo."],
         ["ranking", "No vas a encontrar un ranking, y es a propósito."],
         ["cierre", "Elige dos o tres, anota tus preguntas y anda a conocerlos. [warmly] El mejor colegio es el que le sirve a tu hijo o hija."]
+      ]
+    },
+    {
+      "id": "07-cupo", "numero": 7, "titulo": "¿Cómo consigo un cupo?", "tema": "Postular a un colegio", "icono": "cupo", "ruta": "la-pintana/colegios#postular",
+      "segmentos": [
+        ["gancho", "[curious] ¿Vas a poner un solo colegio en la postulación? [pause] Mira esto antes."],
+        ["prekinder", "De quienes pidieron prekínder en La Pintana para 2026, 93 de cada 100 entraron al colegio que pusieron primero."],
+        ["primero", "¿Y en 1° medio? 44 de cada 100. Menos de la mitad."],
+        ["varias", "Por eso: pon varias opciones, y anda a ver más de un colegio."],
+        ["ficha", "¿Cuáles? En {MiComuna360|MiComuna tres sesenta}, cada ficha muestra cuántos cupos tuvo cada curso en esa postulación, y cuántos lo pidieron."],
+        ["lista", "¿No quedaste, o se te pasó la fecha? Queda una puerta: «Anótate en la Lista». Los cupos que quedan se entregan por orden de llegada."],
+        ["uno", "Uno: mira dónde quedan cupos, en el buscador del ministerio. Se actualiza cada día."],
+        ["dos", "Dos: entra al sitio de admisión con tu cuenta. No es la misma con que postulaste."],
+        ["tres", "Tres: anótate en todos los que quieras, y toca «Pedir número». Si solo lo guardas, no tienes lugar."],
+        ["cuatro", "Cuatro: sigue tu lugar. Si hay muchas familias antes, anótate en otros."],
+        ["cinco", "Cinco: responde a tiempo. Tienes 2 días hábiles para aceptar. Si no, el cupo pasa a la familia siguiente."],
+        ["cierre", "Los pasos y los enlaces oficiales están en {MiComuna360|MiComuna tres sesenta}, en «Colegios». [warmly] Mándaselo a quien esté buscando."]
+      ]
+    },
+    {
+      "id": "08-despues", "numero": 8, "titulo": "¿Y después de 4° medio?", "tema": "Estudiar o trabajar", "icono": "despues", "ruta": "la-pintana/colegios#despues",
+      "segmentos": [
+        ["gancho", "[curious] Se termina 4° medio. [pause] ¿Y ahora qué? Hay más de un camino."],
+        ["siguen", "De cada 100 jóvenes que egresaron en La Pintana en 2025, 56 siguieron estudiando al año siguiente. En la región fueron 55."],
+        ["antes", "De los que egresaron en 2022, habían sido 50."],
+        ["donde", "De esos 56, la mitad entró a la universidad. La otra mitad, a un instituto o a un centro de formación técnica."],
+        ["especialidad", "Otro camino parte en el colegio. 14 colegios de la comuna enseñan una especialidad: enfermería, electrónica, gastronomía, mecánica, programación..."],
+        ["practica", "Para titularse, hacen una práctica. En 2024 y 2025 se titularon 1.776 jóvenes. Practicaron en 424 empresas e instituciones."],
+        ["convenio", "¿Y seguir estudiando después? 10 de esos colegios tienen convenio con INACAP, y 5 con Duoc UC: con buen promedio, entras a una carrera afín con ramos ya aprobados."],
+        ["sitio", "En {MiComuna360|MiComuna tres sesenta}, cada colegio muestra qué enseña, dónde practican sus estudiantes y cuántos siguen estudiando."],
+        ["caminos", "¿Y trabajar, prepararse o entrar más tarde? También son caminos. Ningún porcentaje decide por ti."],
+        ["cierre", "Conversen en la casa, miren más de una opción, y pregunten en el colegio. [warmly] Hay tiempo para elegir bien."]
+      ]
+    },
+    {
+      "id": "09-historia", "numero": 9, "titulo": "La Pintana, calle por calle", "tema": "Historia de la comuna", "icono": "historia", "ruta": "la-pintana/historia",
+      "segmentos": [
+        ["gancho", "[curious] ¿Reconoces este dibujo? [pause] Son las 1.178 calles y pasajes de La Pintana. La tuya está ahí."],
+        ["huertos", "A mediados de los años 40 nacen los huertos: parcelas con casa y tierra para cultivar. Por eso, ahí las calles van tan separadas."],
+        ["rafael", "En los 60, pobladores toman terrenos del fundo San Rafael. Y aparece la primera zona de calles y pasajes."],
+        ["nace", "El 17 de marzo de 1981 nace la comuna, con la parte sur de La Granja."],
+        ["llegan", "Desde 1983 llegan miles de familias, trasladadas desde campamentos del sector oriente. Entre un censo y el siguiente, se pasa de 74 mil a casi 170 mil personas."],
+        ["noventa", "En los 90 se ocupan los últimos terrenos. El Roble, El Castillo y Santo Tomás se completan."],
+        ["nombres", "Y las calles también cambian de nombre. En 2013, los vecinos de una avenida votaron cómo llamarla. Ganó Violeta Parra: 149 votos contra 68."],
+        ["tuya", "¿Y la tuya? Búscala en {MiComuna360|MiComuna tres sesenta}. Te dice en qué barrio está, cuándo se pobló, y si antes tuvo otro nombre."],
+        ["cierre", "Después, pregunta en tu casa quién llegó primero. [warmly] Esa parte de la historia la tienen ustedes."]
       ]
     }
   ]

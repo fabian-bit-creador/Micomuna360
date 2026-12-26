@@ -176,8 +176,8 @@ function telefono(s, { y = 262, t = s.t0 + 0.15, e = 2.25, sinEntrada = false } 
 }
 
 /* ── Mapa: contorno oficial, sectores y lugares ─────────────── */
-const COLOR = { municipal: "#2a78d6", salud: "#1baf7a", deporte: "#eb6834", seguridad: "#4a3aa7", ferias: "#c2398a", colegios: "#7a5a00" };
-const NOMBRE = { municipal: "Municipalidad", salud: "Salud", deporte: "Deporte", seguridad: "Seguridad", ferias: "Ferias", colegios: "Colegios" };
+const COLOR = { municipal: "#2a78d6", salud: "#1baf7a", deporte: "#eb6834", seguridad: "#4a3aa7", ferias: "#c2398a", colegios: "#7a5a00", jardines: "#7a5a00", comercio: "#8a2849", paraderos: "#17375e", verdes: "#008300" };
+const NOMBRE = { municipal: "Municipalidad", salud: "Salud", deporte: "Deporte", seguridad: "Seguridad", ferias: "Ferias", colegios: "Colegios", jardines: "Jardines", comercio: "Comercio" };
 function mapa(padre, { alto = 1080, x = 540, y = 280, relleno = "#fff", linea = "var(--marino)", sector = "var(--borde)", grosor = 7 } = {}) {
   const C = D.contorno;
   const k = alto / C.height;
@@ -206,6 +206,37 @@ function mapa(padre, { alto = 1080, x = 540, y = 280, relleno = "#fff", linea = 
         tl.fromTo(c, { scale: 0, svgOrigin: p.p.join(" ") }, { scale: 1, duration: 0.35, ease: "back.out(3)" }, t + (i / ps.length) * d);
       });
       return ps;
+    },
+  };
+  return m;
+}
+
+/* ── La comuna dibujada con sus calles ──────────────────────── */
+/* Los mismos trazos de /historia. Los barrios van de norte a sur para que el
+   dibujo se arme como una página que se lee. */
+const inicioDe = (d) => d.match(/M(-?\d+) (-?\d+)/).slice(1).map(Number);
+function calles(padre, { alto = 1080, x = 540, y = 280, color = "#f7f7f2", ejes = "#8fa9c4", borde = "#67b7d1", grosor = 3.4 } = {}) {
+  const C = D.calles, k = alto / C.alto;
+  const barrios = C.barrios.map((b) => ({ ...b, p: inicioDe(b.d) })).sort((a, b) => a.p[1] - b.p[1]);
+  const el = pon(padre, `<svg class="abs" width="${C.ancho * k}" height="${alto}" viewBox="0 0 ${C.ancho} ${C.alto}" style="left:${x - (C.ancho * k) / 2}px;top:${y}px;overflow:visible" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path class="borde" d="${C.borde}Z" stroke="${borde}" stroke-width="${grosor * 1.6}"/>
+    <path class="ejes" d="${C.ejes}" stroke="${ejes}" stroke-width="${grosor * 1.2}"/>
+    <g stroke-width="${grosor}">${barrios.map((b, i) => `<path class="barrio" data-i="${i}" d="${b.d}" stroke="${color}"/>`).join("")}</g></svg>`);
+  const nodos = [...el.querySelectorAll(".barrio")];
+  const m = {
+    el, k,
+    dibuja(t, d = 3) {
+      traza($(".borde", el), t, d * 0.5);
+      traza($(".ejes", el), t + d * 0.1, d * 0.6);
+      nodos.forEach((n, i) => traza(n, t + d * 0.15 + (i / nodos.length) * d * 0.6, d * 0.25, "none"));
+      return m;
+    },
+    /* Barrios que cumplen: se encienden en amarillo; el resto se atenúa. */
+    enciende(filtro, t, { d = 0.9, tono = "#f2bd27", resto = 0.28, ancho = grosor * 1.5 } = {}) {
+      const si = nodos.filter((n) => filtro(barrios[+n.dataset.i]));
+      nodos.filter((n) => !si.includes(n)).forEach((n) => tl.to(n, { opacity: resto, duration: 0.4 }, t));
+      si.forEach((n, i) => tl.fromTo(n, { stroke: color, strokeWidth: grosor }, { stroke: tono, strokeWidth: ancho, opacity: 1, duration: 0.3, immediateRender: false }, t + (i / si.length) * d));
+      return si.length;
     },
   };
   return m;
@@ -354,4 +385,4 @@ function arrancar() {
   window.INFO = { id: ID, total: TOTAL, efectos: EFECTOS, trozos: TROZOS.map((t) => [t[0][1], t.at(-1)[2], t.map((w) => w[0]).join(" ")]) };
   if (q.get("ver")) { const a = performance.now(); (function f() { window.ir(((performance.now() - a) / 1000) % TOTAL); requestAnimationFrame(f); })(); }
 }
-const ICONO_VIDEO = { "01-presentacion": "map-pin", "02-resolver": "hand-heart", "03-mapa": "map", "04-indicadores": "chart-line", "05-balance": "gauge", "06-colegios": "graduation-cap" };
+const ICONO_VIDEO = { "01-presentacion": "map-pin", "02-resolver": "hand-heart", "03-mapa": "map", "04-indicadores": "chart-line", "05-balance": "gauge", "06-colegios": "graduation-cap", "07-cupo": "ticket", "08-despues": "milestone", "09-historia": "signpost" };

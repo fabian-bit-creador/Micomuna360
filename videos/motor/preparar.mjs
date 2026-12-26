@@ -7,10 +7,15 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { boundary } from "../../src/data/communes/la-pintana/boundary.ts";
+import { busNetwork } from "../../src/data/communes/la-pintana/bus-network.ts";
+import { shops } from "../../src/data/communes/la-pintana/commerce.ts";
+import { greenAreas } from "../../src/data/communes/la-pintana/green-areas.ts";
 import { contextIndicators } from "../../src/data/communes/la-pintana/indicators.ts";
+import { nurseries } from "../../src/data/communes/la-pintana/nurseries.ts";
 import { places } from "../../src/data/communes/la-pintana/places.ts";
 import { schools } from "../../src/data/communes/la-pintana/schools.ts";
 import { streetMarkets } from "../../src/data/communes/la-pintana/street-markets.ts";
+import { streetMap } from "../../src/data/communes/la-pintana/street-map.ts";
 import { territory } from "../../src/data/communes/la-pintana/territory.ts";
 import { communeOutline } from "../../src/lib/outline.ts";
 
@@ -44,7 +49,9 @@ minus navigation newspaper notebook-pen phone phone-call piggy-bank plus present
 radar receipt-text scale school search send share-2 shield shield-check shopping-basket
 siren signpost smartphone smile sparkles store sun target ticket trees trending-down trending-up
 triangle-alert trophy user user-round user-x users users-round volleyball wallet x zap ruler history
-circle-x locate-fixed square-check percent ambulance hand circle-dollar-sign heart banknote-arrow-down split`.split(/\s+/);
+circle-x locate-fixed square-check percent ambulance hand circle-dollar-sign heart banknote-arrow-down split
+list-ordered bus-front hammer chef-hat wrench circuit-board code-xml stethoscope box mail user-check pen-line pencil
+sprout hourglass route milestone signpost-big university fuel pill vote`.split(/\s+/);
 const iconos = {};
 const faltan = [];
 for (const n of NOMBRES) {
@@ -61,14 +68,26 @@ for (const n of NOMBRES) {
 }
 if (faltan.length) throw new Error("Íconos que no existen: " + faltan.join(", "));
 
+const anillo = (r) => r.map((v, i) => (i ? "L" : "M") + xy(...v).join(" ")).join("") + "Z";
 const fcm = contextIndicators.find((i) => i.id === "finanzas-dependencia-fcm");
 const datos = {
   contorno,
   puntos: [
     ...places.filter((p) => p.lat != null).map((p) => ({ c: p.category, n: p.name, p: xy(p.lat, p.lng) })),
     ...schools.filter((p) => p.lat != null).map((p) => ({ c: "colegios", n: p.name, p: xy(p.lat, p.lng) })),
-    ...streetMarkets.map((m) => ({ c: "ferias", n: m.name, tipo: m.kind, dias: m.days, p: xy(...m.label), d: m.ring.map((r, i) => (i ? "L" : "M") + xy(...r).join(" ")).join("") + "Z" })),
+    ...nurseries.map((p) => ({ c: "jardines", n: p.name, p: xy(p.lat, p.lng) })),
+    ...shops.map((p) => ({ c: "comercio", n: p.name, p: xy(p.lat, p.lng) })),
+    ...streetMarkets.map((m) => ({ c: "ferias", n: m.name, tipo: m.kind, dias: m.days, p: xy(...m.label), d: anillo(m.ring) })),
   ],
+  paraderos: busNetwork.stops.map((s) => xy(s.lat, s.lng)),
+  verdes: greenAreas.map((a) => ({ p: xy(...a.label), d: a.rings.map(anillo).join("") })),
+  /* El dibujo de las calles tiene su propia escala (street-map.ts). */
+  calles: {
+    ancho: streetMap.width, alto: streetMap.height, borde: streetMap.outline, ejes: streetMap.base, total: streetMap.streets.length,
+    barrios: streetMap.blocks.map((b) => ({ n: b.name, s: b.sector, e: b.stage, d: b.path })),
+    paicavi: streetMap.streets.find((s) => s.name === "Paicaví").path,
+    violeta: streetMap.streets.find((s) => s.name === "Violeta Parra").path,
+  },
   fcm,
   iconos,
   pos: JSON.parse(fs.readFileSync(path.join(aqui, "capturas/posiciones.json"), "utf8")),
@@ -87,10 +106,12 @@ for f in glob.glob(src+'/*.png'):
     if n in('cabecera','barra','comparar-nombres'): im.save(f'{out}/{n}.png'); continue
     for i,y in enumerate(range(0,im.height,1500)): im.crop((0,y,1170,min(y+1500,im.height))).save(f'{out}/{n}-{i:02d}.png')
 `, path.join(aqui, "capturas"), path.join(salida, "trozos")]);
+fs.cpSync(path.join(aqui, "capturas/relieve"), path.join(salida, "relieve"), { recursive: true });
 const cuenta = {};
 for (const p of datos.puntos) cuenta[p.c] = (cuenta[p.c] || 0) + 1;
 console.log("puntos", datos.puntos.length, cuenta, "alto contorno", contorno.height, "sectores", contorno.sectors.length);
-console.log("fcm", JSON.stringify(fcm).slice(0, 900));
+console.log("paraderos", datos.paraderos.length, "áreas verdes", datos.verdes.length, "calles", datos.calles.total);
+console.log("fcm", JSON.stringify(fcm).slice(0, 200));
 const dias = {};
 for (const m of streetMarkets) for (const d of m.days) dias[d] = (dias[d] || 0) + 1;
 console.log("ferias por día", dias, pathToFileURL(salida).href);
