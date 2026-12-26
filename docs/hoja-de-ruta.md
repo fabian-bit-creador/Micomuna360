@@ -119,7 +119,8 @@ Después, en este orden (de menor a mayor riesgo):
   jóvenes siguen estudiando en la comuna y en cada colegio, la PAES, el título
   técnico, las especialidades, la integración (PIE) y las fechas de la
   admisión 2027. Sigue: el calendario 2028, cuando lo publique el DEMRE.
-- **Comparador de colegios, cupos y colegios técnicos** (2026-12-26): dos
+- **Comparador de colegios, cupos y colegios técnicos** (publicado el
+  2026-12-26): dos
   colegios lado a lado según el curso al que entraría el niño; los cupos de
   la última postulación, curso por curso, y cómo pedir uno; cómo evalúa la
   Agencia de Calidad a cada colegio; y, en los 14 técnicos, dónde practican
