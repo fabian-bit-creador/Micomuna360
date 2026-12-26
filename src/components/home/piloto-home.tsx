@@ -96,10 +96,10 @@ function availableFor(commune: CommuneConfig) {
       enabled: features.transparency,
     },
     {
-      title: "Colegios y sus resultados",
+      title: "Colegios de la comuna",
       art: "colegios" as SectionIconName,
       description:
-        "El Simce, la PAES, la asistencia y cuántos siguen estudiando después de 4° medio, colegio por colegio.",
+        "Cupos, resultados, especialidades y cómo los evalúa la Agencia de Calidad. Compara dos, lado a lado.",
       href: "/colegios",
       enabled: features.schools,
     },

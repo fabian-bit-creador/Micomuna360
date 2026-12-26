@@ -43,6 +43,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       [features.phones, "telefonos", 0.8],
       [features.dataPage, "datos", 0.6],
       [features.schools, "colegios", 0.8],
+      [features.schools, "colegios/comparar", 0.7],
       [features.balance, "balance", 0.7],
       [features.commerce, "comercio", 0.8],
       [features.history, "historia", 0.8],

@@ -923,6 +923,98 @@ export function validateCommuneData(
     if (!sourceIds.has(d.sourceId)) fail(`${at}: no existe la fuente "${d.sourceId}"`);
   });
 
+  // Categoría de Desempeño: solo de enseñanzas que el colegio imparte.
+  const schoolById = new Map(data.schools.map((s) => [s.id, s]));
+  const teaches = (id: string, stage: "basica" | "media") =>
+    schoolById
+      .get(id)
+      ?.levels.some((l) => l === stage || (stage === "media" && l === "media_tp"));
+  const { performance } = data;
+  if (performance) {
+    for (const id of Object.values(performance.sourceIds)) {
+      if (!sourceIds.has(id)) fail(`categorías: no existe la fuente "${id}"`);
+    }
+    for (const dup of duplicates(performance.schools.map((s) => `${s.schoolId} ${s.stage}`))) {
+      fail(`categoría repetida de "${dup}"`);
+    }
+    for (const s of performance.schools) {
+      if (!teaches(s.schoolId, s.stage)) {
+        fail(`categoría de "${s.schoolId}": no imparte enseñanza ${s.stage}`);
+      }
+      if (s.history.some((h) => h.year >= performance.year)) {
+        fail(`categoría de "${s.schoolId}": la historia llega hasta la actual`);
+      }
+    }
+    for (const { up, same, down } of Object.values(performance.country)) {
+      if (Math.abs(up + same + down - 100) > 0.2) {
+        fail("categorías: los cambios del país no suman 100 %");
+      }
+    }
+  }
+
+  // Cursos y cupos: un perfil por colegio, y nadie entra sin haber postulado.
+  const { schoolProfiles } = data;
+  if (schoolProfiles) {
+    for (const id of Object.values(schoolProfiles.sourceIds)) {
+      if (!sourceIds.has(id)) fail(`cursos y cupos: no existe la fuente "${id}"`);
+    }
+    const ids = schoolProfiles.schools.map((s) => s.schoolId);
+    if (duplicates(ids).length > 0 || ids.length !== schoolIds.size || !ids.every((id) => schoolIds.has(id))) {
+      fail("cursos y cupos: tiene que haber un perfil por colegio");
+    }
+    for (const p of schoolProfiles.schools) {
+      const at = `cursos de "${p.schoolId}"`;
+      if (p.website && !httpsUrl.safeParse(p.website).success) fail(`${at}: sitio web inválido`);
+      if (duplicates(p.courses.map((c) => String(c.grade))).length > 0) fail(`${at}: curso repetido`);
+      for (const c of p.courses) {
+        if (!Number.isInteger(c.grade) || c.grade < -1 || c.grade > 12) fail(`${at}: curso inexistente`);
+        if (c.firstAdmitted > c.firstChoice || c.firstChoice > c.applicants || c.listAdmitted > c.listRequests) {
+          fail(`${at}: entran más estudiantes de los que postulan`);
+        }
+      }
+      const enrolled = p.courses.reduce((sum, c) => sum + c.students, 0);
+      const total = data.schoolResults.find((r) => r.schoolId === p.schoolId)?.students ?? 0;
+      if (enrolled > total) fail(`${at}: suman más estudiantes que el colegio`);
+    }
+  }
+  const guide = data.enrollmentGuide;
+  if (guide) {
+    if (!sourceIds.has(guide.sourceId)) fail(`cupos: no existe la fuente "${guide.sourceId}"`);
+    if (!isoDate.safeParse(guide.opensOn).success) fail("cupos: fecha de apertura inválida");
+    if (![guide.url, guide.vacanciesUrl].every((u) => httpsUrl.safeParse(u).success)) {
+      fail("cupos: enlace inválido");
+    }
+  }
+
+  // Colegios técnicos: uno por colegio con especialidades, y solo las suyas.
+  const { technicalLinks } = data;
+  if (technicalLinks) {
+    const technical = data.schools.filter((s) => s.specialties.length > 0).map((s) => s.id);
+    const listed = technicalLinks.schools.map((s) => s.schoolId);
+    if (listed.length !== technical.length || !technical.every((id) => listed.includes(id))) {
+      fail("prácticas: tiene que haber una ficha por colegio técnico");
+    }
+    for (const id of Object.values(technicalLinks.sourceIds)) {
+      if (!sourceIds.has(id)) fail(`prácticas: no existe la fuente "${id}"`);
+    }
+    for (const s of technicalLinks.schools) {
+      const at = `prácticas de "${s.schoolId}"`;
+      const own = schoolById.get(s.schoolId)?.specialties ?? [];
+      const named = [...s.dual.map((d) => d.specialty), ...s.agreements.flatMap((a) => a.specialties)];
+      if (!named.every((n) => own.includes(n))) fail(`${at}: especialidad que el colegio no imparte`);
+      if (s.top.some((o) => o.students < 3 || o.students > s.titled) || s.top.length > s.organizations) {
+        fail(`${at}: una organización se nombra desde tres estudiantes`);
+      }
+      for (const a of s.agreements) {
+        if (!sourceIds.has(a.sourceId)) fail(`${at}: no existe la fuente "${a.sourceId}"`);
+      }
+    }
+  }
+  for (const n of data.technicalNotes) {
+    if (!schoolById.get(n.schoolId)?.specialties.length) fail(`nota de "${n.schoolId}": no es un colegio técnico`);
+    if (!sourceIds.has(n.sourceId)) fail(`nota de "${n.schoolId}": no existe la fuente "${n.sourceId}"`);
+  }
+
   // Balance: el nivel de cada señal tiene que salir de sus propios cortes.
   const balance = data.communeBalance;
   if (balance) {

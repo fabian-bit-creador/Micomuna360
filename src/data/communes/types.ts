@@ -15,6 +15,7 @@ import type {
   Category,
   ContextIndicator,
   EnrollmentByDependency,
+  EnrollmentGuide,
   FinancialReport,
   ReportedLiabilityRow,
   CitizenRequest,
@@ -25,6 +26,7 @@ import type {
   Location,
   NewsArticle,
   Organization,
+  PerformanceCategories,
   Photo,
   Place,
   Procedure,
@@ -33,9 +35,12 @@ import type {
   KeyPlace,
   CommuneBalance,
   School,
+  SchoolProfiles,
   SchoolReference,
   SchoolResults,
   StreetMarket,
+  TechnicalLinks,
+  TechnicalNote,
   UsefulPhone,
 } from "@/types";
 
@@ -130,6 +135,16 @@ export interface CommuneData {
   graduateOutcomes: GraduateOutcomes | null;
   /** Fechas de la admisión a la educación superior, en orden. */
   admission: AdmissionProcess | null;
+  /** Categoría de Desempeño de cada colegio; null si no hay datos. */
+  performance: PerformanceCategories | null;
+  /** Cursos, cupos y vida de cada colegio; null si no hay datos. */
+  schoolProfiles: SchoolProfiles | null;
+  /** Cómo pedir un cupo hoy; null si no hay datos. */
+  enrollmentGuide: EnrollmentGuide | null;
+  /** Prácticas y convenios de los colegios técnicos; null si no hay datos. */
+  technicalLinks: TechnicalLinks | null;
+  /** Lo que publican colegios y fundaciones sobre sus vínculos. */
+  technicalNotes: TechnicalNote[];
   /** Jardines infantiles y salas cuna públicos. */
   nurseries: Nursery[];
   /** Paraderos y recorridos de micros; null si no hay datos. */

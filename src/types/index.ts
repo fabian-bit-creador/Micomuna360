@@ -957,6 +957,150 @@ export interface SchoolReference {
   sourceId: string;
 }
 
+/** Enseñanza que recibe por separado una Categoría de Desempeño. */
+export type SchoolStage = "basica" | "media";
+
+/** Categoría de Desempeño de la Agencia de Calidad de la Educación. */
+export type PerformanceCategory =
+  | "alto"
+  | "medio"
+  | "medio_bajo"
+  | "insuficiente";
+
+export interface SchoolPerformance {
+  /** Mismo id que `School`. */
+  schoolId: string;
+  stage: SchoolStage;
+  category: PerformanceCategory;
+  /** Entregas anteriores; null si ese año quedó sin categoría. */
+  history: { year: number; category: PerformanceCategory | null }[];
+}
+
+/** Cómo evalúa la Agencia de Calidad a los colegios de la comuna. */
+export interface PerformanceCategories {
+  year: number;
+  /** Entrega anterior, con la que se compara el cambio. */
+  previousYear: number;
+  /** Último año de resultados que considera. */
+  resultsUntil: number;
+  /** En el país: establecimientos y % que subió, se mantuvo o bajó. */
+  country: Record<
+    SchoolStage,
+    { schools: number; up: number; same: number; down: number }
+  >;
+  /** Uno por colegio y enseñanza; no están los que quedaron sin categoría. */
+  schools: SchoolPerformance[];
+  sourceIds: Record<"schools" | "country", string>;
+}
+
+export type SchoolShift = "manana" | "tarde" | "completa" | "vespertina";
+
+/** Un curso de un colegio: su matrícula y su última admisión publicada. */
+export interface SchoolCourse {
+  /** −1 prekínder, 0 kínder, 1 a 8 básico y 9 a 12 para 1° a 4° medio. */
+  grade: number;
+  /** Cursos paralelos y estudiantes al 30 de abril. */
+  classes: number;
+  students: number;
+  shifts: SchoolShift[];
+  /** Cupos del período principal y estudiantes que postularon. */
+  places: number;
+  applicants: number;
+  /** Lo pusieron en primer lugar y, de ellos, cuántos entraron. */
+  firstChoice: number;
+  firstAdmitted: number;
+  /** Cupos abiertos después de los resultados (período complementario). */
+  placesLeft: number;
+  /** «Anótate en la Lista»: quienes pidieron cupo y quienes lo tomaron. */
+  listRequests: number;
+  listAdmitted: number;
+}
+
+/** Cursos, cupos y vida de un colegio (mismo id que `School`). */
+export interface SchoolProfile {
+  schoolId: string;
+  shifts: SchoolShift[];
+  /** Sitio del colegio o de su fundación, si abre y es suyo. */
+  website: string | null;
+  /** Vacío en escuelas de adultos o especiales sin cursos regulares. */
+  courses: SchoolCourse[];
+  /** Lo que declara en la vitrina de admisión; null si no tiene ficha. */
+  declared: {
+    gender: "mixto" | "hombres" | "mujeres";
+    religion: string;
+    sports: string[];
+    workshops: string[];
+    languages: string[];
+    supports: string[];
+    facilities: string[];
+  } | null;
+}
+
+export interface SchoolProfiles {
+  /** Año escolar de los cupos y de la matrícula. */
+  year: number;
+  /** Año del registro «Anótate en la Lista». */
+  listYear: number;
+  schools: SchoolProfile[];
+  sourceIds: Record<"places" | "waitingList" | "courses" | "declared", string>;
+}
+
+/** Cómo conseguir un cupo hoy, según el sistema oficial de admisión. */
+export interface EnrollmentGuide {
+  /** Año escolar al que se postula. */
+  year: number;
+  name: string;
+  /** Desde cuándo está abierta en la región. */
+  opensOn: string;
+  url: string;
+  /** Buscador oficial de los cupos del día. */
+  vacanciesUrl: string;
+  steps: { title: string; detail: string }[];
+  phones: { label: string; phone: string }[];
+  phoneHours: string;
+  sourceId: string;
+}
+
+/** Dónde hicieron su práctica los titulados técnicos. */
+interface PracticeSummary {
+  /** Titulados con la práctica aprobada. */
+  titled: number;
+  /** Empresas e instituciones distintas que los recibieron. */
+  organizations: number;
+  /** La hicieron en el propio colegio o en quien lo administra. */
+  ownSchool: number;
+  /** Las que recibieron a más, de mayor a menor. */
+  top: { name: string; students: number }[];
+}
+
+export interface TechnicalSchool extends PracticeSummary {
+  /** Mismo id que `School`. */
+  schoolId: string;
+  /** Cursos que alternan el colegio y la empresa. */
+  dual: { specialty: string; grade: number; students: number }[];
+  /** Acuerdos para seguir estudiando con ramos ya reconocidos. */
+  agreements: { institution: string; specialties: string[]; sourceId: string }[];
+}
+
+/** Vínculos de los colegios técnicos con empresas y educación superior. */
+export interface TechnicalLinks {
+  titledYears: [number, number];
+  dualYear: number;
+  agreementsYear: number;
+  commune: PracticeSummary;
+  schools: TechnicalSchool[];
+  sourceIds: Record<"practices" | "dual", string>;
+}
+
+/** Lo que un colegio, su fundación o un servicio cuenta de sus vínculos. */
+export interface TechnicalNote {
+  schoolId: string;
+  text: string;
+  /** Fecha como se muestra («mayo de 2025»); null si la página no la trae. */
+  when: string | null;
+  sourceId: string;
+}
+
 export type RiskLevel = "bajo" | "medio" | "alto";
 
 /** Señal de riesgo financiero: un número más alto es más exposición. */

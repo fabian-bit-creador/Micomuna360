@@ -112,6 +112,7 @@ Cada gráfico responde una pregunta y se elige por lo que tiene que mostrar:
 | Avance del presupuesto | `budget-progress` | Pagado, comprometido por pagar y sin comprometer, con la marca del año |
 | Avance por partida | `execution-meter` | La misma escala de tonos, una fila por partida |
 | Montos comparados | `bar-ranking` | Barras desde una misma línea base |
+| Una cantidad por fila en un espacio angosto (una ficha, media columna) | `bar-list` | El nombre y la cifra arriba y la barra debajo, a todo el ancho; con `whole` se lee sobre un 100 % |
 | Conteos con dos partes | `split-bars` | Una barra por rubro, dividida en dos tonos, con el total y el detalle escritos |
 | Dos partes de un 100 % en varios grupos | `share-bars` | Una barra de 100 % por fila; el resto en gris, el total escrito a la derecha y, si hay con qué comparar, una marca vertical que nunca tapa una cifra |
 | Un conteo en pocos años | `history/census-chart` | Una columna por censo, a la distancia real que los separa en el tiempo y con su cifra encima |
@@ -214,6 +215,11 @@ quedan para rótulos chicos de tablas y de institución.
 | Emergencias | portada de comuna | Franja blanca bajo la placa: números a un toque (`tel:`) desde `phones.ts`, sin tono alarmista |
 | Foto con crédito | `shared/photo-figure.tsx` | Autor y licencia enlazados bajo la foto |
 | Mapa y lugares | `map/commune-map.tsx` + `places/place-directory.tsx` | Mapa arriba y la ficha de cada lugar debajo, en la misma página. Buscador propio, accesos directos (`keyPlaces`), filtros, «Cerca de mí», sectores y unidades vecinales, lista sincronizada y mapa plano (Leaflet, por defecto) o en 3D (MapLibre). En el celular: selector Mapa/Lista (lista por defecto si el teléfono ahorra datos) y ficha en hoja inferior (`map/place-sheet.tsx`) con «Cómo llegar» y lugares cercanos. Botones propios sobre el mapa, de 44 px: Ampliar (pantalla completa, un dedo mueve el mapa), acercar, alejar, girar (solo en 3D), ver toda la comuna y mi ubicación. Sector y divisiones en dos listas desplegables, y contador «Mostrando X de Y» con «Quitar filtros» |
+
+| Accesos de una sección | `colegios/page.tsx` | Bajo el título, hasta tres tareas en una sola ficha con filetes: pictograma, título, bajada y flecha. Lo que está aquí no se repite en «En esta página» |
+| Filtros de una lista | `schools/school-explorer.tsx` | A la vista, los que usa todo el mundo; en el celular los demás van tras «Más filtros», con cuántos hay puestos. Siempre con el total y «Quitar filtros» |
+| Ficha de colegio | `schools/school-details.tsx` | Plegada: nombre, tipo, sector, especialidades y categoría. Abierta: cupos, resultados, vida en el colegio y enseñanza técnica. Su contenido se dibuja recién al abrirla |
+| Comparador | `schools/school-compare.tsx` | Dos columnas iguales, sin colores de «mejor» o «peor» ni puntaje final. Los nombres quedan fijos sobre azul al bajar; en el celular el rótulo de cada fila va encima y las dos columnas se mantienen. Lo que falta se dice con palabras («No participa», «Sin dato»), nunca con un cero |
 
 ## Movimiento
 

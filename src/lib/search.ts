@@ -140,6 +140,44 @@ export function buildSearchIndex(commune: CommuneConfig): SearchEntry[] {
         external: false,
       });
     }
+    if (data.performance && data.schoolProfiles && data.technicalLinks) {
+      const guide = data.enrollmentGuide;
+      const pages: [string, string, string][] = [
+        [
+          "Comparar dos colegios",
+          "Cupos, resultados, especialidades y talleres, lado a lado",
+          "/comparar",
+        ],
+        ...(guide
+          ? [
+              [
+                `Cómo pedir un cupo en un colegio para ${guide.year}`,
+                `${guide.name}: matrícula, vacantes y postulación escolar paso a paso`,
+                "#postular",
+              ] as [string, string, string],
+            ]
+          : []),
+        [
+          "¿Cómo evalúa a los colegios la Agencia de Calidad?",
+          "Categoría de Desempeño: Alto, Medio, Medio-Bajo e Insuficiente",
+          "#categoria",
+        ],
+        [
+          "Colegios técnicos: especialidades, prácticas y empresas",
+          "Qué enseña cada uno, dónde practican y convenios para seguir estudiando",
+          "#tecnicos",
+        ],
+      ];
+      for (const [title, description, path] of pages) {
+        entries.push({
+          title,
+          description,
+          href: `${base}/colegios${path}`,
+          group: "Colegios",
+          external: false,
+        });
+      }
+    }
     const today = todayInChile();
     if (data.admission?.dates.some((d) => d.end >= today)) {
       entries.push({

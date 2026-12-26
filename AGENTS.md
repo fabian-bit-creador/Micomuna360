@@ -63,6 +63,18 @@ indicadores) con la fuente y la fecha de verificación de cada dato. El
   SIES: suma tres generaciones, se publica desde 30 egresados y marca «más
   alto» o «más bajo» solo si la diferencia no se explica por azar. Las fechas
   de admisión (`admission.ts`, a mano) se ocultan solas al pasar.
+  - La **Categoría de Desempeño** (`school-categories.ts`) se publica como la
+    informa la Agencia de Calidad y con lo que significa; no ordena, agrupa
+    ni filtra colegios.
+  - Los **cupos** (`school-profiles.ts`) dicen siempre de qué proceso son. No
+    se restan los admitidos: hay cupos reservados.
+  - De las **prácticas** (`technical-links.ts`) se nombran solo empresas e
+    instituciones con tres estudiantes o más del colegio, nunca personas. Lo
+    que cuentan los colegios y sus fundaciones (`technical-notes.ts`, a mano)
+    va con quién lo dice, su enlace y su fecha.
+  - El **comparador** (`/colegios/comparar`, reglas en
+    `src/lib/school-compare.ts`) no declara un ganador, y lo elegido va en el
+    fragmento de la URL (`#`).
 - **Balance** (`/balance`, `balance.ts`, textos en `src/lib/balance.ts`):
   seis señales de riesgo financiero con la misma regla para las 52 comunas
   de la región (cuarto más expuesto = alto). Se rotula como lectura de

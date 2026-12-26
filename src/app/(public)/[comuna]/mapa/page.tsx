@@ -203,7 +203,7 @@ export default async function MapaPage({
         text: `${schools.length} colegios en funcionamiento, con sus niveles y su mensualidad.`,
         record: schools[0],
         link: commune.features.schools
-          ? { href: `${base}/colegios`, label: "Ver sus estudiantes y resultados" }
+          ? { href: `${base}/colegios`, label: "Ver sus cupos y resultados" }
           : null,
       },
       {

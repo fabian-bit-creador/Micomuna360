@@ -1,0 +1,1 @@
+7bfa65f7d145eac1fdcd56dc08dd69dd72d59e083e56ff188fa283de0521967f  categorias.csv

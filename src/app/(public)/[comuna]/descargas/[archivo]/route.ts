@@ -5,7 +5,17 @@ import { shopKinds } from "@/lib/commerce";
 import { findArea } from "@/lib/maps";
 import { nurseryLevels } from "@/lib/nurseries";
 import { greenCollection, stopCollection, zoneOf } from "@/lib/open-data";
-import { schoolCost, schoolGrades, schoolLevels } from "@/lib/schools";
+import {
+  categoryLabels,
+  courseName,
+  genderLabels,
+  openCourses,
+  schoolCost,
+  schoolGrades,
+  schoolLevels,
+  shiftNames,
+  takesApplications,
+} from "@/lib/schools";
 import type { DataSource, StreetMap } from "@/types";
 
 /*
@@ -21,6 +31,7 @@ const files = [
   "lugares.csv",
   "lugares.geojson",
   "colegios.csv",
+  "cupos-colegios.csv",
   "telefonos.csv",
   "jardines.csv",
   "comercio.csv",
@@ -43,6 +54,8 @@ function enabled(commune: CommuneConfig, archivo: FileName): boolean {
   switch (archivo) {
     case "colegios.csv":
       return features.realMap && data.schools.length > 0;
+    case "cupos-colegios.csv":
+      return features.schools && data.schoolProfiles !== null;
     case "jardines.csv":
       return features.realMap && data.nurseries.length > 0;
     case "paraderos.csv":
@@ -314,6 +327,41 @@ export async function GET(
     );
   }
 
+  /* Una fila por colegio y curso, con la última postulación publicada. */
+  if (archivo === "cupos-colegios.csv" && data.schoolProfiles) {
+    const { schools, year, listYear, sourceIds } = data.schoolProfiles;
+    const names = new Map(data.schools.map((s) => [s.id, s.name]));
+    return new Response(
+      csv([
+        [
+          "colegio", "curso", `cursos_${year}`, `estudiantes_${year}`, "jornada", `cupos_${year}`,
+          "postularon", "lo_pusieron_primero", "de_ellos_entraron", "cupos_segundo_periodo",
+          `lista_${listYear}_pidieron`, `lista_${listYear}_lo_consiguieron`, ...originColumns,
+        ],
+        ...schools
+          .filter(takesApplications)
+          .flatMap((p) =>
+            openCourses(p).map((c) => [
+              names.get(p.schoolId),
+              courseName(c.grade),
+              c.classes,
+              c.students,
+              c.shifts.length ? shiftNames(c.shifts) : null,
+              c.places,
+              c.applicants,
+              c.firstChoice,
+              c.firstAdmitted,
+              c.placesLeft,
+              c.listRequests,
+              c.listAdmitted,
+              ...origin(sources.get(sourceIds.places)),
+            ])
+          ),
+      ]),
+      { headers: headers("text/csv; charset=utf-8") }
+    );
+  }
+
   if (archivo === "colegios.csv") {
     const results = new Map(data.schoolResults.map((r) => [r.schoolId, r]));
     const resultSources = data.schoolReference
@@ -323,6 +371,12 @@ export async function GET(
       : null;
     const outcomes = data.graduateOutcomes;
     const paes = new Map(outcomes?.schoolPaes.map((p) => [p.schoolId, p]));
+    const profiles = new Map(
+      data.schoolProfiles?.schools.map((p) => [p.schoolId, p])
+    );
+    const technical = new Map(
+      data.technicalLinks?.schools.map((t) => [t.schoolId, t])
+    );
     const rows = data.schools.map((s) => {
       const r = results.get(s.id);
       const own = (["media", "media_tp"] as const).map((program) =>
@@ -333,6 +387,9 @@ export async function GET(
         return [test?.reading?.score, test?.math?.score];
       });
       const source = sources.get(s.sourceId);
+      const profile = profiles.get(s.id);
+      const declared = profile?.declared;
+      const links = technical.get(s.id);
       return [
         s.name,
         s.address,
@@ -358,6 +415,24 @@ export async function GET(
         paes.get(s.id)?.tookPct,
         ...own.flatMap((o) => [o?.graduates, o?.enteredPct, o?.universityPct, o?.similarPct]),
         own[1]?.titled?.pct,
+        ...(["basica", "media"] as const).map((stage) => {
+          const category = data.performance?.schools.find(
+            (c) => c.schoolId === s.id && c.stage === stage
+          )?.category;
+          return category && categoryLabels[category];
+        }),
+        profile?.shifts.length ? shiftNames(profile.shifts) : null,
+        declared && genderLabels[declared.gender],
+        declared?.religion,
+        declared?.sports.join(", "),
+        declared?.workshops.join(", "),
+        declared?.languages.join(", "),
+        declared?.supports.join(", "),
+        profile?.website,
+        links?.titled,
+        links?.organizations,
+        links?.dual.map((d) => `${d.specialty} (${courseName(d.grade)})`).join(", "),
+        links?.agreements.map((a) => a.institution).join(", "),
       ];
     });
     return new Response(
@@ -371,6 +446,9 @@ export async function GET(
           "egresados_2023_2025_ch", "educacion_superior_ch_pct", "universidad_ch_pct", "similares_ch_pct",
           "egresados_2023_2025_tp", "educacion_superior_tp_pct", "universidad_tp_pct", "similares_tp_pct",
           "titulo_tecnico_pct",
+          "categoria_2026_basica", "categoria_2026_media", "jornada", "estudian", "orientacion",
+          "deportes", "talleres", "idiomas", "apoyos", "sitio_web",
+          "titulados_con_practica_2024_2025", "empresas_e_instituciones", "dual_2026", "convenios_2027",
         ],
         ...rows,
       ]),

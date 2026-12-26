@@ -24,6 +24,7 @@ La información vieja es el mayor riesgo del sitio.
 |---|---|
 | Agenda | La cartelera cultural se revisa cada mes, mejor a mediados (su fuente vence el 2027-01-15). Las actividades pasadas se ocultan solas; las nuevas se cargan con `capturar.py` y `generar.py` de la última carpeta `docs/fuentes/la-pintana-agenda-*` (habilidad `cargar-fuente`). |
 | Números de emergencia | 131, 132, 133 y 134 confirmados desde Chile el 2026-10-03; se revisan de nuevo antes del 2027-04-03. |
+| Colegios | Los cupos de la admisión 2027 salen entre marzo y abril de 2027 (Datos Abiertos de MINEDUC). «Anótate en la Lista» y los convenios con INACAP y Duoc UC vencen el 2027-03-31; las páginas de los colegios, el 2027-06-30. |
 | Revisión de fuentes | Cada fuente tiene `validUntil`. Deportes vence el 2027-03-31 (inicio del primer semestre) y la mayoría de las fuentes municipales el 2027-03-19. Al vencer, la ficha se muestra como «revisión vencida» sola. |
 | Controles automáticos | Hecho el 2026-10-03: `.github/workflows/revision.yml` corre lint, validación de datos y build en la rama de producción, en las ramas `propuesta-*` y en cada pull request. Falta proteger la rama de producción en GitHub (Settings → Branches) para que exija esa revisión. |
 | Pruebas de recorridos | Hecho el 2026-10-03: 42 pruebas en escritorio y celular (`e2e/`): buscar, «lo más buscado», emergencias, beneficios, deportes, mapa, sectores, teléfonos, descargas y navegación. Corren completas en GitHub Actions en cada push (no gastan tokens); en local solo las de la sección tocada (ver «Cómo verificar» en `AGENTS.md`). Sumar una prueba por cada sección nueva. |
@@ -117,9 +118,20 @@ Después, en este orden (de menor a mayor riesgo):
 - **Después de 4° medio** (publicado el 2026-12-26): en Colegios, cuántos
   jóvenes siguen estudiando en la comuna y en cada colegio, la PAES, el título
   técnico, las especialidades, la integración (PIE) y las fechas de la
-  admisión 2027. Sigue: comparar dos colegios lado a lado, los cupos y la
-  demanda de cada uno (Sistema de Admisión Escolar) y el calendario 2028
-  cuando lo publique el DEMRE.
+  admisión 2027. Sigue: el calendario 2028, cuando lo publique el DEMRE.
+- **Comparador de colegios, cupos y colegios técnicos** (2026-12-26): dos
+  colegios lado a lado según el curso al que entraría el niño; los cupos de
+  la última postulación, curso por curso, y cómo pedir uno; cómo evalúa la
+  Agencia de Calidad a cada colegio; y, en los 14 técnicos, dónde practican
+  sus estudiantes, los cursos duales y los convenios para seguir estudiando.
+  Sigue, en este orden:
+  1. Rehacer los videos explicativos con esta información y la más reciente.
+     Los seis que existen están en la rama `claude/quirky-bohr-rla9yy`, fuera
+     del sitio.
+  2. Una página propia por colegio, para encontrarla en los buscadores y
+     compartirla.
+  3. Más vínculos de los colegios técnicos con empresas, a medida que los
+     publiquen: de cinco no se encontró nada en línea.
 - **Instalable en el celular** (PWA), con teléfonos y direcciones disponibles
   sin conexión.
 - **Portada v2**: buscador arriba con lo más buscado, emergencias a un

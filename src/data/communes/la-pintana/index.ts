@@ -9,6 +9,7 @@ import { benefits } from "./benefits";
 import { boundary } from "./boundary";
 import { busNetwork } from "./bus-network";
 import { commerce, shops } from "./commerce";
+import { enrollmentGuide } from "./enrollment-guide";
 import { financialReports } from "./financial-reports";
 import { graduateOutcomes } from "./graduate-outcomes";
 import { greenAreas } from "./green-areas";
@@ -19,6 +20,8 @@ import { accountingBalance } from "./transparency/accounting-balance";
 import { budgetExecution } from "./transparency/budget-execution";
 import { budgetDocumentIndex } from "./transparency/budget-index";
 import { reportedLiabilities } from "./transparency/liabilities";
+import { schoolCategories } from "./school-categories";
+import { schoolProfiles } from "./school-profiles";
 import { schoolReference, schoolResults } from "./school-results";
 import { schools } from "./schools";
 import { services } from "./services";
@@ -27,6 +30,8 @@ import { sportsPrograms } from "./sports";
 import { addressSectors } from "./sports-sectors";
 import { streetMap } from "./street-map";
 import { streetMarkets } from "./street-markets";
+import { technicalLinks } from "./technical-links";
+import { technicalNotes } from "./technical-notes";
 import { territory } from "./territory";
 
 /**
@@ -69,6 +74,11 @@ export const laPintanaData: CommuneData = {
   schoolReference,
   graduateOutcomes,
   admission,
+  performance: schoolCategories,
+  schoolProfiles,
+  enrollmentGuide,
+  technicalLinks,
+  technicalNotes,
   nurseries,
   busNetwork,
   greenAreas,

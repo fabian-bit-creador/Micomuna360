@@ -1,10 +1,62 @@
+import { formatNumber, listInSpanish } from "@/lib/format";
 import type {
+  GraduateOutcome,
+  GraduateOutcomes,
+  PerformanceCategory,
   School,
+  SchoolCourse,
   SchoolLevel,
+  SchoolPaes,
+  SchoolPerformance,
+  SchoolProfile,
   SchoolResults,
+  SchoolShift,
+  SchoolStage,
   SimceComparison,
   SimceGrade,
+  TechnicalSchool,
 } from "@/types";
+
+/** Lo que un colegio o su fundación publica, listo para mostrar. */
+export interface SchoolNote {
+  text: string;
+  /** Quién lo dice y dónde. */
+  source: string;
+  url: string;
+  when: string | null;
+}
+
+/** Todo lo que el sitio sabe de un colegio: su ficha y el comparador. */
+export interface SchoolCard {
+  school: School;
+  results: SchoolResults;
+  sector: string | null;
+  /** Qué pasó con sus egresados, por tipo de enseñanza. */
+  outcomes: GraduateOutcome[];
+  paes: SchoolPaes | null;
+  /** Una por enseñanza; vacía en escuelas especiales y de adultos. */
+  categories: SchoolPerformance[];
+  profile: SchoolProfile;
+  /** Solo en colegios con especialidad. */
+  technical: { links: TechnicalSchool; notes: SchoolNote[] } | null;
+}
+
+/** Años a los que se refieren los datos de las fichas. */
+export type SchoolYears = Pick<
+  GraduateOutcomes,
+  "cohort" | "pooledCohorts" | "titledCohorts" | "paesYear"
+> & {
+  simce: number;
+  category: number;
+  previousCategory: number;
+  /** Año escolar de los cupos y de la matrícula. */
+  places: number;
+  /** Año de la lista de espera. */
+  waitingList: number;
+  practices: [number, number];
+  dual: number;
+  agreements: number;
+};
 
 const levelLabels: Record<SchoolLevel, string> = {
   parvularia: "parvularia",
@@ -15,7 +67,7 @@ const levelLabels: Record<SchoolLevel, string> = {
   adultos: "adultos",
 };
 
-const dependencyLabels: Record<School["dependency"], string> = {
+export const dependencyLabels: Record<School["dependency"], string> = {
   slep: "Público",
   municipal: "Público municipal",
   particular_subvencionado: "Particular subvencionado",
@@ -86,4 +138,89 @@ export function compareWithSimilar(
     }
   }
   return count;
+}
+
+/** «Prekínder», «Kínder», «3° básico» o «1° medio». */
+export function courseName(grade: number): string {
+  if (grade < 1) return grade < 0 ? "Prekínder" : "Kínder";
+  return grade < 9 ? `${grade}° básico` : `${grade - 8}° medio`;
+}
+
+/** Cursos en que más familias buscan colegio: los de entrada a cada etapa. */
+export const entryGrades = [-1, 0, 1, 7, 9];
+
+const shiftLabels: Record<SchoolShift, string> = {
+  manana: "mañana",
+  tarde: "tarde",
+  completa: "jornada completa",
+  vespertina: "vespertina",
+};
+
+/** «Mañana y jornada completa». */
+export function shiftNames(shifts: SchoolShift[]): string {
+  return capitalize(listInSpanish(shifts.map((s) => shiftLabels[s])));
+}
+
+/** Quiénes estudian en el colegio, según declara. */
+export const genderLabels = {
+  mixto: "Mujeres y hombres",
+  mujeres: "Solo mujeres",
+  hombres: "Solo hombres",
+} as const;
+
+/** Nombres de las cuatro categorías de la Agencia, de más a menos. */
+export const categoryLabels: Record<PerformanceCategory, string> = {
+  alto: "Alto",
+  medio: "Medio",
+  medio_bajo: "Medio-Bajo",
+  insuficiente: "Insuficiente",
+};
+
+/** Qué significa cada categoría, según la Agencia. */
+export const categoryMeanings: Record<PerformanceCategory, string> = {
+  alto: "Sobresale respecto de lo esperado para su contexto.",
+  medio: "Logra lo esperado para su contexto.",
+  medio_bajo: "Está por debajo de lo esperado para su contexto.",
+  insuficiente:
+    "Está muy por debajo de lo esperado para su contexto. Recibe apoyo prioritario y más visitas.",
+};
+
+export const stageLabels: Record<SchoolStage, string> = {
+  basica: "Básica",
+  media: "Media",
+};
+
+/** Participa en el Sistema de Admisión Escolar: ahí se piden sus cupos. */
+export const takesApplications = (profile: SchoolProfile) =>
+  profile.declared !== null;
+
+/** Cursos que el colegio imparte o para los que ofreció cupos. */
+export const openCourses = (profile: SchoolProfile) =>
+  profile.courses.filter((c) => c.students > 0 || c.places > 0);
+
+/** «1 curso de 34 estudiantes» o «2 cursos, 68 estudiantes». */
+export function enrolledText(
+  { classes, students }: SchoolCourse,
+  year: number
+): string {
+  if (students === 0) return `Sin estudiantes en ${year}`;
+  return `${classes} ${classes === 1 ? "curso" : "cursos"}, ${formatNumber(students)} ${students === 1 ? "estudiante" : "estudiantes"}`;
+}
+
+const officialSheet = "https://admision.mineduc.cl/vitrina-vue/establecimiento/";
+const officialCategory =
+  "https://xn--categoriadesempeo-uxb.agenciaeducacion.cl/?rbd=";
+
+/** Ficha del colegio en los sitios oficiales, por su RBD. */
+export function officialLinks({ school, categories, profile }: SchoolCard) {
+  const rbd = school.id.slice(school.id.lastIndexOf("-") + 1);
+  return {
+    admission: takesApplications(profile) ? `${officialSheet}${rbd}` : null,
+    category: categories.length > 0 ? `${officialCategory}${rbd}` : null,
+  };
+}
+
+/** Primera letra en mayúscula. */
+export function capitalize(text: string): string {
+  return text.charAt(0).toUpperCase() + text.slice(1);
 }

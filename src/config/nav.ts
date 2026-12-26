@@ -113,7 +113,7 @@ export function communeNav(commune: CommuneConfig): NavItem[] {
       title: "Colegios",
       href: `${base}/colegios`,
       icon: "colegios",
-      description: "Estudiantes, Simce y otros resultados",
+      description: "Cupos, resultados y comparador de colegios",
       enabled: commune.features.schools,
     },
     {

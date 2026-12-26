@@ -38,11 +38,19 @@ export function SearchBox({
   const matches = useMemo(() => {
     const q = foldText(query.trim());
     if (q.length < 2) return [];
+    const words = q.split(/\s+/);
     return entries
       .map((entry) => {
         const title = foldText(entry.title);
         const description = foldText(entry.description);
-        const score = title.includes(q) ? 2 : description.includes(q) ? 1 : 0;
+        /* Primero la frase tal cual; después, sus palabras en otro orden. */
+        const score = title.includes(q)
+          ? 3
+          : description.includes(q)
+            ? 2
+            : words.every((w) => `${title} ${description}`.includes(w))
+              ? 1
+              : 0;
         return { entry, score };
       })
       .filter((r) => r.score > 0)
