@@ -4,10 +4,17 @@ import {
   type CommuneTerritory,
 } from "@/data/communes";
 import type {
+  BusNetwork,
+  CommerceProfile,
+  CommuneHistory,
+  GreenArea,
+  Nursery,
   Organization,
   OrganizationType,
   Place,
   PlaceCategory,
+  Shop,
+  StreetMap,
 } from "@/types";
 
 /** Repositorio de comunidad por comuna: directorio y organizaciones. */
@@ -32,6 +39,39 @@ export async function getCommuneTerritory(
   communeId: string
 ): Promise<CommuneTerritory | null> {
   return getCommuneData(communeId).territory;
+}
+
+/** Jardines infantiles y salas cuna públicos. */
+export async function getNurseries(communeId: string): Promise<Nursery[]> {
+  return [...getCommuneData(communeId).nurseries];
+}
+
+/** Paraderos y recorridos de micros (null si no hay datos). */
+export async function getBusNetwork(
+  communeId: string
+): Promise<BusNetwork | null> {
+  return getCommuneData(communeId).busNetwork;
+}
+
+/** Plazas, parques y otras áreas verdes, de mayor a menor. */
+export async function getGreenAreas(communeId: string): Promise<GreenArea[]> {
+  return [...getCommuneData(communeId).greenAreas];
+}
+
+/** Locales del registro municipal y patentes por rubro y sector. */
+export async function getCommerce(
+  communeId: string
+): Promise<{ shops: Shop[]; profile: CommerceProfile | null }> {
+  const data = getCommuneData(communeId);
+  return { shops: [...data.shops], profile: data.commerce };
+}
+
+/** Hitos, etapas y censos, con el dibujo de sus calles. */
+export async function getHistory(
+  communeId: string
+): Promise<{ history: CommuneHistory; map: StreetMap } | null> {
+  const { history, streetMap } = getCommuneData(communeId);
+  return history && streetMap ? { history, map: streetMap } : null;
 }
 
 export async function getOrganizations(

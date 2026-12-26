@@ -1,6 +1,14 @@
 "use client";
 
-import { useEffect, useMemo, useState, useSyncExternalStore } from "react";
+import {
+  memo,
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  useSyncExternalStore,
+} from "react";
 import dynamic from "next/dynamic";
 import {
   ListIcon,
@@ -25,6 +33,7 @@ import { foldText, telHref } from "@/lib/format";
 import { todayInChile } from "@/lib/weekdays";
 import { cn } from "@/lib/utils";
 
+import { loadLayer, type MapLayer } from "./map-layers";
 import { glyphs, type MapPlace } from "./map-shared";
 import { PlaceSheet } from "./place-sheet";
 
@@ -51,12 +60,15 @@ const MapView3D = dynamic(() => import("./map-view-3d"), {
 
 /*
  * Color por categoría. Los marcadores van sobre el mapa base claro de
- * OpenStreetMap (que no cambia con el tema), así que la paleta se validó en
- * modo claro y con todos los pares (un mapa es un gráfico de dispersión):
- * municipal, salud, deporte, seguridad, ferias y educación pasan el
- * validador de dataviz (peor par para daltonismo: deporte–salud, ΔE 9,2). El resto de categorías aún no aparece en ningún
- * mapa real; al sumarlas hay que volver a validar. Cada marcador lleva
- * además un glifo propio, así que el color nunca es la única pista.
+ * OpenStreetMap, así que la paleta se validó en modo claro y con todos los
+ * pares (un mapa es un gráfico de dispersión): municipal, salud, deporte,
+ * seguridad, ferias, educación y comercio pasan el validador de dataviz
+ * (peor par para daltonismo: deporte–salud, ΔE 9,2). Más colores ya no se
+ * distinguirían entre sí, por eso los jardines llevan el de los colegios con
+ * otra figura. Paraderos y áreas verdes se ven solos, nunca junto a otra
+ * categoría. Comunitario y medioambiente aún no aparecen en ningún mapa
+ * real; al sumarlas hay que volver a validar. El color nunca es la única
+ * pista: cada marcador, filtro y fila de la lista lleva su figura.
  */
 const categoryColors: Record<string, string> = {
   municipal: "#2a78d6",
@@ -65,6 +77,10 @@ const categoryColors: Record<string, string> = {
   seguridad: "#4a3aa7",
   feria: "#c2398a",
   educacion: "#7a5a00",
+  jardin: "#7a5a00",
+  comercio: "#8a2849",
+  paradero: "#17375e",
+  verde: "#008300",
   comunitario: "#e87ba4",
   medioambiente: "#008300",
 };
@@ -73,12 +89,42 @@ const categoryLabels: Record<string, string> = {
   municipal: "Municipal",
   salud: "Salud",
   educacion: "Colegios",
+  jardin: "Jardines infantiles",
   deporte: "Deporte",
   comunitario: "Comunitario",
   medioambiente: "Medioambiente",
   seguridad: "Seguridad",
   feria: "Ferias",
+  comercio: "Comercio",
+  paradero: "Paraderos",
+  verde: "Áreas verdes",
 };
+
+/** El marcador del mapa en chico: color y figura de su categoría. */
+function CategoryDot({
+  category,
+  className = "size-5",
+}: {
+  category: string;
+  className?: string;
+}) {
+  return (
+    <span
+      aria-hidden="true"
+      className={cn(
+        "flex shrink-0 items-center justify-center rounded-full",
+        className
+      )}
+      style={{ background: categoryColors[category] ?? "#17375e" }}
+    >
+      <svg
+        viewBox="0 0 24 24"
+        className="size-[60%]"
+        dangerouslySetInnerHTML={{ __html: glyphs[category] ?? "" }}
+      />
+    </span>
+  );
+}
 
 /* Filtro especial: las ferias que funcionan hoy. */
 const TODAY = "__hoy";
@@ -93,7 +139,13 @@ interface CommuneMapProps {
   keyPlaces?: KeyPlace[];
   /** Sectores y unidades vecinales oficiales, si la comuna los publica. */
   territory?: CommuneTerritory | null;
+  /** Capas que se descargan al elegirlas (paraderos, áreas verdes). */
+  layers?: MapLayer[];
 }
+
+const noLayers: MapLayer[] = [];
+/** Filas que muestra la lista antes de «Ver los N». */
+const LIST_LIMIT = 60;
 
 type Division = "sectors" | "units" | "none";
 
@@ -159,13 +211,14 @@ type Locate =
  * solo al tocar el botón, se usa en su navegador para ordenar la lista y
  * decirle en qué sector está, y no se guarda ni se envía.
  */
-export function CommuneMap({
+function CommuneMapBase({
   places,
   center,
   zoom,
   boundary = null,
   keyPlaces = [],
   territory = null,
+  layers = noLayers,
 }: CommuneMapProps) {
   const categories = useMemo(
     () => [...new Set(places.map((p) => p.category))],
@@ -173,6 +226,32 @@ export function CommuneMap({
   );
   const [active, setActive] = useState<string | null>(null);
   const [selectedId, setSelectedId] = useState<string | null>(null);
+  /* Capa elegida: reemplaza a los lugares mientras está activa. */
+  const layer = layers.find((l) => l.category === active) ?? null;
+  const [loaded, setLoaded] = useState<
+    Record<string, MapPlace[] | "loading" | "error">
+  >({});
+  const requestedRef = useRef(new Set<string>());
+  const layerData = layer ? loaded[layer.category] : undefined;
+  const source = useMemo(
+    () => (layer ? (Array.isArray(layerData) ? layerData : []) : places),
+    [layer, layerData, places]
+  );
+  const openLayer = useCallback((next: MapLayer) => {
+    const { category } = next;
+    setActive(category);
+    setSelectedId(null);
+    if (requestedRef.current.has(category)) return;
+    requestedRef.current.add(category);
+    setLoaded((all) => ({ ...all, [category]: "loading" }));
+    loadLayer(next).then(
+      (data) => setLoaded((all) => ({ ...all, [category]: data })),
+      () => {
+        requestedRef.current.delete(category);
+        setLoaded((all) => ({ ...all, [category]: "error" }));
+      }
+    );
+  }, []);
   const [locate, setLocate] = useState<Locate>({ state: "idle" });
   const position = locate.state === "ready" ? locate.position : null;
   const [division, setDivision] = useState<Division>(
@@ -224,19 +303,27 @@ export function CommuneMap({
 
   const inCategory = useMemo(() => {
     const words = foldText(query).split(/\s+/).filter(Boolean);
-    return places.filter((p) => {
+    return source.filter((p) => {
       if (active === TODAY) {
         if (!today || !p.days?.includes(today)) return false;
       } else if (active && p.category !== active) return false;
       if (words.length === 0) return true;
       const text = foldText(
-        [p.name, p.address, p.sector, p.schedule, categoryLabels[p.category], ...(p.details ?? [])]
+        [
+          p.name,
+          p.address,
+          p.sector,
+          p.schedule,
+          categoryLabels[p.category],
+          ...(p.details ?? []),
+          ...(p.lines ?? []).map((l) => `${l.route} ${l.to}`),
+        ]
           .filter(Boolean)
           .join(" ")
       );
       return words.every((w) => text.includes(w));
     });
-  }, [places, active, today, query]);
+  }, [source, active, today, query]);
   const visible = useMemo(
     () =>
       sector ? inCategory.filter((p) => p.sector === sector.name) : inCategory,
@@ -259,6 +346,8 @@ export function CommuneMap({
   }, [visible, position]);
 
   const filtered = active !== null || sectorId !== null || query.trim() !== "";
+  /* «paraderos», «áreas verdes». */
+  const layerName = layer ? categoryLabels[layer.category].toLowerCase() : null;
   function clearFilters() {
     setActive(null);
     setSectorId(null);
@@ -276,7 +365,15 @@ export function CommuneMap({
      cuesta manejarla con el dedo. La lista completa está a un toque. */
   const COMPACT = 5;
   const compactList = !isDesktop && showMap;
-  const shownList = compactList ? listed.slice(0, COMPACT) : listed;
+  /* Con cientos de filas la página se pone lenta: van las primeras y el
+     resto a pedido. Al cambiar de filtro vuelve a la lista corta. */
+  const listKey = `${active}|${sectorId}|${query}`;
+  const [fullList, setFullList] = useState<string | null>(null);
+  const shownList = compactList
+    ? listed.slice(0, COMPACT)
+    : fullList === listKey
+      ? listed
+      : listed.slice(0, LIST_LIMIT);
 
   const selected = visible.find((p) => p.id === selectedId) ?? null;
   const nearby = useMemo(() => {
@@ -308,6 +405,17 @@ export function CommuneMap({
               ?.scrollIntoView({ behavior: "smooth", block: "center" });
             return;
           }
+          /* #paraderos o #areas-verdes: abre esa capa. */
+          const target = layers.find((l) => l.hash === id);
+          if (target) {
+            setQuery("");
+            setSectorId(null);
+            openLayer(target);
+            document
+              .getElementById("mapa-comunal")
+              ?.scrollIntoView({ behavior: "smooth", block: "center" });
+            return;
+          }
           if (!places.some((p) => p.id === id)) return;
           setActive(null);
           setQuery("");
@@ -320,7 +428,7 @@ export function CommuneMap({
         },
         { initial: true }
       ),
-    [places, sectors]
+    [places, sectors, layers, openLayer]
   );
 
   function findMe() {
@@ -453,17 +561,7 @@ export function CommuneMap({
                   title={place.name}
                   className="flex min-h-11 shrink-0 items-center gap-2 rounded-lg border bg-card py-1 pr-3 pl-1.5 text-sm font-semibold whitespace-nowrap text-primary hover:bg-accent"
                 >
-                  <span
-                    aria-hidden="true"
-                    className="flex size-7 items-center justify-center rounded-full"
-                    style={{ background: categoryColors[place.category] ?? "#17375e" }}
-                  >
-                    <svg
-                      viewBox="0 0 24 24"
-                      className="size-4"
-                      dangerouslySetInnerHTML={{ __html: glyphs[place.category] ?? "" }}
-                    />
-                  </span>
+                  <CategoryDot category={place.category} className="size-7" />
                   {key.label}
                 </button>
               );
@@ -492,13 +590,9 @@ export function CommuneMap({
               type="button"
               onClick={() => setActive(active === TODAY ? null : TODAY)}
               aria-pressed={active === TODAY}
-              className={cn(chipClass(active === TODAY), "flex items-center gap-2")}
+              className={cn(chipClass(active === TODAY), "flex items-center gap-2 pl-2")}
             >
-              <span
-                aria-hidden="true"
-                className="size-2.5 rounded-full"
-                style={{ background: categoryColors.feria }}
-              />
+              <CategoryDot category="feria" />
               Ferias de hoy ({todayCount})
             </button>
           )}
@@ -511,14 +605,25 @@ export function CommuneMap({
                 type="button"
                 onClick={() => setActive(isActive ? null : category)}
                 aria-pressed={isActive}
-                className={cn(chipClass(isActive), "flex items-center gap-2")}
+                className={cn(chipClass(isActive), "flex items-center gap-2 pl-2")}
               >
-                <span
-                  aria-hidden="true"
-                  className="size-2.5 rounded-full"
-                  style={{ background: categoryColors[category] ?? "#17375e" }}
-                />
+                <CategoryDot category={category} />
                 {categoryLabels[category] ?? category} ({count})
+              </button>
+            );
+          })}
+          {layers.map((l) => {
+            const isActive = active === l.category;
+            return (
+              <button
+                key={l.category}
+                type="button"
+                onClick={() => (isActive ? setActive(null) : openLayer(l))}
+                aria-pressed={isActive}
+                className={cn(chipClass(isActive), "flex items-center gap-2 pl-2")}
+              >
+                <CategoryDot category={l.category} />
+                {categoryLabels[l.category]} ({l.count})
               </button>
             );
           })}
@@ -602,10 +707,23 @@ export function CommuneMap({
 
       <div aria-live="polite" className="mb-3 text-sm text-muted-foreground">
         <p className="flex min-h-9 flex-wrap items-center gap-x-3">
-          {filtered ? (
+          {layerData === "loading" ? (
+            <span>Cargando {layerName}…</span>
+          ) : layerData === "error" ? (
+            <span>
+              No pudimos cargar {layerName}.{" "}
+              <button
+                type="button"
+                onClick={() => layer && openLayer(layer)}
+                className="inline-flex min-h-9 items-center font-semibold text-brand-teal-ink underline underline-offset-4"
+              >
+                Intentar de nuevo
+              </button>
+            </span>
+          ) : filtered ? (
             <span>
               Mostrando <strong className="text-foreground">{visible.length}</strong>{" "}
-              de {places.length} lugares
+              de {source.length} {layerName ?? "lugares"}
             </span>
           ) : (
             <span>
@@ -734,7 +852,7 @@ export function CommuneMap({
           {compactList && position && listed.length > 0 && (
             <p className="mb-1.5 text-sm font-semibold">Los más cercanos a ti</p>
           )}
-          {listed.length === 0 && (
+          {listed.length === 0 && (!layer || Array.isArray(layerData)) && (
             <p className="rounded-lg border bg-card px-3 py-3 text-sm text-muted-foreground">
               No hay lugares{active ? " de esta categoría" : ""}
               {query.trim() && ` que calcen con «${query.trim()}»`}
@@ -765,13 +883,7 @@ export function CommuneMap({
                     className="block w-full text-left"
                   >
                     <span className="flex items-center gap-2">
-                      <span
-                        aria-hidden="true"
-                        className="size-2.5 shrink-0 rounded-full"
-                        style={{
-                          background: categoryColors[place.category] ?? "#17375e",
-                        }}
-                      />
+                      <CategoryDot category={place.category} />
                       <span className="text-sm leading-snug font-semibold text-primary">
                         <span className="sr-only">
                           {categoryLabels[place.category] ?? place.category}:{" "}
@@ -808,6 +920,11 @@ export function CommuneMap({
                         {detail}
                       </span>
                     ))}
+                    {place.lines && (
+                      <span className="mt-0.5 block text-xs text-foreground">
+                        {[...new Set(place.lines.map((l) => l.route))].join(", ")}
+                      </span>
+                    )}
                   </button>
                   <div className="mt-1 flex flex-wrap items-center gap-x-3 text-xs font-semibold">
                     {place.phone && (
@@ -825,6 +942,16 @@ export function CommuneMap({
                         className="inline-flex min-h-8 items-center text-brand-teal-ink hover:underline"
                       >
                         Ficha
+                      </a>
+                    )}
+                    {place.link && (
+                      <a
+                        href={place.link.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex min-h-8 items-center text-brand-teal-ink hover:underline"
+                      >
+                        {place.link.label}
                       </a>
                     )}
                     <a
@@ -849,18 +976,31 @@ export function CommuneMap({
                 </li>
               );
             })}
+            {/* Dentro de la lista: así mide lo mismo que el mapa. */}
+            {!compactList && listed.length > shownList.length && (
+              <li>
+                <button
+                  type="button"
+                  onClick={() => setFullList(listKey)}
+                  className="flex min-h-11 w-full items-center justify-center rounded-lg border bg-card text-sm font-semibold text-brand-teal-ink hover:bg-accent"
+                >
+                  Ver la lista completa ({listed.length})
+                </button>
+              </li>
+            )}
           </ul>
           {compactList && listed.length > COMPACT && (
             <button
               type="button"
               onClick={() => {
                 setViewChoice("list");
+                setFullList(listKey);
                 setSelectedId(null);
               }}
               className="mt-2 flex min-h-11 w-full items-center justify-center gap-2 rounded-lg border bg-card text-sm font-semibold text-brand-teal-ink hover:bg-accent"
             >
               <ListIcon aria-hidden="true" className="size-4" />
-              Ver los {listed.length} lugares en una lista
+              Ver la lista completa ({listed.length})
             </button>
           )}
         </section>
@@ -881,3 +1021,14 @@ export function CommuneMap({
     </div>
   );
 }
+
+/*
+ * Si se toca un enlace mientras la página se precarga, Next la entrega dos
+ * veces: lo precargado y, más tarde, la respuesta completa. Son los mismos
+ * datos en objetos nuevos. Sin esta comparación, la segunda entrega rehace el
+ * mapa y cierra la ficha que el vecino acababa de abrir.
+ */
+export const CommuneMap = memo(
+  CommuneMapBase,
+  (before, after) => JSON.stringify(before) === JSON.stringify(after)
+);

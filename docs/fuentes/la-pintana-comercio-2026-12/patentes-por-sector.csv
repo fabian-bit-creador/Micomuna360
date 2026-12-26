@@ -1,0 +1,44 @@
+tipo,sector_en_la_capa,patentes
+alcoholes,,3
+alcoholes,ANTUMAPU,1
+alcoholes,CENTRO,108
+alcoholes,EL CASTILLO,60
+alcoholes,EL ROBLE,52
+alcoholes,EX FUNDO LA PRIMAVERA,1
+alcoholes,HUERTOS JOSE MAZA,11
+alcoholes,LAS ROSAS,9
+alcoholes,MAPUHUE,7
+alcoholes,SANTO TOMAS,46
+alcoholes,SUBCENTRO DE EQUIPAMIENTO METROPOLITANO,1
+comercial,,7
+comercial,ANTUMAPU,4
+comercial,CENTRO,297
+comercial,CENTRO CIVICO,2
+comercial,CENTRRO,1
+comercial,EL CASTILLO,96
+comercial,EL ROBLE,185
+comercial,EX FUNDO LA PRIMAVERA,21
+comercial,EX FUNDO SAN ANTONIO,6
+comercial,HUERTOS JOSE MAZA,98
+comercial,LAS ROSAS,114
+comercial,MAPUHUE,39
+comercial,SANTO TOMAS,102
+comercial,SUBCENTRO DE EQUIPAMIENTO METROPOLITANO,22
+industrial,CENTRO,4
+industrial,EX FUNDO LA PRIMAVERA,15
+industrial,EX FUNDO SAN ANTONIO,1
+industrial,HUERTOS JOSE MAZA,27
+industrial,LAS ROSAS,7
+industrial,MAPUHUE,10
+industrial,SUBCENTRO DE EQUIPAMIENTO METROPOLITANO,1
+microempresa,,20
+microempresa,ANTUMAPU,18
+microempresa,CENTRO,348
+microempresa,EL CASTILLO,190
+microempresa,EL ROBLE,271
+microempresa,EX FUNDO LA PRIMAVERA,6
+microempresa,EX FUNDO SAN ANTONIO,2
+microempresa,HUERTOS JOSE MAZA,21
+microempresa,LAS ROSAS,20
+microempresa,MAPUHUE,38
+microempresa,SANTO TOMAS,229

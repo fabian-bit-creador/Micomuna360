@@ -33,6 +33,8 @@ export const laPintana: CommuneConfig = {
     dataPage: true,
     schools: true,
     balance: true,
+    commerce: true,
+    history: true,
     community: false,
     directory: true,
     services: true,

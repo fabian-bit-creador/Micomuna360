@@ -1,11 +1,21 @@
 import type {
   AccountingBalanceRow,
+  AdmissionProcess,
+  BusNetwork,
+  CommerceProfile,
+  CommuneHistory,
+  GraduateOutcomes,
+  GreenArea,
+  Nursery,
+  Shop,
+  StreetMap,
   BudgetDocumentIndexRow,
   BenefitOrientation,
   BudgetLine,
   Category,
   ContextIndicator,
   EnrollmentByDependency,
+  EnrollmentGuide,
   FinancialReport,
   ReportedLiabilityRow,
   CitizenRequest,
@@ -16,6 +26,7 @@ import type {
   Location,
   NewsArticle,
   Organization,
+  PerformanceCategories,
   Photo,
   Place,
   Procedure,
@@ -24,9 +35,12 @@ import type {
   KeyPlace,
   CommuneBalance,
   School,
+  SchoolProfiles,
   SchoolReference,
   SchoolResults,
   StreetMarket,
+  TechnicalLinks,
+  TechnicalNote,
   UsefulPhone,
 } from "@/types";
 
@@ -117,6 +131,34 @@ export interface CommuneData {
   schoolResults: SchoolResults[];
   /** Promedios de la comuna y la región; null si no hay resultados. */
   schoolReference: SchoolReference | null;
+  /** Qué pasa después de 4° medio; null si no hay datos. */
+  graduateOutcomes: GraduateOutcomes | null;
+  /** Fechas de la admisión a la educación superior, en orden. */
+  admission: AdmissionProcess | null;
+  /** Categoría de Desempeño de cada colegio; null si no hay datos. */
+  performance: PerformanceCategories | null;
+  /** Cursos, cupos y vida de cada colegio; null si no hay datos. */
+  schoolProfiles: SchoolProfiles | null;
+  /** Cómo pedir un cupo hoy; null si no hay datos. */
+  enrollmentGuide: EnrollmentGuide | null;
+  /** Prácticas y convenios de los colegios técnicos; null si no hay datos. */
+  technicalLinks: TechnicalLinks | null;
+  /** Lo que publican colegios y fundaciones sobre sus vínculos. */
+  technicalNotes: TechnicalNote[];
+  /** Jardines infantiles y salas cuna públicos. */
+  nurseries: Nursery[];
+  /** Paraderos y recorridos de micros; null si no hay datos. */
+  busNetwork: BusNetwork | null;
+  /** Plazas, parques y otras áreas verdes, de mayor a menor. */
+  greenAreas: GreenArea[];
+  /** Comercio y servicios del registro municipal. */
+  shops: Shop[];
+  /** Patentes municipales por rubro y sector; null si no hay datos. */
+  commerce: CommerceProfile | null;
+  /** Hitos, etapas y censos de la comuna; null si no hay fuentes. */
+  history: CommuneHistory | null;
+  /** La comuna dibujada con sus calles; null si no hay datos. */
+  streetMap: StreetMap | null;
   /** Finanzas, economía local y señales de riesgo; null si no hay datos. */
   communeBalance: CommuneBalance | null;
   /** Accesos directos del mapa, en el orden en que se muestran. */

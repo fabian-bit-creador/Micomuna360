@@ -16,6 +16,34 @@ import {
 import "leaflet/dist/leaflet.css";
 import "leaflet.markercluster/dist/MarkerCluster.css";
 
+/** Acercamiento con que se ve un lugar elegido en la lista: su manzana. */
+const PLACE_ZOOM = 16;
+
+/** Va hasta el lugar y lo separa de su grupo; después avisa. */
+function goTo(
+  map: L.Map,
+  cluster: L.MarkerClusterGroup,
+  marker: L.Marker,
+  done: () => void
+) {
+  if (map.getZoom() < PLACE_ZOOM) {
+    map.setView(marker.getLatLng(), PLACE_ZOOM, { animate: false });
+  }
+  /* Los grupos se separan con una animación. Pedir el lugar antes de que
+     termine deja el aviso sin llegar, y la ficha sin abrirse. En ese rato se
+     pudo salir de la página o cambiar de filtro: entonces no se hace nada. */
+  const show = () => {
+    if (map.hasLayer(cluster) && cluster.hasLayer(marker)) {
+      cluster.zoomToShowLayer(marker, done);
+    }
+  };
+  const { _inZoomAnimation: moving } = cluster as L.MarkerClusterGroup & {
+    _inZoomAnimation?: number;
+  };
+  if (moving) cluster.once("animationend", show);
+  else show();
+}
+
 /** Superficie aproximada de un polígono (para ordenar rótulos). */
 function ringArea(ring: [number, number][]): number {
   let sum = 0;
@@ -66,6 +94,8 @@ export default function MapView({
   /* El #id de llegada se atiende una sola vez: después, filtrar o cambiar
      de sector debe encuadrar lo filtrado y no volver a ese lugar. */
   const hashHandledRef = useRef(false);
+  /* Tocó el marcador en el mapa: ahí se respeta el acercamiento que tenía. */
+  const tappedRef = useRef(false);
   /* Reacomoda los rótulos de sectores (ver más abajo); los marcadores la
      llaman cuando cambian. */
   const syncLabelsRef = useRef<() => void>(() => {});
@@ -116,7 +146,7 @@ export default function MapView({
     labelPane.style.zIndex = "450";
     labelPane.style.pointerEvents = "none";
     areaLayerRef.current = L.layerGroup().addTo(map);
-    /* Franjas de las ferias: bajo los marcadores. */
+    /* Franjas de las ferias y áreas verdes: bajo los marcadores. */
     shapeLayerRef.current = L.layerGroup().addTo(map);
     clusterRef.current = L.markerClusterGroup({
       showCoverageOnHover: false,
@@ -208,7 +238,7 @@ export default function MapView({
       });
       const marker = L.marker([place.lat, place.lng], { icon, title: place.name });
       if (place.shape && shapes) {
-        L.polygon(place.shape, {
+        L.polygon(place.shape.map((ring) => [ring]), {
           color,
           weight: 2,
           fillColor: color,
@@ -222,7 +252,10 @@ export default function MapView({
           .addTo(shapes);
       }
       if (sheetMode) {
-        marker.on("click", () => onSelectRef.current?.(place.id));
+        marker.on("click", () => {
+          tappedRef.current = true;
+          onSelectRef.current?.(place.id);
+        });
         cluster.addLayer(marker);
         markers.set(place.id, marker);
         continue;
@@ -241,8 +274,8 @@ export default function MapView({
       : decodeURIComponent(window.location.hash.slice(1));
     hashHandledRef.current = true;
     const target = markers.get(targetId);
-    if (target) {
-      cluster.zoomToShowLayer(target, () =>
+    if (target && mapRef.current) {
+      goTo(mapRef.current, cluster, target, () =>
         sheetMode ? onSelectRef.current?.(targetId) : target.openPopup()
       );
     } else if (places.length > 1 && mapRef.current) {
@@ -355,20 +388,22 @@ export default function MapView({
     if (!selectedId) return;
     const marker = markersRef.current.get(selectedId);
     const cluster = clusterRef.current;
-    if (!marker || !cluster || marker.isPopupOpen()) return;
-    cluster.zoomToShowLayer(marker, () => {
+    const map = mapRef.current;
+    if (!map || !marker || !cluster || marker.isPopupOpen()) return;
+    const open = () => {
       if (!sheetMode) {
         marker.openPopup();
         return;
       }
       /* La hoja del celular tapa la parte de abajo del mapa: el lugar va en
          el cuarto superior. */
-      const map = mapRef.current;
-      if (!map) return;
       const point = map.latLngToContainerPoint(marker.getLatLng());
       const size = map.getSize();
       map.panBy([point.x - size.x / 2, point.y - size.y / 4]);
-    });
+    };
+    if (tappedRef.current) cluster.zoomToShowLayer(marker, open);
+    else goTo(map, cluster, marker, open);
+    tappedRef.current = false;
   }, [selectedId, sheetMode]);
 
   // Posición del vecino: un punto azul que no sale de su navegador.

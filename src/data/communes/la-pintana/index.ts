@@ -1,4 +1,5 @@
 import type { CommuneData } from "../types";
+import { admission } from "./admission";
 import { balance } from "./balance";
 import { events } from "./events";
 import { phones } from "./phones";
@@ -6,19 +7,31 @@ import { photos } from "./photos";
 import { keyPlaces, places } from "./places";
 import { benefits } from "./benefits";
 import { boundary } from "./boundary";
+import { busNetwork } from "./bus-network";
+import { commerce, shops } from "./commerce";
+import { enrollmentGuide } from "./enrollment-guide";
 import { financialReports } from "./financial-reports";
+import { graduateOutcomes } from "./graduate-outcomes";
+import { greenAreas } from "./green-areas";
+import { history } from "./history";
 import { contextIndicators, enrollment } from "./indicators";
+import { nurseries } from "./nurseries";
 import { accountingBalance } from "./transparency/accounting-balance";
 import { budgetExecution } from "./transparency/budget-execution";
 import { budgetDocumentIndex } from "./transparency/budget-index";
 import { reportedLiabilities } from "./transparency/liabilities";
+import { schoolCategories } from "./school-categories";
+import { schoolProfiles } from "./school-profiles";
 import { schoolReference, schoolResults } from "./school-results";
 import { schools } from "./schools";
 import { services } from "./services";
 import { sources } from "./sources";
 import { sportsPrograms } from "./sports";
 import { addressSectors } from "./sports-sectors";
+import { streetMap } from "./street-map";
 import { streetMarkets } from "./street-markets";
+import { technicalLinks } from "./technical-links";
+import { technicalNotes } from "./technical-notes";
 import { territory } from "./territory";
 
 /**
@@ -59,6 +72,20 @@ export const laPintanaData: CommuneData = {
   schools,
   schoolResults,
   schoolReference,
+  graduateOutcomes,
+  admission,
+  performance: schoolCategories,
+  schoolProfiles,
+  enrollmentGuide,
+  technicalLinks,
+  technicalNotes,
+  nurseries,
+  busNetwork,
+  greenAreas,
+  shops,
+  commerce,
+  history,
+  streetMap,
   communeBalance: balance,
   keyPlaces,
   addressSectors,

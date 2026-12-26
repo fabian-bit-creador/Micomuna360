@@ -19,6 +19,16 @@ test.describe("Portada", () => {
     await expect(page).toHaveURL(/\/la-pintana\/servicios#/);
   });
 
+  test("encuentra aunque las palabras vayan en otro orden", async ({ page }) => {
+    await page.goto("/la-pintana");
+    await page
+      .getByRole("searchbox", { name: "Buscador ciudadano" })
+      .fill("matrícula colegio");
+    await expect(
+      page.getByRole("link", { name: /Cómo pedir un cupo en un colegio/ })
+    ).toHaveAttribute("href", "/la-pintana/colegios#postular");
+  });
+
   test("«Lo más buscado» completa el buscador", async ({ page }) => {
     await page.goto("/la-pintana");
     await page.getByRole("button", { name: "Permiso de circulación" }).click();
@@ -62,7 +72,7 @@ test.describe("Portada", () => {
     await expect(page.getByLabel("Lugares del sector")).toHaveValue(
       "sector-centro"
     );
-    await expect(page.getByText(/^Mostrando \d+ de 111 lugares$/)).toBeVisible();
+    await expect(page.getByText(/^Mostrando \d+ de 180 lugares$/)).toBeVisible();
   });
 
   test("la portada dice qué ferias hay hoy y las abre en el mapa", async ({
@@ -189,7 +199,7 @@ test.describe("Mapa", () => {
   }) => {
     test.skip(isMobile, "En el celular la ficha va en una hoja inferior");
     await page.goto("/la-pintana/mapa");
-    const list = page.getByRole("region", { name: "Lugares" });
+    const list = page.getByRole("region", { name: "Lugares", exact: true });
     const first = list.getByRole("listitem").first();
     // Primera línea del botón: «Categoría: Nombre» (la categoría es solo
     // para lectores de pantalla); la segunda es la dirección.
@@ -212,7 +222,7 @@ test.describe("Mapa", () => {
     test.skip(!isMobile, "Solo en el celular");
     await page.goto("/la-pintana/mapa");
     await expect(page.locator(".leaflet-container")).toBeVisible();
-    const list = page.getByRole("region", { name: "Lugares" });
+    const list = page.getByRole("region", { name: "Lugares", exact: true });
     await list.getByRole("listitem").first().getByRole("button").first().click();
     const sheet = page.locator('section[aria-labelledby="ficha-lugar"]');
     await expect(sheet).toBeVisible();
@@ -307,7 +317,7 @@ test.describe("Mapa", () => {
     page,
   }) => {
     await page.goto("/la-pintana/mapa");
-    const list = page.getByRole("region", { name: "Lugares" });
+    const list = page.getByRole("region", { name: "Lugares", exact: true });
     await list.getByRole("link", { name: "Ficha", exact: true }).first().click();
     await expect(page).toHaveURL(/#ficha-/);
     const id = new URL(page.url()).hash.slice(1);
@@ -319,20 +329,20 @@ test.describe("Mapa", () => {
   }) => {
     await page.goto("/la-pintana/mapa");
     await expect(page.locator(".leaflet-container")).toBeVisible();
-    await expect(page.getByText(/^111 lugares en el mapa$/)).toBeVisible();
+    await expect(page.getByText(/^180 lugares en el mapa$/)).toBeVisible();
     const select = page.getByLabel("Lugares del sector");
     const option = await select
       .locator("option")
       .filter({ hasText: /^Centro \(/ })
       .getAttribute("value");
     await select.selectOption(option!);
-    const counter = page.getByText(/^Mostrando \d+ de 111 lugares$/);
+    const counter = page.getByText(/^Mostrando \d+ de 180 lugares$/);
     await expect(counter).toBeVisible();
     const shown = Number((await counter.innerText()).match(/\d+/)![0]);
     expect(shown).toBeGreaterThan(0);
-    expect(shown).toBeLessThan(111);
+    expect(shown).toBeLessThan(180);
     await page.getByRole("button", { name: "Quitar filtros" }).click();
-    await expect(page.getByText(/^111 lugares en el mapa$/)).toBeVisible();
+    await expect(page.getByText(/^180 lugares en el mapa$/)).toBeVisible();
     await expect(select).toHaveValue("");
   });
 
@@ -391,11 +401,11 @@ test.describe("Mapa", () => {
     test.skip(!isMobile, "En escritorio la lista completa va al lado del mapa");
     await page.goto("/la-pintana/mapa");
     await expect(page.locator(".leaflet-container")).toBeVisible();
-    const list = page.getByRole("region", { name: "Lugares" });
+    const list = page.getByRole("region", { name: "Lugares", exact: true });
     await expect(list.getByRole("listitem")).toHaveCount(5);
-    await list.getByRole("button", { name: "Ver los 111 lugares en una lista" }).click();
+    await list.getByRole("button", { name: "Ver la lista completa (180)" }).click();
     await expect(page.locator(".leaflet-container")).toBeHidden();
-    await expect(list.getByRole("listitem")).toHaveCount(111);
+    await expect(list.getByRole("listitem")).toHaveCount(180);
   });
 
   test("los accesos directos abren el lugar, aunque haya un filtro puesto", async ({
@@ -412,7 +422,7 @@ test.describe("Mapa", () => {
     await expect(
       isMobile ? page.locator("#ficha-lugar") : page.locator(".leaflet-popup")
     ).toContainText("Santiago de Nueva Extremadura");
-    await expect(page.getByText(/^111 lugares en el mapa$/)).toBeAttached();
+    await expect(page.getByText(/^180 lugares en el mapa$/)).toBeAttached();
   });
 
   test("se busca un colegio sin tildes y se ven sus niveles y su costo", async ({
@@ -422,7 +432,7 @@ test.describe("Mapa", () => {
     await page.goto("/la-pintana/mapa");
     await expect(page.locator(".leaflet-container")).toBeVisible();
     await page.getByLabel("Buscar en el mapa").fill("colegio iberoamericano");
-    const list = page.getByRole("region", { name: "Lugares" });
+    const list = page.getByRole("region", { name: "Lugares", exact: true });
     const item = list.getByRole("listitem").filter({ hasText: "Iberoamericano" });
     await expect(item).toHaveCount(1);
     await item.getByRole("button").first().click();
@@ -436,7 +446,71 @@ test.describe("Mapa", () => {
     await page.getByLabel("Buscar en el mapa").fill("zzzz");
     await expect(list.getByText(/que calcen con «zzzz»/)).toBeVisible();
     await page.getByRole("button", { name: "Quitar filtros" }).click();
-    await expect(page.getByText(/^111 lugares en el mapa$/)).toBeVisible();
+    await expect(page.getByText(/^180 lugares en el mapa$/)).toBeVisible();
+  });
+
+  test("los paraderos se descargan al elegirlos y dicen qué micros paran", async ({
+    page,
+    isMobile,
+  }) => {
+    const downloads: string[] = [];
+    page.on("request", (request) => {
+      const { pathname } = new URL(request.url());
+      if (pathname.includes("/descargas/")) downloads.push(pathname);
+    });
+    await page.goto("/la-pintana/mapa");
+    await expect(page.locator(".leaflet-container")).toBeVisible();
+    expect(downloads).toEqual([]);
+    await page.getByRole("button", { name: "Paraderos (391)" }).click();
+    await expect(page.getByText(/^Mostrando 391 de 391 paraderos$/)).toBeVisible();
+    expect(downloads).toEqual(["/la-pintana/descargas/paraderos.geojson"]);
+
+    await page.getByLabel("Buscar en el mapa").fill("pe632");
+    const item = page.getByRole("region", { name: "Lugares", exact: true }).getByRole("listitem");
+    await expect(item).toHaveCount(1);
+    await item.getByRole("button").first().click();
+    const ficha = isMobile
+      ? page.locator('section[aria-labelledby="ficha-lugar"]')
+      : page.locator(".leaflet-popup");
+    await expect(ficha).toContainText("Paradero PE632");
+    await expect(ficha).toContainText("E11");
+    await expect(
+      ficha.getByRole("link", { name: "¿Cuándo llega la micro?" })
+    ).toHaveAttribute("href", /red\.cl.*codsimt=PE632$/);
+    if (isMobile) await page.getByRole("button", { name: "Cerrar ficha" }).click();
+
+    await page.getByRole("button", { name: "Quitar filtros" }).click();
+    await expect(page.getByText(/^180 lugares en el mapa$/)).toBeVisible();
+  });
+
+  test("si una capa no carga, el mapa lo dice y se puede reintentar", async ({
+    page,
+  }) => {
+    const file = "**/descargas/areas-verdes.geojson";
+    await page.route(file, (route) => route.fulfill({ body: "no es JSON" }));
+    await page.goto("/la-pintana/mapa#areas-verdes");
+    await expect(page.getByText(/No pudimos cargar áreas verdes/)).toBeVisible();
+    await page.unroute(file);
+    await page.getByRole("button", { name: "Intentar de nuevo" }).click();
+    await expect(
+      page.getByText(/^Mostrando 353 de 353 áreas verdes$/)
+    ).toBeVisible();
+  });
+
+  test("un jardín infantil muestra sus niveles y las micros cercanas", async ({
+    page,
+    isMobile,
+  }) => {
+    await page.goto("/la-pintana/mapa");
+    await expect(page.locator(".leaflet-container")).toBeVisible();
+    await page.getByRole("button", { name: "Jardines infantiles (38)" }).click();
+    const list = page.getByRole("region", { name: "Lugares", exact: true });
+    await list.getByRole("listitem").first().getByRole("button").first().click();
+    const ficha = isMobile
+      ? page.locator('section[aria-labelledby="ficha-lugar"]')
+      : page.locator(".leaflet-popup");
+    await expect(ficha).toContainText(/Red pública (JUNJI|Integra)/);
+    await expect(ficha).toContainText("Micros a menos de 300 m");
   });
 
   test("el mapa en 3D muestra los mismos lugares y vuelve a plano", async ({
@@ -574,7 +648,7 @@ test.describe("Ferias libres", () => {
     }
     await chip.click();
     await expect(chip).toHaveAttribute("aria-pressed", "true");
-    const list = page.getByRole("region", { name: "Lugares" });
+    const list = page.getByRole("region", { name: "Lugares", exact: true });
     expect(await list.getByRole("listitem").count()).toBeGreaterThan(0);
   });
 });
@@ -651,6 +725,21 @@ test.describe("Teléfonos y descargas", () => {
     const phones = await request.get("/la-pintana/descargas/telefonos.csv");
     expect(await phones.text()).toContain(";131;");
 
+    for (const [file, records] of [
+      ["jardines", 38],
+      ["comercio", 31],
+      ["paraderos", 391],
+      ["areas-verdes", 353],
+      ["calles", 1178],
+      ["cupos-colegios", 536],
+    ] as const) {
+      const text = await (
+        await request.get(`/la-pintana/descargas/${file}.csv`)
+      ).text();
+      expect(text.trim().split("\r\n").length, file).toBe(records + 1);
+      expect(text.split("\r\n")[0]).toContain("fuente_url");
+    }
+
     // La comuna de ejemplo tiene datos ficticios: no se descargan.
     const demo = await request.get("/los-aromos/descargas/lugares.csv");
     expect(demo.status()).toBe(404);
@@ -668,7 +757,10 @@ test.describe("Navegación", () => {
     "/mapa",
     "/transparencia",
     "/colegios",
+    "/colegios/comparar",
     "/balance",
+    "/comercio",
+    "/historia",
     "/datos",
   ];
 
@@ -717,23 +809,10 @@ test.describe("Navegación", () => {
   });
 });
 
-test.describe("Aspecto y gráficos", () => {
-  test.use({ colorScheme: "dark" });
-
-  test("con el teléfono en modo oscuro, el sitio sigue claro", async ({
+test.describe("Colegios", () => {
+  test("se busca uno y se ven sus estudiantes y resultados", async ({
     page,
-  }) => {
-    for (const path of ["/", "/la-pintana", "/la-pintana/datos"]) {
-      await page.goto(path);
-      await expect(page.locator("body")).toHaveCSS(
-        "background-color",
-        "rgb(242, 244, 246)"
-      );
-    }
-  });
-
-  test("Colegios: se busca uno y se ven sus estudiantes y resultados", async ({
-    page,
+    isMobile,
   }) => {
     await page.goto("/la-pintana/colegios");
     const main = page.getByRole("main");
@@ -749,11 +828,12 @@ test.describe("Aspecto y gráficos", () => {
 
     await page.getByRole("button", { name: "Quitar filtros" }).click();
     await expect(cards).toHaveCount(68);
+    if (isMobile) await page.getByRole("button", { name: "Más filtros" }).click();
     await page.getByRole("button", { name: "Especial" }).click();
     await expect(cards).not.toHaveCount(68);
   });
 
-  test("Colegios: un enlace directo abre la ficha y lleva al mapa", async ({
+  test("un enlace directo abre la ficha y lleva al mapa", async ({
     page,
   }) => {
     await page.goto("/la-pintana/colegios#lp-col-9634");
@@ -762,6 +842,183 @@ test.describe("Aspecto y gráficos", () => {
     await expect(
       card.getByRole("link", { name: /Ver en el mapa/ })
     ).toHaveAttribute("href", "/la-pintana/mapa#lp-col-9634");
+  });
+
+  test("cuántos siguen estudiando, en la comuna y en cada colegio", async ({
+    page,
+    isMobile,
+  }) => {
+    await page.goto("/la-pintana/colegios#despues");
+    const section = page.locator("#despues");
+    await expect(section).toContainText("56 entraron a la educación superior");
+    await expect(section).toContainText("577 puntos");
+    const technical = section.getByRole("figure", {
+      name: /enseñanza técnico-profesional/,
+    });
+    await expect(technical.getByRole("listitem")).toHaveCount(14);
+
+    /* Las fechas de la admisión 2027 salen solas al pasar la última. */
+    await expect(page.locator("#fechas")).toHaveCount(
+      new Date() < new Date("2027-03-10T03:00:00Z") ? 1 : 0
+    );
+
+    /* Un filtro puede esconder la ficha: el enlace lo quita y la abre. */
+    const cards = page.locator("details[id^='lp-col-']");
+    if (isMobile) await page.getByRole("button", { name: "Más filtros" }).click();
+    await page.getByLabel("Especialidad técnica").selectOption("Gastronomía");
+    await expect(cards).toHaveCount(4);
+    await technical
+      .getByRole("link", { name: "Colegio Técnico Profesional Nocedal" })
+      .click();
+    await expect(cards).toHaveCount(68);
+    const card = page.locator("#lp-col-24956");
+    await expect(card).toHaveAttribute("open", "");
+    const outcomes = card.getByRole("table", { name: /después de 4° medio/ });
+    await expect(outcomes).toContainText("73 %");
+    await expect(outcomes).toContainText("Obtuvo su título técnico");
+    await expect(outcomes).toContainText("Promedio PAES 2026");
+  });
+
+  test("al elegir un curso, cada colegio muestra sus cupos", async ({ page }) => {
+    await page.goto("/la-pintana/colegios");
+    await page.getByLabel("¿A qué curso entraría?").selectOption("1° medio");
+    const cards = page.locator("details[id^='lp-col-']");
+    await expect(cards).not.toHaveCount(68);
+    const card = page.locator("#lp-col-9583");
+    await expect(card.locator("summary").first()).toContainText(
+      "1° medio en 2026: 172 cupos, postularon 103 y quedaron 117"
+    );
+    await card.locator("summary").first().click();
+    const places = card.getByRole("table", { name: /Cupos por curso/ });
+    await expect(places.getByRole("row", { name: /^1° medio/ })).toContainText(
+      "Lo pusieron primero 43 y entraron 43"
+    );
+    await expect(card).toContainText("Medio-Bajo");
+    await expect(card).toContainText("Practicaron en 34 empresas e instituciones");
+    /* Una escuela especial no postula por el sistema de admisión. */
+    await page.goto("/la-pintana/colegios#lp-col-25415");
+    await expect(page.locator("#lp-col-25415")).toContainText(
+      "No recibe postulaciones por el sistema de admisión"
+    );
+  });
+
+  test("explica la categoría de la Agencia, los colegios técnicos y cómo pedir un cupo", async ({
+    page,
+  }) => {
+    await page.goto("/la-pintana/colegios");
+    const category = page.locator("#categoria");
+    await expect(category).toContainText("24 de 45 colegios con enseñanza básica");
+    await expect(category).toContainText("17 de 23 con enseñanza media");
+    await expect(
+      category.getByRole("table", { name: /entre 2019 y 2026/ })
+    ).toContainText("10 de 45 colegios");
+
+    const technical = page.locator("#tecnicos");
+    await expect(technical).toContainText("424 empresas e instituciones");
+    await expect(
+      technical.getByRole("figure", { name: /dónde hicieron su práctica/ })
+    ).toContainText("Municipalidad de La Pintana");
+
+    const enroll = page.locator("#postular");
+    await expect(
+      enroll.getByRole("link", { name: "Ver los cupos de hoy" })
+    ).toHaveAttribute("href", /^https:\/\/vacantes\.mineduc\.cl/);
+    await expect(
+      enroll.getByRole("figure", { name: /pusieron en primer lugar/ })
+    ).toContainText("304 de 698 estudiantes");
+
+    await technical
+      .getByRole("link", { name: "Colegio Técnico Profesional Nocedal" })
+      .first()
+      .click();
+    await expect(page.locator("#lp-col-24956")).toHaveAttribute("open", "");
+  });
+
+  test("compara dos colegios y el enlace guarda lo elegido", async ({ page }) => {
+    await page.goto("/la-pintana/colegios/comparar");
+    await page
+      .getByLabel("Primer colegio")
+      .selectOption("Colegio Técnico Profesional Nocedal");
+    await page
+      .getByLabel("Segundo colegio")
+      .selectOption("Centro Educacional Municipal Mariano Latorre");
+    const row = (table: string, name: string | RegExp) =>
+      page
+        .getByRole("table", { name: table })
+        .getByRole("row")
+        .filter({ has: page.getByRole("rowheader", { name }) })
+        .getByRole("cell");
+    /* Parte con el curso de entrada que los dos tienen. */
+    await expect(page.getByLabel("¿A qué curso entraría?")).toHaveValue("9");
+    await expect(row("Entrar a 1° medio", "Cupos que ofreció")).toHaveText([
+      "5",
+      "172",
+    ]);
+    await expect(
+      row("Cómo lo evalúa la Agencia de Calidad", "Enseñanza media")
+    ).toHaveText([/^Alto/, /^Medio-Bajo/]);
+    await expect(row("Enseñanza técnica y trabajo", "Especialidades")).toHaveText([
+      "Electrónica y Telecomunicaciones",
+      /Gastronomía/,
+    ]);
+
+    /* Lo elegido va en el fragmento, que no llega al servidor. */
+    const url = new URL(page.url());
+    expect(url.hash).toBe("#a=lp-col-24956&b=lp-col-9583");
+    expect(url.search).toBe("");
+    await page.reload();
+    await expect(page.getByLabel("Segundo colegio")).toHaveValue("lp-col-9583");
+
+    const basics = page.getByRole("table", { name: "Lo básico" });
+    await expect(basics).toContainText("Mensualidad");
+    await page.getByLabel("Mostrar solo las diferencias").check();
+    await expect(basics).not.toContainText("Mensualidad");
+    await expect(basics).toContainText("Solo hombres");
+    /* Cada uno cuenta algo distinto: esa fila también es una diferencia. */
+    await expect(
+      row("Enseñanza técnica y trabajo", /^Lo que cuentan el colegio/)
+    ).toHaveText([/luminarias/, /liceos duales/]);
+
+    /* «Saltar al contenido» cambia el fragmento sin borrar lo elegido. */
+    await page.getByRole("link", { name: "Saltar al contenido" }).focus();
+    await page.keyboard.press("Enter");
+    await expect(page).toHaveURL(/#contenido$/);
+    await expect(page.getByLabel("Segundo colegio")).toHaveValue("lp-col-9583");
+  });
+
+  test("desde una ficha se compara con un colegio cercano", async ({ page }) => {
+    await page.goto("/la-pintana/colegios#lp-col-9634");
+    await page
+      .locator("#lp-col-9634")
+      .getByRole("link", { name: "Comparar con otro colegio" })
+      .click();
+    await expect(page).toHaveURL(/\/colegios\/comparar#a=lp-col-9634$/);
+    await expect(page.getByLabel("Primer colegio")).toHaveValue("lp-col-9634");
+    await page.getByLabel("¿A qué curso entraría?").selectOption("7° básico");
+    await expect(page.getByText("Los más cercanos con 7° básico")).toBeVisible();
+    await page.getByRole("button", { name: /a \d+ m$/ }).first().click();
+    await expect(page.getByLabel("Segundo colegio")).not.toHaveValue("");
+    await expect(
+      page
+        .getByRole("table", { name: "Entrar a 7° básico" })
+        .getByRole("columnheader")
+    ).toHaveCount(3);
+  });
+});
+
+test.describe("Aspecto y gráficos", () => {
+  test.use({ colorScheme: "dark" });
+
+  test("con el teléfono en modo oscuro, el sitio sigue claro", async ({
+    page,
+  }) => {
+    for (const path of ["/", "/la-pintana", "/la-pintana/datos"]) {
+      await page.goto(path);
+      await expect(page.locator("body")).toHaveCSS(
+        "background-color",
+        "rgb(242, 244, 246)"
+      );
+    }
   });
 
   test("Balance explica el riesgo, la recaudación y los consejos", async ({
@@ -781,6 +1038,111 @@ test.describe("Aspecto y gráficos", () => {
       main.getByRole("heading", { name: "Ponerle una regla al gasto" })
     ).toBeVisible();
     await expect(main.locator("#metodo")).toContainText("SINIM");
+  });
+
+  test("con conexión lenta, el lugar abierto en el mapa no se cierra solo", async ({
+    page,
+    isMobile,
+  }) => {
+    /* Si se toca el enlace mientras la página se precarga, Next la entrega dos
+       veces: la precarga y, más tarde, la respuesta completa. Aquí se fuerza
+       ese orden; la segunda entrega no debe rehacer el mapa. */
+    let release = () => {};
+    const clicked = new Promise<void>((done) => (release = done));
+    let whole = false;
+    await page.route(
+      (url) => url.pathname === "/la-pintana/mapa" && url.searchParams.has("_rsc"),
+      async (route) => {
+        const segment = route.request().headers()["next-router-segment-prefetch"];
+        if (segment?.includes("__PAGE__")) await clicked;
+        if (!segment) {
+          await expect(page.locator(".leaflet-map-pane")).toBeAttached();
+          whole = true;
+        }
+        await route.continue();
+      }
+    );
+    const prefetch = page.waitForRequest((request) =>
+      Boolean(
+        request.headers()["next-router-segment-prefetch"]?.includes("__PAGE__") &&
+          request.url().includes("/la-pintana/mapa")
+      )
+    );
+    await page.goto("/la-pintana/comercio");
+    await prefetch;
+    await page
+      .getByRole("main")
+      .getByRole("region", { name: "Farmacias" })
+      .getByRole("link", { name: /Cruz Verde/ })
+      .click();
+    release();
+    const canvas = page.locator(".leaflet-map-pane");
+    await canvas.evaluate((node) => node.setAttribute("data-first", "true"));
+    await expect.poll(() => whole).toBe(true);
+    await page.waitForLoadState("networkidle");
+    await expect(canvas).toHaveAttribute("data-first", "true");
+    const ficha = isMobile
+      ? page.locator('section[aria-labelledby="ficha-lugar"]')
+      : page.locator(".leaflet-popup");
+    await expect(ficha).toContainText("Farmacia Cruz Verde");
+  });
+
+  test("Comercio: un local lleva a su ficha en el mapa", async ({
+    page,
+    isMobile,
+  }) => {
+    await page.goto("/la-pintana/comercio");
+    const main = page.getByRole("main");
+    await expect(main.locator("#rubros")).toContainText("Almacenes y abarrotes");
+    const pharmacies = main.getByRole("region", { name: "Farmacias" });
+    await expect(pharmacies.getByRole("link")).toHaveCount(11);
+    await pharmacies.getByRole("link", { name: /Cruz Verde/ }).click();
+    await expect(page).toHaveURL(/\/la-pintana\/mapa#/);
+    const ficha = isMobile
+      ? page.locator('section[aria-labelledby="ficha-lugar"]')
+      : page.locator(".leaflet-popup");
+    await expect(ficha).toContainText("Farmacia Cruz Verde");
+    await expect(ficha).toContainText("Micros a menos de 300 m");
+  });
+
+  test("Historia: el dibujo muestra cada etapa y los temas de los nombres", async ({
+    page,
+  }) => {
+    await page.goto("/la-pintana");
+    await page.getByRole("link", { name: /Ver la historia/ }).click();
+    await expect(page).toHaveURL(/\/la-pintana\/historia$/);
+    const main = page.getByRole("main");
+    const drawing = main.getByRole("img", { name: /dibujado con sus calles/ });
+    await main.getByRole("button", { name: /^1946 a 1961/ }).click();
+    await expect(drawing).toHaveAccessibleName(/En amarillo, 1946 a 1961/);
+    await expect(main.getByRole("heading", { name: "Los huertos", exact: true })).toBeVisible();
+
+    await main.getByRole("button", { name: "Sus nombres" }).click();
+    await main.getByRole("button", { name: "Aves", exact: true }).click();
+    await expect(drawing).toHaveAccessibleName(/En amarillo, Aves/);
+    await expect(main.getByText("Villa El Observatorio", { exact: true })).toBeVisible();
+
+    await main.getByText("Ver los 138 barrios en una tabla").click();
+    await expect(main.getByRole("table").getByRole("row")).toHaveCount(139);
+  });
+
+  test("Historia: se encuentra una calle por su nombre antiguo", async ({
+    page,
+  }) => {
+    await page.goto("/la-pintana/historia");
+    const main = page.getByRole("main");
+    await main.getByRole("button", { name: "Tu calle" }).click();
+    await main
+      .getByLabel("Escribe tu calle, pasaje o población")
+      .fill("carlos marx");
+    await main.getByRole("button", { name: /^Patagonia/ }).click();
+    await expect(
+      main.getByRole("heading", { name: "Patagonia", exact: true })
+    ).toBeVisible();
+    await expect(main.getByText(/^Antes se llamó/)).toContainText("Carlos Marx");
+    await expect(
+      main.getByRole("link", { name: "Ver qué hay cerca en el mapa" })
+    ).toHaveAttribute("href", /^\/la-pintana\/mapa#/);
   });
 
   test("Datos resume sus cifras y cada una baja a su detalle", async ({

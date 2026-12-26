@@ -1,7 +1,10 @@
 import type { CommuneConfig } from "@/config/communes";
 import { getCommuneData } from "@/data/communes";
+import { shopKinds } from "@/lib/commerce";
 import { foldText } from "@/lib/format";
+import { nurseryLevels } from "@/lib/nurseries";
 import { schoolCost, schoolLevels } from "@/lib/schools";
+import { todayInChile } from "@/lib/sources";
 import { formatMarketSchedule } from "@/lib/weekdays";
 import { placeHref } from "@/lib/maps";
 
@@ -127,6 +130,65 @@ export function buildSearchIndex(commune: CommuneConfig): SearchEntry[] {
       group: "Colegios",
       external: false,
     });
+    if (data.graduateOutcomes) {
+      entries.push({
+        title: "¿Cuántos siguen estudiando después de 4° medio?",
+        description:
+          "Ingreso a la universidad, instituto o CFT, PAES y título técnico de cada colegio",
+        href: `${base}/colegios#despues`,
+        group: "Colegios",
+        external: false,
+      });
+    }
+    if (data.performance && data.schoolProfiles && data.technicalLinks) {
+      const guide = data.enrollmentGuide;
+      const pages: [string, string, string][] = [
+        [
+          "Comparar dos colegios",
+          "Cupos, resultados, especialidades y talleres, lado a lado",
+          "/comparar",
+        ],
+        ...(guide
+          ? [
+              [
+                `Cómo pedir un cupo en un colegio para ${guide.year}`,
+                `${guide.name}: matrícula, vacantes y postulación escolar paso a paso`,
+                "#postular",
+              ] as [string, string, string],
+            ]
+          : []),
+        [
+          "¿Cómo evalúa a los colegios la Agencia de Calidad?",
+          "Categoría de Desempeño: Alto, Medio, Medio-Bajo e Insuficiente",
+          "#categoria",
+        ],
+        [
+          "Colegios técnicos: especialidades, prácticas y empresas",
+          "Qué enseña cada uno, dónde practican y convenios para seguir estudiando",
+          "#tecnicos",
+        ],
+      ];
+      for (const [title, description, path] of pages) {
+        entries.push({
+          title,
+          description,
+          href: `${base}/colegios${path}`,
+          group: "Colegios",
+          external: false,
+        });
+      }
+    }
+    const today = todayInChile();
+    if (data.admission?.dates.some((d) => d.end >= today)) {
+      entries.push({
+        title: "Fechas de la PAES, la postulación y la matrícula",
+        description:
+          "Admisión a la educación superior: resultados, gratuidad y becas",
+        href: `${base}/colegios#fechas`,
+        group: "Colegios",
+        external: false,
+      });
+    }
   }
   if (commune.features.balance && data.communeBalance) {
     entries.push(
@@ -142,6 +204,33 @@ export function buildSearchIndex(commune: CommuneConfig): SearchEntry[] {
         description: "Contribuciones, patentes, trabajo en otras comunas e informalidad",
         href: `${base}/balance#recaudacion`,
         group: "Datos",
+        external: false,
+      }
+    );
+  }
+  if (commune.features.commerce && data.shops.length > 0) {
+    entries.push({
+      title: "Comercio de la comuna: supermercados, farmacias y negocios",
+      description: "Los principales locales y a qué se dedican los negocios de barrio",
+      href: `${base}/comercio`,
+      group: "Comercio",
+      external: false,
+    });
+  }
+  if (commune.features.history && data.history) {
+    entries.push(
+      {
+        title: `Historia de ${commune.name}`,
+        description: "Cómo creció la comuna y qué cuentan los nombres de sus calles",
+        href: `${base}/historia`,
+        group: "Historia",
+        external: false,
+      },
+      {
+        title: "¿Cómo se llamaba antes mi calle?",
+        description: "Calles que cambiaron de nombre, según el registro municipal",
+        href: `${base}/historia#nombres`,
+        group: "Historia",
         external: false,
       }
     );
@@ -169,10 +258,53 @@ export function buildSearchIndex(commune: CommuneConfig): SearchEntry[] {
         external: false,
       });
     }
+    if (data.busNetwork) {
+      entries.push({
+        title: "Paraderos y micros de la comuna",
+        description: "Qué micros paran en cada paradero y cuándo llegan",
+        href: `${base}/mapa#paraderos`,
+        group: "Mapa",
+        external: false,
+      });
+    }
+    if (data.greenAreas.length > 0) {
+      entries.push({
+        title: "Plazas, parques y áreas verdes",
+        description: `${data.greenAreas.length} áreas verdes en el mapa`,
+        href: `${base}/mapa#areas-verdes`,
+        group: "Mapa",
+        external: false,
+      });
+    }
+    for (const nursery of data.nurseries) {
+      entries.push({
+        title: nursery.name,
+        description: `${nursery.address} · ${nurseryLevels(nursery)}`,
+        href: `${base}/mapa#${nursery.id}`,
+        group: "Jardines infantiles",
+        external: false,
+      });
+    }
+    for (const shop of data.shops) {
+      entries.push({
+        title: shop.name,
+        description: [shopKinds[shop.kind].one, shop.address]
+          .filter(Boolean)
+          .join(" · "),
+        href: `${base}/mapa#${shop.id}`,
+        group: "Comercio",
+        external: false,
+      });
+    }
     for (const school of data.schools) {
       entries.push({
         title: school.name,
-        description: [school.address, schoolLevels(school), schoolCost(school)]
+        description: [
+          school.address,
+          schoolLevels(school),
+          schoolCost(school),
+          school.specialties.join(", "),
+        ]
           .filter(Boolean)
           .join(" · "),
         href: commune.features.schools

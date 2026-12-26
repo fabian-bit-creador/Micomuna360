@@ -12,10 +12,11 @@ Genera `src/data/communes/la-pintana/school-results.ts`, que alimenta
 | MINEDUC, Resumen de Matrícula 2025 y 2026 | Estudiantes por colegio al 30 de abril | `colegios-2025-2026.csv` |
 | MINEDUC, SEP 2025; Docentes 2026; SNED 2026-2027 | Estudiantes prioritarios, docentes de aula, excelencia académica | `colegios-2025-2026.csv` |
 | MINEDUC, Rendimiento por unidad educativa 2025 | Aprobación, reprobación, retiro y asistencia | `rendimiento-2025.csv` |
-| MINEDUC, PAES proceso 2026 | Promedio por colegio, comuna, región y país | `paes-2026.csv` |
 
-SHA-256 de los originales (no se guardan por tamaño; el de la PAES además
-trae una fila por estudiante):
+La PAES está en `la-pintana-egresados-2026-12`, junto al ingreso a la
+educación superior.
+
+SHA-256 de los originales (no se guardan por tamaño):
 
 - `simce2023.rar`: `217dfbe03274f30ba396391144c11a897335a5230dc7cd3584bb6c042d33ab3b`
 - `simce2024.rar`: `39ae843e885fd92c483b952892c617fa1b1726d30bf6f41cc55fc2df14d02158`
@@ -25,7 +26,6 @@ trae una fila por estudiante):
 - `Resumen-Rendimiento-UE-2025.rar`: `058c0a4f773e21f8ec7ae919691a7dc1fe67a24fc901faed43abd5e8d144a8d7`
 - `Resumen-SEP-2025.rar`: `dddbc35dfa0fc74ecbc7790abbd0f8a95a53bb4797180e95a93b9fec7e870990`
 - `Resumen-Docentes-por-EE-2026.rar`: `3387d5e9c62e6115f1cd8fd6e05ecc7ff670facb5ab151edafcf3747ec31582c`
-- `PAES-2026-Inscritos-Puntajes.rar`: `4106fc42a684a1b32ddcb99433deb896f7d90477248d53ccb13de916ad70073c`
 
 ## Reglas
 
@@ -39,10 +39,6 @@ trae una fila por estudiante):
   colegio. La asistencia se pondera por estudiantes; aprobación y retiro son
   sobre aprobados + reprobados + retirados (no incluye trasladados).
 - **Estudiantes prioritarios**: los de 2025 sobre la matrícula de 2025.
-- **PAES**: egresados de 2025 de enseñanza media de jóvenes que rindieron
-  Competencia Lectora y Matemática 1 en la aplicación regular; promedio de
-  ambas. Solo colegios con 10 o más. Ninguna fila de estudiante entra al
-  repositorio.
 - **Excelencia académica**: SNED seleccionado al 25 % o al 35 %.
 
 ## Qué no se publica
@@ -63,5 +59,5 @@ El análisis es de MiComuna360 y no compromete a la Agencia de Calidad.
 
 ## Vigencia
 
-Simce: sale cada año. Matrícula, docentes y PAES: segundo semestre de 2027.
+Simce: sale cada año. Matrícula y docentes: segundo semestre de 2027.
 Rendimiento 2026: marzo de 2027.

@@ -113,8 +113,22 @@ export function communeNav(commune: CommuneConfig): NavItem[] {
       title: "Colegios",
       href: `${base}/colegios`,
       icon: "colegios",
-      description: "Estudiantes, Simce y otros resultados",
+      description: "Cupos, resultados y comparador de colegios",
       enabled: commune.features.schools,
+    },
+    {
+      title: "Comercio",
+      href: `${base}/comercio`,
+      icon: "comercio",
+      description: "Supermercados, farmacias, bancos y negocios de barrio",
+      enabled: commune.features.commerce,
+    },
+    {
+      title: "Historia",
+      href: `${base}/historia`,
+      icon: "historia",
+      description: "Cómo creció la comuna y qué cuentan sus calles",
+      enabled: commune.features.history,
     },
     {
       title: "Balance",

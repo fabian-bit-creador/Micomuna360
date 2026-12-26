@@ -7,12 +7,8 @@ import type { DataSource } from "@/types";
  * navegación directa a cada sitio y revisión de su contenido (desde el
  * 2026-09-27; antes, contenido indexado por buscadores). Vigencia: 3 meses
  * para sitios municipales, 6 para nacionales.
- * Nada con status distinto de "verificado" se muestra como vigente.
- *
- * Totales: 31 fuentes registradas — 30 verificadas, 1 pendiente de clasificación
- * (el informe de pasivos, cuya clasificación contable falta confirmar)
- * (la ficha de Transparencia Activa pasó de pendiente a verificada el
- * 2026-07-19 con el enlace directo entregado desde pintana.cl).
+ * Nada con status distinto de "verificado" se muestra como vigente. Las leyes,
+ * los estudios y los censos ya cerrados no vencen: llevan `validUntil: null`.
  */
 export const sources: DataSource[] = [
   {
@@ -348,7 +344,7 @@ export const sources: DataSource[] = [
     institution: "Municipalidad de La Pintana",
     pageName: "GeoPintana — equipamiento educacional",
     description:
-      "Capa del geoportal municipal con la dirección y la ubicación de los colegios.",
+      "Capa del geoportal municipal con la dirección y la ubicación de los colegios y jardines infantiles.",
     featured: false,
     url: "https://services7.arcgis.com/Jc7ZuHKHcN6HGMlG/arcgis/rest/services/EQUIPAMIENTO_EDUCACIONAL/FeatureServer/0",
     publishedAt: "2025-11-24",
@@ -356,7 +352,67 @@ export const sources: DataSource[] = [
     status: "verificado",
     validUntil: "2027-06-24",
     notes:
-      "Se cruza con el directorio de MINEDUC por el RBD. Las dos ubicaciones difieren entre 3 y 157 metros, salvo la Escuela Especial Vivan los Niños (el punto de MINEDUC está a 3,3 km de su dirección). The Almond School III no figura en la capa. Respaldo en docs/fuentes/la-pintana-colegios-2026-12.",
+      "Se cruza con el directorio de MINEDUC por el RBD. Las dos ubicaciones difieren entre 3 y 157 metros, salvo la Escuela Especial Vivan los Niños (el punto de MINEDUC está a 3,3 km de su dirección). The Almond School III no figura en la capa. También ubica los 38 jardines infantiles, que se cruzan por su código con la matrícula de MINEDUC. Respaldos en docs/fuentes/la-pintana-colegios-2026-12 y la-pintana-jardines-2026-12.",
+  },
+  {
+    id: "lp-geo-areas-verdes",
+    institution: "Municipalidad de La Pintana",
+    pageName: "GeoPintana — áreas verdes",
+    description:
+      "Capa pública del geoportal municipal con las plazas, parques y otras áreas verdes de la comuna.",
+    featured: false,
+    url: "https://services7.arcgis.com/Jc7ZuHKHcN6HGMlG/arcgis/rest/services/AREAS_VERDES/FeatureServer/0",
+    publishedAt: "2026-11-23",
+    verifiedAt: "2026-12-24",
+    status: "verificado",
+    validUntil: "2027-03-24",
+    notes:
+      "353 áreas verdes (406 polígonos, 73,4 hectáreas). Se dejan fuera 80 polígonos: 53 franjas de calle (veredas, bandejones, ciclovías), 17 jardines de edificios y 10 sin nombre. La superficie es la que mide el polígono dibujado: la declarada falta en 5 y en otros 54 difiere más de 50 %. Respaldo en docs/fuentes/la-pintana-areas-verdes-2026-12.",
+  },
+  {
+    id: "lp-geo-servicios",
+    institution: "Municipalidad de La Pintana",
+    pageName: "GeoPintana — comercio y servicios",
+    description:
+      "Capa pública del geoportal municipal con supermercados, farmacias, bancos, bencineras y otros servicios.",
+    featured: false,
+    url: "https://services7.arcgis.com/Jc7ZuHKHcN6HGMlG/arcgis/rest/services/EQUIPAMIENTO_SERVICIOS/FeatureServer/0",
+    publishedAt: "2025-12-04",
+    verifiedAt: "2026-12-24",
+    status: "verificado",
+    validUntil: "2027-03-24",
+    notes:
+      "31 locales de los 49 registros; los otros 18 son oficinas municipales, centros comunitarios y Telefónica, que comparte dirección con el Departamento de Salud. No trae horarios. Comparada con OpenStreetMap el 2026-12-24: difieren en la marca de la bencinera de Santa Rosa 10801 (aquí Petrobras, allá Aramco). Respaldo en docs/fuentes/la-pintana-comercio-2026-12.",
+  },
+  {
+    id: "lp-geo-patentes",
+    institution: "Municipalidad de La Pintana",
+    pageName: "GeoPintana — patentes municipales",
+    description:
+      "Capas públicas del geoportal municipal con las patentes comerciales, de microempresa familiar, de alcoholes e industriales.",
+    featured: false,
+    url: "https://services7.arcgis.com/Jc7ZuHKHcN6HGMlG/arcgis/rest/services/PATENTES/FeatureServer",
+    publishedAt: "2026-06-27",
+    verifiedAt: "2026-12-24",
+    status: "verificado",
+    validUntil: "2027-03-24",
+    notes:
+      "2.521 patentes, consultadas solo como conteo por actividad y por sector: la capa trae RUT y nombres de los titulares, que no se descargan ni se guardan. El rubro sale de la primera palabra reconocida en la actividad escrita. Un mismo local puede tener más de una patente. Respaldo en docs/fuentes/la-pintana-comercio-2026-12.",
+  },
+  {
+    id: "lp-geo-calles",
+    institution: "Municipalidad de La Pintana",
+    pageName: "GeoPintana — calles y poblaciones",
+    description:
+      "Capas públicas del geoportal municipal con las calles de la comuna, sus nombres anteriores y las poblaciones.",
+    featured: false,
+    url: "https://services7.arcgis.com/Jc7ZuHKHcN6HGMlG/arcgis/rest/services",
+    publishedAt: "2026-12-18",
+    verifiedAt: "2026-12-24",
+    status: "verificado",
+    validUntil: "2027-06-24",
+    notes:
+      "Capas RED_VIAL (2.305 tramos) y POBLACIONES (142 registros), editadas el 2026-12-18. Se muestran 138 poblaciones, villas y condominios: los otros 4 registros no tienen viviendas (tres parcelaciones y un condominio industrial). A los nombres se les agregan las tildes. Los temas de las calles son una lectura de MiComuna360. Respaldo en docs/fuentes/la-pintana-historia-2026-12.",
   },
   {
     id: "osm-la-pintana",
@@ -416,7 +472,37 @@ export const sources: DataSource[] = [
     status: "verificado",
     validUntil: "2027-11-30",
     notes:
-      "Directorio 2026: 68 colegios de la comuna en funcionamiento y con estudiantes. No se publica el RUT del sostenedor. Respaldo en docs/fuentes/la-pintana-colegios-2026-12.",
+      "Directorio 2026: 68 colegios de la comuna en funcionamiento y con estudiantes, con sus especialidades técnicas, convenio de integración (PIE) y participación en el PACE. No se publica el RUT del sostenedor. Respaldo en docs/fuentes/la-pintana-colegios-2026-12.",
+  },
+  {
+    id: "cl-mineduc-parvularia",
+    institution: "Ministerio de Educación",
+    pageName: "Matrícula en educación parvularia 2025",
+    description:
+      "Datos abiertos con los jardines infantiles y salas cuna de todo el país y cuántos niños y niñas atienden.",
+    featured: false,
+    url: "https://datosabiertos.mineduc.cl/resumen-de-matricula-en-educacion-parvularia-por-establecimiento-educacional/",
+    publishedAt: null,
+    verifiedAt: "2026-12-24",
+    status: "verificado",
+    validUntil: "2027-06-24",
+    notes:
+      "Archivo de febrero de 2026, con datos al 31 de agosto de 2025. Se publican 38 jardines: 23 de JUNJI y 15 de Integra. La columna de comuna trae seis errores en Integra, corregidos con el código del jardín y la capa municipal. Respaldo en docs/fuentes/la-pintana-jardines-2026-12.",
+  },
+  {
+    id: "dtpm-gtfs",
+    institution: "Directorio de Transporte Público Metropolitano",
+    pageName: "Paraderos y recorridos de Red Movilidad",
+    description:
+      "Programa oficial del transporte público de Santiago (GTFS), con los paraderos y los recorridos que se detienen en cada uno.",
+    featured: false,
+    url: "https://www.dtpm.cl/index.php/noticias/gtfs-vigente",
+    publishedAt: null,
+    verifiedAt: "2026-12-24",
+    status: "verificado",
+    validUntil: "2027-01-31",
+    notes:
+      "Versión que rige desde el 2026-12-26 hasta el 2027-01-31: 391 paraderos dentro de la comuna y 59 recorridos. Los horarios no se publican: cada paradero enlaza a «¿Cuándo llega?» de Red. El archivo no informa accesibilidad de los paraderos. Respaldo en docs/fuentes/la-pintana-paraderos-2026-12.",
   },
   {
     id: "cl-agencia-simce",
@@ -453,7 +539,7 @@ export const sources: DataSource[] = [
     institution: "Ministerio de Educación — Datos Abiertos",
     pageName: "Pruebas de admisión a la educación superior (PAES 2026)",
     description:
-      "Puntajes de la PAES del proceso de admisión 2026.",
+      "Puntajes de la PAES del proceso de admisión 2026 y quiénes quedaron habilitados para postular.",
     featured: false,
     url: "https://datosabiertos.mineduc.cl/pruebas-de-admision-a-la-educacion-superior/",
     publishedAt: null,
@@ -461,7 +547,390 @@ export const sources: DataSource[] = [
     status: "verificado",
     validUntil: "2027-08-31",
     notes:
-      "Promedio de Competencia Lectora y Matemática 1 de quienes egresaron en 2025, solo en colegios con 10 o más. Los datos por estudiante no se guardan ni se publican. Respaldo en docs/fuentes/la-pintana-resultados-escolares-2026-12.",
+      "Aplicación regular. Promedio de Competencia Lectora y Matemática 1 de quienes egresaron en 2025, solo en colegios con 10 o más. Los datos por estudiante no se guardan ni se publican. Respaldo en docs/fuentes/la-pintana-egresados-2026-12.",
+  },
+  {
+    id: "cl-mineduc-egresados",
+    institution: "Ministerio de Educación — Datos Abiertos",
+    pageName: "Notas y egresados de enseñanza media",
+    description:
+      "Registro oficial de quienes egresan cada año de 4° medio, con su colegio y tipo de enseñanza.",
+    featured: false,
+    url: "https://datosabiertos.mineduc.cl/notas-y-egresados-de-ensenanza-media/",
+    publishedAt: null,
+    verifiedAt: "2026-12-26",
+    status: "verificado",
+    validUntil: "2027-06-30",
+    notes:
+      "Egresados de 2022 a 2025 (archivos de mayo de 2026). Se une con la matrícula de educación superior por un identificador enmascarado; ninguna fila de estudiantes se guarda. Respaldo en docs/fuentes/la-pintana-egresados-2026-12.",
+  },
+  {
+    id: "cl-mineduc-matricula-superior",
+    institution: "Ministerio de Educación — Datos Abiertos",
+    pageName: "Matrícula en educación superior",
+    description:
+      "Estudiantes de universidades, institutos profesionales y centros de formación técnica de cada año.",
+    featured: false,
+    url: "https://datosabiertos.mineduc.cl/matricula-en-educacion-superior/",
+    publishedAt: null,
+    verifiedAt: "2026-12-26",
+    status: "verificado",
+    validUntil: "2027-09-30",
+    notes:
+      "Matrícula de pregrado de 2023 a 2026 (archivos de septiembre de 2026). Dice cuántos egresados siguieron estudiando al año siguiente, dónde, en qué área y si seguían un año después. INACAP informa su centro de formación técnica como instituto desde 2026: por eso ambos se muestran juntos.",
+  },
+  {
+    id: "cl-mineduc-titulados-tp",
+    institution: "Ministerio de Educación — Datos Abiertos",
+    pageName: "Practicantes y titulados técnico-profesional",
+    description:
+      "Quiénes obtienen cada año su título de técnico de nivel medio y dónde hicieron su práctica.",
+    featured: false,
+    url: "https://datosabiertos.mineduc.cl/practicantes-y-titulados-tecnico-profesional/",
+    publishedAt: null,
+    verifiedAt: "2026-12-26",
+    status: "verificado",
+    validUntil: "2027-06-30",
+    notes:
+      "Titulados de 2024 y 2025. Para «Después de 4° medio» se cuentan los egresados técnicos que se titularon al año siguiente de salir del colegio (docs/fuentes/la-pintana-egresados-2026-12/). Para las prácticas, 1.776 titulados en 424 empresas e instituciones: se nombra solo a las que recibieron a tres estudiantes o más de un colegio, nunca a personas, y las prácticas en el propio colegio se cuentan aparte (docs/fuentes/la-pintana-tecnicos-2026-12/).",
+  },
+  {
+    id: "cl-mineduc-becas",
+    institution: "Ministerio de Educación — Datos Abiertos",
+    pageName: "Asignación de becas y créditos en educación superior",
+    description:
+      "Quiénes estudian con gratuidad, becas o créditos del Estado.",
+    featured: false,
+    url: "https://datosabiertos.mineduc.cl/asignaciones-de-becas-y-creditos-en-educacion-superior/",
+    publishedAt: null,
+    verifiedAt: "2026-12-26",
+    status: "verificado",
+    validUntil: "2027-06-30",
+    notes:
+      "Asignación 2025. Se usa solo para saber qué parte de quienes egresaron en 2024 y entraron en 2025 estudió con gratuidad.",
+  },
+  {
+    id: "cl-sies-acceso",
+    institution:
+      "Servicio de Información de Educación Superior (SIES), de la Subsecretaría de Educación Superior",
+    pageName: "Informe de Acceso a la Educación Superior 2026",
+    description:
+      "Informe oficial con la proporción de egresados que entra a la educación superior al año siguiente.",
+    featured: false,
+    url: "https://www.mifuturo.cl/informe-acceso-a-educacion-superior/",
+    publishedAt: null,
+    verifiedAt: "2026-12-26",
+    status: "verificado",
+    validUntil: "2027-11-30",
+    notes:
+      "Informe de octubre de 2026. No trae cifras por colegio ni por comuna: de aquí salen el método (acceso inmediato) y la cifra nacional con que se contrasta el cálculo. El sitio da 56,5 % para los jóvenes que egresaron en 2025 y el informe, 57,0 %.",
+  },
+  {
+    id: "cl-demre-calendario",
+    institution: "DEMRE, Universidad de Chile",
+    pageName: "Calendario del proceso de admisión 2027",
+    description:
+      "Fechas oficiales de resultados de la PAES, postulación, selección y matrícula en las universidades.",
+    featured: false,
+    url: "https://demre.cl/calendario/calendario-proceso-2027",
+    publishedAt: null,
+    verifiedAt: "2026-12-26",
+    status: "verificado",
+    validUntil: "2027-01-28",
+    notes:
+      "Las horas son de Chile continental. Al pasar cada fecha deja de mostrarse. Hay que cargar el calendario 2028 cuando el DEMRE lo publique.",
+  },
+  {
+    id: "cl-mineduc-acceso",
+    institution: "Ministerio de Educación (MINEDUC)",
+    pageName: "Admisión centralizada a las universidades",
+    description:
+      "Qué se necesita para postular a las universidades del sistema centralizado en la admisión 2027.",
+    featured: false,
+    url: "https://acceso.mineduc.cl/postulacioncentralizada/",
+    publishedAt: null,
+    verifiedAt: "2026-12-26",
+    status: "verificado",
+    validUntil: "2027-01-28",
+    notes:
+      "Promedio de 458 puntos entre Competencia Lectora y Matemática 1, o notas en el 10 % superior de la promoción; una prueba electiva; y Matemática 2 en algunas carreras. La página del DEMRE para postular dice lo mismo (demre.cl, «Paso 1: Datos académicos»).",
+  },
+  {
+    id: "cl-agencia-categoria",
+    institution: "Agencia de Calidad de la Educación",
+    pageName: "Categoría de Desempeño 2026",
+    description:
+      "Cómo evalúa la Agencia a cada colegio: Alto, Medio, Medio-Bajo o Insuficiente, según lo esperado para su contexto.",
+    featured: false,
+    url: "https://www.agenciaeducacion.cl/categoria_desempeno/",
+    publishedAt: "2026-12-09",
+    verifiedAt: "2026-12-26",
+    status: "verificado",
+    validUntil: "2027-12-31",
+    notes:
+      "Categorías de los 68 colegios, leídas una por una en el buscador público de la Agencia: 45 de enseñanza básica y 23 de media. 20 colegios no tienen categoría. No se usa la de 2020, que repite la de 2019 por la pandemia. Respaldo en docs/fuentes/la-pintana-categoria-2026-12.",
+  },
+  {
+    id: "cl-agencia-categoria-pais",
+    institution: "Agencia de Calidad de la Educación",
+    pageName: "Resultados nacionales de la Categoría de Desempeño 2026",
+    description:
+      "Cuántos establecimientos del país subieron, se mantuvieron o bajaron de categoría entre 2019 y 2026.",
+    featured: false,
+    url: "https://www.agenciaeducacion.cl/mineduc-relanza-el-sistema-de-aseguramiento-de-la-calidad-y-presenta-resultados-de-la-categoria-de-desempeno-2026/",
+    publishedAt: "2026-12-09",
+    verifiedAt: "2026-12-26",
+    status: "verificado",
+    validUntil: null,
+    notes:
+      "Cifras del país por enseñanza. Las de La Pintana las cuenta MiComuna360 con el mismo criterio: colegios con categoría en 2019 y en 2026.",
+  },
+  {
+    id: "cl-mineduc-sae",
+    institution: "Ministerio de Educación — Datos Abiertos",
+    pageName: "Sistema de Admisión Escolar (SAE)",
+    description:
+      "Cupos que ofreció cada colegio, cuántos estudiantes postularon y cuántos entraron.",
+    featured: false,
+    url: "https://datosabiertos.mineduc.cl/sistema-de-admision-escolar-sae/",
+    publishedAt: null,
+    verifiedAt: "2026-12-26",
+    status: "verificado",
+    validUntil: "2027-04-30",
+    notes:
+      "Postulación hecha en 2025 para el año escolar 2026, la última publicada; la de 2027 suele salir entre marzo y abril. Solo totales por colegio y curso: ninguna fila de estudiantes. No se restan los admitidos de los cupos, porque hay cupos reservados; se publica la oferta oficial del período complementario. Respaldo en docs/fuentes/la-pintana-cupos-2026-12.",
+  },
+  {
+    id: "cl-mineduc-anotate",
+    institution: "Ministerio de Educación — Datos Abiertos",
+    pageName: "Registro público digital: Anótate en la Lista",
+    description:
+      "Cuántos estudiantes pidieron cupo fuera de plazo en cada colegio y cuántos lo consiguieron.",
+    featured: false,
+    url: "https://datosabiertos.mineduc.cl/registro-publico-digital-anotate-en-la-lista/",
+    publishedAt: null,
+    verifiedAt: "2026-12-26",
+    status: "verificado",
+    validUntil: "2027-04-30",
+    notes:
+      "Solicitudes para el año escolar 2025, el último publicado. «Consiguió cupo» es la familia que aceptó el que le ofrecieron. Un estudiante puede estar en la lista de varios colegios. Solo totales por colegio y curso.",
+  },
+  {
+    id: "cl-mineduc-matricula-cursos",
+    institution: "Ministerio de Educación — Datos Abiertos",
+    pageName: "Matrícula por estudiante 2026",
+    description:
+      "Cursos, estudiantes por curso, jornada y cursos duales de cada colegio.",
+    featured: false,
+    url: "https://datosabiertos.mineduc.cl/matricula-por-estudiante-2/",
+    publishedAt: null,
+    verifiedAt: "2026-12-26",
+    status: "verificado",
+    validUntil: "2027-11-30",
+    notes:
+      "Matrícula al 30 de abril de 2026; suma 31.849 estudiantes, igual que la publicada por colegio. La base viene sin nombres y aquí solo se guardan totales. La jornada coincide con la vitrina de admisión en 499 cursos y difiere en 32: se usa la de la matrícula.",
+  },
+  {
+    id: "cl-mineduc-vitrina",
+    institution: "Ministerio de Educación",
+    pageName: "Vitrina de establecimientos, admisión 2027",
+    description:
+      "Lo que cada colegio declara de sí mismo: deportes, talleres, idiomas, apoyos, instalaciones y orientación religiosa.",
+    featured: false,
+    url: "https://admision.mineduc.cl/vitrina-vue/",
+    publishedAt: null,
+    verifiedAt: "2026-12-26",
+    status: "verificado",
+    validUntil: "2027-07-31",
+    notes:
+      "48 de los 68 colegios tienen ficha; el resto son escuelas especiales o de adultos. La información la entrega cada colegio. La vitrina no muestra los cupos de 2027. Los sitios web se publican solo si abren y son del colegio: tres de los declarados llevan hoy a páginas de apuestas.",
+  },
+  {
+    id: "cl-mineduc-anotate-2027",
+    institution: "Ministerio de Educación — Sistema de Admisión Escolar",
+    pageName: "¿Qué es Anótate en la Lista?",
+    description: "Cómo pedir un cupo para 2027 una vez cerrada la postulación.",
+    featured: false,
+    url: "https://www.sistemadeadmisionescolar.cl/que_es_anotate_en_la_lista.html",
+    publishedAt: null,
+    verifiedAt: "2026-12-26",
+    status: "verificado",
+    validUntil: "2027-03-31",
+    notes:
+      "Abierta en la Región Metropolitana desde el 18 de diciembre de 2026. Cuando se anuncie la admisión 2028 hay que reemplazar estos pasos por las fechas nuevas.",
+  },
+  {
+    id: "cl-inacap-articulacion",
+    institution: "INACAP",
+    pageName: "Articulación directa, admisión 2027",
+    description:
+      "Colegios técnicos cuyos egresados entran a carreras afines con ramos reconocidos.",
+    featured: false,
+    url: "https://portal.inacap.cl/admision/articulacion/articulacion-directa",
+    publishedAt: null,
+    verifiedAt: "2026-12-26",
+    status: "verificado",
+    validUntil: "2027-03-31",
+    notes:
+      "10 de los 14 colegios técnicos de la comuna están en la lista. Pide haber egresado en 2025 o 2026, notas de enseñanza media sobre 5,0 y no haber reprobado asignaturas de la especialidad, Lenguaje ni Matemática.",
+  },
+  {
+    id: "cl-duoc-articulacion",
+    institution: "Duoc UC",
+    pageName:
+      "Acuerdo de articulación con el Ministerio de Educación, admisión 2027",
+    description:
+      "Colegios técnicos cuyos egresados pueden reconocer tres ramos en carreras afines.",
+    featured: false,
+    url: "https://www.duoc.cl/articulacion-acuerdo-articulacion-mineduc/",
+    publishedAt: null,
+    verifiedAt: "2026-12-26",
+    status: "verificado",
+    validUntil: "2027-03-31",
+    notes:
+      "5 de los 14 colegios técnicos de la comuna. Pide haber egresado en 2025 o 2026, notas de enseñanza media sobre 5,0 y no haber reprobado módulos.",
+  },
+  {
+    id: "cl-slep-del-pino-dual",
+    institution: "Servicio Local de Educación Pública Del Pino",
+    pageName: "Avanzamos en educación técnico-profesional de calidad",
+    description:
+      "Anuncio de los nuevos liceos duales, entre ellos el Mariano Latorre.",
+    featured: false,
+    url: "https://slepdelpino.gob.cl/servicio-local-el-pino/servicio-local-del-pino/avanzamos-en-educacion-tecnico-profesional-de-calidad/",
+    publishedAt: "2025-12-17",
+    verifiedAt: "2026-12-26",
+    status: "verificado",
+    validUntil: "2027-06-30",
+    notes:
+      "Anuncia que la educación dual parte en 2026. La matrícula de abril de 2026 aún no registra cursos duales en el Mariano Latorre.",
+  },
+  {
+    id: "cl-beleneduca-caro",
+    institution: "Colegio Cardenal José María Caro, Fundación Belén Educa",
+    pageName: "Admisión",
+    description: "Lo que el colegio cuenta de su enseñanza técnica.",
+    featured: false,
+    url: "https://www.beleneduca.cl/colegiocardenalcaro/admision.php",
+    publishedAt: null,
+    verifiedAt: "2026-12-26",
+    status: "verificado",
+    validUntil: "2027-06-30",
+    notes: "Página sin fecha.",
+  },
+  {
+    id: "cl-beleneduca-voluntariado",
+    institution: "Fundación Belén Educa",
+    pageName: "Voluntariado",
+    description:
+      "Tutorías y charlas de empresas en los colegios de la fundación.",
+    featured: false,
+    url: "https://www.beleneduca.cl/voluntariado.php",
+    publishedAt: null,
+    verifiedAt: "2026-12-26",
+    status: "verificado",
+    validUntil: "2027-06-30",
+    notes:
+      "Página sin fecha; las cifras que trae son de 2018 y no se publican.",
+  },
+  {
+    id: "cl-nocedal-memoria",
+    institution: "Fundación Nocedal",
+    pageName: "Memoria 2025",
+    description: "Lo que hicieron en 2025 los colegios Nocedal y Almendral.",
+    featured: false,
+    url: "https://nocedal.cl/memoria/2025/",
+    publishedAt: null,
+    verifiedAt: "2026-12-26",
+    status: "verificado",
+    validUntil: null,
+    notes:
+      "Las 47 prácticas en 25 empresas que cita la memoria son del Colegio PuenteMaipo, de Puente Alto: no se publican aquí.",
+  },
+  {
+    id: "cl-coreduc-ssb",
+    institution: "Liceo Sergio Silva Bascuñán, COREDUC",
+    pageName: "Especialidades",
+    description:
+      "Empresas que el liceo nombra como colaboradoras de sus especialidades.",
+    featured: false,
+    url: "https://www.coreduc.cl/ssb/especialidades/",
+    publishedAt: null,
+    verifiedAt: "2026-12-26",
+    status: "verificado",
+    validUntil: "2027-06-30",
+    notes: "Página sin fecha. La lista completa está en el sitio del liceo.",
+  },
+  {
+    id: "cl-maristas-practicas",
+    institution: "Colegio Marista Marcelino Champagnat",
+    pageName: "Prácticas profesionales",
+    description: "Cómo organiza el colegio las prácticas de sus estudiantes.",
+    featured: false,
+    url: "https://www.cmch.maristas.cl/especialidades/practicas",
+    publishedAt: null,
+    verifiedAt: "2026-12-26",
+    status: "verificado",
+    validUntil: "2027-06-30",
+    notes: "Página sin fecha.",
+  },
+  {
+    id: "cl-ingles-reglamento",
+    institution: "Colegio Polivalente Inglés",
+    pageName: "Reglamento de práctica profesional y titulación",
+    description: "Quién busca la empresa y cuántas horas dura la práctica.",
+    featured: false,
+    url: "https://colegiopolivalenteingles.cl/wp-content/uploads/2021/08/Reglamento-de-Practic-Profesional-Colegio-Ingles-2019.1.pdf",
+    publishedAt: null,
+    verifiedAt: "2026-12-26",
+    status: "verificado",
+    validUntil: "2027-06-30",
+    notes: "Reglamento de 2019, el último publicado en su sitio.",
+  },
+  {
+    id: "lp-plan-salud",
+    institution: "Municipalidad de La Pintana",
+    pageName: "Plan Comunal de Salud 2026-2028",
+    description:
+      "Convenios de los centros de salud con colegios e instituciones que forman técnicos y profesionales.",
+    featured: false,
+    url: "https://pintana.cl/wp-content/uploads/2025/11/PCS-2026-2028-FINAL.pdf",
+    publishedAt: null,
+    verifiedAt: "2026-12-26",
+    status: "verificado",
+    validUntil: "2027-06-30",
+    notes:
+      "Tabla «Convenios asistenciales docentes vigentes en el año 2025»: nombra a los colegios Jorge Huneeus Zegers y Nueva Nazaret.",
+  },
+  {
+    id: "cl-chileatiende-gratuidad",
+    institution: "ChileAtiende",
+    pageName: "Gratuidad en la educación superior",
+    description:
+      "Requisitos de la gratuidad y fechas de sus resultados para la admisión 2027.",
+    featured: false,
+    url: "https://www.chileatiende.gob.cl/fichas/43203-gratuidad-en-la-educacion-superior",
+    publishedAt: "2026-12-17",
+    verifiedAt: "2026-12-26",
+    status: "verificado",
+    validUntil: "2027-03-23",
+    notes:
+      "Preselección el 14 de enero y asignación el 9 de marzo de 2027, igual que en las fichas de la Beca Bicentenario y del Fondo Solidario. La prensa de octubre daba un día más (15 de enero y 10 de marzo): se usa la ficha oficial, que es posterior. No hay fechas oficiales del segundo período.",
+  },
+  {
+    id: "cl-chileatiende-pace",
+    institution: "ChileAtiende",
+    pageName: "Programa de Acceso a la Educación Superior (PACE)",
+    description:
+      "Cómo funciona el programa que acompaña a estudiantes de liceos públicos y les reserva cupos.",
+    featured: false,
+    url: "https://www.chileatiende.gob.cl/fichas/36618-programa-de-acceso-a-la-educacion-superior-pace",
+    publishedAt: null,
+    verifiedAt: "2026-12-26",
+    status: "verificado",
+    validUntil: "2027-06-30",
+    notes:
+      "Describe los criterios de la admisión 2026 y 2027. Qué colegios participan sale del directorio de MINEDUC 2026.",
   },
   {
     id: "bcn-reporte-comunal",
@@ -796,6 +1265,171 @@ export const sources: DataSource[] = [
     validUntil: "2027-04-03",
     notes:
       "Números nacionales de uso general. Confirmados el 2026-10-03 por el equipo de MiComuna360 desde Chile: carabineros.cl, bomberos.cl y chileatiende.gob.cl rechazan conexiones desde fuera del país, así que no se pueden revisar de forma automática.",
+  },
+  {
+    id: "lp-muni-historia",
+    institution: "Municipalidad de La Pintana",
+    pageName: "Nuestra comuna: historia",
+    description:
+      "Reseña histórica que publica el municipio en su sitio.",
+    featured: false,
+    url: "https://pintana.cl/?page_id=3557",
+    publishedAt: null,
+    verifiedAt: "2026-12-24",
+    status: "verificado",
+    validUntil: "2027-06-24",
+    notes:
+      "La reseña no cita documentos. Ubica el origen de San Rafael en los años 40 y el Ministerio de Vivienda, en los 60: el sitio muestra las dos versiones.",
+  },
+  {
+    id: "cl-minvu-poblamiento",
+    institution: "Ministerio de Vivienda y Urbanismo",
+    pageName: "Memoria explicativa La Platina (MPRMS-117)",
+    description:
+      "Documento del plan regulador metropolitano con la historia del poblamiento de La Pintana y un plano por etapas.",
+    featured: false,
+    url: "https://eae.mma.gob.cl/storage/documents/04_Anteproyecto_MPRMS-117_La_Platina.pdf.pdf",
+    publishedAt: null,
+    verifiedAt: "2026-12-24",
+    status: "verificado",
+    validUntil: null,
+    notes:
+      "Junio de 2018. Sección 3.1 y Figura 4, «Etapas del Poblamiento Comuna de La Pintana» (SEREMI MINVU RM, 2008). La etapa de cada población se lee del color del plano, con 19 a 51 metros de diferencia al calzarlo con el mapa. Respaldo en docs/fuentes/la-pintana-historia-2026-12.",
+  },
+  {
+    id: "cl-huertos-obreros",
+    institution: "Revista Mundo Agrario",
+    pageName: "Los huertos obreros y la agricultura familiar, 1930-1945",
+    description:
+      "Estudio académico sobre los huertos obreros de Santiago, con la historia de la Cooperativa José Maza.",
+    featured: false,
+    url: "https://doi.org/10.24215/15155994e095",
+    publishedAt: null,
+    verifiedAt: "2026-12-24",
+    status: "verificado",
+    validUntil: null,
+    notes:
+      "Yáñez Andrade y Deichler, Mundo Agrario 19 (42), diciembre de 2018. Licencia CC BY-NC-SA 4.0; aquí se resume con palabras propias.",
+  },
+  {
+    id: "cl-dfl-1981",
+    institution: "Biblioteca del Congreso Nacional",
+    pageName: "DFL 1-3.260 de 1981, que crea la comuna",
+    description:
+      "Decreto con fuerza de ley que crea la comuna de La Pintana y fija sus límites.",
+    featured: false,
+    url: "https://www.bcn.cl/leychile/navegar?idNorma=3396",
+    publishedAt: "1981-03-17",
+    verifiedAt: "2026-12-24",
+    status: "verificado",
+    validUntil: null,
+    notes:
+      "Promulgado el 9 de marzo de 1981 y publicado el 17. La comuna toma el área de La Granja al sur de la calle Venancia Leiva.",
+  },
+  {
+    id: "cl-dfl-1984",
+    institution: "Biblioteca del Congreso Nacional",
+    pageName: "DFL 1-18.294 de 1984, que establece la municipalidad",
+    description:
+      "Decreto con fuerza de ley que establece la Municipalidad de La Pintana y su planta.",
+    featured: false,
+    url: "https://www.bcn.cl/leychile/navegar?idNorma=125937",
+    publishedAt: "1984-10-17",
+    verifiedAt: "2026-12-24",
+    status: "verificado",
+    validUntil: null,
+    notes:
+      "La municipalidad parte cuando asume el alcalde, dentro de 120 días. No se encontró una fuente oficial con la fecha exacta.",
+  },
+  {
+    id: "cl-censos-1982-2002",
+    institution: "Biblioteca Nacional — Memoria Chilena",
+    pageName: "Población censada por ciudades, 1952-2002",
+    description:
+      "Tabla con la población de cada comuna del Gran Santiago en los censos de 1982, 1992 y 2002.",
+    featured: false,
+    url: "https://www.memoriachilena.gob.cl/archivos2/pdfs/MC0018840.PDF",
+    publishedAt: null,
+    verifiedAt: "2026-12-24",
+    status: "verificado",
+    validUntil: null,
+    notes:
+      "73.932 personas en 1982, 169.640 en 1992 y 190.085 en 2002. Las de 1992 y 2002 coinciden con las publicaciones del INE. Un informe de la Biblioteca del Congreso da 189.278 para 2002.",
+  },
+  {
+    id: "cl-uchile-antumapu",
+    institution: "Universidad de Chile",
+    pageName: "50 años del Campus Antumapu",
+    description:
+      "Nota de la universidad sobre la historia y el arboreto del campus.",
+    featured: false,
+    url: "https://uchile.cl/noticias/156861/50-anos-del-campus-antumapu-de-la-u-de-chile-la-historia-en-imagenes",
+    publishedAt: "2019-08-20",
+    verifiedAt: "2026-12-24",
+    status: "verificado",
+    validUntil: null,
+    notes:
+      "La universidad celebró los 50 años en agosto de 2019; el Ministerio de Vivienda dice que el campus está en la comuna desde 1965.",
+  },
+  {
+    id: "lp-muni-biblioteca",
+    institution: "Municipalidad de La Pintana",
+    pageName: "La biblioteca municipal cumple 38 años",
+    description:
+      "Noticia municipal con la fecha de fundación y los servicios de la biblioteca pública.",
+    featured: false,
+    url: "https://pintana.cl/?p=12468",
+    publishedAt: null,
+    verifiedAt: "2026-12-24",
+    status: "verificado",
+    validUntil: null,
+    notes:
+      "Fundada el 14 de septiembre de 1988.",
+  },
+  {
+    id: "cl-prensa-violeta-parra",
+    institution: "El Ciudadano",
+    pageName: "La avenida que pasó a llamarse Violeta Parra",
+    description:
+      "Noticia sobre la votación vecinal que cambió el nombre de la avenida General Francisco Franco.",
+    featured: false,
+    url: "https://www.elciudadano.com/?p=68376",
+    publishedAt: "2013-05-21",
+    verifiedAt: "2026-12-24",
+    status: "verificado",
+    validUntil: null,
+    notes:
+      "Votación del 20 de enero de 2013 (149 votos contra 68, más 27 nulos y blancos) y ratificación del concejo el 14 de mayo de 2013.",
+  },
+  {
+    id: "cl-metro-linea-9",
+    institution: "Metro de Santiago",
+    pageName: "Línea 9 en La Pintana",
+    description:
+      "Presentación de Metro a los vecinos con las estaciones de la comuna y los años en que proyecta abrirlas.",
+    featured: false,
+    url: "https://www.metro.cl/documentos/PCA_en_La_Pintana.pdf",
+    publishedAt: null,
+    verifiedAt: "2026-12-24",
+    status: "verificado",
+    validUntil: "2027-03-24",
+    notes:
+      "Septiembre de 2023. Los años (2030 y 2033) seguían iguales en la prensa del 11 de diciembre de 2026. Son una proyección de Metro.",
+  },
+  {
+    id: "cl-prensa-linea-9",
+    institution: "BioBioChile",
+    pageName: "Parten las obras de la Línea 9 en La Pintana",
+    description:
+      "Noticia del inicio de las obras de la Línea 9 del Metro en la comuna.",
+    featured: false,
+    url: "https://www.biobiochile.cl/noticias/nacional/region-metropolitana/2025/08/19/comenzaria-a-operar-el-2030-en-la-pintana-parten-las-obras-de-la-futura-linea-9-del-metro.shtml",
+    publishedAt: "2025-08-19",
+    verifiedAt: "2026-12-24",
+    status: "verificado",
+    validUntil: null,
+    notes:
+      "Obras inauguradas el 19 de agosto de 2025, con los talleres y cocheras en la comuna.",
   },
 ];
 

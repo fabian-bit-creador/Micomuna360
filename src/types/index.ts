@@ -578,11 +578,209 @@ export interface School {
   dependency: SchoolDependency;
   /** «gratuito» o el tramo que informa MINEDUC; null si no lo informa. */
   monthlyFee: string | null;
+  /** Especialidades técnico-profesionales que imparte. */
+  specialties: string[];
+  /** Tiene convenio del Programa de Integración Escolar (PIE). */
+  integration: boolean;
+  /** Participa en el Programa de Acceso a la Educación Superior (PACE). */
+  pace: boolean;
   lat: number;
   lng: number;
   /** Fuente de la dirección y la ubicación. */
   coordsSourceId: string;
   sourceId: string;
+}
+
+/** Nivel que atiende un jardín infantil. */
+export type NurseryLevel = "sala_cuna" | "medio" | "transicion";
+
+/** Jardín infantil o sala cuna público en funcionamiento. */
+export interface Nursery {
+  id: string;
+  name: string;
+  address: string;
+  /** Red pública a la que pertenece. */
+  network: "junji" | "integra";
+  /** Institución que lo administra, si no es la propia red. */
+  operator: string | null;
+  levels: NurseryLevel[];
+  /** Niñas y niños inscritos; null si son menos de 10. */
+  children: number | null;
+  lat: number;
+  lng: number;
+  /** Fuente de la dirección y la ubicación. */
+  coordsSourceId: string;
+  sourceId: string;
+}
+
+/** Recorrido de micro y su destino. */
+export interface BusLine {
+  route: string;
+  to: string;
+  /** Pasa solo de lunes a viernes. */
+  weekdaysOnly?: true;
+}
+
+export interface BusStop {
+  /** Código del letrero del paradero («PG123»). */
+  code: string;
+  name: string;
+  lat: number;
+  lng: number;
+  /** Posiciones en la lista de recorridos. */
+  lines: number[];
+}
+
+/** Paraderos de la comuna y los recorridos que se detienen en cada uno. */
+export interface BusNetwork {
+  sourceId: string;
+  lines: BusLine[];
+  stops: BusStop[];
+}
+
+/** Plaza, parque u otra área verde. */
+export interface GreenArea {
+  id: string;
+  name: string;
+  /** Superficie dibujada en la capa oficial, en metros cuadrados. */
+  areaM2: number;
+  /** Partes separadas que comparten el nombre. */
+  parts: number;
+  /** Punto interior para el marcador [lat, lng]. */
+  label: [number, number];
+  /** Contornos exteriores [lat, lng]. */
+  rings: [number, number][][];
+  sourceId: string;
+}
+
+export type ShopKind =
+  | "supermercado"
+  | "farmacia"
+  | "banco"
+  | "bencinera"
+  | "revision"
+  | "servicio";
+
+/** Local comercial o de servicios del registro municipal. */
+export interface Shop {
+  id: string;
+  kind: ShopKind;
+  name: string;
+  address: string | null;
+  note: string | null;
+  lat: number;
+  lng: number;
+  sourceId: string;
+}
+
+/** Tipos de patente municipal, como los separa la capa oficial. */
+export interface LicenceCount {
+  comercial: number;
+  /** Microempresa familiar: funciona en la casa de quien la trabaja. */
+  microempresa: number;
+  alcoholes: number;
+  industrial: number;
+}
+
+/** Patentes municipales agrupadas por rubro y por sector, sin titulares. */
+export interface CommerceProfile {
+  sourceId: string;
+  licences: LicenceCount;
+  rubros: {
+    id: string;
+    name: string;
+    comercial: number;
+    microempresa: number;
+  }[];
+  sectors: ({ sectorId: string } & LicenceCount)[];
+  /** Patentes que la capa no asigna a un sector. */
+  withoutSector: number;
+}
+
+/** Etapa en que se pobló un barrio (año de inicio) o sin fecha en el plano. */
+export type SettlementStageId = "1946" | "1962" | "1979" | "1990" | "reciente";
+
+/** Población o villa, con el trazo de sus calles. */
+export interface StreetBlock {
+  name: string;
+  sector: string;
+  stage: SettlementStageId;
+  /** Tema de los nombres de sus calles (id de `StreetTheme`). */
+  theme: string | null;
+  /** Viviendas que registra hoy la capa oficial. */
+  homes: number;
+  /** Trazo SVG de sus calles. */
+  path: string;
+}
+
+export interface StreetTheme {
+  id: string;
+  name: string;
+  description: string;
+  /** Poblaciones del tema (posición en `blocks`) con calles de ejemplo. */
+  examples: { block: number; streets: string[] }[];
+}
+
+export interface NamedStreet {
+  name: string;
+  /** Nombres anteriores que registra la capa oficial. */
+  former?: string[];
+  /** Poblaciones por las que pasa (posición en `blocks`). */
+  blocks: number[];
+  path: string;
+}
+
+/** La comuna dibujada con sus calles, en unidades de 5 metros. */
+export interface StreetMap {
+  sourceId: string;
+  width: number;
+  height: number;
+  /** Límite comunal. */
+  outline: string;
+  /** Ejes principales y calles fuera de las poblaciones. */
+  base: string;
+  blocks: StreetBlock[];
+  themes: StreetTheme[];
+  streets: NamedStreet[];
+}
+
+/** Hito de la historia de la comuna, con sus fuentes. */
+export interface HistoryMilestone {
+  id: string;
+  /** Año o período, como se muestra: «1937», «1945 a 1955». */
+  when: string;
+  title: string;
+  text: string;
+  /** Diferencia entre fuentes o límite del dato. */
+  note: string | null;
+  sourceIds: string[];
+}
+
+export interface SettlementStage {
+  id: SettlementStageId;
+  /** Período del plano: «1946 a 1961». */
+  years: string;
+  title: string;
+  text: string;
+}
+
+/** Calle cuyo nombre anterior registra la capa oficial. */
+export interface RenamedStreet {
+  name: string;
+  former: string;
+  /** Qué se sabe del cambio; null si la fuente solo registra el nombre. */
+  note: string | null;
+}
+
+export interface CommuneHistory {
+  /** Fuente de las etapas de poblamiento. */
+  stagesSourceId: string;
+  stages: SettlementStage[];
+  milestones: HistoryMilestone[];
+  /** Población según cada censo. */
+  census: { year: number; population: number; sourceId: string }[];
+  /** Calles que cambiaron de nombre, elegidas de `StreetMap.streets`. */
+  renamed: RenamedStreet[];
 }
 
 /** Comparación oficial de un resultado Simce: ¿la diferencia es significativa? */
@@ -620,8 +818,6 @@ export interface SchoolResults {
   attendancePct: number | null;
   /** Reconocido por excelencia académica (SNED) en el período vigente. */
   excellence: boolean;
-  /** Promedio PAES (lectura y matemática) si rindieron 10 o más egresados. */
-  paes: { students: number; average: number } | null;
   simce: {
     grade: SimceGrade;
     reading: SimceResult | null;
@@ -637,6 +833,115 @@ export interface SchoolResults {
   }[];
 }
 
+/**
+ * Qué pasó con quienes egresaron de un colegio, por tipo de enseñanza. Suma
+ * varias generaciones, porque una sola varía demasiado.
+ */
+export interface GraduateOutcome {
+  /** Mismo id que `School`. */
+  schoolId: string;
+  program: "media" | "media_tp";
+  graduates: number;
+  /** Se matricularon en la educación superior al año siguiente. */
+  enteredPct: number;
+  /** De todos los egresados, cuántos entraron a una universidad. */
+  universityPct: number;
+  /** Colegios de la región con igual enseñanza y grupo socioeconómico. */
+  similarPct: number;
+  vsSimilar: SimceComparison;
+  /** Egresados técnicos que obtuvieron su título al año siguiente. */
+  titled: {
+    graduates: number;
+    pct: number;
+    similarPct: number;
+    vsSimilar: SimceComparison;
+  } | null;
+}
+
+/**
+ * PAES de los últimos egresados de un colegio, frente a colegios similares.
+ * Solo si la rindieron 10 o más.
+ */
+export interface SchoolPaes {
+  schoolId: string;
+  /** De todos los egresados, cuántos rindieron las dos pruebas obligatorias. */
+  tookPct: number;
+  similarTookPct: number;
+  vsSimilarTook: SimceComparison;
+  /** Promedio de Competencia Lectora y Matemática 1. */
+  average: number;
+  similarAverage: number;
+  vsSimilarAverage: SimceComparison;
+}
+
+interface CommuneAndRegion {
+  commune: number;
+  region: number;
+}
+
+interface CohortTotals {
+  graduates: number;
+  entered: number;
+  university: number;
+}
+
+/** Qué pasa después de 4° medio: la comuna, la región y cada colegio. */
+export interface GraduateOutcomes {
+  /** Año de egreso de la última generación. */
+  cohort: number;
+  /** Primera y última generación que se suman por colegio. */
+  pooledCohorts: [number, number];
+  /** Lo mismo para el título técnico, que se conoce un año después. */
+  titledCohorts: [number, number];
+  commune: CohortTotals;
+  region: CohortTotals;
+  /** % que entró a la educación superior al año siguiente, por generación. */
+  trend: ({ cohort: number } & CommuneAndRegion)[];
+  byProgram: Record<"media" | "media_tp", CommuneAndRegion>;
+  adults: CommuneAndRegion;
+  /** Proceso de admisión que rindió la última generación. */
+  paesYear: number;
+  /** Quienes rindieron lectura y matemática, y su promedio. */
+  paes: Record<"commune" | "region" | "country", { students: number; average: number }>;
+  tookPaes: CommuneAndRegion;
+  /** Cumplieron para postular a las universidades de la admisión central. */
+  eligible: CommuneAndRegion;
+  /** De quienes entraron, siguen matriculados un año después. */
+  stayed: CommuneAndRegion;
+  tuitionFree: CommuneAndRegion;
+  titled: CommuneAndRegion;
+  /** Áreas más elegidas, de mayor a menor. */
+  areas: ({ name: string } & CommuneAndRegion)[];
+  sourceIds: Record<
+    "graduates" | "enrollment" | "paes" | "titled" | "aid" | "method",
+    string
+  >;
+  /** Uno por colegio y tipo de enseñanza, desde 30 egresados. */
+  schools: GraduateOutcome[];
+  schoolPaes: SchoolPaes[];
+}
+
+/** Proceso de admisión a la educación superior que viene. */
+export interface AdmissionProcess {
+  year: number;
+  /** Qué se pide para postular a las universidades de la admisión central. */
+  requirement: string;
+  requirementSourceId: string;
+  dates: AdmissionDate[];
+}
+
+/** Hito del proceso de admisión a la educación superior. */
+export interface AdmissionDate {
+  id: string;
+  /** Primer y último día (iguales si dura uno). */
+  start: string;
+  end: string;
+  title: string;
+  /** Hora de Chile continental u otra precisión de la fuente. */
+  detail: string | null;
+  sourceId: string;
+}
+
 /** Promedios de la comuna y la región para leer los resultados. */
 export interface SchoolReference {
   simceYear: number;
@@ -647,11 +952,152 @@ export interface SchoolReference {
     region: number;
     history: { year: number; score: number }[];
   }[];
-  paesYear: number;
-  paes: Record<"commune" | "region" | "country", { students: number; average: number }>;
   simceSourceId: string;
-  paesSourceId: string;
   /** Matrícula, rendimiento, docentes, prioritarios y SNED. */
+  sourceId: string;
+}
+
+/** Enseñanza que recibe por separado una Categoría de Desempeño. */
+export type SchoolStage = "basica" | "media";
+
+/** Categoría de Desempeño de la Agencia de Calidad de la Educación. */
+export type PerformanceCategory =
+  | "alto"
+  | "medio"
+  | "medio_bajo"
+  | "insuficiente";
+
+export interface SchoolPerformance {
+  /** Mismo id que `School`. */
+  schoolId: string;
+  stage: SchoolStage;
+  category: PerformanceCategory;
+  /** Entregas anteriores; null si ese año quedó sin categoría. */
+  history: { year: number; category: PerformanceCategory | null }[];
+}
+
+/** Cómo evalúa la Agencia de Calidad a los colegios de la comuna. */
+export interface PerformanceCategories {
+  year: number;
+  /** Entrega anterior, con la que se compara el cambio. */
+  previousYear: number;
+  /** Último año de resultados que considera. */
+  resultsUntil: number;
+  /** En el país: establecimientos y % que subió, se mantuvo o bajó. */
+  country: Record<
+    SchoolStage,
+    { schools: number; up: number; same: number; down: number }
+  >;
+  /** Uno por colegio y enseñanza; no están los que quedaron sin categoría. */
+  schools: SchoolPerformance[];
+  sourceIds: Record<"schools" | "country", string>;
+}
+
+export type SchoolShift = "manana" | "tarde" | "completa" | "vespertina";
+
+/** Un curso de un colegio: su matrícula y su última admisión publicada. */
+export interface SchoolCourse {
+  /** −1 prekínder, 0 kínder, 1 a 8 básico y 9 a 12 para 1° a 4° medio. */
+  grade: number;
+  /** Cursos paralelos y estudiantes al 30 de abril. */
+  classes: number;
+  students: number;
+  shifts: SchoolShift[];
+  /** Cupos del período principal y estudiantes que postularon. */
+  places: number;
+  applicants: number;
+  /** Lo pusieron en primer lugar y, de ellos, cuántos entraron. */
+  firstChoice: number;
+  firstAdmitted: number;
+  /** Cupos abiertos después de los resultados (período complementario). */
+  placesLeft: number;
+  /** «Anótate en la Lista»: quienes pidieron cupo y quienes lo tomaron. */
+  listRequests: number;
+  listAdmitted: number;
+}
+
+/** Cursos, cupos y vida de un colegio (mismo id que `School`). */
+export interface SchoolProfile {
+  schoolId: string;
+  shifts: SchoolShift[];
+  /** Sitio del colegio o de su fundación, si abre y es suyo. */
+  website: string | null;
+  /** Vacío en escuelas de adultos o especiales sin cursos regulares. */
+  courses: SchoolCourse[];
+  /** Lo que declara en la vitrina de admisión; null si no tiene ficha. */
+  declared: {
+    gender: "mixto" | "hombres" | "mujeres";
+    religion: string;
+    sports: string[];
+    workshops: string[];
+    languages: string[];
+    supports: string[];
+    facilities: string[];
+  } | null;
+}
+
+export interface SchoolProfiles {
+  /** Año escolar de los cupos y de la matrícula. */
+  year: number;
+  /** Año del registro «Anótate en la Lista». */
+  listYear: number;
+  schools: SchoolProfile[];
+  sourceIds: Record<"places" | "waitingList" | "courses" | "declared", string>;
+}
+
+/** Cómo conseguir un cupo hoy, según el sistema oficial de admisión. */
+export interface EnrollmentGuide {
+  /** Año escolar al que se postula. */
+  year: number;
+  name: string;
+  /** Desde cuándo está abierta en la región. */
+  opensOn: string;
+  url: string;
+  /** Buscador oficial de los cupos del día. */
+  vacanciesUrl: string;
+  steps: { title: string; detail: string }[];
+  phones: { label: string; phone: string }[];
+  phoneHours: string;
+  sourceId: string;
+}
+
+/** Dónde hicieron su práctica los titulados técnicos. */
+interface PracticeSummary {
+  /** Titulados con la práctica aprobada. */
+  titled: number;
+  /** Empresas e instituciones distintas que los recibieron. */
+  organizations: number;
+  /** La hicieron en el propio colegio o en quien lo administra. */
+  ownSchool: number;
+  /** Las que recibieron a más, de mayor a menor. */
+  top: { name: string; students: number }[];
+}
+
+export interface TechnicalSchool extends PracticeSummary {
+  /** Mismo id que `School`. */
+  schoolId: string;
+  /** Cursos que alternan el colegio y la empresa. */
+  dual: { specialty: string; grade: number; students: number }[];
+  /** Acuerdos para seguir estudiando con ramos ya reconocidos. */
+  agreements: { institution: string; specialties: string[]; sourceId: string }[];
+}
+
+/** Vínculos de los colegios técnicos con empresas y educación superior. */
+export interface TechnicalLinks {
+  titledYears: [number, number];
+  dualYear: number;
+  agreementsYear: number;
+  commune: PracticeSummary;
+  schools: TechnicalSchool[];
+  sourceIds: Record<"practices" | "dual", string>;
+}
+
+/** Lo que un colegio, su fundación o un servicio cuenta de sus vínculos. */
+export interface TechnicalNote {
+  schoolId: string;
+  text: string;
+  /** Fecha como se muestra («mayo de 2025»); null si la página no la trae. */
+  when: string | null;
   sourceId: string;
 }
 

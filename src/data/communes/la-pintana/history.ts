@@ -1,0 +1,182 @@
+import type { CommuneHistory } from "@/types";
+
+/**
+ * Historia de La Pintana. Cada hito dice solo lo que afirman las fuentes que
+ * cita; si dos no coinciden, `note` muestra las dos versiones. La búsqueda y
+ * lo que se dejó fuera están en
+ * docs/fuentes/la-pintana-historia-2026-12/metodologia.md.
+ */
+export const history: CommuneHistory = {
+  stagesSourceId: "cl-minvu-poblamiento",
+  stages: [
+    {
+      id: "1946",
+      years: "1946 a 1961",
+      title: "Los huertos",
+      text: "Huertos José Maza, Las Rosas y Mapuhue: parcelas de media a una hectárea, con casa y tierra para cultivar. Por eso ahí las calles van tan separadas.",
+    },
+    {
+      id: "1962",
+      years: "1962 a 1978",
+      title: "San Rafael y sus vecinas",
+      text: "Pobladores toman terrenos del fundo San Rafael y nace la primera zona de calles y pasajes de la comuna.",
+    },
+    {
+      id: "1979",
+      years: "1979 a 1989",
+      title: "El Castillo y El Roble",
+      text: "Desde 1983 llegan familias trasladadas de campamentos del sector oriente. Los sitios y las casas son más chicos y los pasajes se aprietan.",
+    },
+    {
+      id: "1990",
+      years: "1990 a 2006",
+      title: "Se completan los barrios",
+      text: "Nuevas viviendas sociales ocupan los terrenos que quedaban en El Roble, El Castillo y Santo Tomás.",
+    },
+    {
+      id: "reciente",
+      years: "Después de 2006 o sin fecha",
+      title: "Lo más nuevo",
+      text: "Conjuntos y condominios posteriores al plano del Ministerio de Vivienda, y barrios que ese plano deja sin fecha o divididos entre dos etapas.",
+    },
+  ],
+  milestones: [
+    {
+      id: "origen",
+      when: "Antes de la ciudad",
+      title: "Tierra picunche, canales y viñas",
+      text: "Según la reseña del municipio, los primeros habitantes fueron picunches. Las tierras pasaron a Ambrosio O'Higgins, y su hijo Bernardo las repartió entre colaboradores de la Independencia, que abrieron canales de riego y plantaron viñas y frutales.",
+      note: "La reseña municipal no dice en qué documentos se basa.",
+      sourceIds: ["lp-muni-historia"],
+    },
+    {
+      id: "cooperativa",
+      when: "1937",
+      title: "Una cooperativa compra el fundo La Pintana",
+      text: "La Cooperativa José Maza, creada un año antes, lo compra con apoyo de la Caja de la Habitación Popular para levantar una población modelo: 500 sitios de media hectárea con casas de tres dormitorios. Lleva el nombre del senador que impulsó la ley de huertos obreros, aprobada en 1941.",
+      note: null,
+      sourceIds: ["cl-huertos-obreros"],
+    },
+    {
+      id: "huertos",
+      when: "1945 a 1955",
+      title: "Nacen los huertos obreros",
+      text: "Se forman las parcelas de Huertos José Maza, Las Rosas y Mapuhue. La cooperativa tuvo policlínico, dos escuelas y un bus propio al centro, y sus frutas y verduras llegaban a las ferias libres de Santiago.",
+      note: null,
+      sourceIds: ["cl-minvu-poblamiento", "cl-huertos-obreros"],
+    },
+    {
+      id: "san-rafael",
+      when: "Años 60",
+      title: "San Rafael, el primer barrio de calles y pasajes",
+      text: "Pobladores toman terrenos del fundo San Rafael, que siguió poblándose hasta los años 80. Ahí están hoy el centro cívico, el Estadio Municipal y la Plaza de Armas.",
+      note: "El municipio cuenta que San Rafael empezó a formarse en los años 40.",
+      sourceIds: ["cl-minvu-poblamiento", "lp-muni-historia"],
+    },
+    {
+      id: "antumapu",
+      when: "1969",
+      title: "El Campus Antumapu",
+      text: "La Universidad de Chile crea su campus de agronomía, ciencias forestales y veterinaria. Su arboreto reúne cerca de 1.500 ejemplares de especies nativas y de otros países.",
+      note: "La universidad celebró los 50 años en 2019. El Ministerio de Vivienda dice que el campus está aquí desde 1965.",
+      sourceIds: ["cl-uchile-antumapu", "cl-minvu-poblamiento"],
+    },
+    {
+      id: "comuna",
+      when: "17 de marzo de 1981",
+      title: "Nace la comuna",
+      text: "Se publica el decreto que crea La Pintana con la parte de La Granja que quedaba al sur de la calle Venancia Leiva.",
+      note: null,
+      sourceIds: ["cl-dfl-1981"],
+    },
+    {
+      id: "erradicaciones",
+      when: "Desde 1983",
+      title: "Miles de familias trasladadas",
+      text: "La política de erradicación de campamentos del gobierno militar traslada familias desde comunas del sector oriente. Aquí se consolidan Los Robles y El Castillo. Entre los censos de 1982 y 1992, la población pasa de 73.932 a 169.640 personas.",
+      note: null,
+      sourceIds: ["cl-minvu-poblamiento", "cl-censos-1982-2002"],
+    },
+    {
+      id: "municipalidad",
+      when: "17 de octubre de 1984",
+      title: "La comuna tiene municipio",
+      text: "Se publica el decreto que establece la Municipalidad de La Pintana, con 120 días de plazo para empezar a funcionar.",
+      note: "No encontramos una fuente oficial con el día exacto en que empezó.",
+      sourceIds: ["cl-dfl-1984"],
+    },
+    {
+      id: "biblioteca",
+      when: "14 de septiembre de 1988",
+      title: "Abre la biblioteca municipal",
+      text: "Se funda la Biblioteca Pública N.º 294. Hoy tiene bibliomóvil y una «guaguateca» para niñas y niños de 0 a 4 años.",
+      note: null,
+      sourceIds: ["lp-muni-biblioteca"],
+    },
+    {
+      id: "noventa",
+      when: "Años 90",
+      title: "Se ocupan los últimos terrenos",
+      text: "Con nuevas viviendas sociales se completan El Roble, El Castillo y Santo Tomás, y la comuna deja de crecer hacia afuera.",
+      note: null,
+      sourceIds: ["cl-minvu-poblamiento"],
+    },
+    {
+      id: "violeta-parra",
+      when: "2013",
+      title: "Una avenida con nombre elegido por sus vecinos",
+      text: "El 20 de enero, los vecinos de la avenida General Francisco Franco votan cómo llamarla. Gana Violeta Parra con 149 votos contra 68, y el concejo lo ratifica el 14 de mayo.",
+      note: null,
+      sourceIds: ["cl-prensa-violeta-parra"],
+    },
+    {
+      id: "metro",
+      when: "Agosto de 2025",
+      title: "Parten las obras del Metro",
+      text: "Comienza en La Pintana la construcción de la Línea 9. Metro proyecta tres estaciones en la comuna: avenida Observatorio y Plaza de La Pintana en 2030, y La Primavera en 2033.",
+      note: "Son años proyectados por Metro y pueden cambiar.",
+      sourceIds: ["cl-metro-linea-9", "cl-prensa-linea-9"],
+    },
+  ],
+  census: [
+    { year: 1982, population: 73932, sourceId: "cl-censos-1982-2002" },
+    { year: 1992, population: 169640, sourceId: "cl-censos-1982-2002" },
+    { year: 2002, population: 190085, sourceId: "cl-censos-1982-2002" },
+    { year: 2017, population: 177335, sourceId: "bcn-reporte-comunal" },
+    { year: 2024, population: 175421, sourceId: "bcn-reporte-comunal" },
+  ],
+  renamed: [
+    {
+      name: "Violeta Parra",
+      former: "General Francisco Franco",
+      note: "Lo votaron sus vecinos en 2013.",
+    },
+    { name: "Avenida El Observatorio", former: "Calle María Elena", note: null },
+    { name: "Paicaví", former: "Balmaceda", note: null },
+    { name: "San Francisco", former: "Lepanto", note: null },
+    { name: "Patagonia", former: "Carlos Marx", note: null },
+    { name: "Rey Don Felipe", former: "Ricardo Fonseca", note: null },
+    { name: "Padre Pablo Laurín", former: "Emilio Recabarren", note: null },
+    { name: "Porto Alegre", former: "Patricio Lumumba", note: null },
+    { name: "Pasaje Pedro Subercaseaux", former: "José Martí", note: null },
+    { name: "Pasaje Isabel Riquelme", former: "Túpac Amaru", note: null },
+    { name: "Pasaje Enrique Bunster", former: "Benito Juárez", note: null },
+    { name: "Pasaje José Santos Ossa", former: "Pasaje Comuna de París", note: null },
+    { name: "Edith Madge de Huneeus", former: "Los Mayas", note: null },
+    {
+      name: "Pasaje Noche Andina",
+      former: "Caracas",
+      note: "En la población Gabriela Mistral, nueve calles con nombres de capitales americanas llevan ahora otros ligados a la obra de la poeta.",
+    },
+    {
+      name: "Pasaje Elena Caffarena",
+      former: "Pasaje 4",
+      note: "En la población Catalina de Siena, seis pasajes que solo tenían número llevan ahora nombres de mujeres.",
+    },
+    {
+      name: "Pasaje Sargento Rosas",
+      former: "Pasaje 2",
+      note: "En la población Ignacio Carrera Pinto, los pasajes numerados llevan ahora nombres de soldados.",
+    },
+  ],
+};

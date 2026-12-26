@@ -15,6 +15,7 @@ import csv
 import json
 import math
 import sys
+import unicodedata
 from pathlib import Path
 
 HERE = Path(__file__).parent
@@ -117,6 +118,30 @@ LEVELS = {
 ORDER = ["parvularia", "basica", "media", "media_tp", "especial", "adultos"]
 DEPENDENCY = {"2": "particular_subvencionado", "5": "slep"}
 FEES = {"GRATUITO": "gratuito", "SIN INFORMACION": None, "$10.001 A $25.000": "$10.001 a $25.000"}
+# Especialidades técnico-profesionales (anexo del diccionario de MINEDUC). La
+# «mención» se omite: el directorio no dice cuál imparte cada colegio.
+SPECIALTIES = {
+    "41002": "Contabilidad",
+    "41005": "Administración",
+    "51006": "Refrigeración y Climatización",
+    "52009": "Construcciones Metálicas",
+    "52010": "Mecánica Automotriz",
+    "53015": "Electrónica",
+    "55022": "Gráfica",
+    "58033": "Conectividad y Redes",
+    "58034": "Programación",
+    "58035": "Telecomunicaciones",
+    "61002": "Servicio de Alimentación Colectiva",
+    "61003": "Gastronomía",
+    "64001": "Atención de Párvulos",
+    "64008": "Atención de Enfermería",
+}
+YES_NO = {"1": True, "0": False}
+
+
+def plain(text: str) -> str:
+    """Para ordenar sin que las tildes queden al final."""
+    return "".join(c for c in unicodedata.normalize("NFD", text) if not unicodedata.combining(c)).lower()
 
 
 def number(text: str) -> float:
@@ -129,7 +154,11 @@ def extract(directorio: str, matricula: str, geoportal: str) -> None:
     with open(directorio, encoding="utf-8-sig") as f:
         rows = [r for r in csv.DictReader(f, delimiter=";") if r["COD_COM_RBD"] == "13112"]
     keep = ["RBD", "NOM_RBD", "COD_DEPE2", "NOMBRE_SLEP", "LATITUD", "LONGITUD", "MATRICULA",
-            "ESTADO_ESTAB", "PAGO_MATRICULA", "PAGO_MENSUAL", *[f"MAT_ENS_{i}" for i in range(1, 9)], "MAT_TOTAL"]
+            "ESTADO_ESTAB", "PAGO_MATRICULA", "PAGO_MENSUAL", *[f"MAT_ENS_{i}" for i in range(1, 9)], "MAT_TOTAL",
+            "CONVENIO_PIE", "PACE", "ESPECIALIDADES"]
+    for r in rows:
+        codes = {r[f"ESPE_{i:02}"].strip() for i in range(1, 12)} - {"", "0"}
+        r["ESPECIALIDADES"] = "|".join(sorted(codes))
     with open(DIRECTORIO, "w", newline="", encoding="utf-8") as f:
         w = csv.writer(f, lineterminator="\n")
         w.writerow(keep)
@@ -202,6 +231,9 @@ def main() -> None:
             "levels": [level for level in ORDER if level in levels],
             "dependency": DEPENDENCY[r["COD_DEPE2"]],
             "monthlyFee": FEES[r["PAGO_MENSUAL"]],
+            "specialties": sorted((SPECIALTIES[c] for c in r["ESPECIALIDADES"].split("|") if c), key=plain),
+            "integration": YES_NO[r["CONVENIO_PIE"]],
+            "pace": YES_NO[r["PACE"]],
             "lat": round(point[0], 5),
             "lng": round(point[1], 5),
             "coordsSourceId": source,

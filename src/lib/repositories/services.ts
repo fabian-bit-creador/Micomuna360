@@ -4,10 +4,15 @@ import {
   type SectionPhotos,
   type SectionSources,
 } from "@/data/communes";
+import { todayInChile } from "@/lib/sources";
 import type {
+  AdmissionProcess,
   BenefitOrientation,
   CitizenService,
   DataSource,
+  EnrollmentGuide,
+  GraduateOutcomes,
+  PerformanceCategories,
   PhoneCategory,
   Photo,
   Procedure,
@@ -15,9 +20,12 @@ import type {
   SportsProgram,
   KeyPlace,
   School,
+  SchoolProfiles,
   SchoolReference,
   SchoolResults,
   StreetMarket,
+  TechnicalLinks,
+  TechnicalNote,
   UsefulPhone,
 } from "@/types";
 
@@ -81,6 +89,53 @@ export async function getSchoolResults(
 ): Promise<{ results: SchoolResults[]; reference: SchoolReference | null }> {
   const data = getCommuneData(communeId);
   return { results: [...data.schoolResults], reference: data.schoolReference };
+}
+
+/** Qué pasa después de 4° medio en la comuna y en cada colegio. */
+export async function getGraduateOutcomes(
+  communeId: string
+): Promise<GraduateOutcomes | null> {
+  return getCommuneData(communeId).graduateOutcomes;
+}
+
+/** Admisión a la educación superior: solo las fechas que aún no pasan. */
+export async function getAdmission(
+  communeId: string,
+  now: Date = new Date()
+): Promise<AdmissionProcess | null> {
+  const { admission } = getCommuneData(communeId);
+  const today = todayInChile(now);
+  const dates = admission?.dates.filter((d) => d.end >= today) ?? [];
+  return admission && dates.length > 0 ? { ...admission, dates } : null;
+}
+
+/** Cómo evalúa la Agencia de Calidad a cada colegio. */
+export async function getPerformanceCategories(
+  communeId: string
+): Promise<PerformanceCategories | null> {
+  return getCommuneData(communeId).performance;
+}
+
+/** Cursos, cupos, talleres y apoyos de cada colegio. */
+export async function getSchoolProfiles(
+  communeId: string
+): Promise<SchoolProfiles | null> {
+  return getCommuneData(communeId).schoolProfiles;
+}
+
+/** Cómo pedir un cupo en un colegio hoy. */
+export async function getEnrollmentGuide(
+  communeId: string
+): Promise<EnrollmentGuide | null> {
+  return getCommuneData(communeId).enrollmentGuide;
+}
+
+/** Prácticas, cursos duales y convenios de los colegios técnicos. */
+export async function getTechnicalLinks(
+  communeId: string
+): Promise<{ links: TechnicalLinks | null; notes: TechnicalNote[] }> {
+  const data = getCommuneData(communeId);
+  return { links: data.technicalLinks, notes: [...data.technicalNotes] };
 }
 
 /** Accesos directos del mapa a los lugares más buscados. */

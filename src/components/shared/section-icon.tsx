@@ -6,9 +6,11 @@ import {
   GaugeIcon,
   GraduationCapIcon,
   HandCoinsIcon,
+  LandmarkIcon,
   MapPinnedIcon,
   PhoneIcon,
   ScaleIcon,
+  StoreIcon,
   VolleyballIcon,
   type LucideIcon,
 } from "lucide-react";
@@ -20,9 +22,11 @@ export type SectionIconName =
   | "balance"
   | "beneficios"
   | "colegios"
+  | "comercio"
   | "datos"
   | "deportes"
   | "directorio"
+  | "historia"
   | "mapa"
   | "servicios"
   | "telefonos"
@@ -33,9 +37,11 @@ const glyphs: Record<SectionIconName, LucideIcon> = {
   balance: GaugeIcon,
   beneficios: HandCoinsIcon,
   colegios: GraduationCapIcon,
+  comercio: StoreIcon,
   datos: BarChart3Icon,
   deportes: VolleyballIcon,
   directorio: BookOpenIcon,
+  historia: LandmarkIcon,
   mapa: MapPinnedIcon,
   servicios: FileTextIcon,
   telefonos: PhoneIcon,

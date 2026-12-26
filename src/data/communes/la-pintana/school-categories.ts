@@ -1,0 +1,747 @@
+import type { PerformanceCategories } from "@/types";
+
+/**
+ * Categoría de Desempeño de cada colegio. Archivo generado por
+ * docs/fuentes/la-pintana-categoria-2026-12/generar.py: no se edita a mano.
+ */
+export const schoolCategories: PerformanceCategories = {
+  year: 2026,
+  previousYear: 2019,
+  resultsUntil: 2025,
+  // Del país, sobre los colegios con categoría en 2019 y 2026 (Agencia, 9-12-2026).
+  country: {
+    basica: { schools: 4890, up: 25.1, same: 54.3, down: 20.6 },
+    media: { schools: 2750, up: 16, same: 64.2, down: 19.8 },
+  },
+  schools: [
+    {
+      schoolId: "lp-col-9583",
+      stage: "media",
+      category: "medio_bajo",
+      history: [
+        { year: 2017, category: "insuficiente" },
+        { year: 2018, category: "insuficiente" },
+        { year: 2019, category: "insuficiente" },
+      ],
+    },
+    {
+      schoolId: "lp-col-9591",
+      stage: "basica",
+      category: "insuficiente",
+      history: [
+        { year: 2016, category: "medio_bajo" },
+        { year: 2017, category: "medio_bajo" },
+        { year: 2018, category: "medio_bajo" },
+        { year: 2019, category: "insuficiente" },
+      ],
+    },
+    {
+      schoolId: "lp-col-9595",
+      stage: "basica",
+      category: "insuficiente",
+      history: [
+        { year: 2016, category: "medio_bajo" },
+        { year: 2017, category: "medio_bajo" },
+        { year: 2018, category: "medio_bajo" },
+        { year: 2019, category: "medio_bajo" },
+      ],
+    },
+    {
+      schoolId: "lp-col-9597",
+      stage: "basica",
+      category: "medio_bajo",
+      history: [
+        { year: 2016, category: "insuficiente" },
+        { year: 2017, category: "insuficiente" },
+        { year: 2018, category: "insuficiente" },
+        { year: 2019, category: "insuficiente" },
+      ],
+    },
+    {
+      schoolId: "lp-col-9598",
+      stage: "basica",
+      category: "medio_bajo",
+      history: [
+        { year: 2016, category: "insuficiente" },
+        { year: 2017, category: "insuficiente" },
+        { year: 2018, category: "insuficiente" },
+        { year: 2019, category: "insuficiente" },
+      ],
+    },
+    {
+      schoolId: "lp-col-9602",
+      stage: "basica",
+      category: "medio",
+      history: [
+        { year: 2016, category: "medio" },
+        { year: 2017, category: "medio" },
+        { year: 2018, category: "medio" },
+        { year: 2019, category: "medio" },
+      ],
+    },
+    {
+      schoolId: "lp-col-9604",
+      stage: "basica",
+      category: "medio_bajo",
+      history: [
+        { year: 2016, category: "insuficiente" },
+        { year: 2017, category: "medio_bajo" },
+        { year: 2018, category: "insuficiente" },
+        { year: 2019, category: "medio_bajo" },
+      ],
+    },
+    {
+      schoolId: "lp-col-9616",
+      stage: "basica",
+      category: "medio",
+      history: [
+        { year: 2016, category: "insuficiente" },
+        { year: 2017, category: "insuficiente" },
+        { year: 2018, category: "insuficiente" },
+        { year: 2019, category: "insuficiente" },
+      ],
+    },
+    {
+      schoolId: "lp-col-9620",
+      stage: "basica",
+      category: "medio_bajo",
+      history: [
+        { year: 2016, category: "insuficiente" },
+        { year: 2017, category: "insuficiente" },
+        { year: 2018, category: "insuficiente" },
+        { year: 2019, category: "medio_bajo" },
+      ],
+    },
+    {
+      schoolId: "lp-col-9634",
+      stage: "basica",
+      category: "medio",
+      history: [
+        { year: 2016, category: "medio" },
+        { year: 2017, category: "medio" },
+        { year: 2018, category: "medio_bajo" },
+        { year: 2019, category: "medio" },
+      ],
+    },
+    {
+      schoolId: "lp-col-9634",
+      stage: "media",
+      category: "medio",
+      history: [
+        { year: 2017, category: "medio_bajo" },
+        { year: 2018, category: "medio_bajo" },
+        { year: 2019, category: "medio_bajo" },
+      ],
+    },
+    {
+      schoolId: "lp-col-9636",
+      stage: "basica",
+      category: "medio",
+      history: [
+        { year: 2016, category: "medio" },
+        { year: 2017, category: "medio" },
+        { year: 2018, category: "medio" },
+        { year: 2019, category: "medio" },
+      ],
+    },
+    {
+      schoolId: "lp-col-9656",
+      stage: "basica",
+      category: "medio",
+      history: [
+        { year: 2016, category: "medio" },
+        { year: 2017, category: "alto" },
+        { year: 2018, category: "alto" },
+        { year: 2019, category: "alto" },
+      ],
+    },
+    {
+      schoolId: "lp-col-9656",
+      stage: "media",
+      category: "medio",
+      history: [
+        { year: 2017, category: "medio" },
+        { year: 2018, category: "alto" },
+        { year: 2019, category: "alto" },
+      ],
+    },
+    {
+      schoolId: "lp-col-9665",
+      stage: "basica",
+      category: "medio_bajo",
+      history: [
+        { year: 2016, category: "medio_bajo" },
+        { year: 2017, category: "medio_bajo" },
+        { year: 2018, category: "medio_bajo" },
+        { year: 2019, category: "medio_bajo" },
+      ],
+    },
+    {
+      schoolId: "lp-col-9665",
+      stage: "media",
+      category: "medio_bajo",
+      history: [
+        { year: 2017, category: "medio_bajo" },
+        { year: 2018, category: "medio_bajo" },
+        { year: 2019, category: "medio_bajo" },
+      ],
+    },
+    {
+      schoolId: "lp-col-9666",
+      stage: "basica",
+      category: "medio",
+      history: [
+        { year: 2016, category: "medio" },
+        { year: 2017, category: "medio" },
+        { year: 2018, category: "medio" },
+        { year: 2019, category: "medio" },
+      ],
+    },
+    {
+      schoolId: "lp-col-9666",
+      stage: "media",
+      category: "medio",
+      history: [
+        { year: 2017, category: null },
+        { year: 2018, category: null },
+        { year: 2019, category: null },
+      ],
+    },
+    {
+      schoolId: "lp-col-9668",
+      stage: "basica",
+      category: "insuficiente",
+      history: [
+        { year: 2016, category: "insuficiente" },
+        { year: 2017, category: "insuficiente" },
+        { year: 2018, category: "medio_bajo" },
+        { year: 2019, category: "medio_bajo" },
+      ],
+    },
+    {
+      schoolId: "lp-col-9668",
+      stage: "media",
+      category: "medio_bajo",
+      history: [
+        { year: 2017, category: null },
+        { year: 2018, category: null },
+        { year: 2019, category: null },
+      ],
+    },
+    {
+      schoolId: "lp-col-9680",
+      stage: "basica",
+      category: "medio",
+      history: [
+        { year: 2016, category: "medio_bajo" },
+        { year: 2017, category: "medio_bajo" },
+        { year: 2018, category: "medio_bajo" },
+        { year: 2019, category: "medio_bajo" },
+      ],
+    },
+    {
+      schoolId: "lp-col-11805",
+      stage: "basica",
+      category: "medio_bajo",
+      history: [
+        { year: 2016, category: "medio_bajo" },
+        { year: 2017, category: "medio_bajo" },
+        { year: 2018, category: "medio" },
+        { year: 2019, category: "medio" },
+      ],
+    },
+    {
+      schoolId: "lp-col-11805",
+      stage: "media",
+      category: "medio_bajo",
+      history: [
+        { year: 2017, category: "medio" },
+        { year: 2018, category: "medio" },
+        { year: 2019, category: "medio" },
+      ],
+    },
+    {
+      schoolId: "lp-col-11979",
+      stage: "basica",
+      category: "insuficiente",
+      history: [
+        { year: 2016, category: "medio_bajo" },
+        { year: 2017, category: "insuficiente" },
+        { year: 2018, category: "medio_bajo" },
+        { year: 2019, category: "medio_bajo" },
+      ],
+    },
+    {
+      schoolId: "lp-col-11998",
+      stage: "basica",
+      category: "medio_bajo",
+      history: [
+        { year: 2016, category: "insuficiente" },
+        { year: 2017, category: "medio_bajo" },
+        { year: 2018, category: "insuficiente" },
+        { year: 2019, category: "medio_bajo" },
+      ],
+    },
+    {
+      schoolId: "lp-col-12105",
+      stage: "basica",
+      category: "medio",
+      history: [
+        { year: 2016, category: "medio_bajo" },
+        { year: 2017, category: "medio_bajo" },
+        { year: 2018, category: "insuficiente" },
+        { year: 2019, category: "insuficiente" },
+      ],
+    },
+    {
+      schoolId: "lp-col-24403",
+      stage: "basica",
+      category: "medio",
+      history: [
+        { year: 2016, category: "insuficiente" },
+        { year: 2017, category: "medio_bajo" },
+        { year: 2018, category: "medio_bajo" },
+        { year: 2019, category: "medio_bajo" },
+      ],
+    },
+    {
+      schoolId: "lp-col-24403",
+      stage: "media",
+      category: "insuficiente",
+      history: [
+        { year: 2017, category: "medio_bajo" },
+        { year: 2018, category: "medio_bajo" },
+        { year: 2019, category: "medio_bajo" },
+      ],
+    },
+    {
+      schoolId: "lp-col-24428",
+      stage: "basica",
+      category: "medio_bajo",
+      history: [
+        { year: 2016, category: "insuficiente" },
+        { year: 2017, category: "insuficiente" },
+        { year: 2018, category: "medio_bajo" },
+        { year: 2019, category: "medio_bajo" },
+      ],
+    },
+    {
+      schoolId: "lp-col-24445",
+      stage: "basica",
+      category: "medio_bajo",
+      history: [
+        { year: 2016, category: "insuficiente" },
+        { year: 2017, category: "insuficiente" },
+        { year: 2018, category: "insuficiente" },
+        { year: 2019, category: "insuficiente" },
+      ],
+    },
+    {
+      schoolId: "lp-col-24508",
+      stage: "basica",
+      category: "medio",
+      history: [
+        { year: 2016, category: "medio_bajo" },
+        { year: 2017, category: "medio" },
+        { year: 2018, category: "medio_bajo" },
+        { year: 2019, category: "medio_bajo" },
+      ],
+    },
+    {
+      schoolId: "lp-col-24689",
+      stage: "basica",
+      category: "medio",
+      history: [
+        { year: 2016, category: "medio" },
+        { year: 2017, category: "medio" },
+        { year: 2018, category: "medio" },
+        { year: 2019, category: "medio" },
+      ],
+    },
+    {
+      schoolId: "lp-col-24689",
+      stage: "media",
+      category: "medio",
+      history: [
+        { year: 2017, category: "medio" },
+        { year: 2018, category: "medio" },
+        { year: 2019, category: "medio" },
+      ],
+    },
+    {
+      schoolId: "lp-col-24714",
+      stage: "basica",
+      category: "medio",
+      history: [
+        { year: 2016, category: "medio" },
+        { year: 2017, category: "medio" },
+        { year: 2018, category: "medio" },
+        { year: 2019, category: "medio" },
+      ],
+    },
+    {
+      schoolId: "lp-col-24714",
+      stage: "media",
+      category: "medio",
+      history: [
+        { year: 2017, category: "medio" },
+        { year: 2018, category: "medio" },
+        { year: 2019, category: "medio" },
+      ],
+    },
+    {
+      schoolId: "lp-col-24876",
+      stage: "basica",
+      category: "medio",
+      history: [
+        { year: 2016, category: "insuficiente" },
+        { year: 2017, category: "insuficiente" },
+        { year: 2018, category: "medio_bajo" },
+        { year: 2019, category: "medio_bajo" },
+      ],
+    },
+    {
+      schoolId: "lp-col-24879",
+      stage: "basica",
+      category: "insuficiente",
+      history: [
+        { year: 2016, category: "medio_bajo" },
+        { year: 2017, category: "medio_bajo" },
+        { year: 2018, category: "medio_bajo" },
+        { year: 2019, category: "medio_bajo" },
+      ],
+    },
+    {
+      schoolId: "lp-col-24885",
+      stage: "basica",
+      category: "medio",
+      history: [
+        { year: 2016, category: "medio" },
+        { year: 2017, category: "medio_bajo" },
+        { year: 2018, category: "medio_bajo" },
+        { year: 2019, category: "medio" },
+      ],
+    },
+    {
+      schoolId: "lp-col-24885",
+      stage: "media",
+      category: "medio",
+      history: [
+        { year: 2017, category: "medio_bajo" },
+        { year: 2018, category: "medio_bajo" },
+        { year: 2019, category: "medio_bajo" },
+      ],
+    },
+    {
+      schoolId: "lp-col-24946",
+      stage: "basica",
+      category: "medio",
+      history: [
+        { year: 2016, category: "medio" },
+        { year: 2017, category: "medio" },
+        { year: 2018, category: "medio" },
+        { year: 2019, category: "medio" },
+      ],
+    },
+    {
+      schoolId: "lp-col-24946",
+      stage: "media",
+      category: "medio",
+      history: [
+        { year: 2017, category: "medio" },
+        { year: 2018, category: "medio" },
+        { year: 2019, category: "medio" },
+      ],
+    },
+    {
+      schoolId: "lp-col-24956",
+      stage: "basica",
+      category: "medio",
+      history: [
+        { year: 2016, category: "medio" },
+        { year: 2017, category: "medio" },
+        { year: 2018, category: "alto" },
+        { year: 2019, category: "alto" },
+      ],
+    },
+    {
+      schoolId: "lp-col-24956",
+      stage: "media",
+      category: "alto",
+      history: [
+        { year: 2017, category: "alto" },
+        { year: 2018, category: "alto" },
+        { year: 2019, category: "alto" },
+      ],
+    },
+    {
+      schoolId: "lp-col-25027",
+      stage: "basica",
+      category: "medio_bajo",
+      history: [
+        { year: 2016, category: "medio" },
+        { year: 2017, category: "medio" },
+        { year: 2018, category: "medio" },
+        { year: 2019, category: "medio" },
+      ],
+    },
+    {
+      schoolId: "lp-col-25027",
+      stage: "media",
+      category: "medio",
+      history: [
+        { year: 2017, category: "medio" },
+        { year: 2018, category: "medio" },
+        { year: 2019, category: "medio" },
+      ],
+    },
+    {
+      schoolId: "lp-col-25082",
+      stage: "basica",
+      category: "alto",
+      history: [
+        { year: 2016, category: "alto" },
+        { year: 2017, category: "alto" },
+        { year: 2018, category: "medio" },
+        { year: 2019, category: "alto" },
+      ],
+    },
+    {
+      schoolId: "lp-col-25082",
+      stage: "media",
+      category: "medio",
+      history: [
+        { year: 2017, category: "medio" },
+        { year: 2018, category: "alto" },
+        { year: 2019, category: "alto" },
+      ],
+    },
+    {
+      schoolId: "lp-col-25114",
+      stage: "basica",
+      category: "medio",
+      history: [
+        { year: 2016, category: "medio" },
+        { year: 2017, category: "medio" },
+        { year: 2018, category: "medio" },
+        { year: 2019, category: "medio" },
+      ],
+    },
+    {
+      schoolId: "lp-col-25114",
+      stage: "media",
+      category: "medio",
+      history: [
+        { year: 2017, category: "medio" },
+        { year: 2018, category: "medio" },
+        { year: 2019, category: "medio" },
+      ],
+    },
+    {
+      schoolId: "lp-col-25250",
+      stage: "basica",
+      category: "medio",
+      history: [
+        { year: 2016, category: "alto" },
+        { year: 2017, category: "alto" },
+        { year: 2018, category: "alto" },
+        { year: 2019, category: "alto" },
+      ],
+    },
+    {
+      schoolId: "lp-col-25250",
+      stage: "media",
+      category: "medio",
+      history: [
+        { year: 2017, category: "alto" },
+        { year: 2018, category: "alto" },
+        { year: 2019, category: "alto" },
+      ],
+    },
+    {
+      schoolId: "lp-col-25287",
+      stage: "basica",
+      category: "medio_bajo",
+      history: [
+        { year: 2016, category: "insuficiente" },
+        { year: 2017, category: "insuficiente" },
+        { year: 2018, category: "insuficiente" },
+        { year: 2019, category: "insuficiente" },
+      ],
+    },
+    {
+      schoolId: "lp-col-25365",
+      stage: "basica",
+      category: "medio_bajo",
+      history: [
+        { year: 2016, category: "medio" },
+        { year: 2017, category: "medio" },
+        { year: 2018, category: "medio_bajo" },
+        { year: 2019, category: "medio_bajo" },
+      ],
+    },
+    {
+      schoolId: "lp-col-25462",
+      stage: "basica",
+      category: "medio",
+      history: [
+        { year: 2016, category: "medio" },
+        { year: 2017, category: "medio" },
+        { year: 2018, category: "medio" },
+        { year: 2019, category: "medio" },
+      ],
+    },
+    {
+      schoolId: "lp-col-25462",
+      stage: "media",
+      category: "medio",
+      history: [
+        { year: 2017, category: "medio" },
+        { year: 2018, category: "medio" },
+        { year: 2019, category: "medio" },
+      ],
+    },
+    {
+      schoolId: "lp-col-25544",
+      stage: "basica",
+      category: "insuficiente",
+      history: [
+        { year: 2016, category: "medio_bajo" },
+        { year: 2017, category: "medio_bajo" },
+        { year: 2018, category: "medio" },
+        { year: 2019, category: "medio_bajo" },
+      ],
+    },
+    {
+      schoolId: "lp-col-25562",
+      stage: "basica",
+      category: "alto",
+      history: [
+        { year: 2016, category: "medio" },
+        { year: 2017, category: "alto" },
+        { year: 2018, category: "medio" },
+        { year: 2019, category: "alto" },
+      ],
+    },
+    {
+      schoolId: "lp-col-25562",
+      stage: "media",
+      category: "medio",
+      history: [
+        { year: 2017, category: "medio" },
+        { year: 2018, category: "medio" },
+        { year: 2019, category: "medio" },
+      ],
+    },
+    {
+      schoolId: "lp-col-25573",
+      stage: "basica",
+      category: "insuficiente",
+      history: [
+        { year: 2016, category: "medio_bajo" },
+        { year: 2017, category: "medio_bajo" },
+        { year: 2018, category: "medio_bajo" },
+        { year: 2019, category: "medio_bajo" },
+      ],
+    },
+    {
+      schoolId: "lp-col-25671",
+      stage: "media",
+      category: "medio_bajo",
+      history: [
+        { year: 2017, category: "insuficiente" },
+        { year: 2018, category: "insuficiente" },
+        { year: 2019, category: "medio_bajo" },
+      ],
+    },
+    {
+      schoolId: "lp-col-25779",
+      stage: "basica",
+      category: "medio",
+      history: [
+        { year: 2016, category: "alto" },
+        { year: 2017, category: "alto" },
+        { year: 2018, category: "alto" },
+        { year: 2019, category: "medio" },
+      ],
+    },
+    {
+      schoolId: "lp-col-25779",
+      stage: "media",
+      category: "medio",
+      history: [
+        { year: 2017, category: "medio" },
+        { year: 2018, category: "medio" },
+        { year: 2019, category: "medio" },
+      ],
+    },
+    {
+      schoolId: "lp-col-25824",
+      stage: "media",
+      category: "medio",
+      history: [
+        { year: 2017, category: "alto" },
+        { year: 2018, category: "medio" },
+        { year: 2019, category: "medio" },
+      ],
+    },
+    {
+      schoolId: "lp-col-25845",
+      stage: "basica",
+      category: "medio",
+      history: [
+        { year: 2016, category: "insuficiente" },
+        { year: 2017, category: "insuficiente" },
+        { year: 2018, category: "medio" },
+        { year: 2019, category: "medio" },
+      ],
+    },
+    {
+      schoolId: "lp-col-26044",
+      stage: "basica",
+      category: "medio",
+      history: [
+        { year: 2016, category: "medio" },
+        { year: 2017, category: "medio" },
+        { year: 2018, category: "medio_bajo" },
+        { year: 2019, category: "medio" },
+      ],
+    },
+    {
+      schoolId: "lp-col-26250",
+      stage: "basica",
+      category: "medio_bajo",
+      history: [
+        { year: 2016, category: "insuficiente" },
+        { year: 2017, category: "insuficiente" },
+        { year: 2018, category: "insuficiente" },
+        { year: 2019, category: "medio_bajo" },
+      ],
+    },
+    {
+      schoolId: "lp-col-31274",
+      stage: "basica",
+      category: "medio_bajo",
+      history: [
+        { year: 2016, category: "medio" },
+        { year: 2017, category: "alto" },
+        { year: 2018, category: "medio" },
+        { year: 2019, category: "medio" },
+      ],
+    },
+    {
+      schoolId: "lp-col-31274",
+      stage: "media",
+      category: "medio",
+      history: [
+        { year: 2017, category: null },
+        { year: 2018, category: null },
+        { year: 2019, category: null },
+      ],
+    },
+  ],
+  sourceIds: {
+    schools: "cl-agencia-categoria",
+    country: "cl-agencia-categoria-pais",
+  },
+};
