@@ -181,8 +181,11 @@ escena("sitio", { fondo: "cielo", paso: "lado", nota: "Colegio de ejemplo. Datos
   p.marca(24, 201, 300, 46, s.t("que", 1) - 0.1);
   p = tel.pagina("ficha-tecnico", 3500, 4300, { en: s.t("donde") - 0.3 }).en(3615);
   p.marca(24, 3650, 344, 196, s.t("practican") - 0.05);
-  p = tel.pagina("ficha-tecnico", 1400, 2300, { en: s.t("cuantos") - 0.3 }).en(1500);
-  p.marca(20, 1604, 350, 246, s.t("siguen") - 0.1);
+  p = tel.pagina("ficha-tecnico", 1400, 2300, { en: s.t("cuantos") - 0.3 }).en(1509);
+  p.marca(20, 1601, 350, 118, s.t("siguen") - 0.1);
+  /* El ejemplo muestra una sola fila: ningún colegio queda como mejor ni peor. */
+  const f = s.pon(`<div class="abs fila" style="left:0;right:0;top:1086px;height:314px;gap:44px;padding-left:90px;background:var(--marino);color:#fff">${ic("scale", 130, 1.8, "#f2bd27")}<div class="h2" style="font-size:66px">Comparado con<br>colegios similares</div></div>`);
+  tl.fromTo(f, { y: 330 }, { y: 0, duration: 0.3, ease: "power3.out" }, s.t("cuantos") - 0.6);
 });
 
 escena("caminos", { fondo: "marino" }, (s) => {
