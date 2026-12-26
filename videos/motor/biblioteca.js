@@ -176,7 +176,7 @@ function telefono(s, { y = 262, t = s.t0 + 0.15, e = 2.25, sinEntrada = false } 
 }
 
 /* ── Mapa: contorno oficial, sectores y lugares ─────────────── */
-const COLOR = { municipal: "#2a78d6", salud: "#1baf7a", deporte: "#eb6834", seguridad: "#4a3aa7", ferias: "#c2398a", colegios: "#e0a100" };
+const COLOR = { municipal: "#2a78d6", salud: "#1baf7a", deporte: "#eb6834", seguridad: "#4a3aa7", ferias: "#c2398a", colegios: "#7a5a00" };
 const NOMBRE = { municipal: "Municipalidad", salud: "Salud", deporte: "Deporte", seguridad: "Seguridad", ferias: "Ferias", colegios: "Colegios" };
 function mapa(padre, { alto = 1080, x = 540, y = 280, relleno = "#fff", linea = "var(--marino)", sector = "var(--borde)", grosor = 7 } = {}) {
   const C = D.contorno;
@@ -332,7 +332,7 @@ function armarSubtitulos() {
 }
 function arrancar() {
   if (escenas.length !== SEG.length) throw new Error(`Faltan escenas: ${SEG.slice(escenas.length).map((s) => s.id)}`);
-  $("#cabecera").innerHTML = `<div id="avance">${SEG.map(() => "<i></i>").join("")}</div><div id="chapa">${ic(ICONO_VIDEO[VIDEO.id], 34)}<span>${VIDEO.numero} de ${D.guion.videos.length} · ${VIDEO.tema}</span></div>`;
+  $("#cabecera").innerHTML = `<div id="avance">${SEG.map(() => "<i></i>").join("")}</div><div id="chapa">${ic(ICONO_VIDEO[VIDEO.id], 34)}<span>${VIDEO.numero} de ${D.guion.serie} · ${VIDEO.tema}</span></div>`;
   $("#pie").innerHTML = `${isotipo(50)}<span>MiComuna<b>360</b></span><small>micomuna360.vercel.app</small>`;
   const barras = [...document.querySelectorAll("#avance i")];
   cada((t) => barras.forEach((b, i) => {

@@ -1,8 +1,7 @@
-# Guiones por aprobar (diciembre de 2026)
+# Guiones aprobados (diciembre de 2026)
 
-Propuesta para actualizar la serie con lo publicado en diciembre. Todavía no hay
-voz ni video de estos textos: `guiones.json` sigue siendo el de los seis videos
-entregados hasta que se aprueben.
+Actualización de la serie con lo publicado en diciembre. El video 6 ya está
+hecho y su guion pasó a `guiones.json`; los demás pasan cuando se graban.
 
 Cada escena dice qué se escucha y qué se ve. Marcas: **igual** (no cambia),
 **cambia**, **nueva** y **nueva, reemplazable** (tiene información que vence y se
@@ -32,15 +31,15 @@ Se rehace · 1:30 aproximado
   *Se ve: Una línea que salta y otra que se mantiene (rotuladas «ejemplo»).*
 - **cambia** — Tres: cómo se vive. La convivencia, la asistencia, y cuántos estudiantes se quedan.  
   *Se ve: Une las antiguas razones tres y cuatro.*
-- **nueva** — Cuatro: la categoría de la Agencia de Calidad. Alto, Medio, Medio-Bajo o Insuficiente. No es una nota, ni un lugar en una lista: dice si el colegio logra lo esperado para su contexto.  
-  *Se ve: Las cuatro palabras, del mismo tamaño y color. Sin nombres de colegios.*
-- **nueva** — La tienen 48 de los 68: las escuelas especiales y de adultos no la reciben.  
-  *Se ve: 68 puntos: 48 llenos y 20 con borde. Texto: «No tener categoría no es estar en Insuficiente».*
+- **nueva** — Cuatro: la categoría de la Agencia de Calidad. Alto, Medio, Medio-Bajo o Insuficiente. No es una nota: dice si el colegio logra lo esperado para su contexto.  
+  *Se ve: Las cuatro palabras, del mismo tamaño y color, con lo que significa cada una.*
+- **nueva** — En 2026, tres colegios tienen categoría Alto. En enseñanza básica: el Bicentenario Aprender, y la Escuela San José de la Familia. En enseñanza media: el Técnico Profesional Nocedal. Y ojo: Medio también es lograr lo esperado.  
+  *Se ve: Los tres en orden alfabético por enseñanza, con la categoría de su otra enseñanza (los tres, Medio). En la nota: 48 de los 68 la tienen.*
 - **nueva** — ¿Dudas entre dos? Ponlos lado a lado. Eliges el curso, y ves los cupos, la jornada y los talleres. Con «Mostrar solo las diferencias», queda lo que cambia.  
   *Se ve: Pantalla del comparador con dos colegios. Rótulo fijo: «Dos colegios de ejemplo». No se muestran puntajes.*
-- **nueva** — ¿Se decide en familia? Toca «Compartir», y todos ven lo mismo.  
+- **nueva** — Toca «Compartir», y toda la familia ve lo mismo.  
   *Se ve: El botón y un mensaje que llega a otro teléfono.*
-- **cambia** — No vas a encontrar un ranking ni un ganador, y es a propósito.  
+- **cambia** — No vas a encontrar un ranking, y es a propósito.  
   *Se ve: La palabra «ranking», tachada.*
 - **igual** — Elige dos o tres, anota tus preguntas y anda a conocerlos. El mejor colegio es el que le sirve a tu hijo o hija.  
   *Se ve: Cierre con la dirección del sitio.*
@@ -53,6 +52,7 @@ Para tener en cuenta:
 |---|---|---|
 | 68 colegios | Directorio oficial de establecimientos, MINEDUC, 2026 | `schools.ts` |
 | 48 con categoría, 20 sin ella | Categoría de Desempeño 2026, Agencia de Calidad (9 de diciembre de 2026). Los 20: 18 escuelas especiales y 2 de adultos | `school-categories.ts` |
+| 3 en categoría Alto: 2 en básica y 1 en media | Categoría de Desempeño 2026, Agencia de Calidad | `school-categories.ts` |
 | Los cuatro niveles y qué significan | Agencia de Calidad, 2026 | `src/lib/schools.ts` |
 | Cupos, jornada y talleres del comparador | Sistema de Admisión Escolar para 2026, matrícula 2026 y vitrina 2027, MINEDUC | `school-profiles.ts` |
 

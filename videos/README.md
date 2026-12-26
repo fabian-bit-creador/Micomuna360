@@ -27,7 +27,7 @@ tiene además versión horizontal (1920 × 1080). El texto completo está en
   años» son ilustrativos y lo dicen en pantalla.
 - **Pantallas**: capturas del propio sitio en un teléfono.
 - **Fotos**: las del sitio, con su crédito visible (`docs/imagenes.md`).
-- **Voz, música y efectos**: ElevenLabs. Voz «Catalina», español de Chile. Las
+- **Voz, música y efectos**: ElevenLabs. Voces en español de Chile. Las
   escenas no usan imágenes generadas con IA.
 
 ## Volver a hacerlos

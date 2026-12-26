@@ -78,10 +78,12 @@ Sección del sitio: Colegios
 
 - **gancho** — Si un colegio tiene mejor puntaje... ¿es mejor colegio? No siempre.
 - **porque** — El puntaje del Simce depende mucho de la situación de las familias. Mirar solo el número te puede hacer descartar un buen colegio.
-- **intro** — En MiComuna360 están los 68 colegios de La Pintana, con cuatro cosas que vale la pena mirar.
-- **mirar1** — Una: la comparación justa. ¿Le va mejor, parecido o peor que a colegios con familias similares? Eso habla más del trabajo del colegio.
-- **mirar2** — Dos: varios años. Un curso chico puede subir o bajar mucho de un año a otro. Fíjate si se mantiene.
-- **mirar3** — Tres: cómo se vive. La convivencia y la autoestima, según lo que responden estudiantes, familias y docentes.
-- **mirar4** — Cuatro: asistencia y retiro. Un colegio que retiene a sus estudiantes está haciendo algo bien.
-- **ranking** — No vas a encontrar un ranking, y es a propósito. Vas a encontrar 61 colegios gratuitos y 19 con excelencia académica, para buscar por nombre, sector o enseñanza.
+- **intro** — En MiComuna360 están los 68 colegios de La Pintana. Y cuatro cosas que vale la pena mirar.
+- **mirar1** — Una: la comparación justa. ¿Le va mejor, parecido o peor que a colegios con familias similares?
+- **mirar2** — Dos: varios años. Un curso chico sube y baja mucho. Fíjate si se mantiene.
+- **mirar3** — Tres: cómo se vive. La convivencia, la asistencia, y cuántos estudiantes se quedan.
+- **categoria** — Cuatro: la categoría de la Agencia de Calidad. Alto, Medio, Medio-Bajo o Insuficiente. No es una nota: dice si el colegio logra lo esperado para su contexto.
+- **alto** — En 2026, tres colegios tienen categoría Alto. En enseñanza básica: el Bicentenario Aprender, y la Escuela San José de la Familia. En enseñanza media: el Técnico Profesional Nocedal. Y ojo: Medio también es lograr lo esperado.
+- **comparar** — ¿Dudas entre dos? Ponlos lado a lado. Eliges el curso, y ves los cupos, la jornada y los talleres. Con «Mostrar solo las diferencias», queda lo que cambia. Toca «Compartir», y toda la familia ve lo mismo.
+- **ranking** — No vas a encontrar un ranking, y es a propósito.
 - **cierre** — Elige dos o tres, anota tus preguntas y anda a conocerlos. El mejor colegio es el que le sirve a tu hijo o hija.

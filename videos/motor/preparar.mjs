@@ -84,7 +84,7 @@ src,out=sys.argv[1:]
 os.makedirs(out,exist_ok=True)
 for f in glob.glob(src+'/*.png'):
     n=os.path.basename(f)[:-4]; im=Image.open(f).convert('RGB')
-    if n in('cabecera','barra'): im.save(f'{out}/{n}.png'); continue
+    if n in('cabecera','barra','comparar-nombres'): im.save(f'{out}/{n}.png'); continue
     for i,y in enumerate(range(0,im.height,1500)): im.crop((0,y,1170,min(y+1500,im.height))).save(f'{out}/{n}-{i:02d}.png')
 `, path.join(aqui, "capturas"), path.join(salida, "trozos")]);
 const cuenta = {};
