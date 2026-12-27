@@ -11,7 +11,7 @@ persona que lo necesita.
 | 3 | Tu barrio, en el mapa | Lugares, paraderos, áreas verdes, 3D y deporte | 1:13 |
 | 4 | Cómo leer un dato en 4 pasos | Leer cualquier indicador | 1:31 |
 | 5 | ¿Cómo está la plata de la comuna? | Balance y derecho a pedir información | 1:21 |
-| 6 | Elegir colegio: más que un puntaje | Categoría y comparador, sin ranking | 1:32 |
+| 6 | ¿En qué destaca cada colegio? | Reconocer colegios por área, sin ranking | 1:33 |
 | 7 | ¿Cómo consigo un cupo? | Postular y «Anótate en la Lista» | 1:23 |
 | 8 | ¿Y después de 4° medio? | Estudiar, trabajar y especialidades | 1:28 |
 | 9 | La Pintana, calle por calle | Historia de la comuna y sus calles | 1:15 |
@@ -26,9 +26,10 @@ tiene además versión horizontal (1920 × 1080). El texto completo está en
   pantalla. Las que cambian con el tiempo (lugares, horarios, colegios,
   indicadores) son las vigentes en diciembre de 2026: al renovar una fuente,
   revisar si algún guion la menciona.
-- **Ejemplos**: los puntajes del video 6 y las líneas de «varios años» son
-  ilustrativos y lo dicen en pantalla. Los colegios que aparecen en las
-  capturas también se rotulan como ejemplo: ninguno se presenta como mejor.
+- **Colegios que se nombran** (video 6): salen de `motor/destacados.mjs`, con
+  la misma regla para los 68 y en orden alfabético. No se escriben a mano ni se
+  presenta uno como el mejor. En los demás videos, los colegios de las capturas
+  son ejemplos y lo dicen en pantalla.
 - **Pantallas**: capturas del propio sitio en un teléfono.
 - **Fotos**: las del sitio, con su crédito visible (`docs/imagenes.md`).
 - **Voz, música y efectos**: ElevenLabs. Voces en español de Chile. Las
@@ -40,6 +41,8 @@ tiene además versión horizontal (1920 × 1080). El texto completo está en
 |---|---|---|
 | 3 | 391 paraderos y sus recorridos (DTPM) | 31 de enero de 2027 |
 | 3 | 353 áreas verdes y 31 locales (GeoPintana) | 24 de marzo de 2027 |
+| 6 | Excelencia académica, egresados y titulados (MINEDUC) | 30 de junio de 2027 |
+| 6 | PAES, Simce y convivencia | 31 de agosto y 30 de septiembre de 2027 |
 | 7 | Pasos de «Anótate en la Lista», escenas «lista» a «cinco» | 31 de marzo de 2027 |
 | 8 | Convenios con INACAP y Duoc UC, escena «convenio» | 31 de marzo de 2027 |
 
@@ -47,6 +50,11 @@ Las escenas que vencen en los videos 7 y 8 se grabaron aparte. Para cambiarlas:
 se edita su texto en `guiones.json`, se graba solo
 `audio/partes/<video>.2.mp3` con su `.palabras.json`, se une con `unir.py` y se
 sigue desde `tiempos.py`. El resto de la voz queda igual.
+
+En el video 6 las listas y los números en pantalla se actualizan solos con los
+datos; la voz, no. Al renovar una fuente, correr `npx tsx destacados.mjs` y
+comparar con el guion: si cambia un nombre o una cantidad que se dice, hay que
+volver a grabar.
 
 ## Volver a hacerlos
 
@@ -56,6 +64,7 @@ Requiere Node, Python con numpy, ffmpeg y Playwright con Chromium.
 npm run build && npx next start -p 3100   # en la raíz, dejar corriendo
 cd videos && npm install && cd motor
 python3 unir.py                          # une las partes de voz de los videos 7 y 8
+python3 pausas.py                         # opcional: agrega silencios para leer una lista (uso, en el archivo)
 python3 tiempos.py                        # calza el guion con la voz
 node capturar.cjs                         # captura las pantallas del sitio
 node relieve.cjs                          # graba el mapa en 3D cuadro a cuadro

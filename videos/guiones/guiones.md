@@ -95,29 +95,38 @@ Sección del sitio: Balance y transparencia
 - **derecho** — Pedir esa información es gratis, no tienes que explicar para qué, y tienen 20 días hábiles para responderte.
 - **cierre** — La página te muestra cómo hacerlo. Es la plata de tu comuna: pregunta.
 
-## 6. Elegir colegio: más que un puntaje
+## 6. ¿En qué destaca cada colegio?
 
 Sección del sitio: Colegios
 
-- **gancho** — Si un colegio tiene mejor puntaje... ¿es mejor colegio? No siempre.
-- **porque** — El puntaje del Simce depende mucho de la situación de las familias. Mirar solo el número te puede hacer descartar un buen colegio.
-- **intro** — En MiComuna360 están los 68 colegios de La Pintana. Y cuatro cosas que vale la pena mirar.
-- **mirar1** — Una: la comparación justa. ¿Le va mejor, parecido o peor que a colegios con familias similares?
-- **mirar2** — Dos: varios años. Un curso chico sube y baja mucho. Fíjate si se mantiene.
-- **mirar3** — Tres: cómo se vive. La convivencia, la asistencia, y cuántos estudiantes se quedan.
-- **categoria** — Cuatro: la categoría de la Agencia de Calidad. Alto, Medio, Medio-Bajo o Insuficiente. No es una nota: dice si el colegio logra lo esperado para su contexto.
-- **alto** — En 2026, tres colegios tienen categoría Alto. En enseñanza básica: el Bicentenario Aprender, y la Escuela San José de la Familia. En enseñanza media: el Técnico Profesional Nocedal. Y ojo: Medio también es lograr lo esperado.
-- **comparar** — ¿Dudas entre dos? Ponlos lado a lado. Eliges el curso, y ves los cupos, la jornada y los talleres. Con «Mostrar solo las diferencias», queda lo que cambia. Toca «Compartir», y toda la familia ve lo mismo.
-- **ranking** — No vas a encontrar un ranking, y es a propósito.
-- **cierre** — Elige dos o tres, anota tus preguntas y anda a conocerlos. El mejor colegio es el que le sirve a tu hijo o hija.
+- **gancho** — ¿En qué destaca cada colegio de La Pintana? Revisamos los 68. Y casi la mitad destaca en algo.
+- **regla** — La regla es la misma para todos: datos oficiales, y en orden alfabético. Esto no es un ranking.
+- **alto** — Categoría Alto de la Agencia de Calidad, en 2026. En básica: Bicentenario Aprender, y San José de la Familia. En media: Técnico Profesional Nocedal.
+- **simce** — Lectura y matemática. Cuatro superan a los colegios similares en todas las pruebas Simce que rindieron: Bicentenario Aprender, Almendral, San José de la Familia, y Presidente José Joaquín Prieto.
+- **convivencia** — Convivencia. Aquí destacan otros cuatro, en todos los cursos medidos: San Martín de Porres, Hueñecito, San Marcelo, y Víctor Jara.
+- **despues** — Después de 4° medio. En once, el promedio de la PAES es más alto que en colegios similares. En diez, más egresados siguen estudiando. Y en seis, más jóvenes sacan su título técnico.
+- **avance** — También hay que reconocer el avance: siete subieron de categoría desde 2019, y hoy logran lo esperado.
+- **excelencia** — Y 19 tienen la excelencia académica del ministerio. Cinco son escuelas especiales.
+- **ojo** — ¿No está el tuyo? No significa que sea malo. A algunos no se les mide todo, y hay trabajo que un dato no muestra.
+- **cierre** — Búscalo en MiComuna360, en «Colegios». Y si tu colegio destaca, felicita a su equipo.
 
-| Cifra | Fuente y año | Archivo |
+La regla es la misma para los 68 colegios y está en `motor/destacados.mjs`, que
+arma las listas desde los datos del sitio. Van en orden alfabético y con el
+nombre oficial. Que un colegio no aparezca no significa que le vaya mal: 20 de
+los 68, entre escuelas especiales y de adultos, no tienen Simce ni categoría.
+
+| Cifra | Regla, fuente y año | Archivo |
 |---|---|---|
 | 68 colegios | Directorio oficial de establecimientos, MINEDUC, 2026 | `schools.ts` |
-| 48 con categoría, 20 sin ella | Categoría de Desempeño 2026, Agencia de Calidad (9 de diciembre de 2026). Los 20: 18 escuelas especiales y 2 de adultos | `school-categories.ts` |
+| 33 destacan en algo | Aparecen en al menos una de las listas de abajo. Cálculo de MiComuna360 | `destacados.mjs` |
 | 3 en categoría Alto: 2 en básica y 1 en media | Categoría de Desempeño 2026, Agencia de Calidad | `school-categories.ts` |
-| Los cuatro niveles y qué significan | Agencia de Calidad, 2026 | `src/lib/schools.ts` |
-| Cupos, jornada y talleres del comparador | Sistema de Admisión Escolar para 2026, matrícula 2026 y vitrina 2027, MINEDUC | `school-profiles.ts` |
+| 4 en lectura y matemática | «Más alto» que los colegios de grupo socioeconómico similar en sus 6 resultados: 4° básico, 8° básico y 2° medio. Simce 2025, Agencia de Calidad | `school-results.ts` |
+| 4 en convivencia | «Más alto» que los similares en el clima de convivencia escolar de todos los cursos medidos. Indicadores de desarrollo personal y social 2025, Agencia de Calidad | `idps-colegios-2025.csv` (respaldo) |
+| 11 en PAES | Promedio más alto que en colegios similares, admisión 2026. MINEDUC; comparación de MiComuna360 | `graduate-outcomes.ts` |
+| 10 en seguir estudiando | Más egresados de 2023 a 2025 siguen estudiando que en colegios similares, en la enseñanza que se indica. MINEDUC; comparación de MiComuna360 | `graduate-outcomes.ts` |
+| 6 en título técnico | Más egresados de 2023 y 2024 se titulan al año siguiente que en colegios similares. MINEDUC; comparación de MiComuna360 | `graduate-outcomes.ts` |
+| 7 subieron de categoría | Subieron entre 2019 y 2026, hoy están en Medio y no bajaron en su otra enseñanza. Agencia de Calidad | `school-categories.ts` |
+| 19 con excelencia académica, 5 de ellas especiales | SNED 2026-2027, MINEDUC | `school-results.ts` |
 
 ## 7. ¿Cómo consigo un cupo?
 

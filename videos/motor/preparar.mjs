@@ -18,6 +18,7 @@ import { streetMarkets } from "../../src/data/communes/la-pintana/street-markets
 import { streetMap } from "../../src/data/communes/la-pintana/street-map.ts";
 import { territory } from "../../src/data/communes/la-pintana/territory.ts";
 import { communeOutline } from "../../src/lib/outline.ts";
+import { destacados, enAlguna } from "./destacados.mjs";
 
 const aqui = path.dirname(fileURLToPath(import.meta.url));
 const raiz = path.join(aqui, "../..");
@@ -90,6 +91,9 @@ const datos = {
     violeta: streetMap.streets.find((s) => s.name === "Violeta Parra").path,
   },
   fcm,
+  destacados,
+  /* Puntos del mapa de los colegios que aparecen en al menos una lista. */
+  enAlguna: schools.filter((s) => enAlguna.includes(s.id)).map((s) => s.name),
   iconos,
   pos: JSON.parse(fs.readFileSync(path.join(aqui, "capturas/posiciones.json"), "utf8")),
   guion: JSON.parse(fs.readFileSync(path.join(aqui, "../guiones/guiones.json"), "utf8")),
