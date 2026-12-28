@@ -1,13 +1,36 @@
 /**
  * URL pública del sitio. Se usa como `metadataBase` para que las imágenes y
  * enlaces de vista previa (WhatsApp, redes) apunten a URLs absolutas.
- * En Vercel se toma el dominio de producción del propio despliegue.
+ * En producción la define `NEXT_PUBLIC_SITE_URL` (variable de Vercel) con el
+ * dominio oficial; sin ella se toma el dominio de producción del despliegue.
  */
 export const siteUrl = process.env.NEXT_PUBLIC_SITE_URL
   ? process.env.NEXT_PUBLIC_SITE_URL
   : process.env.VERCEL_PROJECT_PRODUCTION_URL
     ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
-    : "https://micomuna360.vercel.app";
+    : "https://micomuna360.cl";
+
+/** Canales oficiales: se muestran en el pie de página y en «Nosotros». */
+export const contactChannels = [
+  {
+    name: "Facebook",
+    label: "MiComuna360",
+    href: "https://www.facebook.com/micomuna360",
+    external: true,
+  },
+  {
+    name: "Instagram",
+    label: "@micomuna360",
+    href: "https://www.instagram.com/micomuna360/",
+    external: true,
+  },
+  {
+    name: "Correo",
+    label: "micomuna360@gmail.com",
+    href: "mailto:micomuna360@gmail.com",
+    external: false,
+  },
+] as const;
 
 /** Identidad y textos oficiales de la marca (ver docs/identidad y design-brief). */
 export const siteConfig = {
