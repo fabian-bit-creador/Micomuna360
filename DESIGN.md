@@ -255,7 +255,7 @@ políticas.
 
 - Usar los tokens de este archivo por nombre; para texto, las tintas.
 - No inventar datos: usar textos y cifras del sitio publicado
-  (https://micomuna360.vercel.app/la-pintana).
+  (https://micomuna360.cl/la-pintana).
 - Entregar capturas o HTML exportado como **referencia**; la construcción
   se hace con los componentes de `src/components`, en una rama de
   propuesta (nunca en la rama de producción).

@@ -166,6 +166,12 @@ indicadores) con la fuente y la fecha de verificación de cada dato. El
 
 ## Despliegue
 
+El dominio oficial es <https://micomuna360.cl> (www redirige a él). En
+producción lo fija la variable `NEXT_PUBLIC_SITE_URL` de Vercel, que usa
+`src/config/site.ts` para la URL canónica, las vistas previas, el sitemap y
+robots. Las redes y el correo del pie y de «Nosotros» salen de
+`contactChannels`, en el mismo archivo.
+
 El proyecto está conectado a Vercel. La rama de producción es
 `claude/micomuna360-architecture-gadm7s` (rama predeterminada del
 repositorio): cada push a ella publica el sitio. Para no llenar Vercel de

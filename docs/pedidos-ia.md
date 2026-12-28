@@ -48,7 +48,7 @@ primer plano.
 Reportar.
 
 **3. Pieza de difusión** (4:5, para Instagram): el logo adjunto al centro,
-el texto «La Pintana en un solo lugar» y «micomuna360.vercel.app», con los
+el texto «La Pintana en un solo lugar» y «micomuna360.cl», con los
 nueve íconos de sección alrededor. Revisar que el texto salga bien escrito.
 
 ## Codex
