@@ -4,7 +4,9 @@ import { LockIcon } from "lucide-react";
 
 import { BenefitFinder } from "@/components/benefits/benefit-finder";
 import { FeatureUnavailable } from "@/components/layout/feature-unavailable";
+import { RelatedSections } from "@/components/layout/related-sections";
 import { SectionHeader } from "@/components/layout/section-header";
+import { BreadcrumbJsonLd } from "@/components/shared/json-ld";
 import { getCommune } from "@/config/communes";
 import { siteConfig } from "@/config/site";
 import { getBenefitOrientations, getDataSource } from "@/lib/repositories";
@@ -17,9 +19,9 @@ export async function generateMetadata({
   const { comuna } = await params;
   return communeMetadata(comuna, {
     path: "/beneficios",
-    title: "¿A qué puedo postular?",
-    description:
-      "Marca tu situación y te mostramos qué beneficios conviene revisar y en qué sitio oficial se postula. Sin RUT, sin clave y sin guardar nada.",
+    title: "Beneficios y subsidios",
+    description: (name) =>
+      `¿A qué puedes postular en ${name}? Marca tu situación y revisa beneficios, becas y apoyos, con el sitio oficial de cada uno. Sin RUT ni clave.`,
     feature: "benefits",
   });
 }
@@ -46,6 +48,7 @@ export default async function BeneficiosPage({
 
   return (
     <div className="mx-auto max-w-4xl px-4 py-12">
+      <BreadcrumbJsonLd commune={commune} path="/beneficios" />
       <SectionHeader
         level="h1"
         icon="beneficios"
@@ -73,6 +76,7 @@ export default async function BeneficiosPage({
           municipio: ahí revisan tu caso en concreto.
         </p>
       </div>
+      <RelatedSections commune={commune} paths={["servicios", "telefonos"]} />
     </div>
   );
 }

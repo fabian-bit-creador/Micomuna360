@@ -18,6 +18,8 @@ export async function generateMetadata({
     description:
       "Buscador ciudadano: encuentra servicios, lugares y sitios oficiales de tu comuna.",
     feature: "search",
+    /* Solo tiene la caja de búsqueda: los resultados viven en otras páginas. */
+    index: false,
   });
 }
 

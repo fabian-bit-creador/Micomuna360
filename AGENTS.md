@@ -116,7 +116,11 @@ indicadores) con la fuente y la fecha de verificación de cada dato. El
   HTML/SVG en `src/components/data`, con tabla alternativa.
 - **Metadatos y buscadores**: cada página declara sus metadatos con
   `communeMetadata` o `portalMetadata` (`src/lib/seo.ts`): título con la
-  comuna, URL canónica, vista previa con imagen de `/og/<comuna>`. La comuna
+  comuna, URL canónica, vista previa con imagen de `/og/<comuna>`. Cada título y
+  descripción es único, nombra la comuna y dice lo que un vecino buscaría. Los
+  datos estructurados salen de `components/shared/json-ld.tsx` y nunca
+  presentan el sitio como municipal. Criterios y páginas pendientes en
+  `docs/buscadores.md`. El buscador, la comuna
   de demostración y las secciones desactivadas llevan `noindex` y quedan
   fuera de `app/sitemap.ts`.
 - **Imágenes**: un lugar o negocio real se muestra con su foto real (propia,

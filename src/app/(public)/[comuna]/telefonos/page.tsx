@@ -10,7 +10,9 @@ import {
 import { notFound } from "next/navigation";
 
 import { FeatureUnavailable } from "@/components/layout/feature-unavailable";
+import { RelatedSections } from "@/components/layout/related-sections";
 import { SectionHeader } from "@/components/layout/section-header";
+import { BreadcrumbJsonLd } from "@/components/shared/json-ld";
 import { getCommune } from "@/config/communes";
 import { SourceBadge } from "@/components/shared/source-badge";
 import { getDataSource, getPlaces, getUsefulPhones } from "@/lib/repositories";
@@ -24,9 +26,9 @@ export async function generateMetadata({
   const { comuna } = await params;
   return communeMetadata(comuna, {
     path: "/telefonos",
-    title: "Teléfonos útiles",
-    description:
-      "Emergencias, servicios municipales, salud y líneas de apoyo, listos para llamar con un toque.",
+    title: "Teléfonos útiles y de emergencia",
+    description: (name) =>
+      `Teléfonos de ${name}: emergencias, servicios municipales, centros de salud y líneas de apoyo, listos para llamar con un toque.`,
     feature: "phones",
   });
 }
@@ -99,11 +101,12 @@ export default async function TelefonosPage({
 
   return (
     <div className="mx-auto max-w-4xl px-4 py-12">
+      <BreadcrumbJsonLd commune={commune} path="/telefonos" />
       <SectionHeader
         level="h1"
         icon="telefonos"
         eyebrow="A un toque"
-        title="Teléfonos útiles"
+        title={`Teléfonos útiles de ${commune.name}`}
         description={
           commune.isDemo
             ? "Toca cualquier número para llamar. Los números nacionales de emergencia son oficiales; los municipales son ficticios."
@@ -145,6 +148,7 @@ export default async function TelefonosPage({
           );
         })}
       </div>
+      <RelatedSections commune={commune} paths={["mapa", "servicios"]} />
     </div>
   );
 }

@@ -4,6 +4,7 @@ import { ArrowRightIcon } from "lucide-react";
 
 import { BrandIntro } from "@/components/layout/brand-intro";
 import { CommuneSilhouette } from "@/components/shared/commune-silhouette";
+import { SiteJsonLd } from "@/components/shared/json-ld";
 import { listPublicCommunes } from "@/config/communes";
 import { siteConfig } from "@/config/site";
 import { portalMetadata } from "@/lib/seo";
@@ -13,7 +14,7 @@ export const metadata: Metadata = {
     path: "/",
     title: "MiComuna360 — Tu comuna en un solo lugar",
     description:
-      "Plataforma ciudadana multicomuna: información útil de tu comuna, con fuentes verificadas y lenguaje simple.",
+      "Trámites, beneficios, teléfonos, colegios, mapa y presupuesto de tu comuna, con la fuente de cada dato. Sitio ciudadano independiente. Ya disponible: La Pintana.",
   }),
   title: { absolute: "MiComuna360 — Tu comuna en un solo lugar" },
 };
@@ -41,6 +42,7 @@ export default function PortalPage() {
 
   return (
     <>
+      <SiteJsonLd />
       {/* Placa del portal: el lema y, al lado, las comunas publicadas */}
       <section className="bg-brand-navy text-brand-ivory">
         <div className="mx-auto grid max-w-6xl items-center gap-x-14 gap-y-10 px-4 pt-10 pb-12 md:pt-16 md:pb-16 lg:grid-cols-[minmax(0,1fr)_minmax(0,26rem)]">

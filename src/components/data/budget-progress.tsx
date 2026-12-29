@@ -79,25 +79,23 @@ export function BudgetProgress({
       </div>
       <dl className="mt-5 grid gap-x-6 gap-y-4 sm:grid-cols-3">
         {parts.map((p) => (
-          <div key={p.label} className="flex items-start gap-2.5">
-            <span
-              aria-hidden="true"
-              className={cn("mt-1 size-3 shrink-0 rounded-sm", p.bg)}
-            />
-            <div>
-              <dt className="text-sm font-semibold text-foreground">
-                {p.label}
-              </dt>
-              <dd>
-                <span className="block text-2xl font-semibold text-primary">
-                  <span aria-hidden="true">{formatClpCompact(p.value)}</span>
-                  <span className="sr-only">{formatClp(p.value)}</span>
-                </span>
-                <span className="text-xs text-muted-foreground">
-                  {Math.round(pct(p.value))} % · {p.hint}
-                </span>
-              </dd>
-            </div>
+          <div key={p.label} className="relative pl-5.5">
+            <dt className="text-sm font-semibold text-foreground">
+              <span
+                aria-hidden="true"
+                className={cn("absolute top-1 left-0 size-3 rounded-sm", p.bg)}
+              />
+              {p.label}
+            </dt>
+            <dd>
+              <span className="block text-2xl font-semibold text-primary">
+                <span aria-hidden="true">{formatClpCompact(p.value)}</span>
+                <span className="sr-only">{formatClp(p.value)}</span>
+              </span>
+              <span className="text-xs text-muted-foreground">
+                {Math.round(pct(p.value))} % · {p.hint}
+              </span>
+            </dd>
           </div>
         ))}
       </dl>

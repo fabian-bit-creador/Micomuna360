@@ -11,6 +11,7 @@ import {
 
 import { FeatureUnavailable } from "@/components/layout/feature-unavailable";
 import { PageIndex } from "@/components/layout/page-index";
+import { RelatedSections } from "@/components/layout/related-sections";
 import { SectionHeader } from "@/components/layout/section-header";
 import { SourceBadge } from "@/components/shared/source-badge";
 import { BalanceSection } from "@/components/transparency/balance-section";
@@ -20,6 +21,7 @@ import { LiabilitiesPreview } from "@/components/transparency/liabilities-previe
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
+import { BreadcrumbJsonLd } from "@/components/shared/json-ld";
 import { getCommune } from "@/config/communes";
 import { siteConfig } from "@/config/site";
 import { formatDate } from "@/lib/format";
@@ -40,9 +42,9 @@ export async function generateMetadata({
   const { comuna } = await params;
   return communeMetadata(comuna, {
     path: "/transparencia",
-    title: "Transparencia",
-    description:
-      "En qué se usa el presupuesto municipal, de dónde viene la plata y qué información puedes pedir a tu municipio, explicado en simple.",
+    title: "Presupuesto municipal y transparencia",
+    description: (name) =>
+      `En qué se usa el presupuesto municipal de ${name}, de dónde viene la plata y qué información puedes pedir, explicado en simple.`,
     feature: "transparency",
   });
 }
@@ -115,6 +117,7 @@ export default async function TransparenciaPage({
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-12">
+      <BreadcrumbJsonLd commune={commune} path="/transparencia" />
       <SectionHeader
         level="h1"
         icon="transparencia"
@@ -294,6 +297,7 @@ export default async function TransparenciaPage({
         la información pública tal como la publican las instituciones
         responsables.
       </p>
+      <RelatedSections commune={commune} paths={["balance", "datos"]} />
     </div>
   );
 }

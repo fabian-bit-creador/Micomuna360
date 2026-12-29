@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { DemoHome } from "@/components/home/demo-home";
 import { PilotoHome } from "@/components/home/piloto-home";
 import { getCommune } from "@/config/communes";
+import { siteConfig } from "@/config/site";
 import { communeMetadata } from "@/lib/seo";
 
 export async function generateMetadata({
@@ -14,10 +15,12 @@ export async function generateMetadata({
   if (!commune) return {};
   return communeMetadata(comuna, {
     path: "",
-    title: commune.name,
+    title: commune.isDemo
+      ? `${commune.name} — ${siteConfig.lema}`
+      : `${commune.name}: trámites, teléfonos, colegios y mapa`,
     description: commune.isDemo
       ? `${commune.tagline}.`
-      : `Información pública de ${commune.name} con fuente y fecha de verificación: servicios, beneficios, lugares, presupuesto y datos de la comuna.`,
+      : `Trámites, beneficios, teléfonos, colegios, ferias, mapa y presupuesto de ${commune.name}, con la fuente y la fecha de cada dato. Sitio ciudadano independiente.`,
   });
 }
 

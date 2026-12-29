@@ -8,7 +8,7 @@ import { getLastReviewed, getNews, getProcedures } from "@/lib/repositories";
  * Mapa del sitio: se construye desde el registro de comunas y sus
  * funcionalidades activas, así que una comuna nueva entra sola. Solo incluye
  * comunas con datos reales: la comuna de demostración y las secciones
- * desactivadas quedan fuera (y llevan noindex, ver lib/seo.ts).
+ * desactivadas quedan fuera, igual que el buscador (y llevan noindex, ver lib/seo.ts).
  */
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const entries: MetadataRoute.Sitemap = [
@@ -36,7 +36,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       [features.sports, "deportes", 0.8],
       [features.directory && !features.realMap, "directorio", 0.8],
       [features.transparency, "transparencia", 0.8],
-      [features.search, "buscar", 0.7],
       [features.news, "noticias", 0.8],
       [features.events, "actividades", 0.8],
       [features.procedures, "tramites", 0.8],
