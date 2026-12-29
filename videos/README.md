@@ -11,7 +11,7 @@ persona que lo necesita.
 | 3 | Tu barrio, en el mapa | Lugares, paraderos, áreas verdes, 3D y deporte | 1:13 |
 | 4 | Cómo leer un dato en 4 pasos | Leer cualquier indicador | 1:31 |
 | 5 | ¿Cómo está la plata de la comuna? | Balance y derecho a pedir información | 1:21 |
-| 6 | ¿En qué destaca cada colegio? | Reconocer colegios por área, sin ranking | 1:33 |
+| 6 | ¿En qué destaca cada colegio? | Reconocer colegios por área, en orden alfabético | 1:31 |
 | 7 | ¿Cómo consigo un cupo? | Postular y «Anótate en la Lista» | 1:23 |
 | 8 | ¿Y después de 4° medio? | Estudiar, trabajar y especialidades | 1:28 |
 | 9 | La Pintana, calle por calle | Historia de la comuna y sus calles | 1:15 |
@@ -28,7 +28,8 @@ tiene además versión horizontal (1920 × 1080). El texto completo está en
   revisar si algún guion la menciona.
 - **Colegios que se nombran** (video 6): salen de `motor/destacados.mjs`, con
   la misma regla para los 68 y en orden alfabético. No se escriben a mano ni se
-  presenta uno como el mejor. En los demás videos, los colegios de las capturas
+  presenta uno como el mejor. El orden por un dato está en el sitio, en
+  `/la-pintana/colegios/ranking`. En los demás videos, los colegios de las capturas
   son ejemplos y lo dicen en pantalla.
 - **Pantallas**: capturas del propio sitio en un teléfono.
 - **Fotos**: las del sitio, con su crédito visible (`docs/imagenes.md`).

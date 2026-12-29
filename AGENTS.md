@@ -56,8 +56,8 @@ indicadores) con la fuente y la fecha de verificación de cada dato. El
   regional), sin rankings de comunas.
 - **Colegios** (`/colegios`, `school-results.ts`): sí se publican sus
   resultados oficiales (Simce, PAES, asistencia, convivencia, SNED), siempre
-  con la comparación entre colegios de alumnado similar, en orden alfabético
-  y sin opción de ordenar por puntaje. La PAES, desde 10 egresados; nunca
+  con la comparación entre colegios de alumnado similar. La lista general va
+  en orden alfabético; el orden por un dato va solo en el ranking. La PAES, desde 10 egresados; nunca
   filas de estudiantes en el repositorio. Cuántos siguen estudiando
   (`graduate-outcomes.ts`, generado) es un cálculo propio con el método del
   SIES: suma tres generaciones, se publica desde 30 egresados y marca «más
@@ -75,6 +75,14 @@ indicadores) con la fuente y la fecha de verificación de cada dato. El
   - El **comparador** (`/colegios/comparar`, reglas en
     `src/lib/school-compare.ts`) no declara un ganador, y lo elegido va en el
     fragmento de la URL (`#`).
+  - El **ranking** (`/colegios/ranking`, reglas en
+    `src/lib/school-ranking.ts`) ordena por un solo dato a la vez, que elige el
+    vecino. Nunca un puntaje total que mezcle datos, ni la palabra «mejor» o
+    «peor». Usa los mismos mínimos que las fichas; quien no tiene el dato no
+    aparece (no queda último) y la página lo explica; los empates comparten
+    lugar. Al lado va la comparación con colegios similares, y se puede acotar
+    a familias del mismo grupo socioeconómico. No hay ranking de categoría ni
+    de asistencia.
 - **Balance** (`/balance`, `balance.ts`, textos en `src/lib/balance.ts`):
   seis señales de riesgo financiero con la misma regla para las 52 comunas
   de la región (cuarto más expuesto = alto). Se rotula como lectura de

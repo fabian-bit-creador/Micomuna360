@@ -148,6 +148,11 @@ export function buildSearchIndex(commune: CommuneConfig): SearchEntry[] {
           "Cupos, resultados, especialidades y talleres, lado a lado",
           "/comparar",
         ],
+        [
+          "Ranking de colegios por dato",
+          "Los colegios ordenados por Simce, PAES, convivencia o cuántos siguen estudiando",
+          "/ranking",
+        ],
         ...(guide
           ? [
               [

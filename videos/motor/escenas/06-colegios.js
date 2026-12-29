@@ -53,20 +53,12 @@ escena("gancho", { fondo: "marino", nota: "Colegios: directorio MINEDUC, 2026. D
 });
 
 escena("regla", { fondo: "papel", nota: "Los datos son de la Agencia de Calidad de la Educación y del MINEDUC" }, (s) => {
-  [["scale", "La misma regla", "para los 68 colegios", "misma"], ["landmark", "Datos oficiales", "comparados con colegios similares", "datos"], ["list-checks", "Orden alfabético", "de la A a la Z, sin puestos", "orden"]].forEach(([i, x, y, w], k) => {
+  [["scale", "La misma regla", "para los 68 colegios", "misma"], ["landmark", "Datos oficiales", "comparados con colegios similares", "datos"], ["list-checks", "Orden alfabético", "de la A a la Z", "orden"]].forEach(([i, x, y, w], k) => {
     const t = Math.max(s.t(w) - 0.25, s.t0 + 0.2);
-    const e = s.pon(`<div class="abs tarj fila" style="left:90px;right:90px;top:${250 + k * 226}px;height:204px;padding:0 38px;gap:38px;color:var(--marino)">${icp(i, 132)}<div><div class="h2" style="font-size:74px">${x}</div><div class="txt" style="font-size:38px;color:var(--gris);margin-top:6px">${y}</div></div></div>`);
+    const e = s.pon(`<div class="abs tarj fila" style="left:90px;right:90px;top:${270 + k * 350}px;height:310px;padding:0 44px;gap:38px;color:var(--marino)">${icp(i, 170)}<div><div class="h2" style="font-size:80px">${x}</div><div class="txt" style="font-size:42px;color:var(--gris);margin-top:10px">${y}</div></div></div>`);
     entra(e, t, k % 2 ? "der" : "izq", 0.4);
     fx("toque", t + 0.05, 0.9);
   });
-  const r = s.t("esto") - 0.2;
-  const b = s.pon(`<div class="abs" style="left:-500px;right:-500px;top:950px;height:450px;background:var(--marino);color:#fff"></div>`);
-  entra(b, r, "abajo", 0.4);
-  const pod = pon(b, `<div class="abs" style="left:590px;top:70px;width:360px;height:310px"></div>`);
-  [[0, 150], [122, 230], [244, 100]].forEach(([x, h]) => pon(pod, `<div class="abs" style="left:${x}px;bottom:0;width:114px;height:${h}px;background:#6d87a3;border-radius:14px 14px 0 0"></div>`));
-  tacha(pod, s.t("ranking") - 0.1, "left:-24px;top:170px;width:420px;height:24px;rotate:-24deg;border-radius:12px");
-  fx("toque", s.t("ranking"), 1);
-  pon(b, `<div class="abs h1" style="left:1010px;top:128px;font-size:112px">Esto no es<br>un ranking</div>`);
 });
 
 const NIVEL6 = { basica: "Básica", media: "Media" }, CAT6 = { alto: "Alto", medio: "Medio" };

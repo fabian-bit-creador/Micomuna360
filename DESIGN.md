@@ -20,7 +20,8 @@ confiable; nunca burocrático. Se presenta como producto en uso.
    verificación junto al dato, no escondidos.
 3. **Simple en un celular de gama media.** Páginas livianas, texto legible,
    objetivos táctiles cómodos.
-4. **Neutral.** Sin menciones políticas ni rankings. Las señales de riesgo
+4. **Neutral.** Sin menciones políticas ni rankings de comunas. El de
+   colegios ordena un dato a la vez, sin puntaje total. Las señales de riesgo
    del balance describen las finanzas con una regla pública; van con ícono y
    palabra, nunca solo con color.
 
@@ -123,8 +124,10 @@ Cada gráfico responde una pregunta y se elige por lo que tiene que mostrar:
   `#E0A100`, `#B8557A`), en ese orden fijo. Paleta validada para daltonismo;
   el amarillo queda bajo 3:1, así que cada parte lleva su nombre y su cifra.
 - El texto va siempre en tintas, nunca en el color de la serie.
-- Sin colores de «bien» o «mal», posiciones ni notas. Los montos y
-  porcentajes parten en cero.
+- Sin colores de «bien» o «mal» ni notas. Las posiciones, solo en el ranking
+  de colegios (`schools/school-ranking.tsx`). Los montos, porcentajes e
+  índices parten en cero; un puntaje sin cero (Simce, PAES) lleva un punto
+  sobre una línea, con sus extremos escritos.
 - Las cifras completas quedan siempre a la vista, en una lista o en una tabla.
 
 Los marcadores del mapa usan su propia paleta validada para

@@ -293,7 +293,7 @@ function compartir(s, t, fin, texto) {
 }
 
 /* ── Cierre común ───────────────────────────────────────────── */
-function cierre(s, { t, frase, url = "micomuna360.vercel.app" }) {
+function cierre(s, { t, frase, url = "micomuna360.cl" }) {
   const c = s.pon(`<div class="abs c" style="left:0;right:0;top:330px;color:var(--marfil)"></div>`);
   const iso = pon(c, `<div style="width:360px;margin:0 auto">${isotipo(360)}</div>`);
   tl.fromTo(iso, { scale: 0 }, { scale: 1, duration: 0.5, ease: "back.out(1.6)" }, t);
@@ -302,7 +302,7 @@ function cierre(s, { t, frase, url = "micomuna360.vercel.app" }) {
   entra(n, t + 0.55);
   const f = pon(c, `<div class="h3" style="margin-top:20px;font-weight:600">${frase}</div>`);
   entra(f, t + 0.8);
-  const u = pon(c, `<div style="display:inline-flex;align-items:center;gap:20px;margin-top:60px;background:var(--marfil);color:var(--marino);border-radius:22px;padding:28px 40px;font:750 47px/1 Archivo;font-stretch:92%">${ic("globe", 48)}<span style="white-space:nowrap">${url}</span></div>`);
+  const u = pon(c, `<div style="display:inline-flex;align-items:center;gap:20px;margin-top:60px;background:var(--marfil);color:var(--marino);border-radius:22px;padding:28px 44px;font:750 64px/1 Archivo;font-stretch:92%">${ic("globe", 60)}<span style="white-space:nowrap">${url}</span></div>`);
   entra(u, t + 1.05);
   const g = pon(c, `<div class="txt" style="margin-top:34px;color:#c3d2e0;font-size:34px">Sitio ciudadano independiente · gratis y sin cuenta</div>`);
   entra(g, t + 1.35);
@@ -364,8 +364,8 @@ function armarSubtitulos() {
 }
 function arrancar() {
   if (escenas.length !== SEG.length) throw new Error(`Faltan escenas: ${SEG.slice(escenas.length).map((s) => s.id)}`);
-  $("#cabecera").innerHTML = `<div id="avance">${SEG.map(() => "<i></i>").join("")}</div><div id="chapa">${ic(ICONO_VIDEO[VIDEO.id], 34)}<span>${VIDEO.numero} de ${D.guion.serie} · ${VIDEO.tema}</span></div>`;
-  $("#pie").innerHTML = `${isotipo(50)}<span>MiComuna<b>360</b></span><small>micomuna360.vercel.app</small>`;
+  $("#cabecera").innerHTML = `<div id="avance">${SEG.map(() => "<i></i>").join("")}</div><div id="chapa">${ic(ICONO_VIDEO[VIDEO.id], 34)}<span>${VIDEO.numero} · ${VIDEO.tema}</span></div>`;
+  $("#pie").innerHTML = `${isotipo(50)}<span>MiComuna<b>360</b></span><small>micomuna360.cl</small>`;
   const barras = [...document.querySelectorAll("#avance i")];
   cada((t) => barras.forEach((b, i) => {
     const a = escenas[i].t0, z = escenas[i + 1]?.t0 ?? TOTAL - 0.3;

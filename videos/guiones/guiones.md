@@ -100,7 +100,7 @@ Sección del sitio: Balance y transparencia
 Sección del sitio: Colegios
 
 - **gancho** — ¿En qué destaca cada colegio de La Pintana? Revisamos los 68. Y casi la mitad destaca en algo.
-- **regla** — La regla es la misma para todos: datos oficiales, y en orden alfabético. Esto no es un ranking.
+- **regla** — La regla es la misma para todos: datos oficiales, y en orden alfabético.
 - **alto** — Categoría Alto de la Agencia de Calidad, en 2026. En básica: Bicentenario Aprender, y San José de la Familia. En media: Técnico Profesional Nocedal.
 - **simce** — Lectura y matemática. Cuatro superan a los colegios similares en todas las pruebas Simce que rindieron: Bicentenario Aprender, Almendral, San José de la Familia, y Presidente José Joaquín Prieto.
 - **convivencia** — Convivencia. Aquí destacan otros cuatro, en todos los cursos medidos: San Martín de Porres, Hueñecito, San Marcelo, y Víctor Jara.

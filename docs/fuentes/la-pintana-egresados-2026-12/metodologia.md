@@ -74,7 +74,8 @@ SHA-256 de los originales:
 - Quedan fuera la Escuela Celestin Freinet (10 egresados en tres años) y la
   Escuela Básica Misionero de Agostini (todavía sin egresados). La ficha lo
   dice. También el título técnico del Didascalio (23 egresados).
-- La lista va en orden alfabético y no se puede ordenar por porcentaje.
+- La lista va en orden alfabético; el orden por porcentaje está en
+  `/colegios/ranking`, por tipo de enseñanza y con la misma comparación.
 - No se dice por qué alguien no siguió estudiando: las bases no lo traen.
 - La educación de adultos va aparte (21 % en la comuna, 23 % en la región).
 - No se nombran las instituciones a las que entran, para no hacer publicidad.

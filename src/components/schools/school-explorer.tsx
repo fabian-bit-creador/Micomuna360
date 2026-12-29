@@ -184,6 +184,11 @@ function SchoolItem({
           years={years}
           mapHref={hasMap ? `${base}/mapa#${school.id}` : null}
           compareHref={`${base}/colegios/comparar#a=${school.id}`}
+          rankingHref={
+            card.categories.length > 0
+              ? `${base}/colegios/ranking#colegio=${school.id}`
+              : null
+          }
         />
       ) : (
         <p className="border-t px-4 py-4 text-sm text-muted-foreground sm:px-5">
@@ -195,8 +200,8 @@ function SchoolItem({
 }
 
 /**
- * Colegios de la comuna, en orden alfabético y nunca por puntaje ni por
- * categoría: cada ficha se abre con sus cupos, resultados y clima. `#<id>`
+ * Colegios de la comuna, en orden alfabético (el orden por un dato va en
+ * `SchoolRanking`): cada ficha se abre con sus cupos, resultados y clima. `#<id>`
  * abre una ficha.
  */
 export function SchoolExplorer({

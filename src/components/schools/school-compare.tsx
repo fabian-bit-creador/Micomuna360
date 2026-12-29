@@ -1,12 +1,13 @@
 "use client";
 
-import { useMemo, useState, useSyncExternalStore } from "react";
+import { useState } from "react";
 import Link from "next/link";
 import { ExternalLinkIcon, Share2Icon } from "lucide-react";
 
 import { Comparison } from "@/components/schools/comparison";
 import { NoteList } from "@/components/schools/school-details";
 import { Button } from "@/components/ui/button";
+import { shareSelection, useHashParams } from "@/lib/hash-params";
 import { distanceMeters, formatDistance } from "@/lib/maps";
 import {
   compareSchools,
@@ -21,23 +22,6 @@ import {
   type SchoolYears,
 } from "@/lib/schools";
 import { cn } from "@/lib/utils";
-
-/*
- * Los colegios y el curso elegidos van en el fragmento de la URL
- * (#a=…&b=…&curso=…): se pueden compartir y no llegan al servidor.
- */
-const subscribeHash = (onChange: () => void) => {
-  window.addEventListener("hashchange", onChange);
-  return () => window.removeEventListener("hashchange", onChange);
-};
-/* «Saltar al contenido» también cambia el fragmento, pero no borra lo elegido. */
-let selection = "";
-const readHash = () => {
-  const hash = window.location.hash.slice(1);
-  if (hash === "" || hash.includes("=")) selection = hash;
-  return selection;
-};
-const readServerHash = () => "";
 
 const NEARBY = 4;
 const selectClass =
@@ -236,11 +220,10 @@ export function SchoolCompare({
   /** Buscador oficial de los cupos del día. */
   vacanciesUrl: string | null;
 }) {
-  const hash = useSyncExternalStore(subscribeHash, readHash, readServerHash);
+  const { params, update: updateHash } = useHashParams();
   const [onlyDifferent, setOnlyDifferent] = useState(false);
   const [shared, setShared] = useState("");
 
-  const params = useMemo(() => new URLSearchParams(hash), [hash]);
   const find = (key: string) =>
     cards.find((c) => c.school.id === params.get(key));
   const first = find("a");
@@ -260,34 +243,12 @@ export function SchoolCompare({
         : null;
 
   const update = (changes: Record<string, string>) => {
-    const next = new URLSearchParams(params);
-    for (const [key, value] of Object.entries(changes)) {
-      if (value) next.set(key, value);
-      else next.delete(key);
-    }
-    window.history.replaceState(null, "", `#${next}`);
-    /* `replaceState` no avisa que cambió el fragmento. */
-    window.dispatchEvent(new HashChangeEvent("hashchange"));
+    updateHash(changes);
     setShared("");
   };
 
-  const share = async () => {
-    const url = new URL(`#${hash}`, window.location.href).href;
-    const title = chosen.map((c) => c.school.name).join(" y ");
-    try {
-      if (navigator.share) {
-        await navigator.share({ title, url });
-      } else {
-        await navigator.clipboard.writeText(url);
-        setShared("Enlace copiado");
-      }
-    } catch (error) {
-      /* Cerrar el menú de compartir no es un error. */
-      if (!(error instanceof DOMException && error.name === "AbortError")) {
-        setShared("No se pudo copiar: usa la dirección del navegador");
-      }
-    }
-  };
+  const share = async () =>
+    setShared(await shareSelection(chosen.map((c) => c.school.name).join(" y ")));
 
   const groups =
     chosen.length > 0 ? compareSchools(chosen, years, grade) : [];
