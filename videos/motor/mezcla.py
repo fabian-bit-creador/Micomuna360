@@ -13,7 +13,8 @@ AUDIO = Path(__file__).parent.parent / "audio"
 HZ = 48000
 MUSICA = {"01-presentacion": "calida", "02-resolver": "calida", "03-mapa": "calida",
           "04-indicadores": "curiosa", "05-balance": "curiosa", "06-colegios": "calida",
-          "07-cupo": "calida", "08-despues": "curiosa", "09-historia": "calida"}
+          "07-cupo": "calida", "08-despues": "curiosa", "09-historia": "calida",
+          "10-ranking": "curiosa"}
 EFECTO_DB = {"toque": 4, "pase": -13, "marca": -9}
 
 

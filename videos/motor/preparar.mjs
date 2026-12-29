@@ -19,6 +19,7 @@ import { streetMap } from "../../src/data/communes/la-pintana/street-map.ts";
 import { territory } from "../../src/data/communes/la-pintana/territory.ts";
 import { communeOutline } from "../../src/lib/outline.ts";
 import { destacados, enAlguna } from "./destacados.mjs";
+import { rankings } from "./rankings.mjs";
 
 const aqui = path.dirname(fileURLToPath(import.meta.url));
 const raiz = path.join(aqui, "../..");
@@ -92,6 +93,7 @@ const datos = {
   },
   fcm,
   destacados,
+  rankings,
   /* Puntos del mapa de los colegios que aparecen en al menos una lista. */
   enAlguna: schools.filter((s) => enAlguna.includes(s.id)).map((s) => s.name),
   iconos,

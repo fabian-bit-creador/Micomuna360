@@ -386,4 +386,4 @@ function arrancar() {
   window.INFO = { id: ID, total: TOTAL, efectos: EFECTOS, trozos: TROZOS.map((t) => [t[0][1], t.at(-1)[2], t.map((w) => w[0]).join(" ")]) };
   if (q.get("ver")) { const a = performance.now(); (function f() { window.ir(((performance.now() - a) / 1000) % TOTAL); requestAnimationFrame(f); })(); }
 }
-const ICONO_VIDEO = { "01-presentacion": "map-pin", "02-resolver": "hand-heart", "03-mapa": "map", "04-indicadores": "chart-line", "05-balance": "gauge", "06-colegios": "graduation-cap", "07-cupo": "ticket", "08-despues": "milestone", "09-historia": "signpost" };
+const ICONO_VIDEO = { "01-presentacion": "map-pin", "02-resolver": "hand-heart", "03-mapa": "map", "04-indicadores": "chart-line", "05-balance": "gauge", "06-colegios": "graduation-cap", "07-cupo": "ticket", "08-despues": "milestone", "09-historia": "signpost", "10-ranking": "list-ordered" };

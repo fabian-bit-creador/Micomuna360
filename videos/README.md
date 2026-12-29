@@ -1,6 +1,6 @@
 # Videos de MiComuna360
 
-Serie de nueve videos que explican el sitio, sección por sección. Idea central:
+Serie de diez videos que explican el sitio, sección por sección. Idea central:
 MiComuna360 es el **punto de encuentro** entre lo que la comuna ya tiene y la
 persona que lo necesita.
 
@@ -15,6 +15,7 @@ persona que lo necesita.
 | 7 | ¿Cómo consigo un cupo? | Postular y «Anótate en la Lista» | 1:23 |
 | 8 | ¿Y después de 4° medio? | Estudiar, trabajar y especialidades | 1:28 |
 | 9 | La Pintana, calle por calle | Historia de la comuna y sus calles | 1:15 |
+| 10 | ¿Qué colegio va primero? | Usar el ranking por dato y leerlo bien | 1:18 |
 
 Formato vertical (1080 × 1920) para reels, historias y WhatsApp; el primero
 tiene además versión horizontal (1920 × 1080). El texto completo está en
@@ -28,9 +29,11 @@ tiene además versión horizontal (1920 × 1080). El texto completo está en
   revisar si algún guion la menciona.
 - **Colegios que se nombran** (video 6): salen de `motor/destacados.mjs`, con
   la misma regla para los 68 y en orden alfabético. No se escriben a mano ni se
-  presenta uno como el mejor. El orden por un dato está en el sitio, en
-  `/la-pintana/colegios/ranking`. En los demás videos, los colegios de las capturas
+  presenta uno como el mejor. En los demás videos, los colegios de las capturas
   son ejemplos y lo dicen en pantalla.
+- **Primeros lugares** (video 10): salen de `motor/rankings.mjs`, que usa el
+  mismo código de `/la-pintana/colegios/ranking`. Muestra cuatro listas de
+  ejemplo, sin puntaje total.
 - **Pantallas**: capturas del propio sitio en un teléfono.
 - **Fotos**: las del sitio, con su crédito visible (`docs/imagenes.md`).
 - **Voz, música y efectos**: ElevenLabs. Voces en español de Chile. Las
@@ -44,6 +47,8 @@ tiene además versión horizontal (1920 × 1080). El texto completo está en
 | 3 | 353 áreas verdes y 31 locales (GeoPintana) | 24 de marzo de 2027 |
 | 6 | Excelencia académica, egresados y titulados (MINEDUC) | 30 de junio de 2027 |
 | 6 | PAES, Simce y convivencia | 31 de agosto y 30 de septiembre de 2027 |
+| 10 | Siguen estudiando (MINEDUC) | 30 de junio de 2027 |
+| 10 | Simce y convivencia: nombres, 22 listas y 12 colegios | 31 de agosto y 30 de septiembre de 2027 |
 | 7 | Pasos de «Anótate en la Lista», escenas «lista» a «cinco» | 31 de marzo de 2027 |
 | 8 | Convenios con INACAP y Duoc UC, escena «convenio» | 31 de marzo de 2027 |
 
@@ -52,8 +57,9 @@ se edita su texto en `guiones.json`, se graba solo
 `audio/partes/<video>.2.mp3` con su `.palabras.json`, se une con `unir.py` y se
 sigue desde `tiempos.py`. El resto de la voz queda igual.
 
-En el video 6 las listas y los números en pantalla se actualizan solos con los
-datos; la voz, no. Al renovar una fuente, correr `npx tsx destacados.mjs` y
+En los videos 6 y 10 las listas y los números en pantalla se actualizan solos
+con los datos; la voz, no. Al renovar una fuente, correr en `motor/`
+`npx tsx --tsconfig ../../tsconfig.json` con `destacados.mjs` o `rankings.mjs` y
 comparar con el guion: si cambia un nombre o una cantidad que se dice, hay que
 volver a grabar.
 

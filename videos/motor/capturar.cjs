@@ -78,6 +78,10 @@ const jobs = [
      estudiando, para que ninguno quede como el mejor. */
   ["ficha-cupos", "/la-pintana/colegios", ficha("lp-col-25462")],
   ["ficha-tecnico", "/la-pintana/colegios", ficha("lp-col-24946")],
+  /* El ranking antes y después de elegir dato, curso y un colegio de ejemplo. */
+  ["ranking", "/la-pintana/colegios/ranking#dato=lectura-4b"],
+  ["ranking-elegido", "/la-pintana/colegios/ranking#dato=convivencia-8b&colegio=lp-col-9656"],
+  ["colegios-inicio", "/la-pintana/colegios", null, "pantalla"],
   ["comparar-vacio", "/la-pintana/colegios/comparar"],
   ["comparar", PAR, async (p) => {
     await nombresFijos(p);

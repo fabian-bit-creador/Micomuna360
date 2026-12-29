@@ -135,6 +135,21 @@
         ["tuya", "¿Y la tuya? Búscala en {MiComuna360|MiComuna tres sesenta}. Te dice en qué barrio está, cuándo se pobló, y si antes tuvo otro nombre."],
         ["cierre", "Después, pregunta en tu casa quién llegó primero. [warmly] Esa parte de la historia la tienen ustedes."]
       ]
+    },
+    {
+      "id": "10-ranking", "numero": 10, "titulo": "¿Qué colegio va primero?", "tema": "Ranking de colegios", "icono": "ranking", "ruta": "la-pintana/colegios/ranking",
+      "segmentos": [
+        ["gancho", "[curious] ¿Qué colegio de La Pintana va primero? [pause] Depende de qué mires. Hay 22 listas, y 12 colegios distintos que van primero en alguna."],
+        ["matematica", "Matemática, en {2° medio:|segundo medio:} Nocedal, San José de la Familia, y Bicentenario Aprender."],
+        ["lectura", "Lectura, en {4° básico:|cuarto básico:} Jorge Huneeus Zegers, Almendral, y Presidente José Joaquín Prieto."],
+        ["convivencia", "Convivencia, en {8° básico:|octavo básico:} Hueñecito y Pablo de Rokha empatan en el primer lugar. Les sigue San Marcelo."],
+        ["despues", "Y seguir estudiando después de un liceo científico-humanista: Alto Gabriela, San José de la Familia, y Presidente José Joaquín Prieto."],
+        ["orden", "¿Ves? Cambia el dato, y cambia el orden. Por eso no hay un puntaje total."],
+        ["tuyo", "Ahora te toca a ti. Entra al ranking, elige qué te importa y el curso, y busca tu colegio: te dice en qué lugar está en cada lista."],
+        ["consejo", "Un consejo: mira también si dice «Más alto». Lo compara con colegios de familias parecidas. Y unos pocos puntos no son diferencia."],
+        ["falta", "¿No aparece el tuyo? No quiere decir que le vaya mal: a algunos no se les mide ese dato."],
+        ["cierre", "Está en {MiComuna360|MiComuna tres sesenta}, en «Colegios». [warmly] ¿En qué lugar quedó el tuyo? Cuéntalo, y mándaselo a otra familia."]
+      ]
     }
   ]
 }

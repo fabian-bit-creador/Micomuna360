@@ -201,3 +201,31 @@ Sección del sitio: Historia de la comuna
 | 17 de marzo de 1981 | DFL 1-3.260 de 1981, Biblioteca del Congreso | `history.ts` |
 | 73.932 y 169.640 personas | Censos de 1982 y 1992, INE, en Memoria Chilena | `history.ts` |
 | 149 votos contra 68 | El Ciudadano, 21 de mayo de 2013 | `history.ts` |
+
+## 10. ¿Qué colegio va primero?
+
+Sección del sitio: Ranking de colegios
+
+- **gancho** — ¿Qué colegio de La Pintana va primero? Depende de qué mires. Hay 22 listas, y 12 colegios distintos que van primero en alguna.
+- **matematica** — Matemática, en 2° medio: Nocedal, San José de la Familia, y Bicentenario Aprender.
+- **lectura** — Lectura, en 4° básico: Jorge Huneeus Zegers, Almendral, y Presidente José Joaquín Prieto.
+- **convivencia** — Convivencia, en 8° básico: Hueñecito y Pablo de Rokha empatan en el primer lugar. Les sigue San Marcelo.
+- **despues** — Y seguir estudiando después de un liceo científico-humanista: Alto Gabriela, San José de la Familia, y Presidente José Joaquín Prieto.
+- **orden** — ¿Ves? Cambia el dato, y cambia el orden. Por eso no hay un puntaje total.
+- **tuyo** — Ahora te toca a ti. Entra al ranking, elige qué te importa y el curso, y busca tu colegio: te dice en qué lugar está en cada lista.
+- **consejo** — Un consejo: mira también si dice «Más alto». Lo compara con colegios de familias parecidas. Y unos pocos puntos no son diferencia.
+- **falta** — ¿No aparece el tuyo? No quiere decir que le vaya mal: a algunos no se les mide ese dato.
+- **cierre** — Está en MiComuna360, en «Colegios». ¿En qué lugar quedó el tuyo? Cuéntalo, y mándaselo a otra familia.
+
+| Cifra | Fuente y año | Archivo |
+|---|---|---|
+| 22 listas y 12 colegios que van primero en alguna, con empates | Cálculo de MiComuna360 (diciembre de 2026) | `rankings.mjs`, `school-ranking.ts` |
+| Matemática 2° medio: Nocedal 355, San José de la Familia 293, Bicentenario Aprender 284 (23 colegios) | Simce 2025, Agencia de Calidad de la Educación | `school-results.ts` |
+| Lectura 4° básico: Jorge Huneeus Zegers 288, Almendral 286, Presidente José Joaquín Prieto 285 (43 colegios) | Simce 2025, Agencia de Calidad de la Educación | `school-results.ts` |
+| Convivencia 8° básico: Hueñecito 86, Pablo de Rokha 86, San Marcelo 85 (45 colegios) | Clima de convivencia 2025, Agencia de Calidad de la Educación | `school-results.ts` |
+| Siguen estudiando, científico-humanista: Alto Gabriela 71 %, San José de la Familia 67 %, Presidente José Joaquín Prieto 64 % (10 colegios) | Egresados de 2023 a 2025, cálculo de MiComuna360 con datos del MINEDUC | `graduate-outcomes.ts` |
+| 48 de 68 colegios tienen dato en al menos una lista | Cálculo de MiComuna360 (diciembre de 2026) | `rankings.mjs` |
+
+Las cuatro listas son ejemplos y lo dicen en pantalla; las tarjetas son iguales
+para los tres lugares. El colegio del teléfono también es un ejemplo: va arriba
+en unas listas y al medio en otras.
