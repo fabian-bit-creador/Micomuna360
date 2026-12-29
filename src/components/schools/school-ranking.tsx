@@ -221,7 +221,7 @@ function Places({
                   {titleOf(ranking)}
                 </button>
               </th>
-              <td className="py-1 pr-3 text-right">
+              <td className="py-1 pr-3 text-right whitespace-nowrap">
                 <span className="font-semibold tabular-nums">
                   {formatValue(entry.value, ranking.unit)}
                 </span>
