@@ -3,7 +3,7 @@ import Link from "next/link";
 import { Logo } from "@/components/layout/logo";
 import { listPublicCommunes, type CommuneConfig } from "@/config/communes";
 import { communeNav } from "@/config/nav";
-import { siteConfig } from "@/config/site";
+import { contactChannels, siteConfig } from "@/config/site";
 
 /**
  * Footer público. Con `commune` muestra la navegación de esa comuna y su
@@ -23,6 +23,24 @@ export function SiteFooter({ commune }: { commune?: CommuneConfig }) {
             <p className="max-w-xs text-sm text-brand-ivory/75">
               {siteConfig.lema}. {siteConfig.sublema}
             </p>
+            <ul className="text-sm" aria-label="Redes y correo">
+              {contactChannels.map((channel) => (
+                <li key={channel.name}>
+                  <a
+                    href={channel.href}
+                    {...(channel.external && {
+                      target: "_blank",
+                      rel: "noopener noreferrer",
+                    })}
+                    className="inline-flex min-h-8 items-center text-brand-ivory/85 underline-offset-4 hover:text-white hover:underline"
+                  >
+                    {channel.external
+                      ? `${channel.name} ${channel.label} ↗`
+                      : channel.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
           </div>
           <nav className="space-y-2" aria-label="Secciones">
             <p className="font-display text-base font-bold text-white">

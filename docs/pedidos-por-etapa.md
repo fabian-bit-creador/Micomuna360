@@ -8,7 +8,7 @@ las etapas de `docs/hoja-de-ruta.md`. Cada pedido está listo para copiar.
 - Logo 3D: `docs/marca/fuentes/MiComuna360-logo-original-3D-2048.png`
 - Íconos actuales: `public/brand/iconos/*.webp` (estilo que deben seguir
   los nuevos)
-- Capturas del sitio: tomarlas de https://micomuna360.vercel.app/la-pintana
+- Capturas del sitio: tomarlas de https://micomuna360.cl/la-pintana
   en el celular
 
 Texto de estilo común para GPT Images (pegar al final de cada pedido de
@@ -33,7 +33,7 @@ Crea una pieza vertical 4:5 para redes de MiComuna360. Arriba, el logo
 adjunto pequeño. Al centro, el ícono adjunto grande sobre un círculo
 marfil. Abajo, en tipografía redondeada y gruesa, el texto exacto:
 «Nuevo en MiComuna360: Deporte en tu barrio» y, más chico,
-«71 escuelas y talleres en La Pintana · micomuna360.vercel.app».
+«71 escuelas y talleres en La Pintana · micomuna360.cl».
 Fondo #F7F7F2 con una franja #17375E abajo. Revisa que el texto quede
 escrito exactamente así, sin errores.
 ```

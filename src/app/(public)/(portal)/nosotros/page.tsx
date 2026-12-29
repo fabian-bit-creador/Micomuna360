@@ -5,7 +5,7 @@ import { ArrowRightIcon } from "lucide-react";
 import { BrandIntro } from "@/components/layout/brand-intro";
 import { SectionHeader } from "@/components/layout/section-header";
 import { Button } from "@/components/ui/button";
-import { siteConfig } from "@/config/site";
+import { contactChannels, siteConfig } from "@/config/site";
 import { portalMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = portalMetadata({
@@ -165,6 +165,51 @@ export default function NosotrosPage() {
                   <dt className="font-semibold text-primary">{valor.name}</dt>
                   <dd className="mt-0.5 text-sm text-muted-foreground">
                     {valor.description}
+                  </dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        </div>
+      </section>
+
+      {/* Redes y correo */}
+      <section
+        id="contacto"
+        className="mx-auto max-w-6xl scroll-mt-24 px-4 pt-14 md:pt-20"
+      >
+        <div className="grid gap-x-16 gap-y-6 lg:grid-cols-[minmax(0,18rem)_minmax(0,1fr)]">
+          <SectionHeader
+            className="mb-0 self-start"
+            eyebrow="Contacto"
+            title="Síguenos o escríbenos"
+          />
+          <div className="max-w-2xl">
+            <p className="text-lg leading-relaxed">
+              Estos son nuestros canales oficiales. Escríbenos si encuentras un
+              dato que corregir o tienes una idea para tu comuna. No envíes tu
+              RUT, claves ni documentos: los trámites se hacen con la
+              institución responsable.
+            </p>
+            <dl className="mt-6 divide-y border-y">
+              {contactChannels.map((channel) => (
+                <div
+                  key={channel.name}
+                  className="grid items-center gap-x-6 py-2 sm:grid-cols-[10rem_minmax(0,1fr)]"
+                >
+                  <dt className="font-semibold text-primary">{channel.name}</dt>
+                  <dd>
+                    <a
+                      href={channel.href}
+                      {...(channel.external && {
+                        target: "_blank",
+                        rel: "noopener noreferrer",
+                      })}
+                      className="inline-flex min-h-11 items-center font-semibold text-brand-teal-ink underline-offset-4 hover:underline"
+                    >
+                      {channel.label}
+                      {channel.external && " ↗"}
+                    </a>
                   </dd>
                 </div>
               ))}

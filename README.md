@@ -5,7 +5,7 @@ Chile que reúne la información pública de cada comuna —trámites, beneficio
 lugares, presupuesto e indicadores— en lenguaje simple, con la fuente y la
 fecha de verificación de cada dato.
 
-Sitio: <https://micomuna360.vercel.app>
+Sitio: <https://micomuna360.cl>
 
 ## Comunas
 

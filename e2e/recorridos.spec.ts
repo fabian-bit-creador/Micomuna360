@@ -1172,3 +1172,51 @@ test.describe("Aspecto y gráficos", () => {
     await expect(label).toHaveCount(0);
   });
 });
+
+test.describe("Dominio y canales oficiales", () => {
+  test("las redes y el correo están en el pie y en Nosotros", async ({
+    page,
+  }) => {
+    const channels = [
+      "https://www.facebook.com/micomuna360",
+      "https://www.instagram.com/micomuna360/",
+      "mailto:micomuna360@gmail.com",
+    ];
+    await page.goto("/la-pintana");
+    const footer = page.getByRole("contentinfo");
+    for (const href of channels) {
+      await expect(footer.locator(`a[href="${href}"]`)).toBeVisible();
+    }
+    await page.goto("/nosotros");
+    for (const href of channels) {
+      await expect(
+        page.locator("#contacto").locator(`a[href="${href}"]`)
+      ).toBeVisible();
+    }
+  });
+
+  test("las vistas previas, el sitemap y robots usan el dominio oficial", async ({
+    page,
+    request,
+  }) => {
+    const site = "https://micomuna360.cl";
+    await page.goto("/la-pintana");
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
+      "href",
+      `${site}/la-pintana`
+    );
+    await expect(page.locator('meta[property="og:url"]')).toHaveAttribute(
+      "content",
+      `${site}/la-pintana`
+    );
+    await expect(page.locator('meta[property="og:image"]')).toHaveAttribute(
+      "content",
+      `${site}/og/la-pintana`
+    );
+    const sitemap = await (await request.get("/sitemap.xml")).text();
+    expect(sitemap).toContain(`<loc>${site}/la-pintana</loc>`);
+    expect(sitemap).not.toContain("vercel.app");
+    const robots = await (await request.get("/robots.txt")).text();
+    expect(robots).toContain(`Sitemap: ${site}/sitemap.xml`);
+  });
+});
