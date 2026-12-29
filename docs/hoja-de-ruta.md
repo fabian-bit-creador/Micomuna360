@@ -133,6 +133,9 @@ Después, en este orden (de menor a mayor riesgo):
      compartirla.
   3. Más vínculos de los colegios técnicos con empresas, a medida que los
      publiquen: de cinco no se encontró nada en línea.
+- **Ranking de colegios por dato** (publicado el 2026-12-29): 22
+  listas, una por dato y curso, con el lugar de cada colegio y su comparación
+  con colegios similares. Reemplaza la regla anterior de no ordenar por puntaje.
 - **Instalable en el celular** (PWA), con teléfonos y direcciones disponibles
   sin conexión.
 - **Portada v2**: buscador arriba con lo más buscado, emergencias a un

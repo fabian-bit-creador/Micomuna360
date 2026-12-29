@@ -758,6 +758,7 @@ test.describe("Navegación", () => {
     "/transparencia",
     "/colegios",
     "/colegios/comparar",
+    "/colegios/ranking",
     "/balance",
     "/comercio",
     "/historia",
@@ -1003,6 +1004,56 @@ test.describe("Colegios", () => {
         .getByRole("table", { name: "Entrar a 7° básico" })
         .getByRole("columnheader")
     ).toHaveCount(3);
+  });
+
+  test("el ranking ordena por el dato elegido y ubica un colegio", async ({
+    page,
+  }) => {
+    await page.goto("/la-pintana/colegios");
+    await page.getByRole("link", { name: /Mira el ranking/ }).click();
+    await expect(page).toHaveURL(/\/colegios\/ranking$/);
+    const list = page.getByRole("list", { name: /^Simce|^PAES|^Convivencia/ });
+    await expect(list.getByRole("listitem")).toHaveCount(10);
+
+    /* Cambiar de dato conserva el curso. */
+    await page.getByRole("button", { name: "2° medio" }).click();
+    await page.getByRole("button", { name: "Simce Matemática" }).click();
+    await expect(
+      page.getByRole("heading", { name: "Simce Matemática, 2° medio" })
+    ).toBeVisible();
+    await expect(list.getByRole("listitem").first()).toContainText(/Lugar 1.*Nocedal/);
+    await page.getByRole("button", { name: "Ver los 23 colegios" }).click();
+    await expect(list.getByRole("listitem")).toHaveCount(23);
+
+    /* Los empates comparten lugar. */
+    await page.getByRole("button", { name: "Convivencia" }).click();
+    await page.getByRole("button", { name: "8° básico" }).click();
+    await expect(list.getByRole("listitem").nth(1)).toContainText(/Lugar 1/);
+    await expect(list.getByRole("listitem").nth(2)).toContainText(/Lugar 3/);
+
+    /* Tu colegio: su lugar en la lista y en cada ranking. */
+    await page
+      .getByLabel("Busca tu colegio en la lista")
+      .selectOption("Liceo Víctor Jara");
+    await expect(list.getByText("Tu colegio")).toBeVisible();
+    const places = page.getByRole("region", { name: /en cada ranking/ });
+    await places.getByRole("button", { name: "Convivencia, 4° básico" }).click();
+    await expect(page.getByText("Liceo Víctor Jara: lugar 2 de 45")).toBeVisible();
+
+    /* El enlace guarda lo elegido y nada llega al servidor. */
+    const url = new URL(page.url());
+    expect(url.search).toBe("");
+    expect(url.hash).toContain("dato=convivencia-4b");
+    await page.reload();
+    await expect(page.getByText("Liceo Víctor Jara: lugar 2 de 45")).toBeVisible();
+
+    /* Solo entre familias del mismo grupo, el lugar se cuenta de nuevo. */
+    await page
+      .getByLabel("Entre colegios con familias de grupo")
+      .selectOption({ label: "Socioeconómico medio bajo" });
+    await expect(page.getByRole("main")).toContainText(
+      "con familias de grupo socioeconómico medio bajo"
+    );
   });
 });
 

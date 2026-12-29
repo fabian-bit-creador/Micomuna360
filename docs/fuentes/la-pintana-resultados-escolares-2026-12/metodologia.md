@@ -29,8 +29,10 @@ SHA-256 de los originales (no se guardan por tamaño):
 
 ## Reglas
 
-- **Sin ranking.** Los colegios van en orden alfabético y no se pueden
-  ordenar por puntaje. Junto a cada puntaje va la comparación oficial con
+- **Ranking por dato** (desde el 2026-12-29). La lista general va en orden
+  alfabético. `/colegios/ranking` ordena por un dato a la vez, sin puntaje
+  total, y los empates comparten lugar. La asistencia no tiene ranking: la
+  registra cada colegio y dos informan 100 %. Junto a cada puntaje va la comparación oficial con
   colegios del mismo grupo socioeconómico.
 - **Puntajes sin publicar.** Si la Agencia no informa el promedio o le pone
   una marca (muy pocos estudiantes, no representativo), no se publica, ni

@@ -5,6 +5,7 @@ import {
   ArrowLeftRightIcon,
   ChevronRightIcon,
   ClipboardListIcon,
+  ListOrderedIcon,
   SearchIcon,
 } from "lucide-react";
 
@@ -104,6 +105,12 @@ export default async function ColegiosPage({
       title: "Compara dos colegios",
       detail: "Sus datos, lado a lado",
     },
+    {
+      href: `${base}/colegios/ranking`,
+      icon: ListOrderedIcon,
+      title: "Mira el ranking",
+      detail: "Por Simce, PAES, convivencia y más",
+    },
     ...(guide
       ? [
           {
@@ -136,12 +143,12 @@ export default async function ColegiosPage({
         title={`Los colegios de ${commune.name}`}
         description="Qué cupos tienen, cómo les va y cómo se vive en cada uno, con los datos oficiales y lo que significan."
       />
-      <ul className="mb-6 grid divide-y overflow-hidden rounded-lg border bg-card sm:grid-cols-3 sm:divide-x sm:divide-y-0">
+      <ul className="mb-6 grid gap-px overflow-hidden rounded-lg border bg-border sm:grid-cols-2">
         {actions.map(({ href, icon: Icon, title, detail }) => (
-          <li key={href}>
+          <li key={href} className="sm:last:odd:col-span-2">
             <Link
               href={href}
-              className="group flex h-full min-h-16 items-center gap-3 px-4 py-3 hover:bg-accent"
+              className="group flex h-full min-h-16 items-center gap-3 bg-card px-4 py-3 hover:bg-accent"
             >
               <span className="flex size-10 shrink-0 items-center justify-center rounded-md bg-primary text-primary-foreground">
                 <Icon aria-hidden="true" className="size-5" />
@@ -325,8 +332,8 @@ export default async function ColegiosPage({
         <h2 className="text-2xl font-bold md:text-3xl">Fuentes y límites</h2>
         <ul className="mt-3 max-w-3xl list-disc space-y-1.5 pl-5 text-sm text-muted-foreground">
           <li>
-            No ordenamos los colegios por puntaje ni por categoría, ni les
-            ponemos nota. La lectura de los datos es de MiComuna360 y no
+            El ranking ordena por un dato a la vez. No los sumamos en un puntaje
+            total ni ordenamos por categoría. La lectura de los datos es de MiComuna360 y no
             compromete a la Agencia de Calidad ni al Ministerio de Educación.
           </li>
           <li>

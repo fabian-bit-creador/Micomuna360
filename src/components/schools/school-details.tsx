@@ -1,6 +1,11 @@
 import { useState } from "react";
 import Link from "next/link";
-import { ArrowLeftRightIcon, ExternalLinkIcon, MapPinIcon } from "lucide-react";
+import {
+  ArrowLeftRightIcon,
+  ExternalLinkIcon,
+  ListOrderedIcon,
+  MapPinIcon,
+} from "lucide-react";
 
 import { Comparison } from "@/components/schools/comparison";
 import { formatNumber, formatPercent, listInSpanish } from "@/lib/format";
@@ -549,11 +554,14 @@ export function SchoolDetails({
   years,
   mapHref,
   compareHref,
+  rankingHref,
 }: {
   card: SchoolCard;
   years: SchoolYears;
   mapHref: string | null;
   compareHref: string;
+  /** Null si el colegio no aparece en ningún ranking. */
+  rankingHref: string | null;
 }) {
   const { school, results: r, outcomes, paes, profile, technical } = card;
   const { declared } = profile;
@@ -694,6 +702,15 @@ export function SchoolDetails({
             <ArrowLeftRightIcon aria-hidden="true" className="size-4" />
             Comparar con otro colegio
           </Link>
+          {rankingHref && (
+            <Link
+              href={rankingHref}
+              className="inline-flex min-h-11 items-center gap-1.5 font-semibold text-brand-teal-ink underline underline-offset-4"
+            >
+              <ListOrderedIcon aria-hidden="true" className="size-4" />
+              Ver su lugar en cada ranking
+            </Link>
+          )}
           {mapHref && (
             <Link
               href={mapHref}
