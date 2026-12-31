@@ -18,8 +18,7 @@ escena("gancho", { fondo: "marino", nota: "Ingresos y gastos del municipio, 2025
     else { tl.fromTo(x, { y: -700, opacity: 0 }, { y: 0, opacity: 1, duration: 0.5, ease: "bounce.out" }, g + 0.35 + (k - 100) * 0.09); }
   }
   const q = s.t("alarmarse") - 0.55;
-  const p = s.pon(`<div class="abs h1" style="left:90px;top:1175px;font-size:112px;color:var(--senal);white-space:nowrap">¿Hay que alarmarse?</div>`);
-  gsap.set(p, { fontSize: 104 });
+  const p = s.pon(`<div class="abs h1" style="left:90px;top:1175px;font-size:100px;color:var(--senal);white-space:nowrap">¿Hay que alarmarse?</div>`);
   entra(p, q);
 });
 
