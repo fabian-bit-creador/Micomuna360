@@ -38,11 +38,11 @@ escena("gancho", { fondo: "marino", nota: "Colegios: directorio MINEDUC, 2026. D
   const r = s.t("revisamos") - 0.15, u = s.t("casi") - 0.15;
   const a = s.pon(`<div class="abs" style="left:80px;top:800px"><div class="num" style="font-size:270px"></div><div class="h2" style="font-size:72px">colegios<br>revisados</div></div>`);
   entra(a, r, "izq");
-  cuenta($(".num", a), r + 0.1, 68, { d: 0.8 });
+  cuenta($(".num", a), r + 0.1, 68);
   sale(a, u - 0.1, 0.2);
   const b = s.pon(`<div class="abs" style="left:80px;top:800px"><div class="num" style="font-size:270px;color:var(--senal)"></div><div class="h2" style="font-size:72px">destacan<br>en algo</div></div>`);
   entra(b, u + 0.1, "izq");
-  cuenta($(".num", b), u + 0.15, D.enAlguna.length, { d: 0.9 });
+  cuenta($(".num", b), u + 0.15, D.enAlguna.length);
   const si = ps.filter((p) => D.enAlguna.includes(p.n));
   si.forEach((p, k) => {
     const t = u + 0.15 + (k / si.length) * 1.1;
@@ -62,7 +62,7 @@ escena("regla", { fondo: "papel", nota: "Los datos son de la Agencia de Calidad 
 });
 
 const NIVEL6 = { basica: "Básica", media: "Media" }, CAT6 = { alto: "Alto", medio: "Medio" };
-escena("alto", { fondo: "marfil", nota: "Categoría de Desempeño 2026: Agencia de Calidad de la Educación.<br>La tienen 48 de los 68. Los otros 20 son escuelas especiales o de adultos." }, (s) => {
+escena("alto", { fondo: "marfil", nota: "Categoría de Desempeño 2026: Agencia de Calidad de la Educación.<br>La tienen 48 de 68. Los otros 20 son especiales o de adultos." }, (s) => {
   cabeza6(s, "badge-check", "Categoría Alto", undefined, 112);
   const q = s.t("agencia") - 0.2;
   entra(s.pon(`<div class="abs txt" style="left:90px;right:70px;top:400px;font-size:41px;font-weight:650;white-space:nowrap;color:var(--cielo-t)">Sobresale de lo esperado para su contexto</div>`), q);
@@ -115,7 +115,7 @@ escena("convivencia", { fondo: "verde", nota: "Clima de convivencia escolar 2025
   }, 476);
 });
 
-escena("despues", { fondo: "papel", nota: "PAES 2026, egresados 2023 a 2025 y titulados 2023 y 2024: MINEDUC.<br>Comparación con colegios similares: cálculo de MiComuna360." }, (s) => {
+escena("despues", { fondo: "papel", nota: "PAES 2026, egresados 2023-2025, titulados 2023-2024: MINEDUC.<br>Comparación entre similares: cálculo de MiComuna360." }, (s) => {
   cabeza6(s, "milestone", "Después de 4° medio", undefined, 80);
   const cartel = s.pon(`<div class="abs" style="left:90px;right:90px;top:470px"></div>`);
   [["pen-line", "PAES"], ["university", "Seguir estudiando"], ["wrench", "Título técnico"]].forEach(([i, x], k) => entra(pon(cartel, `<div class="tarj fila" style="height:250px;margin-bottom:28px;padding:0 44px;gap:44px;color:var(--marino)">${icp(i, 150, "#236887")}<div class="h2" style="font-size:78px">${x}</div></div>`), s.t0 + 0.3 + k * 0.14, "izq", 0.4));
@@ -154,23 +154,29 @@ escena("avance", { fondo: "cielo", nota: "Categoría de Desempeño 2019 y 2026: 
   pon(b, `<div class="abs c h3" style="left:500px;width:1080px;top:32px;font-size:50px">Hoy están en <span style="color:var(--senal)">Medio</span>: logran lo esperado</div>`);
 });
 
+/* Los 19 en dos páginas, para leerlos sin pausar. Van en orden alfabético y las
+   cinco escuelas especiales caen juntas en la segunda. */
 escena("excelencia", { fondo: "marfil", nota: "Excelencia académica (SNED) 2026-2027: MINEDUC" }, (s) => {
-  const t = s.t("19") - 0.2;
+  const t = s.t("19") - 0.2, c5 = s.t("cinco") - 0.35, lista = L6.excelencia, mitad = Math.ceil(lista.length / 2);
   const h = s.pon(`<div class="abs fila" style="left:90px;top:226px;height:190px;gap:36px;color:var(--marino)"><div class="num" style="font-size:220px"></div><div class="h2" style="font-size:78px">con excelencia<br>académica</div></div>`);
   entra(h, s.t0 + 0.2, "izq", 0.4);
-  cuenta($(".num", h), s.t0 + 0.2, L6.excelencia.length, { d: 0.6 });
-  const mitad = Math.ceil(L6.excelencia.length / 2), c5 = s.t("cinco") - 0.1;
-  let n = 0;
-  L6.excelencia.forEach((c, k) => {
-    const col = k < mitad ? 0 : 1, f = k - col * mitad;
-    const e = s.pon(`<div class="abs fila" style="left:${70 + col * 478}px;width:462px;top:${440 + f * 84}px;height:76px;border-radius:14px;background:#fff;border:3px solid var(--borde);padding:0 20px;color:var(--marino)"><div class="h3" style="font-size:33px;line-height:1.04">${c.nombre}</div></div>`);
-    entra(e, t + 0.15 + k * 0.05, "abajo", 0.3);
-    if (k % 4 === 0) fx("toque", t + 0.15 + k * 0.05, 0.5);
-    if (c.especial) tl.to(e, { backgroundColor: "#f2bd27", borderColor: "#f2bd27", duration: 0.25 }, c5 + n++ * 0.12);
-  });
-  const b = s.pon(`<div class="abs c h3" style="left:70px;right:70px;top:1294px;height:84px;border-radius:18px;background:var(--marino);color:#fff;font-size:46px;padding-top:17px"><span style="color:var(--senal)">${L6.excelencia.filter((c) => c.especial).length}</span> son escuelas especiales</div>`);
-  entra(b, c5 + 0.25, "abajo", 0.35);
-  fx("toque", c5 + 0.25, 1);
+  cuenta($(".num", h), s.t0 + 0.2, lista.length);
+  const pagina = (l, t, n) => {
+    const p = s.pon(`<div class="abs" style="inset:0"></div>`);
+    entra(pon(p, `<div class="abs etq" style="right:90px;top:352px;background:var(--marino);color:#fff;font-size:34px">${n} de 2</div>`), t);
+    l.forEach((c, k) => {
+      const e = pon(p, `<div class="abs fila" style="left:90px;right:90px;top:${440 + k * 88}px;height:80px;border-radius:14px;background:#fff;border:3px solid var(--borde);padding:0 26px;color:var(--marino)"><div class="h3" style="font-size:${c.nombre.length > 41 ? 40 : 45}px;white-space:nowrap">${c.nombre}</div></div>`);
+      entra(e, t + 0.1 + k * 0.05, "abajo", 0.3);
+      if (k % 3 === 0) fx("toque", t + 0.1 + k * 0.05, 0.5);
+      if (c.especial) tl.to(e, { backgroundColor: "#f2bd27", borderColor: "#f2bd27", duration: 0.25 }, t + 0.75 + k * 0.1);
+    });
+    return p;
+  };
+  sale(pagina(lista.slice(0, mitad), t, 1), c5, 0.2);
+  pagina(lista.slice(mitad), c5 + 0.1, 2);
+  const b = s.pon(`<div class="abs c h3" style="left:90px;right:90px;top:1250px;height:92px;border-radius:18px;background:var(--marino);color:#fff;font-size:50px;padding-top:19px"><span style="color:var(--senal)">${lista.filter((c) => c.especial).length}</span> son escuelas especiales</div>`);
+  entra(b, c5 + 0.9, "abajo", 0.35);
+  fx("toque", c5 + 0.9, 1);
 });
 
 /* Entra tarde para dejar leer la lista anterior. */

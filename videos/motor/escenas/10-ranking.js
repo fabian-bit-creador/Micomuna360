@@ -27,7 +27,7 @@ function lista10(s, id, n, voces, tam = 104) {
     const chip = e.similares === "mayor" ? `${ic("arrow-up", 32, 3)}Más alto que similares` : empate ? "Empate" : "";
     const c = s.pon(`<div class="abs tarj fila" style="left:90px;right:90px;top:${y0 + k * paso}px;height:${alto}px;padding:0 34px;gap:30px;color:var(--marino)">${placa(e.lugar, 150)}<div style="flex:1"><div class="h3" style="font-size:45px">${e.nombre}</div>${chip ? `<div class="etq" style="margin-top:18px;padding:10px 16px;font-size:27px;background:#d8eceb;color:var(--verde-t)">${chip}</div>` : ""}</div><div class="c" style="width:190px"><div class="num v" style="font-size:112px;letter-spacing:-.01em"></div><div class="txt" style="margin-top:12px;font-size:32px;font-weight:650;color:var(--gris)">${d.u}</div></div></div>`);
     entra(c, t, "izq", 0.4);
-    cuenta($(".v", c), t, e.valor, { d: 0.6, de: e.valor * 0.6, f: (v) => Math.round(v) + (d.p ? "%" : "") });
+    cuenta($(".v", c), t, e.valor, { f: (v) => Math.round(v) + (d.p ? "%" : "") });
     fx("toque", t + 0.05, 0.9);
     /* La que se está nombrando lleva el borde amarillo. */
     tl.fromTo(c, { outline: "0px solid #f2bd27" }, { outline: "10px solid #f2bd27", duration: 0.2 }, t + 0.1);
@@ -35,7 +35,7 @@ function lista10(s, id, n, voces, tam = 104) {
   });
 }
 
-escena("gancho", { fondo: "marino", nota: "Listas y primeros lugares: cálculo de MiComuna360 con datos de la Agencia<br>de Calidad de la Educación y del MINEDUC. Incluye empates." }, (s) => {
+escena("gancho", { fondo: "marino", nota: "Cálculo de MiComuna360 con datos de la Agencia de Calidad<br>de la Educación y del MINEDUC. Incluye empates." }, (s) => {
   const h = s.pon(`<div class="abs h1" style="left:80px;right:60px;top:256px;font-size:140px;line-height:.98;white-space:nowrap">¿Qué colegio<br>va primero?</div>`);
   tl.fromTo(h, { y: 26 }, { y: 0, duration: 0.5, ease: "back.out(1.6)" }, 0);
   /* Los que van primero en alguna lista pasan por el lugar 1. */
@@ -59,7 +59,7 @@ escena("gancho", { fondo: "marino", nota: "Listas y primeros lugares: cálculo d
   [[80, R.listas, "listas, una por<br>dato y curso", l], [560, R.primeros.length, "colegios van<br>primero en alguna", dos]].forEach(([x, n, y, t], k) => {
     const e = s.pon(`<div class="abs" style="left:${x}px;top:470px;width:450px"><div class="num" style="font-size:230px;${k ? "color:var(--senal)" : ""}"></div><div class="h3" style="margin-top:18px;font-size:46px">${y}</div></div>`);
     entra(e, t, "izq", 0.4);
-    cuenta($(".num", e), t + 0.05, n, { d: 0.5 });
+    cuenta($(".num", e), t + 0.05, n);
     fx("toque", t + 0.1, 1);
   });
   R.primeros.forEach((n, k) => {
@@ -70,16 +70,18 @@ escena("gancho", { fondo: "marino", nota: "Listas y primeros lugares: cálculo d
 });
 
 const n10 = (id) => R.ejemplos[id].colegios;
-escena("matematica", { fondo: "cielo", nota: `Simce Matemática 2° medio, 2025: Agencia de Calidad de la Educación.<br>Van los 3 primeros de ${n10("matematica-2m")} colegios con este dato.` }, (s) => lista10(s, "matematica-2m", 1, ["nocedal", "san", "bicentenario"], 118));
-escena("lectura", { fondo: "marfil", nota: `Simce Lectura 4° básico, 2025: Agencia de Calidad de la Educación.<br>Van los 3 primeros de ${n10("lectura-4b")} colegios con este dato.` }, (s) => lista10(s, "lectura-4b", 2, ["jorge", "almendral", "presidente"], 118));
-escena("convivencia", { fondo: "verde", nota: `Clima de convivencia 8° básico, 2025: Agencia de Calidad de la Educación.<br>Van los 3 primeros de ${n10("convivencia-8b")} colegios con este dato.` }, (s) => lista10(s, "convivencia-8b", 3, ["huenecito", "pablo", "san"], 118));
-escena("despues", { fondo: "papel", nota: `Egresados de 2023 a 2025: cálculo de MiComuna360 con datos del MINEDUC.<br>Van los 3 primeros de ${n10("estudian-ch")} colegios con este dato.` }, (s) => lista10(s, "estudian-ch", 4, ["alto", "san", "presidente"], 84));
+escena("matematica", { fondo: "cielo", nota: `Simce Matemática 2° medio, 2025: Agencia de Calidad.<br>Van los 3 primeros de ${n10("matematica-2m")} colegios con este dato.` }, (s) => lista10(s, "matematica-2m", 1, ["nocedal", "san", "bicentenario"], 118));
+escena("lectura", { fondo: "marfil", nota: `Simce Lectura 4° básico, 2025: Agencia de Calidad.<br>Van los 3 primeros de ${n10("lectura-4b")} colegios con este dato.` }, (s) => lista10(s, "lectura-4b", 2, ["jorge", "almendral", "presidente"], 118));
+escena("convivencia", { fondo: "verde", nota: `Clima de convivencia 8° básico, 2025: Agencia de Calidad.<br>Van los 3 primeros de ${n10("convivencia-8b")} colegios con este dato.` }, (s) => lista10(s, "convivencia-8b", 3, ["huenecito", "pablo", "san"], 118));
+escena("despues", { fondo: "papel", nota: `Egresados de 2023 a 2025: MINEDUC. Cálculo de MiComuna360.<br>Van los 3 primeros de ${n10("estudian-ch")} colegios con este dato.` }, (s) => lista10(s, "estudian-ch", 4, ["alto", "san", "presidente"], 84));
 
 escena("orden", { fondo: "marino" }, (s) => {
   const a = s.t("cambia") - 0.2, o = s.t("cambia", 2) - 0.1, p = s.t("por") - 0.2;
+  let y = 236;
   Object.entries(R.ejemplos).forEach(([id, r], k) => {
-    const d = DATO[id], y = 236 + k * 226, uno = r.tres.filter((e) => e.lugar === 1).map((e) => e.nombre);
-    const f = s.pon(`<div class="abs tarj fila" style="left:70px;right:70px;top:${y}px;height:206px;padding:0 30px;gap:28px;color:var(--marino)"><div class="i">${icp(d.i, 138)}</div><div style="width:262px"><div class="h3" style="font-size:42px">${d.t}</div><div class="txt" style="margin-top:8px;font-size:29px;line-height:1.15;color:var(--gris)">${id === "estudian-ch" ? "Después del liceo" : d.c}</div></div><div class="u fila" style="flex:1;gap:24px"><div class="num" style="font-size:120px;letter-spacing:0;color:#2a6fbb">1</div><div class="h3" style="font-size:${uno.length > 1 ? 31 : 40}px">${uno.map((x) => `<div style="margin:9px 0">${x}</div>`).join("")}</div></div></div>`);
+    const d = DATO[id], uno = r.tres.filter((e) => e.lugar === 1).map((e) => e.nombre), alto = uno.length > 1 ? 246 : 194;
+    const f = s.pon(`<div class="abs tarj fila" style="left:70px;right:70px;top:${y}px;height:${alto}px;padding:0 30px;gap:28px;color:var(--marino)"><div class="i">${icp(d.i, 124)}</div><div style="width:250px"><div class="h3" style="font-size:42px">${d.t}</div><div class="txt" style="margin-top:8px;font-size:29px;line-height:1.15;color:var(--gris)">${id === "estudian-ch" ? "Después del liceo" : d.c}</div></div><div class="u fila" style="flex:1;gap:22px"><div class="c" style="width:${uno.length > 1 ? 112 : 66}px"><div class="num" style="font-size:120px;letter-spacing:0;color:#2a6fbb">1</div>${uno.length > 1 ? `<div style="margin-top:10px;font:700 27px/1 'Public Sans';color:var(--cielo-t)">Empate</div>` : ""}</div><div class="h3" style="font-size:39px;line-height:1.08;text-wrap:balance">${uno.map((x, j) => `<div style="${j ? "margin-top:9px;padding-top:9px;border-top:4px solid var(--borde)" : ""}">${x}</div>`).join("")}</div></div></div>`);
+    y += alto + 20;
     entra(f, s.t0 + 0.12 + k * 0.08, "izq", 0.4);
     tl.fromTo($(".i", f), { scale: 1 }, { scale: 1.14, duration: 0.16, yoyo: true, repeat: 1 }, a + k * 0.13);
     entra($(".u", f), o + k * 0.13, "der", 0.35);
@@ -105,7 +107,7 @@ escena("tuyo", { fondo: "cielo", nota: "Pantallas de MiComuna360. El colegio ele
   f.ve(D.pos["ranking-elegido"]["#tu-colegio"] + 330, u + 0.9, 1.5);
 });
 
-escena("consejo", { fondo: "marfil", nota: "Colegios similares: los define la Agencia de Calidad de la Educación y,<br>en PAES y egresados, MiComuna360. Ejemplo: Simce Lectura 4° básico, 2025." }, (s) => {
+escena("consejo", { fondo: "marfil", nota: "Colegios similares: Agencia de Calidad; en PAES y egresados,<br>MiComuna360. Ejemplo: Simce Lectura 4° básico, 2025." }, (s) => {
   entra(s.pon(`<div class="abs fila" style="left:90px;top:236px;gap:28px;color:var(--marino)">${icp("lightbulb", 128)}<div class="h1" style="font-size:112px">Un consejo</div></div>`), s.t0 + 0.15, "izq");
   const m = s.t("mira") - 0.2, l = s.t("lo") - 0.2, u = s.t("unos") - 0.3;
   const g = s.pon(`<div class="abs" style="inset:0"></div>`);
@@ -130,7 +132,7 @@ escena("consejo", { fondo: "marfil", nota: "Colegios similares: los define la Ag
   fx("toque", s.t("no") - 0.1, 1);
 });
 
-escena("falta", { fondo: "terra", nota: `${R.colegios} de los ${R.total} colegios tienen dato en al menos una lista: Agencia de Calidad<br>de la Educación y MINEDUC.` }, (s) => {
+escena("falta", { fondo: "terra", nota: `${R.colegios} de los ${R.total} colegios tienen dato en al menos una lista:<br>Agencia de Calidad de la Educación y MINEDUC.` }, (s) => {
   entra(s.pon(`<div class="abs h1" style="left:90px;right:60px;top:250px;font-size:124px;color:var(--marino)">¿No aparece<br>el tuyo?</div>`), s.t0 + 0.15, "izq");
   const m = s.t("no", 2) - 0.2, a = s.t("algunos") - 0.3;
   const faltan = new Set(Array.from({ length: R.total - R.colegios }, (_, i) => (i * 27 + 5) % R.total));

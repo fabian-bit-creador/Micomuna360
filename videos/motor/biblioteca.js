@@ -75,8 +75,12 @@ function flota(el, amp = 8, periodo = 3.2, fase = 0) {
   cada((t) => { el.style.translate = `0 ${(Math.sin((t / periodo + fase) * Math.PI * 2) * amp).toFixed(2)}px`; });
   return el;
 }
-function cuenta(el, t0, hasta, { d = 0.9, de = 0, f = miles } = {}) {
-  cada((t) => { el.textContent = f(de + (hasta - de) * suave((t - t0) / d)); });
+/* La cifra va completa desde que aparece y solo da un salto al entrar. Un
+   contador mostraría números falsos a quien pausa o saca una captura. */
+function cuenta(el, t, valor, { f = miles } = {}) {
+  el.textContent = f(valor);
+  const eje = getComputedStyle(el).textAlign === "center" ? "50% 60%" : "0 60%";
+  tl.fromTo(el, { scale: 0.84, transformOrigin: eje }, { scale: 1, duration: 0.4, ease: "back.out(2.4)" }, t);
   return el;
 }
 function tacha(padre, t, estilo, color = "var(--terra)") {
@@ -92,7 +96,7 @@ function escena(id, { fondo = "papel", nota = "", paso = "sube", entra: ent } = 
   const s = SEG[i];
   const caja = pon($("#escenas"), `<div class="escena ${fondo}"><div class="esc"></div></div>`);
   /* El corte va en la pausa entre frases. */
-  const t0 = ent ? s.ini - ent : i ? Math.max(SEG[i - 1].fin - 0.05, (SEG[i - 1].fin + s.ini) / 2 - 0.25) : 0;
+  const t0 = ent ? s.ini - ent : i ? Math.max(SEG[i - 1].fin - 0.05, (SEG[i - 1].fin + s.ini) / 2 - 0.25, s.ini - 0.75) : 0; // tras un silencio largo, la escena anterior se queda en pantalla
   const o = {
     id, caja, t0, el: $(".esc", caja), ini: s.ini, fin: s.fin, nota,
     /* Momento en que se dice la n-ésima palabra que empieza con «w». */
@@ -111,7 +115,7 @@ function escena(id, { fondo = "papel", nota = "", paso = "sube", entra: ent } = 
     tl.fromTo(caja, { clipPath: v[0] }, { clipPath: "inset(0% 0% 0% 0%)", duration: 0.5, ease: "power3.inOut" }, t0);
     const canto = pon(caja, `<div class="canto"></div>`);
     Object.assign(canto.style, Object.fromEntries(Object.entries(v[1]).map(([k, x]) => [k, x + "px"])));
-    const largo = v[2] === "y" ? (HORIZ ? 1080 : 1400) : (HORIZ ? 1180 : 1080);
+    const largo = v[2] === "y" ? (HORIZ ? 1080 : 1260) : (HORIZ ? 1180 : 1080);
     tl.fromTo(canto, { [v[2]]: largo }, { [v[2]]: -14, duration: 0.5, ease: "power3.inOut" }, t0);
     tl.set(escenas[i - 1].caja, { visibility: "hidden" }, t0 + 0.52);
     fx("pase", t0 - 0.12, 0.5);
@@ -364,7 +368,7 @@ function armarSubtitulos() {
 }
 function arrancar() {
   if (escenas.length !== SEG.length) throw new Error(`Faltan escenas: ${SEG.slice(escenas.length).map((s) => s.id)}`);
-  $("#cabecera").innerHTML = `<div id="avance">${SEG.map(() => "<i></i>").join("")}</div><div id="chapa">${ic(ICONO_VIDEO[VIDEO.id], 34)}<span>${VIDEO.numero} · ${VIDEO.tema}</span></div>`;
+  $("#cabecera").innerHTML = `<div id="avance">${SEG.map(() => "<i></i>").join("")}</div><div id="chapa">${ic(ICONO_VIDEO[VIDEO.id], 34)}<span>${VIDEO.tema}</span></div>`;
   $("#pie").innerHTML = `${isotipo(50)}<span>MiComuna<b>360</b></span><small>micomuna360.cl</small>`;
   const barras = [...document.querySelectorAll("#avance i")];
   cada((t) => barras.forEach((b, i) => {

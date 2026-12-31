@@ -1,5 +1,5 @@
 /* 8 · ¿Y después de 4° medio? */
-const EGRESO = "Egresados de 2022 a 2025, sin educación de adultos.<br>Cálculo de MiComuna360 con datos del MINEDUC (método del SIES)";
+const EGRESO = "Egresados de 2022 a 2025, sin educación de adultos: MINEDUC.<br>Cálculo de MiComuna360 con el método del SIES";
 /* Señal con flechas del mismo tamaño: ningún camino va primero. */
 const CAMINOS = [["Estudiar", "book-open", "#236887", 1], ["Trabajar", "briefcase", "#a43e3e", -1], ["Prepararse", "notebook-pen", "#136a66", 1], ["Entrar más tarde", "calendar-days", "#7a5200", -1]];
 function poste(padre, y, tiempos, tam = 60) {
@@ -45,11 +45,11 @@ escena("siguen", { fondo: "papel", nota: EGRESO }, (s) => {
   [...g.children].slice(0, 56).forEach((p, i) => tl.to(p, { color: "#2a6fbb", duration: 0.2 }, t + (i / 56) * 1.1));
   const n = s.pon(`<div class="abs fila" style="left:90px;top:352px;gap:36px;color:var(--marino)"><div class="num" style="font-size:310px;color:#2a6fbb"></div><div class="h2" style="font-size:66px">siguieron<br>estudiando al<br>año siguiente</div></div>`);
   entra(n, t - 0.05);
-  cuenta($(".num", n), t, 56, { d: 1 });
+  cuenta($(".num", n), t, 56);
   fx("marca", t + 0.9, 0.6);
   const r = s.pon(`<div class="abs tarj fila" style="left:90px;right:90px;top:1192px;height:170px;padding:0 44px;gap:34px;color:var(--marino)">${ic("map", 90, 1.8)}<div class="h2" style="flex:1;font-size:64px">En la región</div><div class="num" style="font-size:140px"></div></div>`);
   entra(r, s.t("region") - 0.2);
-  cuenta($(".num", r), s.t("region") - 0.1, 55, { d: 0.7 });
+  cuenta($(".num", r), s.t("region") - 0.1, 55);
 });
 
 const SERIE = [[2022, 50, 54], [2023, 54, 54], [2024, 54, 55], [2025, 56, 55]];
@@ -87,7 +87,7 @@ escena("donde", { fondo: "cielo", nota: EGRESO }, (s) => {
     const g = gente({ pon: (h) => pon(e, h) }, { y: 330, n: 28, cols: 7, x: 30, w: 369, alto: 70 });
     [...g.children].forEach((p, k) => tl.to(p, { color: c, duration: 0.2 }, t + (k / 28) * 0.8));
     tl.to($(".num", e), { opacity: 1, duration: 0.15 }, t);
-    cuenta($(".num", e), t, 28, { d: 0.8 });
+    cuenta($(".num", e), t, 28);
     fx("marca", t + 0.6, 0.6);
   };
   lado(90, "Universidad", "#2a6fbb", "universidad", "university");
@@ -104,7 +104,7 @@ escena("especialidad", { fondo: "marfil", nota: "Colegios técnicos: directorio 
   sale(a, t - 0.15, 0.2);
   const h = s.pon(`<div class="abs fila" style="left:90px;top:240px;gap:40px;color:var(--marino)"><div class="num" style="font-size:270px"></div><div class="h2" style="font-size:72px">colegios enseñan<br>una especialidad</div></div>`);
   entra(h, t + 0.05);
-  cuenta($(".num", h), t, 14, { d: 0.6 });
+  cuenta($(".num", h), t, 14);
   fx("marca", t + 0.4, 0.6);
   /* Los 14, antes de nombrar lo que enseñan. */
   const l = s.pon(`<div class="abs" style="left:90px;top:620px;width:900px;display:grid;grid-template-columns:repeat(5,1fr);row-gap:50px;justify-items:center;color:var(--marino)"></div>`);
@@ -125,7 +125,7 @@ escena("practica", { fondo: "marino", nota: "Practicantes y titulados técnicos 
   const par = (top, n, x, c, tt, d) => {
     const e = s.pon(`<div class="abs fila" style="left:90px;top:${top}px;gap:32px;align-items:flex-end"><div class="num" style="font-size:190px;color:${c}"></div><div class="h3" style="font-size:54px;padding-bottom:6px">${x}</div></div>`);
     entra(e, tt);
-    cuenta($(".num", e), tt + d, n, { d: 0.9 });
+    cuenta($(".num", e), tt + d, n);
   };
   par(240, 1776, "jóvenes<br>titulados", "#fff", t, 0.35);
   par(430, 424, "empresas e<br>instituciones", "#f2bd27", u - 0.7, 0.3);
@@ -150,28 +150,32 @@ escena("practica", { fondo: "marino", nota: "Practicantes y titulados técnicos 
 });
 
 /* ── Reemplazable: convenios de la admisión 2027 ─────────────── */
-escena("convenio", { fondo: "verde", paso: "lado", nota: "Admisión 2027: INACAP y Duoc UC, dic. 2026. Vigente hasta marzo de 2027.<br>Cada institución tiene sus requisitos" }, (s) => {
-  entra(s.pon(`<div class="abs h1" style="left:90px;top:250px;font-size:100px;color:var(--marino)">¿Seguir después?</div>`), s.t0 + 0.2);
+escena("convenio", { fondo: "verde", paso: "lado", nota: "INACAP y Duoc UC, admisión 2027. Revisado el 31 de dic. de 2026.<br>Pide a cada institución la lista de carreras y ramos" }, (s) => {
+  entra(s.pon(`<div class="abs h1" style="left:90px;top:236px;font-size:100px;color:var(--marino)">¿Seguir después?</div>`), s.t0 + 0.2);
   const v = s.pon(`<div class="abs fila" style="left:0;right:0;top:620px;justify-content:center;gap:50px;color:var(--marino)">${icp("school", 270, "#136a66")}${ic("arrow-right", 150, 2.4)}${icp("university", 270, "#17375e")}</div>`);
   entra(v, s.t0 + 0.4, "izq");
   sale(v, s.t("10") - 0.4, 0.2);
-  [["INACAP", 10, "10", "inacap", 400], ["Duoc UC", 5, "5", "duoc", 720]].forEach(([x, n, w, w2, y]) => {
+  [["INACAP", 10, "10", 366], ["Duoc UC", 5, "5", 646]].forEach(([x, n, w, y]) => {
     const t = s.t(w) - 0.2;
-    const e = s.pon(`<div class="abs tarj" style="left:90px;right:90px;top:${y}px;height:296px;color:var(--marino);padding:30px 40px"><div class="fila" style="gap:30px"><div class="num" style="font-size:150px;width:170px;color:var(--verde-t)"></div><div><div class="h3" style="font-size:44px;font-weight:650">colegios con</div><div class="h2 nom" style="font-size:74px">${x}</div></div></div><div class="ps" style="display:flex;justify-content:space-between;margin-top:26px"></div></div>`);
+    const e = s.pon(`<div class="abs tarj" style="left:90px;right:90px;top:${y}px;height:262px;color:var(--marino);padding:24px 40px"><div class="fila" style="gap:30px"><div class="num" style="font-size:140px;width:170px;color:var(--verde-t)"></div><div><div class="h3" style="font-size:44px;font-weight:650">colegios con</div><div class="h2 nom" style="font-size:74px">${x}</div></div></div><div class="ps" style="display:flex;justify-content:space-between;margin-top:18px"></div></div>`);
     entra(e, t, "izq");
-    cuenta($(".num", e), t, n, { d: 0.5 });
+    cuenta($(".num", e), t, n);
     fx("toque", t, 0.9);
     for (let k = 0; k < 14; k++) {
       const p = pon($(".ps", e), `<div style="color:#c3ccd5">${ic("school", 52, 2.2)}</div>`);
       if (k < n) tl.to(p, { color: "#136a66", duration: 0.15 }, t + 0.25 + k * 0.06);
     }
   });
-  const r = s.t("buen") - 0.25;
-  const c = s.pon(`<div class="abs" style="left:-500px;right:-500px;top:1046px;height:354px;background:var(--marino);color:#fff"></div>`);
+  /* Lo que ofrece el convenio se lee en pantalla, con su condición. */
+  const r = s.t("duoc") + 0.1;
+  const c = s.pon(`<div class="abs" style="left:-500px;right:-500px;top:936px;height:464px;background:var(--marino);color:#fff"></div>`);
   entra(c, r);
-  const fila = (y, i, x, t) => { const f = pon(c, `<div class="abs fila" style="left:590px;top:${y}px;gap:30px"><span style="color:var(--senal)">${ic(i, 96, 2)}</span><div class="h3" style="font-size:52px">${x}</div></div>`); entra(f, t, "izq"); fx("toque", t, 0.7); };
-  fila(44, "badge-check", "Promedio sobre 5,0 y sin<br>reprobar la especialidad", r + 0.2);
-  fila(200, "list-checks", "Entras con ramos<br>ya aprobados", s.t("ramos") - 0.2);
+  fx("toque", r, 0.8);
+  pon(c, `<div class="abs h2" style="left:590px;top:34px;font-size:80px;color:var(--senal);white-space:nowrap">Podrías convalidar ramos</div>`);
+  pon(c, `<div class="abs h3" style="left:590px;top:130px;font-size:49px;white-space:nowrap">según tu especialidad, carrera y convenio</div>`);
+  const f = pon(c, `<div class="abs fila" style="left:590px;width:900px;top:222px;height:200px;border-radius:26px;background:#24507f;padding:0 34px;gap:32px"><span style="color:var(--senal)">${ic("list-checks", 104, 2)}</span><div><div class="h3" style="font-size:49px">Piden promedio 5,0 o más</div><div class="txt" style="margin-top:10px;font-size:35px;line-height:1.25">sin reprobar la especialidad. En INACAP,<br>tampoco Lenguaje ni Matemática.</div></div></div>`);
+  entra(f, r + 0.7, "izq");
+  fx("toque", r + 0.7, 0.8);
 });
 
 escena("sitio", { fondo: "cielo", paso: "lado", nota: "Colegio de ejemplo. Datos: MINEDUC, 2023 a 2026" }, (s) => {
@@ -184,7 +188,7 @@ escena("sitio", { fondo: "cielo", paso: "lado", nota: "Colegio de ejemplo. Datos
   p = tel.pagina("ficha-tecnico", 1400, 2300, { en: s.t("cuantos") - 0.3 }).en(1509);
   p.marca(20, 1601, 350, 118, s.t("siguen") - 0.1);
   /* El ejemplo muestra una sola fila: ningún colegio queda como mejor ni peor. */
-  const f = s.pon(`<div class="abs fila" style="left:0;right:0;top:1086px;height:314px;gap:44px;padding-left:90px;background:var(--marino);color:#fff">${ic("scale", 130, 1.8, "#f2bd27")}<div class="h2" style="font-size:66px">Comparado con<br>colegios similares</div></div>`);
+  const f = s.pon(`<div class="abs fila" style="left:-500px;right:-500px;top:1086px;height:314px;gap:44px;padding-left:590px;background:var(--marino);color:#fff">${ic("scale", 130, 1.8, "#f2bd27")}<div class="h2" style="font-size:66px">Comparado con<br>colegios similares</div></div>`);
   tl.fromTo(f, { y: 330 }, { y: 0, duration: 0.3, ease: "power3.out" }, s.t("cuantos") - 0.6);
 });
 

@@ -11,8 +11,8 @@ escena("gancho", { fondo: "marino" }, (s) => {
       b.style.opacity = u < 0 || u > 1 ? 0 : Math.min(1, u * 6) * (1 - 0.65 * u);
     });
   });
-  const h = s.pon(`<div class="abs" style="left:0;right:0;top:0;padding:262px 90px 40px;background:var(--marino)"><div class="h1" style="font-size:132px;white-space:nowrap">¿Cuántos se<br>pierden?</div></div>`);
-  tl.fromTo(h, { scale: 1.05, transformOrigin: "90px 262px" }, { scale: 1, duration: 0.6, ease: "power3.out" }, 0);
+  const h = s.pon(`<div class="abs" style="left:-500px;right:-500px;top:0;padding:256px 590px 40px;background:var(--marino)"><div class="h1" style="font-size:106px;line-height:1.04;white-space:nowrap">¿Cuántos beneficios<br>se pierden?</div></div>`);
+  tl.fromTo(h, { scale: 1.05, transformOrigin: "590px 262px" }, { scale: 1, duration: 0.6, ease: "power3.out" }, 0);
   const n = s.t("nadie") - 0.15;
   const c = s.pon(`<div class="abs h2" style="left:-500px;right:-500px;top:1170px;height:240px;background:var(--marino);padding:30px 590px 0;color:var(--senal)">Nadie supo que existían</div>`);
   entra(c, n);
@@ -71,7 +71,7 @@ escena("tramite", { fondo: "cielo" }, (s) => fichaTel(s, "Tu trámite, claro", "
   p.toca(108, 2477, s.t("oficial"));
 }, 92));
 
-escena("dato", { fondo: "marfil", nota: "Fuente: Municipalidad de La Pintana, licencias de conducir" }, (s) => {
+escena("dato", { fondo: "marfil", nota: "Fuente: Municipalidad de La Pintana, licencias de conducir.<br>Revisado el 31 de diciembre de 2026" }, (s) => {
   titulo(s, "Anota este dato", s.ini, "font-size:108px");
   const cal = s.pon(`<div class="abs tarj" style="left:90px;top:420px;width:900px;overflow:hidden"><div style="background:var(--marino);color:#fff;padding:30px 40px;display:flex;align-items:center;gap:24px;font:700 44px/1 Archivo">${ic("calendar-days", 56)}Licencia de conducir</div><div id="rej" style="display:grid;grid-template-columns:repeat(7,1fr);gap:14px;padding:34px 36px 40px"></div></div>`);
   entra(cal, s.t("horas") - 0.4);

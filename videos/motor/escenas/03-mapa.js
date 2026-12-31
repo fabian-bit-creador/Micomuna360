@@ -1,16 +1,21 @@
 /* 3 · Tu barrio, en el mapa */
-escena("gancho", { fondo: "marino", nota: "Registro municipal de ferias (dic. 2022): pueden cambiar en festivos" }, (s) => {
+escena("gancho", { fondo: "marino", nota: "Días según el registro municipal de ferias (dic. 2022).<br>Pueden cambiar en festivos: confirma en tu feria" }, (s) => {
   const dias = [["L", "lunes"], ["M", "martes"], ["M", "miercoles"], ["J", "jueves"], ["V", "viernes"], ["S", "sabado"], ["D", "domingo"]];
-  const m = mapa(s.el, { alto: 860, x: 420, y: 490, relleno: "#1d4371", linea: "#67b7d1", sector: "#2b5688", grosor: 5 });
+  const Y = 655, ALTO = 720, X = 540;
+  const m = mapa(s.el, { alto: ALTO, x: X, y: Y, relleno: "#1d4371", linea: "#67b7d1", sector: "#2b5688", grosor: 5 });
   const t0 = s.t("martes") - 0.1, t1 = s.t("domingo") + 0.35;
   const luz = (k) => (k ? t0 + ((k - 1) / 5) * (t1 - t0) * 0.95 : 0);
-  const fila = s.pon(`<div class="abs" style="left:70px;top:262px;width:940px;display:grid;grid-template-columns:repeat(7,1fr);gap:14px"></div>`);
+  /* La pregunta está desde el primer cuadro. */
+  const q = s.pon(`<div class="abs h1" style="left:80px;top:240px;font-size:92px;line-height:1.03;white-space:nowrap">¿Qué feria te queda<br>más cerca?</div>`);
+  const fila = s.pon(`<div class="abs" style="left:80px;top:458px;width:920px;display:grid;grid-template-columns:repeat(7,1fr);gap:14px"></div>`);
   dias.forEach(([d, id], k) => {
     const n = D.puntos.filter((p) => p.c === "ferias" && p.dias.includes(id)).length;
-    const c = pon(fila, `<div class="c" style="border-radius:22px;padding:22px 0 20px;background:${k ? "#24507f" : "transparent"};border:4px solid ${k ? "#24507f" : "#3b5d86"};color:#8fa9c4"><div class="h2" style="font-size:66px">${d}</div><div style="font:700 30px/1 'Public Sans';margin-top:12px">${n || "–"}</div></div>`);
+    const c = pon(fila, `<div class="c" style="border-radius:20px;padding:16px 0 15px;background:${k ? "#24507f" : "transparent"};border:4px solid ${k ? "#24507f" : "#3b5d86"};color:#8fa9c4"><div class="h2" style="font-size:58px">${d}</div><div style="font:700 30px/1 'Public Sans';margin-top:10px">${n || "–"}</div></div>`);
     if (k) { tl.to(c, { backgroundColor: "#f2bd27", borderColor: "#f2bd27", color: "#17375e", duration: 0.2 }, luz(k)); fx("toque", luz(k), 0.6); }
   });
-  D.puntos.filter((p) => p.c === "ferias").forEach((p) => {
+  s.pon(`<div class="abs txt" style="left:80px;top:608px;font-size:32px;color:#c3d2e0">Ferias que funcionan cada día</div>`);
+  const ferias = D.puntos.filter((p) => p.c === "ferias");
+  ferias.forEach((p) => {
     const k = Math.min(...p.dias.map((d) => dias.findIndex((x) => x[1] === d)));
     const z = document.createElementNS("http://www.w3.org/2000/svg", "path");
     z.setAttribute("d", p.d); z.setAttribute("fill", "#ff7ac0"); z.setAttribute("stroke", "#ff7ac0"); z.setAttribute("stroke-width", 9); z.setAttribute("stroke-linejoin", "round");
@@ -18,19 +23,26 @@ escena("gancho", { fondo: "marino", nota: "Registro municipal de ferias (dic. 20
     tl.fromTo(z, { opacity: 0 }, { opacity: 1, duration: 0.3 }, luz(k));
   });
   const q1 = s.t("sabes") - 0.1;
-  const aqui = [455, 560];
+  const aqui = [455, 560], lejos = (p) => Math.hypot(p.p[0] - aqui[0], p.p[1] - aqui[1]);
   const g = document.createElementNS("http://www.w3.org/2000/svg", "g");
-  g.innerHTML = D.puntos.filter((p) => p.c === "ferias").sort((a, b) => Math.hypot(a.p[0] - aqui[0], a.p[1] - aqui[1]) - Math.hypot(b.p[0] - aqui[0], b.p[1] - aqui[1])).slice(0, 4).map((p) => `<line x1="${aqui[0]}" y1="${aqui[1]}" x2="${p.p[0]}" y2="${p.p[1]}" stroke="#f2bd27" stroke-width="7"/>`).join("");
+  g.innerHTML = [...ferias].sort((a, b) => lejos(a) - lejos(b)).slice(0, 4).map((p) => `<line x1="${aqui[0]}" y1="${aqui[1]}" x2="${p.p[0]}" y2="${p.p[1]}" stroke="#f2bd27" stroke-width="7"/>`).join("");
   m.g.appendChild(g);
   traza(g, q1 + 0.5, 0.6);
-  const pin = s.pon(`<div class="abs" style="left:${420 + (aqui[0] - 500) * m.k - 72}px;top:${490 + aqui[1] * m.k - 180}px">${pinSuelto(180, "#f2bd27", "#17375e")}</div>`);
+  const pin = s.pon(`<div class="abs" style="left:${X + (aqui[0] - 500) * m.k - 64}px;top:${Y + aqui[1] * m.k - 160}px">${pinSuelto(160, "#f2bd27", "#17375e")}</div>`);
   tl.fromTo(pin, { y: -900, opacity: 0 }, { y: 0, opacity: 1, duration: 0.6, ease: "bounce.out" }, q1);
   fx("toque", q1 + 0.25, 1);
-  const p = s.pon(`<div class="abs h2" style="right:50px;top:1215px;text-align:right;font-size:64px">¿Cuál te queda<br>más cerca?</div>`);
-  entra(p, s.t("cual") - 0.1);
+  tl.to(q, { color: "#f2bd27", scale: 1.03, transformOrigin: "0 50%", duration: 0.3, ease: "back.out(2)" }, s.t("cual") - 0.1);
 });
 
-const GRUPOS = [["ferias", "ferias", "store"], ["deporte", "canchas", "volleyball"], ["salud", "centros", "heart-pulse"], ["colegios", "68", "school"], ["jardines", "38", "baby"], ["comercio", "31", "shopping-bag"]];
+/* Los cinco grupos suman los 180 lugares. «Servicios» junta cuatro categorías
+   del mapa: cada una conserva su color. */
+const GRUPOS = [
+  { n: "Ferias y persas", i: "store", c: ["ferias"], w: "ferias" },
+  { n: "Servicios", i: "landmark", c: ["deporte", "salud", "municipal", "seguridad"], w: "canchas", sub: "canchas, salud,<br>municipio y seguridad" },
+  { n: "Colegios", i: "school", c: ["colegios"], w: "68" },
+  { n: "Jardines", i: "baby", c: ["jardines"], w: "38" },
+  { n: "Comercio", i: "shopping-bag", c: ["comercio"], w: "31" },
+];
 escena("mapa", { fondo: "papel", nota: "Lugares: Municipalidad de La Pintana (GeoPintana) y MINEDUC, 2025 y 2026" }, (s) => {
   const h = s.pon(`<div class="abs fila" style="left:90px;top:240px;gap:26px;color:var(--marino)"><div class="num" style="font-size:190px"></div><div class="h2">lugares<br>en el mapa</div></div>`);
   const u = s.t("180");
@@ -38,18 +50,22 @@ escena("mapa", { fondo: "papel", nota: "Lugares: Municipalidad de La Pintana (Ge
   entra(h0, s.t0 + 0.25);
   sale(h0, u - 0.5, 0.2);
   entra(h, u - 0.3);
-  cuenta($(".num", h), u - 0.35, 180, { d: 0.7 });
-  const m = mapa(s.el, { alto: 920, x: 400, y: 450 });
+  cuenta($(".num", h), u - 0.35, 180);
+  const m = mapa(s.el, { alto: 920, x: 330, y: 450 });
   m.dibuja(s.t0 + 0.4, 1.6);
-  /* Los diez que no se nombran: municipalidad y seguridad. */
-  m.puntos((p) => p.c === "municipal" || p.c === "seguridad", u + 0.2, 0.5, 17);
-  GRUPOS.forEach(([c, w, i], k) => {
-    const t = s.t(w) - 0.1, muchos = c === "colegios" || c === "jardines" || c === "comercio";
-    const n = m.puntos(c, t, muchos ? 1 : 0.4, muchos ? 13 : 19).length;
-    const e = s.pon(`<div class="abs fila" style="right:40px;top:${842 + k * 90}px;height:80px;padding:0 26px 0 12px;gap:16px;border-radius:40px;background:#fff;border:3px solid var(--borde);font:700 34px/1 'Public Sans';color:var(--tinta)"><span style="width:58px;height:58px;border-radius:50%;background:${COLOR[c]};color:#fff;display:grid;place-items:center">${ic(i, 36, 2.2)}</span>${c === "salud" ? "Salud" : NOMBRE[c]} <b style="font-weight:800">${n}</b></div>`);
+  /* Cada servicio aparece cuando se dice; municipio y seguridad, después. */
+  const cuando = { deporte: s.t("canchas") - 0.1, salud: s.t("centros") - 0.1, municipal: s.t("salud") + 0.3, seguridad: s.t("salud") + 0.3 };
+  let y = 690, suma = 0;
+  GRUPOS.forEach((r) => {
+    const t = s.t(r.w) - 0.1, muchos = !r.sub && r.i !== "store", alto = r.sub ? 186 : 96;
+    const n = r.c.reduce((x, c) => x + m.puntos(c, cuando[c] ?? t, muchos ? 1 : 0.4, muchos ? 13 : 19).length, 0);
+    suma += n;
+    const e = s.pon(`<div class="abs" style="right:106px;width:412px;top:${y}px;height:${alto}px;padding:14px 24px 0 14px;border-radius:${r.sub ? 34 : 48}px;background:#fff;border:3px solid var(--borde);font:700 35px/1 'Public Sans';color:var(--tinta)"><div class="fila" style="gap:14px;height:62px"><span style="flex:none;width:62px;height:62px;border-radius:50%;background:${r.sub ? "var(--marino)" : COLOR[r.c[0]]};color:#fff;display:grid;place-items:center">${ic(r.i, 38, 2.2)}</span><span style="flex:1;white-space:nowrap">${r.n}</span><b style="font:800 46px/1 Archivo;font-stretch:90%">${n}</b></div>${r.sub ? `<div style="margin:10px 0 0 78px;font:500 28px/1.25 'Public Sans';color:var(--gris)">${r.sub}</div>` : ""}</div>`);
     entra(e, t, "der", 0.4);
     fx("toque", t, 0.7);
+    y += alto + 12;
   });
+  if (suma !== 180) throw new Error("La leyenda suma " + suma);
 });
 
 escena("cerca", { fondo: "cielo", paso: "lado", nota: "Mapa: © colaboradores de OpenStreetMap" }, (s) => {
@@ -90,7 +106,7 @@ escena("paraderos", { fondo: "cielo", nota: "Paraderos y recorridos: Directorio 
   entra(h0, s.t0 + 0.25);
   sale(h0, s.t("paraderos") - 0.35, 0.2);
   entra(h, s.t("paraderos") - 0.15);
-  cuenta($(".num", h), s.t("391") - 0.45, 391, { d: 0.8 });
+  cuenta($(".num", h), s.t("391") - 0.45, 391);
   const m = mapa(g, { alto: 900, y: 465 });
   gsap.set($(".sect", m.el), { opacity: 0.6 });
   /* De norte a sur, como si la micro bajara por la comuna. */
@@ -117,7 +133,7 @@ escena("verdes", { fondo: "verde", paso: "lado", nota: "Áreas verdes: GeoPintan
   entra(h0, s.t0 + 0.25);
   sale(h0, s.t("areas") - 0.35, 0.2);
   entra(h, s.t("areas") - 0.15);
-  cuenta($(".num", h), s.t("353") - 0.6, 353, { d: 0.7 });
+  cuenta($(".num", h), s.t("353") - 0.6, 353);
   const m = mapa(s.el, { alto: 900, y: 465 });
   const vs = [...D.verdes].sort((a, b) => a.p[1] - b.p[1]);
   vs.forEach((v, i) => {
@@ -153,13 +169,13 @@ escena("relieve", { fondo: "marfil", paso: "lado", nota: "Mapa en 3D: OpenFreeMa
 
 escena("deporte", { fondo: "marino", nota: "Programación 2026: Corporación Municipal de Deportes" }, (s) => {
   const f1 = foto(s.el, "estadio-municipal", { t: s.t0, d: 7, estilo: "left:-500px;right:-500px;top:0;height:650px" });
-  $(".credito", f1).style.right = "530px";
-  const n = s.pon(`<div class="abs fila" style="left:0;right:0;top:640px;background:var(--marino);padding:44px 90px 30px;gap:60px;color:#fff"></div>`);
+  $(".credito", f1).style.right = "580px";
+  const n = s.pon(`<div class="abs fila" style="left:-500px;right:-500px;top:640px;background:var(--marino);padding:44px 590px 30px;gap:60px;color:#fff"></div>`);
   entra(n, s.t("75") - 0.2);
   [["75", "horarios", "75"], ["23", "deportes", "23"]].forEach(([v, x, w]) => {
     const c = pon(n, `<div><div class="num" style="font-size:230px"></div><div class="h2" style="margin-top:16px">${x}</div></div>`);
     if (w === "23") entra(c, s.t(w) - 0.15, "der");
-    cuenta($(".num", c), s.t(w) - 0.2, +v, { d: 0.45 });
+    cuenta($(".num", c), s.t(w) - 0.2, +v);
     fx("toque", s.t(w), 0.8);
   });
   const ch = s.pon(`<div class="abs" style="left:90px;top:1060px;width:900px;display:flex;flex-wrap:wrap;gap:20px"></div>`);
@@ -178,7 +194,7 @@ escena("deporte", { fondo: "marino", nota: "Programación 2026: Corporación Mun
 
 escena("encuentro", { fondo: "marino" }, (s) => {
   const f = foto(s.el, "plaza-de-la-pintana", { t: s.t0, d: 7.4, estilo: "left:-500px;right:-500px;top:0;bottom:0", dx: -3 });
-  $(".credito", f).style.right = "530px";
+  $(".credito", f).style.right = "580px";
   const l = s.pon(`<div class="abs" style="left:70px;top:262px;background:var(--marino);color:#fff;border-radius:28px;padding:38px 48px"><div class="h1">Donde la comuna<br>se encuentra</div></div>`);
   entra(l, s.t("comuna") - 0.4, "izq");
   [["feria", "store", COLOR.ferias, 180, 760], ["cancha", "volleyball", COLOR.deporte, 460, 660], ["plaza", "trees", COLOR.salud, 740, 780]].forEach(([w, i, c, x, y]) => {

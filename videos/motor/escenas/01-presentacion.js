@@ -1,22 +1,21 @@
 /* 1 · Lo que ya es tuyo */
-escena("gancho", { fondo: "marino" }, (s) => {
+escena("gancho", { fondo: "marino", nota: "Ferias libres, sin las 3 persas: registro municipal, dic. 2022.<br>Salud y deporte: Municipalidad de La Pintana, 2026" }, (s) => {
   const m = mapa(s.el, { alto: 1060, y: 270, relleno: "#1d4371", linea: "#67b7d1", sector: "#2b5688", grosor: 5 });
   m.el.style.opacity = 0.55;
+  /* La pregunta está desde el primer cuadro; cuando se dice, se subraya. */
+  const q = s.pon(`<div class="abs h1" style="left:90px;top:252px;font-size:134px;white-space:nowrap">¿Cuántos usas?</div>`);
   const filas = [["16", "store", "ferias libres", "16", COLOR.ferias], ["10", "heart-pulse", "centros de salud", "10", COLOR.salud], ["75", "volleyball", "horarios de deporte", "75", COLOR.deporte]];
-  const caja = s.pon(`<div class="abs" style="left:90px;top:290px;width:900px"></div>`);
   filas.forEach(([n, i, x, w, c], k) => {
-    const f = pon(caja, `<div class="fila" style="margin-bottom:40px;gap:40px">${icp(i, 190, c)}<div><div class="num" style="font-size:230px"></div><div class="h3" style="margin-top:14px;font-size:58px">${x}</div></div></div>`);
+    const f = s.pon(`<div class="abs fila" style="left:90px;top:${470 + k * 300}px;gap:44px">${icp(i, 200, c)}<div><div class="num" style="font-size:220px"></div><div class="h3" style="margin-top:14px;font-size:58px">${x}</div></div></div>`);
     const t = k ? s.t(w) - 0.05 : 0.0;
     if (k) entra(f, t, "izq", 0.45);
-    else tl.fromTo(f, { scale: 1.08, transformOrigin: "0 50%" }, { scale: 1, duration: 0.5, ease: "power3.out" }, 0);
-    cuenta($(".num", f), t - 0.1, +n, { d: 0.45, de: k ? 0 : +n });
+    cuenta($(".num", f), t - 0.05, +n);
     if (k) fx("toque", t, 0.8);
   });
-  const p = s.t("cuantos");
-  mueve(caja, p - 0.35, { scale: 0.62, transformOrigin: "0 0", y: 380, opacity: 0.92 }, 0.5);
-  const b = s.pon(`<div class="abs" style="left:90px;top:285px;width:900px"><div class="h1" style="font-size:134px;white-space:nowrap">¿Cuántos<br>estás usando?</div></div>`);
-  entra(b, p - 0.1);
-  tacha(b, p + 0.5, "left:6px;top:290px;width:560px", "var(--senal)");
+  const p = s.t("cuantos") - 0.1;
+  tl.to(q, { color: "#f2bd27", scale: 1.05, transformOrigin: "0 50%", duration: 0.3, ease: "back.out(2)" }, p);
+  tacha(q, p + 0.2, "left:4px;right:4px;top:146px", "var(--senal)");
+  fx("toque", p, 1);
 });
 
 escena("problema", { fondo: "papel" }, (s) => {
@@ -130,7 +129,7 @@ escena("confianza", { fondo: "papel" }, (s) => {
   const c = s.pon(`<div class="abs tarj" style="left:90px;top:660px;width:900px;padding:46px 50px 50px"></div>`);
   entra(c, d);
   c.innerHTML = `<div class="txt" style="color:var(--gris);font-size:32px">¿Cuántas personas contó el último Censo?</div><div class="num" style="font-size:190px;margin:26px 0 34px;color:var(--marino)"></div>`;
-  cuenta($(".num", c), d + 0.1, 175421, { d: 0.7 });
+  cuenta($(".num", c), d + 0.1, 175421);
   const v = pon(c, `<div class="fila" style="gap:20px;color:var(--verde-t);font:700 38px/1.2 'Public Sans'">${ic("circle-check", 54, 2.4)}<span>Verificado</span></div>`);
   const de = pon(c, `<div class="txt" style="margin-top:20px;font-size:36px;color:var(--tinta)"><b>Fuente:</b> Reporte comunal 2026,<br>Biblioteca del Congreso</div>`);
   const cu = pon(c, `<div class="txt" style="margin-top:10px;font-size:36px;color:var(--tinta)"><b>Consultado:</b> 24 de diciembre de 2026</div>`);
@@ -153,7 +152,7 @@ escena("independiente", { fondo: "marfil" }, (s) => {
   pop(g, c, 0.9);
   const u = s.t("uses") - 0.4;
   const f = foto(s.el, "plaza-de-la-pintana", { t: u, d: 3.6, estilo: "left:-500px;right:-500px;top:0;bottom:0" });
-  $(".credito", f).style.right = "560px";
+  $(".credito", f).style.right = "600px";
   tl.fromTo(f, { clipPath: "circle(0% at 50% 50%)" }, { clipPath: "circle(90% at 50% 50%)", duration: 0.7, ease: "power2.inOut" }, u);
   const l = s.pon(`<div class="abs" style="left:80px;top:255px;background:var(--marino);color:#fff;border-radius:26px;padding:34px 44px"><div class="h1">Usa lo que<br>ya es tuyo</div></div>`);
   entra(l, u + 0.35, "izq");

@@ -1,4 +1,6 @@
 /* 4 · Cómo leer un dato en 4 pasos */
+/* La fuente va al lado del dato, en grande; la nota de abajo la repite completa. */
+const FUENTE = (x, estilo) => `<div style="display:inline-block;background:var(--marino);color:#fff;border-radius:16px;padding:16px 24px;font:700 34px/1.2 'Public Sans';white-space:nowrap;${estilo}">Fuente: ${x}</div>`;
 const PASOS = [["message-circle-question", "Pregunta", "pregunta"], ["scale", "Comparación", "comparacion"], ["history", "Historia", "historia"], ["eye-off", "Límite", "limite"]];
 escena("gancho", { fondo: "marino", nota: "Dependencia del Fondo Común Municipal, La Pintana, 2025 (SINIM)" }, (s) => {
   const n = s.pon(`<div class="abs c num" style="left:0;right:0;top:330px;font-size:470px;transform-origin:50% 60%">81<span style="font-size:300px"> %</span></div>`);
@@ -57,9 +59,9 @@ escena("paso1", { fondo: "marfil", paso: "lado", nota: "Fuente: SINIM (SUBDERE),
     if (k < 81) tl.to(c, { backgroundColor: "#1e8e89", duration: 0.12 }, u + 0.35 + k * 0.014);
   }
   tl.fromTo(r, { opacity: 0 }, { opacity: 1, duration: 0.3 }, u);
-  const n = s.pon(`<div class="abs" style="left:640px;top:650px;color:var(--marino)"><div class="num" style="font-size:260px"></div><div class="h2" style="margin-top:10px">por ciento</div><div class="txt" style="margin-top:26px;width:360px">de sus ingresos propios vino del Fondo Común</div></div>`);
+  const n = s.pon(`<div class="abs" style="left:640px;top:650px;color:var(--marino)"><div class="num" style="font-size:260px"></div><div class="h2" style="margin-top:10px">por ciento</div><div class="txt" style="margin-top:26px;width:370px">de sus ingresos propios, contando el Fondo, vino del Fondo Común</div>${FUENTE("SINIM, 2025", "margin-top:30px")}</div>`);
   entra(n, u + 0.1, "der");
-  cuenta($(".num", n), u + 0.35, 81, { d: 1.2 });
+  cuenta($(".num", n), u + 0.35, 81);
   fx("toque", s.t("81"), 1);
 });
 
@@ -72,7 +74,7 @@ escena("paso2", { fondo: "cielo", paso: "lado", nota: "Fuente: SINIM (SUBDERE), 
     const e = s.pon(`<div class="abs" style="left:${x}px;top:${base - alto(v)}px;width:250px;height:${alto(v)}px;background:${c};border-radius:14px 14px 0 0;transform-origin:50% 100%"></div>`);
     tl.fromTo(e, { scaleY: 0 }, { scaleY: 1, duration: 0.7, ease: "power3.out" }, t);
     const n = s.pon(`<div class="abs c" style="left:${x - 90}px;width:430px;top:${base - alto(v) - 124}px"><div class="h1" style="font-size:118px;color:var(--marino)"></div></div>`);
-    cuenta(n.firstElementChild, t, v, { d: 0.55, f: (z) => Math.round(z) + " %" });
+    cuenta(n.firstElementChild, t, v, { f: (z) => Math.round(z) + " %" });
     entra(n, t);
     entra(s.pon(`<div class="abs c h3" style="left:${x - 90}px;width:430px;top:${base + 24}px;font-size:46px">${nom}</div>`), t);
     fx("toque", t + 0.1, 0.8);
@@ -84,6 +86,7 @@ escena("paso2", { fondo: "cielo", paso: "lado", nota: "Fuente: SINIM (SUBDERE), 
   entra(c, t, "abajo");
   const d = s.pon(`<div class="abs h2" style="left:765px;top:${base - alto(a) + 20}px;color:var(--marino);font-size:88px">Casi<br>el<br>doble</div>`);
   pop(d, s.t("doble") - 0.2, 1);
+  entra(s.pon(FUENTE("<br>SINIM, 2025", "position:absolute;left:765px;top:1010px")), s.t("promedio") + 0.3);
 });
 
 escena("paso3", { fondo: "marfil", paso: "lado", nota: "Fuente: SINIM (SUBDERE), 2017–2025" }, (s) => {
@@ -106,6 +109,7 @@ escena("paso3", { fondo: "marfil", paso: "lado", nota: "Fuente: SINIM (SUBDERE),
     pop(s.pon(`<div class="abs" style="left:${x(a) - 24}px;top:${y(v) - 24}px;width:48px;height:48px;border-radius:50%;background:var(--senal);border:8px solid var(--marino)"></div>`), w, 1);
     pop(s.pon(`<div class="abs" style="left:${x(a) + dx}px;top:${y(v) - 128}px;background:var(--marino);color:#fff;border-radius:16px;padding:14px 24px;font:800 56px/1 Archivo;white-space:nowrap">${txt}</div>`), w, 0);
   };
+  entra(s.pon(FUENTE("SINIM, 2017 a 2025", "position:absolute;left:150px;top:1310px")), s.t0 + 0.9);
   punto(2020, s.t("2020") - 0.05, "86 %", -70);
   punto(2025, s.t("bajando") - 0.1, "81 %", -110);
 });
@@ -127,13 +131,14 @@ escena("repaso", { fondo: "marino" }, (s) => {
   });
 });
 
-escena("practica", { fondo: "papel", nota: "Fuente: CASEN 2024, Ministerio de Desarrollo Social y Familia" }, (s) => {
+escena("practica", { fondo: "papel", nota: "CASEN 2024, Ministerio de Desarrollo Social. Es una estimación:<br>con alta probabilidad está entre 18,6 % y 28,0 %" }, (s) => {
   const a = s.pon(`<div class="abs" style="inset:0"></div>`);
   entra(pon(a, `<div class="abs h1" style="left:90px;top:258px;color:var(--marino);font-size:120px">Ahora tú</div>`), s.t0 + 0.2);
   entra(pon(a, `<div class="abs txt" style="left:90px;top:410px;font-size:46px;color:var(--gris)">Pobreza por ingresos, La Pintana, 2024</div>`), s.t("pobreza") - 0.2);
+  entra(pon(a, FUENTE("CASEN 2024", "position:absolute;left:640px;top:276px")), s.t("23,3") + 0.2);
   const n = pon(a, `<div class="abs num" style="left:80px;top:510px;font-size:300px;color:var(--marino)"></div>`);
   entra(n, s.t("23,3") - 0.1);
-  cuenta(n, s.t("23,3") - 0.2, 23.3, { d: 0.5, f: (v) => v.toFixed(1).replace(".", ",") + " %" });
+  cuenta(n, s.t("23,3") - 0.2, 23.3, { f: (v) => v.toFixed(1).replace(".", ",") + " %" });
   const li = pon(a, `<div class="abs" style="left:350px;top:640px;color:var(--marino)">${ic("notebook-pen", 380, 1.3)}</div>`);
   entra(li, s.t0 + 0.4);
   sale(li, s.t("23,3") - 0.35, 0.25);

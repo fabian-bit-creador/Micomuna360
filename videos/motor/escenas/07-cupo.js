@@ -48,7 +48,7 @@ const curso = (id, op, nombre, n, w, casos, color, extra) => escena(id, { nota: 
   sale(q, t - 0.2, 0.15);
   const num = s.pon(`<div class="abs fila" style="left:90px;top:430px;gap:34px;color:var(--marino)"><div class="num" style="font-size:330px;color:${color}"></div><div class="h2" style="font-size:66px">de cada 100<br>entraron al que<br>pusieron primero</div></div>`);
   entra(num, t - 0.1);
-  cuenta($(".num", num), t, n, { d: 1 });
+  cuenta($(".num", num), t, n);
   fx("marca", t + 0.9, 0.6);
   entra(s.pon(`<div class="abs txt" style="left:90px;top:758px;font-size:38px;font-weight:700;color:var(--gris)">${casos}</div>`), t + 0.5);
   extra?.(s);

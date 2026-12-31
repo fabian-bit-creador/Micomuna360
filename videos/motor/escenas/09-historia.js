@@ -24,7 +24,7 @@ function epoca(s, anios, texto, t = s.t0 + 0.2) {
 }
 
 escena("gancho", { fondo: "marino", nota: "Calles y pasajes: GeoPintana, Municipalidad de La Pintana, 2026" }, (s) => {
-  const m = calles(s.el, { alto: 960, y: 420 });
+  const m = calles(s.el, { alto: 810, y: 418 });
   /* El borde y los ejes ya están en el primer cuadro; el resto se traza. */
   m.barrios.forEach((b, i, l) => traza(b.nodo, 0.1 + (i / l.length) * 4.6, 0.8, "none"));
   const a = s.pon(`<div class="abs h1" style="left:90px;top:258px;font-size:112px;white-space:nowrap">¿Lo reconoces?</div>`);
@@ -32,12 +32,11 @@ escena("gancho", { fondo: "marino", nota: "Calles y pasajes: GeoPintana, Municip
   sale(a, t, 0.15);
   const n = s.pon(`<div class="abs fila" style="left:90px;top:240px;gap:30px"><div class="num" style="font-size:180px;color:var(--senal)"></div><div class="h3" style="font-size:60px">calles y<br>pasajes</div></div>`);
   entra(n, t + 0.15);
-  cuenta($(".num", n), t + 0.15, D.calles.total, { d: 2.2 });
+  cuenta($(".num", n), t + 0.15, D.calles.total);
   fx("marca", s.t("pasajes") - 0.2, 0.7);
   const u = s.t("tuya") - 0.2;
-  const pin = s.pon(`<div class="abs" style="left:350px;top:640px">${pinSuelto(210, "#f2bd27", "#17375e")}</div>`);
-  tl.fromTo(pin, { y: -1000 }, { y: 0, duration: 0.6, ease: "bounce.out" }, u);
-  fx("toque", u + 0.22, 1);
+  /* El dibujo completo queda quieto mientras se busca la calle. */
+  pop(s.pon(`<div class="abs c h1" style="left:90px;right:90px;top:1252px;height:128px;border-radius:26px;background:var(--senal);color:var(--marino);font-size:92px;padding-top:17px;white-space:nowrap">¿Encuentras la tuya?</div>`), u, 1);
 });
 
 escena("huertos", { fondo: "marino", nota: PLANO + ".<br>Revista Mundo Agrario, 2018" }, (s) => {
@@ -53,7 +52,7 @@ escena("huertos", { fondo: "marino", nota: PLANO + ".<br>Revista Mundo Agrario, 
   pop(s.pon(`<div class="abs c h2" style="left:190px;top:1180px;width:700px;background:var(--senal);color:var(--marino);border-radius:26px;padding:34px 0;font-size:62px">Parcelas grandes,<br>calles separadas</div>`), e, 0.9);
 });
 
-escena("rafael", { fondo: "marino", nota: PLANO + ". El municipio cuenta<br>que San Rafael empezó a formarse en los años 40" }, (s) => {
+escena("rafael", { fondo: "marino", nota: PLANO + ".<br>Según el municipio, San Rafael empezó a formarse en los años 40" }, (s) => {
   const m = calles(s.el, { alto: 960, y: 420 });
   const es = (b) => b.n === "Población San Rafael";
   gsap.set(m.barrios.filter((b) => !es(b)).map((b) => b.nodo), { opacity: 0.28 });
@@ -103,7 +102,7 @@ escena("llegan", { fondo: "marfil", paso: "lado", nota: PLANO + ".<br>Censos de 
     tl.fromTo(b, { scaleY: 0 }, { scaleY: 1, duration: 0.7, ease: "power3.out" }, tt);
     const v = s.pon(`<div class="abs c h1" style="left:${x - 40}px;width:430px;top:${1290 - alto - 112}px;font-size:92px;color:var(--marino)"></div>`);
     entra(v, tt + 0.15);
-    cuenta(v, tt + 0.1, n, { d: 0.8 });
+    cuenta(v, tt + 0.1, n);
     fx("marca", tt + 0.2, 0.7);
   });
   s.pon(`<div class="abs" style="left:90px;right:90px;top:1290px;height:8px;background:var(--marino);border-radius:4px"></div>`);
@@ -147,7 +146,7 @@ escena("nombres", { fondo: "cielo", paso: "lado", nota: "Votación del 20 de ene
     const f = pon(caja, `<div class="abs" style="left:44px;right:44px;top:${y + 16}px;height:150px"><div class="txt" style="font-weight:700;font-size:38px">${x}</div><div class="abs" style="left:0;top:62px;height:74px;width:${(n / 149) * 610}px;background:${c};border-radius:0 14px 14px 0;transform-origin:0 50%"></div><div class="abs h1 n" style="left:${(n / 149) * 610 + 26}px;top:58px;font-size:84px"></div></div>`);
     tl.fromTo(f, { opacity: 0 }, { opacity: 1, duration: 0.2 }, t - 0.1);
     tl.fromTo(f.children[1], { scaleX: 0 }, { scaleX: 1, duration: 0.6, ease: "power3.out" }, t);
-    cuenta($(".n", f), t, n, { d: 0.6 });
+    cuenta($(".n", f), t, n);
     fx("toque", t + 0.1, 0.9);
   });
 });

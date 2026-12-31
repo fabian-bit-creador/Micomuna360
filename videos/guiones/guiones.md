@@ -22,7 +22,7 @@ Sección del sitio: Presentación
 
 | Cifra | Fuente y año | Archivo |
 |---|---|---|
-| 16 ferias libres | GeoPintana, Municipalidad de La Pintana (datos de 2022) | `street-markets.ts` |
+| 16 ferias libres, sin contar las 3 ferias persas | GeoPintana, Municipalidad de La Pintana (datos de 2022) | `street-markets.ts` |
 | 10 centros de salud | Municipalidad de La Pintana, 2026 | `places.ts` |
 | 75 horarios de deporte | Municipalidad de La Pintana, 2026 | `sports.ts` |
 | 175.421 personas (solo en pantalla) | Censo 2024, en el Reporte comunal 2026 de la Biblioteca del Congreso | `indicators.ts`, `history.ts` |
@@ -39,6 +39,10 @@ Sección del sitio: Beneficios, trámites y teléfonos
 - **dato** — Anota este dato: las horas para la licencia de conducir se abren el primer día hábil de cada mes, y los cupos son limitados.
 - **telefonos** — ¿Y si es urgente? Ambulancia, bomberos, seguridad municipal y tu centro de salud. Tocas el número, y llamas.
 - **cierre** — Antes de ir a hacer la fila, revisa aquí. Y compártelo con quien lo necesite: a lo mejor le falta justo este dato.
+
+| Dato | Fuente y año | Archivo |
+|---|---|---|
+| Horas de licencia: primer día hábil de cada mes, cupos limitados | Municipalidad de La Pintana, licencias de conducir. Revisado el 31 de diciembre de 2026 | `services.ts` |
 
 ## 3. Tu barrio, en el mapa
 
@@ -57,7 +61,7 @@ Sección del sitio: Mapa, ferias, micros y deporte
 
 | Cifra | Fuente y año | Archivo |
 |---|---|---|
-| 180 lugares | Suma de lo publicado: 24 servicios, 19 ferias y persas, 68 colegios, 38 jardines y 31 locales | `places.ts`, `street-markets.ts`, `schools.ts`, `nurseries.ts`, `commerce.ts` |
+| 180 lugares | Suma de lo publicado: 24 servicios (10 de salud, 4 de deporte, 10 del municipio y seguridad), 19 ferias y persas, 68 colegios, 38 jardines y 31 locales. La leyenda en pantalla suma lo mismo | `places.ts`, `street-markets.ts`, `schools.ts`, `nurseries.ts`, `commerce.ts` |
 | 38 jardines infantiles | Matrícula en educación parvularia 2025, MINEDUC | `nurseries.ts` |
 | 31 locales de comercio | GeoPintana, Municipalidad de La Pintana (4 de diciembre de 2025) | `commerce.ts` |
 | 391 paraderos | Directorio de Transporte Público Metropolitano, 2026. Se revisa antes del 31 de enero de 2027 | `bus-network.ts` |
@@ -80,6 +84,12 @@ Sección del sitio: La Pintana en cifras
 - **sirve** — ¿Y para qué te sirve? Para una tarea del colegio, para postular un proyecto de tu junta de vecinos, o para llegar a una reunión con algo más que una opinión.
 - **cierre** — Un dato bien leído es una mejor pregunta. Búscalos en MiComuna360, en «La Pintana en cifras».
 
+| Cifra | Fuente y año | Archivo |
+|---|---|---|
+| 81 %, y 86 % en 2020 | Dependencia del Fondo Común Municipal: aporte del Fondo sobre los ingresos propios, contando el mismo Fondo. SINIM (SUBDERE), 2017 a 2025 | `indicators.ts` |
+| 41 % en la región | Promedio simple de las 52 comunas de la Región Metropolitana (40,7 %). SINIM, 2025 | `indicators.ts` |
+| 23,3 % de pobreza por ingresos | Estimación comunal CASEN 2024, Ministerio de Desarrollo Social. Con alta probabilidad está entre 18,6 % y 28,0 %. Desde 2024 se mide de otra forma y no se compara con años anteriores | `indicators.ts` |
+
 ## 5. ¿Cómo está la plata de la comuna?
 
 Sección del sitio: Balance y transparencia
@@ -94,6 +104,14 @@ Sección del sitio: Balance y transparencia
 - **sirve** — ¿Y para qué te sirve? Para preguntar mejor. Por ejemplo: ¿cuánta plata quedó en caja, y cuánto se debe a proveedores?
 - **derecho** — Pedir esa información es gratis, no tienes que explicar para qué, y tienen 20 días hábiles para responderte.
 - **cierre** — La página te muestra cómo hacerlo. Es la plata de tu comuna: pregunta.
+
+| Cifra | Fuente y año | Archivo |
+|---|---|---|
+| $105 gastados por cada $100 recibidos | Gastos sobre ingresos: 104,9 %. SINIM (SUBDERE), 2025 | `balance.ts` |
+| 42 de 52 comunas gastaron más de lo que recibieron | SINIM, 2025, comunas de la Región Metropolitana | `balance.ts` |
+| 3 señales en alto, 2 en medio y 1 a favor; riesgo medio-alto | Evaluación propia de MiComuna360 con datos de SINIM: así se rotula en pantalla | `balance.ts` |
+| +31 % de recaudación propia en dos años | SINIM, 2023 y 2025 | `balance.ts` |
+| 20 días hábiles | Ley de Transparencia. Se puede extender 10 días hábiles más, avisando | `sources.ts` |
 
 ## 6. ¿En qué destaca cada colegio?
 
@@ -167,7 +185,7 @@ Tienen su propia grabación (`audio/partes/08-despues.2.mp3`).
 - **donde** — De esos 56, la mitad entró a la universidad. La otra mitad, a un instituto o a un centro de formación técnica.
 - **especialidad** — Otro camino parte en el colegio. 14 colegios de la comuna enseñan una especialidad: enfermería, electrónica, gastronomía, mecánica, programación...
 - **practica** — Para titularse, hacen una práctica. En 2024 y 2025 se titularon 1.776 jóvenes. Practicaron en 424 empresas e instituciones.
-- **convenio** — ¿Y seguir estudiando después? 10 de esos colegios tienen convenio con INACAP, y 5 con Duoc UC: con buen promedio, entras a una carrera afín con ramos ya aprobados.
+- **convenio** — ¿Y seguir estudiando después? 10 de esos colegios tienen convenio con INACAP, y 5 con Duoc UC.
 - **sitio** — En MiComuna360, cada colegio muestra qué enseña, dónde practican sus estudiantes y cuántos siguen estudiando.
 - **caminos** — ¿Y trabajar, prepararse o entrar más tarde? También son caminos. Ningún porcentaje decide por ti.
 - **cierre** — Conversen en la casa, miren más de una opción, y pregunten en el colegio. Hay tiempo para elegir bien.
@@ -178,7 +196,8 @@ Tienen su propia grabación (`audio/partes/08-despues.2.mp3`).
 | 28 universidad y 28 instituto o CFT | La misma: 473 y 477 de 1.700 egresados de 2025 | `graduate-outcomes.ts` |
 | 14 colegios con especialidad | Directorio oficial de establecimientos, MINEDUC, 2026 | `schools.ts` |
 | 1.776 titulados y 424 empresas e instituciones | Practicantes y titulados técnico-profesional 2024 y 2025, MINEDUC. 76 practicaron en su mismo colegio | `technical-links.ts` |
-| 10 con INACAP y 5 con Duoc UC | Articulación INACAP y acuerdo Duoc UC con MINEDUC, admisión 2027 | `technical-links.ts` |
+| 10 con INACAP y 5 con Duoc UC | Articulación INACAP y acuerdo Duoc UC con MINEDUC, admisión 2027. Revisado el 31 de diciembre de 2026 | `technical-links.ts` |
+| Condiciones (solo en pantalla): promedio 5,0 o más y sin reprobar la especialidad; en INACAP, tampoco Lenguaje ni Matemática | Las mismas páginas. Son para quienes egresaron en 2025 o 2026. No es automático: depende de la especialidad, la carrera y el convenio, y por eso dice «podrías» | `sources.ts` |
 
 ## 9. La Pintana, calle por calle
 
