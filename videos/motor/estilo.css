@@ -24,7 +24,7 @@ body { font-family: "Public Sans", sans-serif; color: var(--tinta); -webkit-font
 .escena.terra { background: #f5e3e3; }
 .escena > .canto { position: absolute; background: var(--senal); }
 #placa { position: absolute; left: 0; top: 1260px; width: 1080px; height: 660px; background: var(--marino); color: var(--marfil); }
-#subtitulos { position: absolute; left: 60px; right: 60px; top: 30px; height: 166px; }
+#subtitulos { position: absolute; left: 110px; right: 110px; top: 30px; height: 166px; }
 .sub { position: absolute; inset: 0; display: none; align-items: center; justify-content: center; text-align: center;
   font: 750 62px/1.24 Archivo; font-stretch: 90%; letter-spacing: -0.005em; }
 .sub > div { text-wrap: balance; }
