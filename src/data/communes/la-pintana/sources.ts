@@ -213,11 +213,41 @@ export const sources: DataSource[] = [
     featured: false,
     url: "https://ticket.culturapintana.cl/cartelera/",
     publishedAt: null,
-    verifiedAt: "2026-12-12",
+    verifiedAt: "2027-01-01",
     status: "verificado",
-    validUntil: "2027-01-15",
+    validUntil: "2027-01-31",
     notes:
-      "Funciones del 15, 16, 20 y 22 de diciembre de 2026, leídas en la ficha de cada una; la cartelera no publica otras posteriores al 12-12-2026. No se cargan los talleres en barrios (varias sesiones sin fecha única; la inscripción pide datos personales por correo). Se revisa cada mes. Respaldo en docs/fuentes/la-pintana-agenda-2026-12/.",
+      "Funciones del 8, 12 y 15 de enero de 2027, leídas en la ficha de cada una; la cartelera no publica otras posteriores. Se revisa cada mes. Respaldo en docs/fuentes/la-pintana-agenda-2027-01/.",
+  },
+  {
+    id: "lp-cultura-instagram",
+    institution: "Corporación Cultural de La Pintana",
+    pageName: "Instagram de Cultura La Pintana",
+    description:
+      "Anuncios de funciones y actividades culturales de la comuna.",
+    featured: false,
+    url: "https://www.instagram.com/culturalapintana/",
+    publishedAt: null,
+    verifiedAt: "2027-01-01",
+    status: "verificado",
+    validUntil: "2027-01-31",
+    notes:
+      "Cuenta enlazada desde culturapintana.cl. «La última escena», 7 de enero de 2027, anunciada el 29-12-2026 junto con Teabrazo Teatro; no figura en la cartelera en línea y el aviso no dice cómo se entra. Se leyeron los 12 videos más recientes, no las publicaciones de solo imagen.",
+  },
+  {
+    id: "cl-teatro-a-mil",
+    institution: "Fundación Teatro a Mil",
+    pageName: "Festival Teatro a Mil 2027",
+    description:
+      "Programación del festival, con fecha, lugar y forma de entrada de cada obra.",
+    featured: false,
+    url: "https://teatroamil.cl/",
+    publishedAt: null,
+    verifiedAt: "2027-01-01",
+    status: "verificado",
+    validUntil: "2027-01-31",
+    notes:
+      "Exit (19 de enero) y Nacahue (21 de enero), gratis según su ficha; el acceso de público está por informarse. La hora de término se calcula con la duración de la ficha. Respaldo en docs/fuentes/la-pintana-agenda-2027-01/.",
   },
   {
     id: "lp-cultura",
