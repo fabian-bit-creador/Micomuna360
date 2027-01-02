@@ -178,8 +178,10 @@ export default async function BalancePage({
         <div className="space-y-4 text-base">
           <p>
             <strong className="text-white">Lo que preocupa.</strong>{" "}
-            {high.length} de {balance.signals.length} señales están en el cuarto
-            más expuesto de la región
+            {high.length === 0
+              ? `Ninguna de las ${balance.signals.length} señales está`
+              : `${high.length} de ${balance.signals.length} señales ${high.length === 1 ? "está" : "están"}`}{" "}
+            en el cuarto más expuesto de la región
             {high.length > 0 &&
               `: ${listInSpanish(high.map((s) => signalCopy[s.id].worry))}`}
             .{saved < 0 && ` Además, ${accumulated}`}

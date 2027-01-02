@@ -59,11 +59,14 @@ export default async function ActividadesPage({
         }
       />
       {events.length > 0 ? (
-        <div className="grid gap-4 md:grid-cols-2">
-          {events.map((event) => (
-            <EventCard key={event.id} event={event} communeId={commune.id} />
-          ))}
-        </div>
+        <>
+          <h2 className="sr-only">Próximas actividades</h2>
+          <div className="grid gap-4 md:grid-cols-2">
+            {events.map((event) => (
+              <EventCard key={event.id} event={event} communeId={commune.id} />
+            ))}
+          </div>
+        </>
       ) : (
         <p className="rounded-xl border bg-muted px-4 py-6 text-center text-sm text-muted-foreground">
           No hay actividades publicadas para los próximos días. Revisa la

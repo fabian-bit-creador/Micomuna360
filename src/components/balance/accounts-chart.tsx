@@ -18,7 +18,7 @@ export function AccountsChart({
         return (
           <li key={a.year} className="py-4">
             <div className="flex flex-wrap items-baseline justify-between gap-x-4">
-              <h4 className="text-lg font-bold text-primary">{a.year}</h4>
+              <h3 className="text-lg font-bold text-primary">{a.year}</h3>
               <p className="text-sm text-muted-foreground">
                 {result >= 0 ? "Quedaron" : "Faltaron"}{" "}
                 <strong className="text-foreground">

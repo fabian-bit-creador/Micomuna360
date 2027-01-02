@@ -46,6 +46,9 @@ const groups: {
 /** Ancla de la ficha de un lugar cuando va en la misma página que el mapa. */
 export const placeCardId = (id: string) => `ficha-${id}`;
 
+/** Ancla de un grupo de fichas: `/mapa#fichas-salud`. */
+export const placeGroupId = (category: PlaceCategory) => `fichas-${category}`;
+
 /**
  * Fichas de los lugares de una comuna, agrupadas por categoría, con fuente,
  * horario y teléfono verificados y cómo llegar.
@@ -108,42 +111,68 @@ export async function PlaceDirectory({
   };
   const GroupHeading = headingLevel;
   const CardHeading = headingLevel === "h2" ? "h3" : "h4";
+  const shown = groups
+    .map((group) => ({
+      ...group,
+      places: places.filter((p) => p.category === group.category),
+    }))
+    .filter((group) => group.places.length > 0);
 
   return (
     <div className="space-y-10">
-      {groups.map((group) => {
-        const groupPlaces = places.filter((p) => p.category === group.category);
-        if (groupPlaces.length === 0) return null;
-        return (
-          <section key={group.category}>
-            <GroupHeading className="mb-4 text-xl font-bold">
-              {group.title}
-            </GroupHeading>
-            {/* En columnas y no en filas: una ficha con foto no deja hueco. */}
-            <div className="gap-4 md:columns-2">
-              {groupPlaces.map((place) => {
-                const hasCoords =
-                  typeof place.lat === "number" && typeof place.lng === "number";
-                const urls = hasCoords
-                  ? googleMapsUrls({ lat: place.lat!, lng: place.lng! })
-                  : null;
-                const photo = photoOf.get(place.id);
-                const where = [place.address, zoneOf(place)].filter(Boolean);
-                return (
-                  <Card
-                    key={place.id}
-                    id={withMap ? placeCardId(place.id) : place.id}
-                    className="mb-4 scroll-mt-24 break-inside-avoid gap-0 overflow-hidden py-5 target:ring-2 target:ring-brand-teal"
-                  >
-                    {photo && (
-                      <PhotoFigure
-                        photo={photo}
-                        className="-mt-5 mb-4 [&_figcaption]:px-5"
-                        imageClassName="aspect-[5/2]"
-                        sizes="(min-width: 768px) 36rem, 100vw"
-                      />
-                    )}
-                    <CardContent className="flex gap-4 px-5">
+      {shown.length > 2 && (
+        <nav aria-label="Grupos de lugares">
+          <ul className="flex flex-wrap gap-1.5">
+            {shown.map((group) => (
+              <li key={group.category}>
+                <a
+                  href={`#${placeGroupId(group.category)}`}
+                  className="inline-flex min-h-11 items-center gap-1.5 rounded-lg border bg-card px-3 text-sm font-semibold transition-colors hover:bg-accent"
+                >
+                  {group.title}{" "}
+                  <span className="font-normal text-muted-foreground tabular-nums">
+                    {group.places.length}
+                  </span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      )}
+      {shown.map((group) => (
+        <section key={group.category}>
+          <GroupHeading
+            id={placeGroupId(group.category)}
+            className="mb-4 scroll-mt-24 text-xl font-bold"
+          >
+            {group.title}
+          </GroupHeading>
+          {/* En columnas y no en filas: una ficha con foto no deja hueco. */}
+          <div className="gap-4 md:columns-2">
+            {group.places.map((place) => {
+              const hasCoords =
+                typeof place.lat === "number" && typeof place.lng === "number";
+              const urls = hasCoords
+                ? googleMapsUrls({ lat: place.lat!, lng: place.lng! })
+                : null;
+              const photo = photoOf.get(place.id);
+              const where = [place.address, zoneOf(place)].filter(Boolean);
+              return (
+                <Card
+                  key={place.id}
+                  id={withMap ? placeCardId(place.id) : place.id}
+                  className="mb-4 scroll-mt-24 break-inside-avoid gap-0 overflow-hidden py-5 target:ring-2 target:ring-brand-teal"
+                >
+                  {photo && (
+                    <PhotoFigure
+                      photo={photo}
+                      className="-mt-5 mb-4 [&_figcaption]:px-5"
+                      imageClassName="aspect-[5/2]"
+                      sizes="(min-width: 768px) 36rem, 100vw"
+                    />
+                  )}
+                  <CardContent className="px-5">
+                    <div className="flex gap-4">
                       <CivicIconChip name={place.icon} color={group.color} />
                       <div className="min-w-0 space-y-1">
                         <CardHeading className="font-bold text-primary">
@@ -152,115 +181,119 @@ export async function PlaceDirectory({
                         <p className="text-sm text-muted-foreground">
                           {place.description}
                         </p>
-                        <div className="space-y-1 pt-1.5 text-xs text-muted-foreground">
-                          {where.length > 0 && (
-                            <p className="flex items-start gap-1.5">
-                              <MapPinIcon className="mt-0.5 size-3.5 shrink-0 text-brand-terracotta-ink" />
-                              {where.join(" · ")}
-                            </p>
-                          )}
-                          {place.schedule && (
-                            <p className="flex items-center gap-1.5">
-                              <ClockIcon className="size-3.5 shrink-0 text-brand-sky-ink" />
-                              {place.schedule}
-                            </p>
-                          )}
-                        </div>
-                        {placeSources.get(place.id) && (
-                          <SourceBadge
-                            source={placeSources.get(place.id)!}
-                            className="pt-2"
-                          />
-                        )}
-                        {coordsSources.get(place.id) && (
-                          <p className="text-xs text-muted-foreground">
-                            Ubicación en el mapa:{" "}
-                            <a
-                              href={coordsSources.get(place.id)!.url}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              className="underline decoration-dotted underline-offset-2 hover:text-foreground"
-                            >
-                              {coordsSources.get(place.id)!.pageName}
-                            </a>
+                      </div>
+                    </div>
+                    {/* En el celular, a todo el ancho: caben dos acciones
+                        por fila. */}
+                    <div className="mt-1 space-y-1 sm:pl-15">
+                      <div className="space-y-1 pt-1.5 text-xs text-muted-foreground">
+                        {where.length > 0 && (
+                          <p className="flex items-start gap-1.5">
+                            <MapPinIcon className="mt-0.5 size-3.5 shrink-0 text-brand-terracotta-ink" />
+                            {where.join(" · ")}
                           </p>
                         )}
-                        <div className="flex flex-wrap gap-2 pt-1">
-                          {place.phone && (
+                        {place.schedule && (
+                          <p className="flex items-center gap-1.5">
+                            <ClockIcon className="size-3.5 shrink-0 text-brand-sky-ink" />
+                            {place.schedule}
+                          </p>
+                        )}
+                      </div>
+                      {placeSources.get(place.id) && (
+                        <SourceBadge
+                          source={placeSources.get(place.id)!}
+                          className="pt-2"
+                        />
+                      )}
+                      {coordsSources.get(place.id) && (
+                        <p className="text-xs text-muted-foreground">
+                          Ubicación en el mapa:{" "}
+                          <a
+                            href={coordsSources.get(place.id)!.url}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="underline decoration-dotted underline-offset-2 hover:text-foreground"
+                          >
+                            {coordsSources.get(place.id)!.pageName}
+                          </a>
+                        </p>
+                      )}
+                      <div className="flex flex-wrap gap-2 pt-1">
+                        {place.phone && (
+                          <a
+                            href={telHref(place.phone)}
+                            className="inline-flex min-h-9 items-center gap-1.5 rounded-full bg-brand-teal/10 px-3.5 py-1 text-sm font-bold text-brand-teal-ink transition-colors hover:bg-brand-teal-ink hover:text-background"
+                          >
+                            <PhoneCallIcon className="size-3.5" />
+                            {place.phone}
+                          </a>
+                        )}
+                        {urls && (
+                          <>
                             <a
-                              href={telHref(place.phone)}
-                              className="inline-flex min-h-9 items-center gap-1.5 rounded-full bg-brand-teal/10 px-3.5 py-1 text-sm font-bold text-brand-teal-ink transition-colors hover:bg-brand-teal-ink hover:text-background"
-                            >
-                              <PhoneCallIcon className="size-3.5" />
-                              {place.phone}
-                            </a>
-                          )}
-                          {urls && (
-                            <>
-                              <a
-                                href={urls.llegar}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="inline-flex min-h-9 items-center gap-1.5 rounded-full border px-3.5 py-1 text-sm font-semibold text-muted-foreground transition-colors hover:bg-accent hover:text-accent-foreground"
-                              >
-                                <NavigationIcon className="size-3.5" />
-                                Cómo llegar
-                              </a>
-                              <a
-                                href={urls.calle}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="inline-flex min-h-9 items-center gap-1.5 rounded-full border px-3.5 py-1 text-sm font-semibold text-muted-foreground transition-colors hover:bg-accent hover:text-accent-foreground"
-                              >
-                                <ScanEyeIcon className="size-3.5" />
-                                Ver la calle
-                              </a>
-                            </>
-                          )}
-                          {!urls && place.address && (
-                            /* Sin ubicación verificada: se busca la dirección
-                               publicada, no un punto nuestro. */
-                            <a
-                              href={googleMapsSearch(
-                                `${place.address}, ${commune.name}, Chile`
-                              )}
+                              href={urls.llegar}
                               target="_blank"
                               rel="noopener noreferrer"
                               className="inline-flex min-h-9 items-center gap-1.5 rounded-full border px-3.5 py-1 text-sm font-semibold text-muted-foreground transition-colors hover:bg-accent hover:text-accent-foreground"
                             >
-                              <SearchIcon className="size-3.5" />
-                              Buscar la dirección en Maps
+                              <NavigationIcon className="size-3.5" />
+                              Cómo llegar
                             </a>
-                          )}
-                          {hasCoords && withMap && (
-                            /* Mismo documento: el mapa escucha el cambio de #. */
                             <a
-                              href={`#${place.id}`}
+                              href={urls.calle}
+                              target="_blank"
+                              rel="noopener noreferrer"
                               className="inline-flex min-h-9 items-center gap-1.5 rounded-full border px-3.5 py-1 text-sm font-semibold text-muted-foreground transition-colors hover:bg-accent hover:text-accent-foreground"
                             >
-                              <MapIcon className="size-3.5" />
-                              Ver en el mapa
+                              <ScanEyeIcon className="size-3.5" />
+                              Ver la calle
                             </a>
-                          )}
-                          {hasCoords && !withMap && commune.features.realMap && (
-                            <Link
-                              href={`/${commune.id}/mapa#${place.id}`}
-                              className="inline-flex min-h-9 items-center gap-1.5 rounded-full border px-3.5 py-1 text-sm font-semibold text-muted-foreground transition-colors hover:bg-accent hover:text-accent-foreground"
-                            >
-                              <MapIcon className="size-3.5" />
-                              Ver en el mapa
-                            </Link>
-                          )}
-                        </div>
+                          </>
+                        )}
+                        {!urls && place.address && (
+                          /* Sin ubicación verificada: se busca la dirección
+                             publicada, no un punto nuestro. */
+                          <a
+                            href={googleMapsSearch(
+                              `${place.address}, ${commune.name}, Chile`
+                            )}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex min-h-9 items-center gap-1.5 rounded-full border px-3.5 py-1 text-sm font-semibold text-muted-foreground transition-colors hover:bg-accent hover:text-accent-foreground"
+                          >
+                            <SearchIcon className="size-3.5" />
+                            Buscar la dirección en Maps
+                          </a>
+                        )}
+                        {hasCoords && withMap && (
+                          /* Mismo documento: el mapa escucha el cambio de #. */
+                          <a
+                            href={`#${place.id}`}
+                            className="inline-flex min-h-9 items-center gap-1.5 rounded-full border px-3.5 py-1 text-sm font-semibold text-muted-foreground transition-colors hover:bg-accent hover:text-accent-foreground"
+                          >
+                            <MapIcon className="size-3.5" />
+                            Ver en el mapa
+                          </a>
+                        )}
+                        {hasCoords && !withMap && commune.features.realMap && (
+                          <Link
+                            href={`/${commune.id}/mapa#${place.id}`}
+                            className="inline-flex min-h-9 items-center gap-1.5 rounded-full border px-3.5 py-1 text-sm font-semibold text-muted-foreground transition-colors hover:bg-accent hover:text-accent-foreground"
+                          >
+                            <MapIcon className="size-3.5" />
+                            Ver en el mapa
+                          </Link>
+                        )}
                       </div>
-                    </CardContent>
-                  </Card>
-                );
-              })}
-            </div>
-          </section>
-        );
-      })}
+                    </div>
+                  </CardContent>
+                </Card>
+              );
+            })}
+          </div>
+        </section>
+      ))}
     </div>
   );
 }

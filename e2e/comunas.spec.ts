@@ -8,7 +8,7 @@ import { publicSections } from "@/config/sections";
 import { siteUrl } from "@/config/site";
 import { getCommuneBoundary } from "@/lib/repositories";
 
-import { expect, test } from "./fixtures";
+import { expect, expectNoOverflow, test } from "./fixtures";
 
 /*
  * Lo que debe cumplir toda comuna que se pueda abrir. La lista sale del
@@ -66,6 +66,13 @@ test.describe("Portal", () => {
     await main.locator(`a[href="/${last.id}"]`).click();
     await expect(page).toHaveURL(new RegExp(`/${last.id}$`));
     await expect(page.getByRole("heading", { level: 1 })).toHaveText(last.name);
+  });
+
+  test("no se sale por el costado", async ({ page, isMobile }) => {
+    for (const path of ["/", "/nosotros"]) {
+      await page.goto(path);
+      await expectNoOverflow(page, path, isMobile);
+    }
   });
 
   test("títulos y descripciones no se repiten entre comunas", async ({
@@ -285,14 +292,25 @@ for (const commune of communes) {
       await expect(whole).toHaveText(`${total} lugares en el mapa`);
     });
 
-    test("ninguna página se sale por el costado", async ({ page }) => {
+    test("el índice de fichas lleva a cada grupo de lugares", async ({
+      page,
+    }) => {
+      await page.goto(`${base}/mapa`);
+      const index = page.getByRole("navigation", { name: "Grupos de lugares" });
+      test.skip((await index.count()) === 0, "Con dos grupos no hace falta");
+      await index.getByRole("link", { name: /^Salud/ }).click();
+      await expect(page).toHaveURL(/#fichas-salud$/);
+      await expect(page.locator("#fichas-salud")).toBeInViewport();
+    });
+
+    test("ninguna página se sale por el costado", async ({
+      page,
+      isMobile,
+    }) => {
       test.slow();
       for (const path of [base, ...sections.map((s) => `${base}/${s.path}`)]) {
         await page.goto(path);
-        const extra = await page.evaluate(
-          () => document.documentElement.scrollWidth - window.innerWidth
-        );
-        expect(extra, path).toBeLessThanOrEqual(0);
+        await expectNoOverflow(page, path, isMobile);
       }
     });
   });

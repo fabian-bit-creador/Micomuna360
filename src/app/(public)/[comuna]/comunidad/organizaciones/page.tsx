@@ -88,7 +88,7 @@ export default async function OrganizacionesPage({
                     {sectorName(org.sectorId)}
                   </span>
                 </div>
-                <h3 className="font-bold text-primary">{org.name}</h3>
+                <h2 className="font-bold text-primary">{org.name}</h2>
                 <p className="text-sm text-muted-foreground">
                   {org.description}
                 </p>

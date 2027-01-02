@@ -28,7 +28,7 @@ export function PhotoFigure({
         priority={priority}
         className={cn("h-auto w-full object-cover", imageClassName)}
       />
-      <figcaption className="px-1 pt-1.5 text-[11px] text-muted-foreground">
+      <figcaption className="px-1 pt-1.5 text-xs text-muted-foreground">
         Foto:{" "}
         <a
           href={photo.sourceUrl}

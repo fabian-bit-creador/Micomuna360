@@ -291,7 +291,7 @@ async function communeFacts(commune: CommuneConfig): Promise<Fact[]> {
       value: String(health),
       label: "centros de salud",
       detail: "en el mapa, con dirección y teléfono",
-      href: `${base}/mapa#fichas`,
+      href: `${base}/mapa#fichas-salud`,
     });
   }
   if (markets.length) {
@@ -498,7 +498,7 @@ export async function PilotoHome({ commune }: { commune: CommuneConfig }) {
                 >
                   <a
                     href={telHref(phone.number)}
-                    className="flex min-h-14 items-center gap-3 rounded-md border px-3 py-2 transition-colors hover:border-brand-terracotta hover:bg-brand-terracotta/5"
+                    className="flex min-h-14 items-center gap-3 rounded-md border px-3 py-2 transition-colors hover:border-brand-terracotta hover:bg-brand-terracotta/5 max-[359px]:gap-2 max-[359px]:px-2"
                   >
                     <span
                       className={cn(

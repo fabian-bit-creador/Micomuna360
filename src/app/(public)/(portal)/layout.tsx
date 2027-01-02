@@ -16,7 +16,8 @@ export default function PortalLayout({
       <header className="sticky top-0 z-40 w-full border-b bg-card">
         <SkipLink />
         <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-3 px-4">
-          <Logo />
+          {/* Bajo 360 px queda el isotipo solo: el nombre está en la placa. */}
+          <Logo className="max-[359px]:[&>span]:hidden" />
           <nav className="flex items-center gap-1" aria-label="Principal">
             {/* En el celular no caben los tres: a las comunas lleva el logo. */}
             <Button

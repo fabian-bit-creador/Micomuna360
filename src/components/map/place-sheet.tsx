@@ -198,7 +198,7 @@ export function PlaceSheet({
             loading="lazy"
             className="h-40 w-full rounded-lg object-cover"
           />
-          <figcaption className="pt-1 text-[11px] text-muted-foreground">
+          <figcaption className="pt-1 text-xs text-muted-foreground">
             Foto:{" "}
             <a
               href={place.photo.sourceUrl}

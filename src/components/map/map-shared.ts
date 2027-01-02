@@ -182,7 +182,7 @@ export function popupHtml(place: MapPlace): string {
   return `<div style="min-width:200px">
     ${
       photo
-        ? `<img src="${escapeHtml(photo.src)}"${photo.srcSet ? ` srcset="${escapeHtml(photo.srcSet)}"` : ""} alt="${escapeHtml(photo.alt)}" width="320" height="160" style="display:block;width:100%;height:120px;object-fit:cover;border-radius:6px"><span style="display:block;margin:2px 0 8px;font-size:11px;color:#4b5563">Foto: ${credit(photo.author, photo.sourceUrl)} · ${credit(photo.license, photo.licenseUrl)}</span>`
+        ? `<img src="${escapeHtml(photo.src)}"${photo.srcSet ? ` srcset="${escapeHtml(photo.srcSet)}"` : ""} alt="${escapeHtml(photo.alt)}" width="320" height="160" style="display:block;width:100%;height:120px;object-fit:cover;border-radius:6px"><span style="display:block;margin:2px 0 8px;font-size:12px;color:#4b5563">Foto: ${credit(photo.author, photo.sourceUrl)} · ${credit(photo.license, photo.licenseUrl)}</span>`
         : ""
     }
     <strong style="display:block;font-size:14px;padding-right:14px">${escapeHtml(place.name)}</strong>

@@ -17,7 +17,7 @@ import {
   getRegionalFinances,
 } from "@/lib/repositories";
 
-import { expect, test } from "./fixtures";
+import { expect, expectNoOverflow, test } from "./fixtures";
 
 /*
  * Comparador de finanzas municipales (/finanzas). Existe con dos comunas
@@ -241,6 +241,11 @@ test.describe("Comparador", () => {
     expect(await page.getByRole("main").innerText()).not.toMatch(
       /\bNaN\b|Infinity|∞/
     );
+  });
+
+  test("no se sale por el costado", async ({ page, isMobile }) => {
+    await page.goto("/finanzas");
+    await expectNoOverflow(page, "/finanzas", isMobile);
   });
 
   test("se llega desde el portal y desde el balance de una comuna", async ({

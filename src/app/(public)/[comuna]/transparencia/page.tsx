@@ -172,7 +172,11 @@ export default async function TransparenciaPage({
             </p>
             {portalSource && (
               <>
-                <Button asChild size="sm" className="mt-4">
+                <Button
+                  asChild
+                  size="sm"
+                  className="mt-4 h-auto min-h-8 max-w-full py-1.5 whitespace-normal"
+                >
                   <a
                     href={portalSource.url}
                     target="_blank"

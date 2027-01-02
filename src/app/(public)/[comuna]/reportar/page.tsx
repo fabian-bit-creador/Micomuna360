@@ -83,7 +83,7 @@ export default async function ReportarPage({
                   {i + 1}
                 </span>
               </div>
-              <h3 className="font-bold">{step.title}</h3>
+              <h2 className="font-bold">{step.title}</h2>
               <p className="mt-1 text-sm text-muted-foreground">
                 {step.description}
               </p>

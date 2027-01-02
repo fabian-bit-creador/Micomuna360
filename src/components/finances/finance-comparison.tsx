@@ -504,7 +504,7 @@ export function FinanceComparison({
               </p>
               <div
                 role="region"
-                aria-labelledby="cifras"
+                aria-label="Tabla con las cifras exactas"
                 tabIndex={0}
                 className="mt-3 overflow-x-auto rounded-lg border bg-card focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-none"
               >

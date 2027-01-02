@@ -35,7 +35,7 @@ export function CommuneSwitcher({
   return (
     <DropdownMenu>
       <DropdownMenuTrigger
-        aria-label={`Comuna: ${current.name}${current.note ? ` (${current.note})` : ""}. Cambiar comuna`}
+        aria-label={`Comuna: ${current.name}${current.note ? `, ${current.note}` : ""}. Cambiar comuna`}
         className={cn(
           "inline-flex min-h-9 min-w-0 cursor-pointer items-center gap-1 rounded-md px-1.5 py-1 font-display text-base font-bold whitespace-nowrap text-primary outline-none hover:bg-accent focus-visible:ring-[3px] focus-visible:ring-ring/50",
           current.note && "text-brand-amber-ink"

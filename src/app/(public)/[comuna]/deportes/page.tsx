@@ -180,7 +180,7 @@ export default async function DeportesPage({
             <span className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-brand-amber/20 text-brand-amber-ink">
               <UsersIcon className="size-6" />
             </span>
-            <div className="text-sm">
+            <div className="min-w-0 text-sm">
               <h2 className="text-base font-bold">Talleres de barrio</h2>
               <p className="mt-1 text-muted-foreground">
                 Zumba, fútbol, yoga y más en sedes vecinales, canchas y
@@ -191,8 +191,10 @@ export default async function DeportesPage({
                 href="mailto:contacto@pintanadeportes.cl"
                 className="mt-2 inline-flex min-h-9 items-center gap-1.5 font-semibold text-brand-teal-ink hover:underline"
               >
-                <MailIcon className="size-4" />
-                contacto@pintanadeportes.cl
+                <MailIcon className="size-4 shrink-0" />
+                <span className="min-w-0 [overflow-wrap:anywhere]">
+                  contacto@pintanadeportes.cl
+                </span>
               </a>
             </div>
           </CardContent>
