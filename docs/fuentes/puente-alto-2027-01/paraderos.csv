@@ -1,0 +1,1000 @@
+codigo,nombre,lat,lng
+PE1305,PE1305-Troncal Sn. Francisco / esq. 4 Oriente,-33.570336,-70.610806
+PE138,PE138-Parada 1 / Paradero 27 Av.Vicuña Mackenna,-33.565676,-70.584416
+PF1,PF1-Parada / Colegio Mayor,-33.561566,-70.556639
+PF10,PF10-Parada 2 / Paradero 26 Av. La Florida,-33.559573,-70.558040
+PF100,PF100-Parada / Paradero 35 Av.Vicuña Mackenna,-33.591567,-70.579299
+PF1000,PF1000-Independencia / esq. Coquimbo,-33.601160,-70.583473
+PF1001,PF1001-Independencia / esq. Alto Pinar,-33.601044,-70.581973
+PF1002,PF1002-Parada 5 / (M) Las Mercedes,-33.600609,-70.578279
+PF1003,PF1003-Juan de Dios Malebrán / esq. Avenida Ossa,-33.595188,-70.590337
+PF1004,PF1004-Juan de Dios Malebrán / esq. Av. San Carlos,-33.599402,-70.588717
+PF1005,PF1005-Juan de Dios Malebrán / esq. Avenida Ossa,-33.595791,-70.589724
+PF1006,PF1006-El Peral / esq. Parque Peñalolén,-33.571528,-70.573464
+PF1007,PF1007-Parque El Arrayán / esq. Río Claro,-33.571053,-70.575450
+PF1008,PF1008-Avenida México / esq. Cerro Sn.Cristóbal,-33.595307,-70.558464
+PF1009,PF1009-Santa Elena / esq. Pedro Lagos,-33.611662,-70.572585
+PF101,PF101-Parada 2 / (M) Protectora de la Infancia,-33.588743,-70.579853
+PF1010,PF1010-Rosa Ester / esq. Los Cipreses,-33.580345,-70.606339
+PF1011,PF1011-Creta / esq. Pasaje América,-33.581127,-70.603138
+PF1012,PF1012-Bahía Catalina / esq. Psje. Cabo Leones,-33.575587,-70.608299
+PF1013,PF1013-Bahía Catalina / esq. Clavel del Aire,-33.572231,-70.608997
+PF1014,PF1014-9 de Agosto / esq. Est. Los Álamos,-33.620343,-70.617847
+PF1015,PF1015-9 de Agosto / esq. Castro,-33.619152,-70.617880
+PF1016,PF1016-Cardenal C. Oviedo / esq. Barceloneta 1 Pte.,-33.597586,-70.550733
+PF1017,PF1017-Cardenal C. Oviedo / esq. Av. San Carlos,-33.596107,-70.552594
+PF1018,PF1018-Lagunillas / esq. Castro,-33.618437,-70.617370
+PF1019,PF1019-Lagunillas / esq. Av. Juanita,-33.618327,-70.613255
+PF102,PF102-Parada 2 / Paradero 33 Av.Vicuña Mackenna,-33.586295,-70.580325
+PF1020,PF1020-Lagunillas / esq. Est. Sierra Nevada,-33.618251,-70.615082
+PF1021,PF1021-Avenida Tobalaba / esq. Av. San Carlos,-33.591566,-70.542431
+PF1022,PF1022-4 Oriente / esq. Pasaje La Pepita,-33.626881,-70.597053
+PF1023,PF1023-4 Oriente / esq. Pasaje Las Hojas,-33.629070,-70.596512
+PF1024,PF1024-4 Oriente / esq. Pasaje El Polen,-33.626488,-70.596996
+PF1025,PF1025-4 Oriente / esq. Pasaje Las Hojas,-33.629081,-70.596385
+PF1027,PF1027-Nemesio Vicuña / esq. Jose M. Irarrázaval,-33.607365,-70.570548
+PF1028,PF1028-Nocedal / esq. Conquistadores,-33.630768,-70.592828
+PF1029,PF1029-Nonato Coo / esq. Lican-Ray,-33.566461,-70.572692
+PF103,PF103-Parada 2 / Paradero 32 Av.Vicuña Mackenna,-33.582936,-70.580962
+PF1030,PF1030-Pedro Duarte / esq. 4 Oriente,-33.611291,-70.602043
+PF1031,PF1031-Avenida San Carlos / esq. Troncal Sn.Francisco,-33.595144,-70.546924
+PF1032,PF1032-Avenida San Carlos / esq. Atenas,-33.599715,-70.590557
+PF1033,PF1033-Parada 2 / Colegio Alicante del Valle,-33.595393,-70.547540
+PF1034,PF1034-Avenida San Carlos / esq. Avenida Tobalaba,-33.591792,-70.542714
+PF1035,PF1035-Parada 3 / Colegio Los Olmos,-33.599144,-70.584243
+PF1036,PF1036-La Primavera / esq. Ejército Libertador,-33.593166,-70.595352
+PF1037,PF1037-La Primavera / esq. J. de Dios Malebrán,-33.592844,-70.590940
+PF1038,PF1038-Camino Internacional / esq. 4 Oriente,-33.631144,-70.595858
+PF1039,PF1039-Camino Internacional / esq. Valle Central,-33.631662,-70.594805
+PF104,PF104-Parada 2 / Paradero 31 Av.Vicuña Mackenna,-33.579601,-70.581609
+PF1040,PF1040-Av. Ejército Libertador / esq. La Primavera,-33.593001,-70.595598
+PF1041,PF1041-Av. Troncal Las Torres / esq. Av. Nueva Tobalaba,-33.593717,-70.540946
+PF1042,PF1042-Troncal Sn. Francisco / esq. Las Nieves Ote.,-33.589458,-70.555809
+PF105,PF105-Parada 6 / Paradero 31 Av.Vicuña Mackenna,-33.579370,-70.582973
+PF106,PF106-Avenida Gabriela / esq. Apolo,-33.579718,-70.585530
+PF1066,PF1066-El Peral / esq. Cerro Loma Larga,-33.570785,-70.553756
+PF1067,PF1067-El Peral / esq. Las Campanillas,-33.571567,-70.550241
+PF1069,PF1069-Ignacio Domeyko / esq. Av. Eduardo Cordero,-33.605000,-70.567895
+PF107,PF107-Avenida Gabriela / esq. Junquillar-Poniente,-33.580286,-70.589719
+PF1070,PF1070-José Luis Coo / esq. Ignacio Domeyko,-33.608231,-70.567651
+PF108,PF108-Avenida Gabriela / esq. J. de Dios Malebrán,-33.580637,-70.592269
+PF1084,PF1084-Troncal Sn. Francisco / esq. Valle Casa Blanca,-33.577053,-70.576066
+PF109,PF109-Avenida Gabriela / esq. Ejército Libertador,-33.581149,-70.596050
+PF1095,PF1095-El Peral / esq. Psje. Divisadero,-33.572142,-70.548804
+PF1096,PF1096-El Peral / esq. Loma Alta,-33.573905,-70.545518
+PF1097,PF1097-El Peral / esq. Loma Alta,-33.573607,-70.546084
+PF1098,PF1098-Avenida El Peral / esq. Av. Canal de la Luz,-33.575525,-70.540601
+PF1099,PF1099-El Peral / esq. Av.Canal de la Luz,-33.575189,-70.540520
+PF11,PF11-Parada / Paradero 25 Av. La Florida,-33.557518,-70.559708
+PF110,PF110-Avenida Gabriela / esq. De Las Lunas,-33.581601,-70.599384
+PF1100,PF1100-Eusebio Lillo / esq. Isla Cap.Aracena,-33.562408,-70.564036
+PF1101,PF1101-Eusebio Lillo / esq. Mercedes Mann,-33.564297,-70.563647
+PF1103,PF1103-Avenida México / esq. Lican-Ray,-33.564745,-70.567478
+PF1104,PF1104-Avenida México / esq. Av. Los Toros,-33.567258,-70.566889
+PF1105,PF1105-Av. Paseo Pie Andino / esq. Domingo Tocornal,-33.601103,-70.556402
+PF1106,PF1106-Av. Paseo Pie Andino / esq. Cerro Pochoco,-33.603018,-70.555080
+PF1107,PF1107-Arturo Prat / esq. Hno. Gumercindo,-33.615878,-70.594102
+PF1108,PF1108-Acceso Sur Calet.-Norte / esq. Pasaje 4,-33.633393,-70.619959
+PF1109,PF1109-Quitalmahue / esq. Aguas Abajo,-33.633419,-70.624744
+PF111,PF111-Avenida Gabriela / esq. Vicuña,-33.581889,-70.601511
+PF1110,PF1110-Quitalmahue / esq. Aguas Abajo,-33.633580,-70.624586
+PF1111,PF1111-Arturo Prat / esq. Ecuador,-33.614819,-70.582882
+PF1112,PF1112-Arturo Prat / esq. 8 de Febrero,-33.613979,-70.576187
+PF1113,PF1113-Weber / esq. T. de Calcuta 2 Ote.,-33.628378,-70.603016
+PF1114,PF1114-Weber / esq. M. de Caridad 1 Nte.,-33.628838,-70.605192
+PF1115,PF1115-Weber / esq. Psje. El Buen Pastor,-33.628668,-70.607768
+PF1116,PF1116-Weber / esq. La India 1 Norte,-33.628281,-70.602886
+PF1117,PF1117-Weber / esq. T. de Calcuta 7 Pte.,-33.628701,-70.605724
+PF1118,PF1118-Weber / esq. Monseñor Alvear,-33.628657,-70.608059
+PF1119,PF1119-Weber / esq. Bartok,-33.628984,-70.609909
+PF112,PF112-Avenida Gabriela / esq. 4 Oriente,-33.582482,-70.605818
+PF1121,PF1121-Avenida Santa Rosa / esq. Av. Eyzaguirre,-33.618963,-70.626498
+PF1122,PF1122-Avenida Santa Rosa / esq. Fco. Coloane,-33.632883,-70.629596
+PF1123,PF1123-Avenida Santa Rosa / esq. Punta Chilen,-33.627505,-70.628419
+PF1124,PF1124-El Ruiseñor / esq. Chiloé,-33.631257,-70.626735
+PF1126,PF1126-Avenida Eyzaguirre / esq. 4 Oriente,-33.614822,-70.596709
+PF1129,PF1129-Cerro Tronador / esq. Volcan Viedma,-33.579656,-70.609055
+PF113,PF113-Avenida Gabriela / esq. 4 Oriente,-33.582956,-70.609432
+PF1133,PF1133-Troncal Sn. Francisco / esq. Salar de Coposa,-33.570397,-70.610709
+PF1136,PF1136-Creta / esq. Las Ninfas,-33.596107,-70.599868
+PF1137,PF1137-Avenida Chiloé / esq. Puerto Saavedra,-33.596659,-70.602418
+PF1138,PF1138-Avenida Chiloé / esq. Pacífico Sur,-33.595001,-70.601267
+PF1139,PF1139-Cabo Leones / esq. Bahía Catalina,-33.575781,-70.608051
+PF1141,PF1141-Avenida Chiloé / esq. San Pedro,-33.629689,-70.625325
+PF1142,PF1142-El Ruiseñor / esq. Quitalmahue,-33.631380,-70.625422
+PF1143,PF1143-San Pedro / esq. Isla Talcán,-33.629538,-70.628066
+PF1144,PF1144-Av. Circunvalación / esq. Psje. Las. Golondrinas,-33.615691,-70.560711
+PF1145,PF1145-Arturo Prat / esq. El Amaranto,-33.616399,-70.591377
+PF1146,PF1146-Arturo Prat / esq. José Miguel Carrera,-33.615810,-70.587852
+PF1147,PF1147-Pasaje Los Tilos / esq. 27 de Septiembre,-33.607563,-70.517271
+PF1148,PF1148-Cardenal C. Oviedo / esq. Pasaje 4 Oriente,-33.598312,-70.549550
+PF1149,PF1149-Parada 1 / Colegio Alicante del Valle,-33.595623,-70.547175
+PF1152,PF1152-Avenida Juanita / esq. Cafernaum,-33.631279,-70.611295
+PF1154,PF1154-Avenida Chiloé / esq. Las Ninfas,-33.596477,-70.602198
+PF1155,PF1155-Coquimbo / esq. Psje. Porto Alegre,-33.592420,-70.585345
+PF1156,PF1156-Parada 2 / Colegio Los Olmos,-33.599082,-70.585542
+PF1157,PF1157-Avenida San Carlos / esq. Ejército Libertador,-33.600176,-70.594063
+PF1158,PF1158-Av. Jorge Ross Ossa / esq. Creta,-33.596972,-70.596743
+PF1159,PF1159-Av. Ejército Libertador / esq. Av. San Carlos,-33.598276,-70.594903
+PF116,PF116-Camino El Retiro / esq. Apóstol Bartolomé,-33.623235,-70.627544
+PF1160,PF1160-Avenida San Carlos / esq. J. de Dios Malebrán,-33.599771,-70.590167
+PF1161,PF1161-Parada 1 / Colegio Los Olmos,-33.599188,-70.585673
+PF1162,PF1162-Luis Matte Larraín / esq. Psje. Los Molles,-33.586371,-70.583736
+PF1163,PF1163-Parada / INACAP Puente Alto,-33.586050,-70.581371
+PF1164,PF1164-Paso Alto / esq. Cerro Polleras,-33.592273,-70.538435
+PF1165,PF1165-Paso Alto / esq. Nevado Juncal,-33.589879,-70.538705
+PF1166,PF1166-Av. Canal de la Luz -Poniente / esq. Glaciar Marmolejo,-33.590244,-70.536201
+PF1167,PF1167-Cerro Litoria / esq. Caletera C. Henríquez,-33.592864,-70.536538
+PF1168,PF1168-Avenida San Carlos / esq. Avenida Tobalaba,-33.591223,-70.542328
+PF1169,PF1169-Parada / INACAP Puente Alto,-33.586034,-70.582642
+PF117,PF117-Camino El Retiro / esq. Apóstol Tomás,-33.621360,-70.627081
+PF1170,PF1170-Luis Matte Larraín / esq. Coquimbo,-33.586357,-70.584814
+PF1171,PF1171-Camino El Rodeo / esq. El Relato,-33.627213,-70.601374
+PF1174,PF1174-Camino El Rodeo / esq. Weber,-33.627405,-70.601467
+PF1175,PF1175-Av. Ejército Libertador / esq. Av. Jorge Ross Ossa,-33.597693,-70.594666
+PF1176,PF1176-Av. Jorge Ross Ossa / esq. Puerto Octay,-33.597283,-70.601275
+PF1177,PF1177-Avenida San Carlos / esq. Plaza Magna,-33.600357,-70.593659
+PF1178,PF1178-Coquimbo / esq. Pasaje Asís,-33.597537,-70.584307
+PF1179,PF1179-Los Suspiros / esq. Lago Cabera,-33.614101,-70.525759
+PF1180,PF1180-Los Suspiros / esq. El Parrón Sur,-33.614029,-70.525714
+PF1181,PF1181-El Maitén / esq. Lago Alegre,-33.613863,-70.528212
+PF1182,PF1182-Avenida Tobalaba / esq. Las Torres,-33.593608,-70.541303
+PF1183,PF1183-Av. Troncal Las Torres / esq. Av. Camilo Henríquez,-33.593307,-70.539423
+PF1184,PF1184-El Volcán / esq. Los Cerezos,-33.610113,-70.524384
+PF1185,PF1185-Los Suspiros / esq. Lago Cayutué,-33.611497,-70.524786
+PF1186,PF1186-El Maitén / esq. El Parrón Sur,-33.613947,-70.528699
+PF1187,PF1187-El Maitén / esq. Lago Navarino,-33.610508,-70.529683
+PF1188,PF1188-San Pedro / esq. Cole Cole,-33.625556,-70.600556
+PF1189,PF1189-San Pedro / esq. Acceso Sur Calet.-Norte,-33.624722,-70.598889
+PF1190,PF1190-San Pedro / esq. Cole Cole,-33.625000,-70.600278
+PF1191,PF1191-Av. Jorge Ross Ossa / esq. Ejército Libertador,-33.597239,-70.596964
+PF1193,PF1193-Av. Jorge Ross Ossa / esq. Puerto Octay,-33.597406,-70.601803
+PF1194,PF1194-Avenida Juanita / esq. Acceso-Sur Calet.-Norte,-33.631754,-70.611323
+PF1195,PF1195-Av. Ejército Libertador / esq. Independencia,-33.602652,-70.593555
+PF1197,PF1197-Av. Ejército Libertador / esq. La Primavera,-33.593392,-70.595427
+PF1198,PF1198-La Primavera / esq. Triwe,-33.594161,-70.605959
+PF1199,PF1199-La Primavera / esq. Psje. Pto. Aysén,-33.594039,-70.604788
+PF12,PF12-Parada / Cementerio Parque El Prado,-33.555356,-70.561497
+PF120,PF120-Parada 2 / Paradero 47 Santa Rosa,-33.615874,-70.626499
+PF1200,PF1200-Acceso Sur Calet.-Norte / esq. Miguel Angel,-33.586699,-70.609488
+PF1201,PF1201-La Primavera / esq. Llongol,-33.593824,-70.603070
+PF1202,PF1202-La Primavera / esq. Pasaje Chadi,-33.593759,-70.603123
+PF1203,PF1203-La Primavera / esq. Pasaje Lolén,-33.594038,-70.605548
+PF1204,PF1204-La Primavera / esq. La Serena,-33.594202,-70.606877
+PF1205,PF1205-Av. Ejército Libertador / esq. Av. Jorge Ross Ossa,-33.599628,-70.594300
+PF1206,PF1206-Av. Camilo Henríquez / esq. Av. San Carlos,-33.591507,-70.540502
+PF1208,PF1208-Av. Paseo Pie Andino / esq. Troncal Sn.Francisco,-33.593013,-70.553545
+PF1209,PF1209-Avenida El Peñón / esq. Las Carmelitas,-33.579906,-70.561048
+PF121,PF121-Parada 2 / Paradero 45 Santa Rosa,-33.610586,-70.626632
+PF1210,PF1210-Avenida San Carlos / esq. Cerro Castillo,-33.596465,-70.559369
+PF1211,PF1211-Avenida San Carlos / esq. Calle Cerro Mañio,-33.595639,-70.551270
+PF1213,PF1213-Real Audiencia / esq. Psje. La Capellanía,-33.622624,-70.589378
+PF122,PF122-Parada 1 / Portal Concha Y Toro,-33.572436,-70.583191
+PF123,PF123-Parada 1 / Hospital de Niños,-33.573840,-70.582843
+PF1245,PF1245-Sargento Menadier / esq. Valenzuela Llanos,-33.623631,-70.626735
+PF1246,PF1246-Sargento Menadier / esq. Quitalmahue,-33.623597,-70.624337
+PF1247,PF1247-Sargento Menadier / esq. Avenida Chiloé,-33.623299,-70.621288
+PF1248,PF1248-Sargento Menadier / esq. Avenida Chiloé,-33.623060,-70.620475
+PF1249,PF1249-Sargento Menadier / esq. Quitalmahue,-33.623309,-70.623658
+PF125,PF125-Parada 1 / Paradero 31 Av.Vicuña Mackenna,-33.579067,-70.581810
+PF1250,PF1250-Sargento Menadier / esq. Av. Santa Rosa,-33.623439,-70.626897
+PF1251,PF1251-Avenida San Carlos / esq. J. de Dios Malebrán,-33.599412,-70.588416
+PF1257,PF1257-Avenida San Carlos / esq. Cardenal Oviedo,-33.596062,-70.553146
+PF126,PF126-Balmaceda / esq. 21 de Mayo,-33.611612,-70.574498
+PF1262,PF1262-Paso Alto / esq. Cerro Techado,-33.587374,-70.533888
+PF1263,PF1263-Paso Alto / esq. Loma Redonda 4 -Sur,-33.586223,-70.531736
+PF1264,PF1264-Paso Alto / esq. Loma Redonda 8 Pte.,-33.587185,-70.534010
+PF1265,PF1265-Paso Alto / esq. Loma Redonda 4 Pte.,-33.586150,-70.531989
+PF1266,PF1266-Avenida San Carlos / esq. Cardenal Fresno,-33.593007,-70.544179
+PF1267,PF1267-Avenida San Carlos / esq. Cardenal Fresno,-33.594088,-70.544835
+PF1268,PF1268-Avenida El Peral / esq. Cima Escarpada,-33.575454,-70.537470
+PF1269,PF1269-Avenida El Peral / esq. Av. Canal de la Luz,-33.575169,-70.537966
+PF127,PF127-Parada 2 / Hospital de Niños,-33.574319,-70.582651
+PF1270,PF1270-Avenida El Peral / esq. Paseo Pie Andino,-33.575470,-70.535237
+PF1271,PF1271-Avenida El Peral / esq. Paseo Pie Andino,-33.575180,-70.534812
+PF1272,PF1272-Av. Circunvalación / esq. Noruega,-33.615863,-70.560575
+PF1273,PF1273-Av. Circunvalación / esq. Canal de Chacao,-33.615255,-70.557754
+PF128,PF128-Parada 2 / Portal Concha Y Toro,-33.571334,-70.583253
+PF129,PF129-Parada 4 / (M) Elisa Correa,-33.568365,-70.583828
+PF13,PF13-Parada 2 / Paradero 23 Av. La Florida,-33.552362,-70.563948
+PF130,PF130-Parada 2 / Paradero 27 Av.Vicuña Mackenna,-33.566210,-70.584238
+PF137,PF137-Cabo Leones / esq. Creta-Norte,-33.575330,-70.604458
+PF14,PF14-Parada / Paradero 22 Av. La Florida,-33.549328,-70.566419
+PF142,PF142-Del Caribe / esq. Gran Caimán,-33.581730,-70.578082
+PF143,PF143-Maestro Palomo / esq. C. Aguirres Luco,-33.582706,-70.577589
+PF144,PF144-Maestro Palomo / esq. Luis Valdés,-33.582638,-70.574364
+PF145,PF145-Maestro Palomo / esq. Chayavientos,-33.582584,-70.571501
+PF146,PF146-Maestro Palomo / esq. Apóstol Felipe,-33.582491,-70.569253
+PF147,PF147-Nonato Coo / esq. Domingo Tocornal,-33.601163,-70.565430
+PF148,PF148-Nonato Coo / esq. Av. Eduardo Cordero,-33.604199,-70.564854
+PF149,PF149-Dr. Eduardo Cordero / esq. Calle 1,-33.604070,-70.560045
+PF15,PF15-Parada 2 / Paradero 21 Av. La Florida,-33.547834,-70.567666
+PF150,PF150-Dr. Eduardo Cordero / esq. Tomé,-33.603866,-70.557341
+PF151,PF151-Dr. Eduardo Cordero / esq. Cerro Catedral,-33.603729,-70.555642
+PF152,PF152-Dr. Eduardo Cordero / esq. Cerro Gris,-33.603599,-70.555791
+PF153,PF153-Dr. Eduardo Cordero / esq. Calle 1,-33.603885,-70.559586
+PF154,PF154-Dr. Eduardo Cordero / esq. Alfonso Leng,-33.604358,-70.565069
+PF155,PF155-Nonato Coo / esq. Domingo Tocornal,-33.601518,-70.565254
+PF156,PF156-Nonato Coo / esq. El Octante,-33.599491,-70.565631
+PF157,PF157-Nonato Coo / esq. Av. San Carlos,-33.597269,-70.566055
+PF158,PF158-Maestro Palomo / esq. Chayavientos,-33.582470,-70.571167
+PF159,PF159-Maestro Palomo / esq. Luis Valdés,-33.582557,-70.573981
+PF16,PF16-Avenida México / esq. Caleta Brava,-33.599137,-70.556497
+PF160,PF160-Maestro Palomo / esq. Gran Caimán,-33.582621,-70.577582
+PF161,PF161-Parada 6 / Paradero 32 Av.Vicuña Mackenna,-33.582724,-70.580597
+PF162,PF162-Elisa Correa / esq. Barcelona,-33.569778,-70.590748
+PF163,PF163-Elisa Correa / esq. Los Avellanos,-33.569303,-70.587001
+PF164,PF164-Bahía Catalina / esq. Jazmín de La India,-33.572472,-70.608781
+PF165,PF165-Bahía Catalina / esq. Troncal Sn.Francisco,-33.570195,-70.609172
+PF166,PF166-4 Oriente / esq. Borde Sur,-33.573222,-70.610883
+PF167,PF167-Av. Gabriela Oriente / esq. Orion,-33.576125,-70.578121
+PF168,PF168-Parada 8 / Hospital de Niños,-33.573832,-70.581684
+PF169,PF169-Parada 1 / (M) Elisa Correa,-33.569831,-70.583643
+PF17,PF17-Avenida San Carlos / esq. Cal. El Membrillo,-33.596742,-70.563756
+PF170,PF170-Parada 5 / Hospital de Niños,-33.574047,-70.582275
+PF171,PF171-Av. Gabriela Oriente / esq. Orion,-33.576167,-70.578549
+PF173,PF173-Dr. Eduardo Cordero / esq. Ignacio Domeyko,-33.604729,-70.567731
+PF174,PF174-Dr. Eduardo Cordero / esq. Nemesio Vicuña,-33.605139,-70.570836
+PF175,PF175-Parada 4 / Paradero 39 Av.Vicuña Mackenna,-33.605738,-70.575463
+PF176,PF176-Parada 3 / (M) Plaza de Puente Alto,-33.609610,-70.576021
+PF177,PF177-Avenida Eyzaguirre / esq. Carlos Aguirre Luco,-33.612292,-70.570333
+PF178,PF178-Avenida Eyzaguirre / esq. Valdivia,-33.611713,-70.565583
+PF179,PF179-Avenida Eyzaguirre / esq. Nonato Coo,-33.611356,-70.563615
+PF18,PF18-Avenida San Carlos / esq. Nonato Coo,-33.596894,-70.565816
+PF180,PF180-Avenida Eyzaguirre / esq. Finlandia,-33.610844,-70.561101
+PF181,PF181-Avenida Eyzaguirre / esq. Las Palmeras,-33.610420,-70.559031
+PF182,PF182-Avenida Eyzaguirre / esq. Bom. Luis Vásquez,-33.610193,-70.556375
+PF183,PF183-Avenida Eyzaguirre / esq. Luis Moreno Paz,-33.610110,-70.553667
+PF185,PF185-Avenida Eyzaguirre / esq. Cerro San Esteban,-33.610318,-70.548340
+PF186,PF186-Parada / Lomas de Eyzaguirre,-33.611401,-70.542960
+PF187,PF187-Avenida Eyzaguirre / esq. Los Acacios,-33.609947,-70.540547
+PF188,PF188-27 de Septiembre / esq. El Nogal,-33.608487,-70.537553
+PF189,PF189-27 de Septiembre / esq. Los Espinos,-33.608432,-70.534656
+PF19,PF19-Nonato Coo / esq. Caleta Barquito,-33.595276,-70.566607
+PF190,PF190-27 de Septiembre / esq. Los Alamos,-33.608369,-70.531084
+PF191,PF191-27 de Septiembre / esq. 17 de Marzo,-33.608289,-70.527599
+PF192,PF192-27 de Septiembre / esq. Los Cerezos,-33.608224,-70.524057
+PF194,PF194-El Volcán / esq. Las Higueras,-33.608322,-70.517800
+PF195,PF195-27 de Septiembre / esq. Los Maquis,-33.606801,-70.519832
+PF196,PF196-27 de Septiembre / esq. El Mirador,-33.607966,-70.523010
+PF197,PF197-27 de Septiembre / esq. 17 de Marzo,-33.608208,-70.527048
+PF198,PF198-27 de Septiembre / esq. Los Alamos,-33.608287,-70.530618
+PF199,PF199-27 de Septiembre / esq. Los Espinos,-33.608344,-70.534183
+PF2,PF2-Parada / Liceo Juan Mackenna,-33.563243,-70.555235
+PF20,PF20-Nonato Coo / esq. Las Nieves-Oriente,-33.593096,-70.566439
+PF200,PF200-27 de Septiembre / esq. Av. Eyzaguirre,-33.608413,-70.537941
+PF201,PF201-Avenida Eyzaguirre / esq. Cerro San Esteban,-33.610395,-70.541340
+PF202,PF202-Parada / Lomas de Eyzaguirre,-33.611320,-70.542802
+PF203,PF203-Avenida Eyzaguirre / esq. Cerro San Esteban,-33.610318,-70.548008
+PF204,PF204-Avenida Eyzaguirre / esq. Luis Moreno Paz,-33.609827,-70.553386
+PF205,PF205-Avenida Eyzaguirre / esq. Bom. Luis Vásquez,-33.609914,-70.556150
+PF206,PF206-Avenida Eyzaguirre / esq. Las Palmeras,-33.610076,-70.558922
+PF207,PF207-Avenida Eyzaguirre / esq. Finlandia,-33.610474,-70.560880
+PF208,PF208-Avenida Eyzaguirre / esq. Nonato Coo,-33.610984,-70.563353
+PF209,PF209-Avenida Eyzaguirre / esq. Concepción,-33.611297,-70.564946
+PF21,PF21-Nonato Coo / esq. San Hugo,-33.591273,-70.566803
+PF210,PF210-Avenida Eyzaguirre / esq. Nemesio Vicuña,-33.612092,-70.569695
+PF212,PF212-Parada 5 / (M) Plaza de Puente Alto,-33.609114,-70.574133
+PF213,PF213-Santa Elena / esq. José M. Irarrázaval,-33.607824,-70.573355
+PF214,PF214-Santa Elena / esq. Av. Eduardo Cordero,-33.605795,-70.573778
+PF216,PF216-Dr. Eduardo Cordero / esq. Ignacio Domeyko,-33.604884,-70.568204
+PF217,PF217-Dr. Eduardo Cordero / esq. Nonato Coo,-33.604498,-70.565037
+PF218,PF218-Arturo Prat / esq. Ecuador,-33.614651,-70.582312
+PF219,PF219-Arturo Prat / esq. Paraguay,-33.615087,-70.584785
+PF22,PF22-Nonato Coo / esq. Ángel Pimentel,-33.588839,-70.567497
+PF220,PF220-Arturo Prat / esq. Av.Pdte. S.Allende,-33.615426,-70.586396
+PF221,PF221-Av.Pdte. Salvador Allende / esq. Av. Eyzaguirre,-33.614272,-70.586839
+PF222,PF222-Avenida Eyzaguirre / esq. Ejército Libertador,-33.614338,-70.590519
+PF223,PF223-Parada / Colegio Raulí,-33.614401,-70.593058
+PF224,PF224-Avenida Eyzaguirre / esq. Aurora,-33.614743,-70.595746
+PF225,PF225-Parada / Cementerio Bajos de Mena,-33.615640,-70.603230
+PF226,PF226-Avenida Eyzaguirre / esq. Del Arquitecto,-33.616342,-70.609100
+PF227,PF227-Avenida Eyzaguirre / esq. Avenida Juanita,-33.616823,-70.612959
+PF228,PF228-Avenida Eyzaguirre / esq. Est. Sierra Nevada,-33.617077,-70.615054
+PF229,PF229-Avenida Eyzaguirre / esq. 9 de Agosto,-33.617413,-70.617803
+PF23,PF23-Nonato Coo / esq. Av. L. Matte Larraín,-33.585694,-70.568058
+PF230,PF230-Avenida Eyzaguirre / esq. San Julián,-33.617625,-70.619385
+PF231,PF231-Avenida Eyzaguirre / esq. San Julián,-33.617993,-70.622209
+PF232,PF232-Avenida Eyzaguirre / esq. Santa Juana,-33.618218,-70.623926
+PF233,PF233-Parada 4 / Paradero 48 Santa Rosa,-33.618452,-70.625817
+PF234,PF234-Avenida Eyzaguirre / esq. Las Mariposas,-33.618322,-70.624263
+PF235,PF235-Avenida Eyzaguirre / esq. San Julián,-33.618095,-70.622500
+PF236,PF236-Avenida Eyzaguirre / esq. San Luis,-33.617734,-70.619625
+PF237,PF237-Avenida Eyzaguirre / esq. 9 de Agosto,-33.617536,-70.618114
+PF238,PF238-Avenida Eyzaguirre / esq. Est. Sierra Nevada,-33.617194,-70.615400
+PF239,PF239-Avenida Eyzaguirre / esq. Avenida Juanita,-33.616958,-70.613512
+PF24,PF24-Nonato Coo / esq. Maestro Palomo,-33.582612,-70.568560
+PF240,PF240-Avenida Eyzaguirre / esq. Baños Morales,-33.616755,-70.611887
+PF241,PF241-Avenida Eyzaguirre / esq. San Guillermo,-33.616430,-70.609278
+PF242,PF242-Parada / Cementerio Bajos de Mena,-33.615764,-70.603484
+PF243,PF243-Avenida Eyzaguirre / esq. Aurora,-33.614901,-70.596432
+PF244,PF244-Parada / Colegio Raulí,-33.614511,-70.593410
+PF245,PF245-Avenida Eyzaguirre / esq. Ejército Libertador,-33.614436,-70.591105
+PF246,PF246-Avenida Eyzaguirre / esq. Av.Pdte. S.Allende,-33.614166,-70.587225
+PF247,PF247-Avenida Eyzaguirre / esq. Brasil,-33.613506,-70.585307
+PF248,PF248-Avenida Eyzaguirre / esq. Uruguay,-33.613088,-70.582353
+PF249,PF249-Avenida Eyzaguirre / esq. Tocornal Grez,-33.612670,-70.578864
+PF25,PF25-Nonato Coo / esq. Avenida El Peñón,-33.580368,-70.568920
+PF250,PF250-Avenida Eyzaguirre / esq. Av. Concha y Toro,-33.612383,-70.575562
+PF251,PF251-José Luis Coo / esq. Nemesio Vicuña,-33.608663,-70.570825
+PF252,PF252-Av. Concha y Toro / esq. Sargento Menadier,-33.615992,-70.574778
+PF253,PF253-Av. Concha y Toro / esq. Abate Molina,-33.617757,-70.574474
+PF254,PF254-Av. Concha y Toro / esq. Bernardo O'Higgins,-33.619889,-70.574068
+PF255,PF255-Av. Concha y Toro / esq. San Pedro,-33.621224,-70.573847
+PF256,PF256-Av. Concha y Toro / esq. Claudio Matte P.,-33.624271,-70.575337
+PF257,PF257-Claudio Matte / esq. Tiberio Aranda,-33.627271,-70.577438
+PF258,PF258-Pedro Ramírez / esq. Segundo Poblete,-33.629331,-70.580592
+PF259,PF259-Ángel Pimentel / esq. Psje. Angel Pimentel,-33.627372,-70.579150
+PF26,PF26-Av. Gabriela Oriente / esq. Nonato Coo,-33.576794,-70.570359
+PF260,PF260-Av. Concha y Toro / esq. San Pedro,-33.624084,-70.575086
+PF261,PF261-Av. Concha y Toro / esq. San Pedro,-33.621701,-70.573607
+PF262,PF262-Av. Concha y Toro / esq. Bernardo O'Higgins,-33.620122,-70.573907
+PF264,PF264-Av. Concha y Toro / esq. Sargento Menadier,-33.616911,-70.574341
+PF267,PF267-4 Oriente / esq. Cabo Leones,-33.576004,-70.610363
+PF268,PF268-Cabo Leones / esq. Bahía Catalina,-33.575919,-70.608328
+PF269,PF269-O. Herrera Gutiérrez / esq. Bahía Beafort,-33.576411,-70.603704
+PF27,PF27-Av. Gabriela Oriente / esq. Los Azahares,-33.576501,-70.567721
+PF270,PF270-O. Herrera Gutiérrez / esq. Ejército Libertador,-33.575885,-70.600109
+PF272,PF272-Parada 2 / (M) Hospital Sótero del Río,-33.576891,-70.582001
+PF274,PF274-Troncal Sn. Francisco / esq. La Pilastra,-33.578928,-70.573233
+PF275,PF275-Avenida El Peñón / esq. Nonato Coo,-33.580211,-70.569335
+PF276,PF276-Avenida El Peñón / esq. Santa Paola,-33.580164,-70.566520
+PF277,PF277-Avenida El Peñón / esq. Avenida México,-33.580050,-70.563949
+PF278,PF278-Avenida El Peñón / esq. Las Nieves-Oriente,-33.579807,-70.558909
+PF279,PF279-Las Nieves Oriente / esq. Los Salesianos,-33.582727,-70.558096
+PF28,PF28-Av. Gabriela Oriente / esq. Avenida México,-33.576183,-70.564851
+PF280,PF280-Las Nieves Oriente / esq. Av. L. Matte Larraín,-33.584375,-70.557727
+PF281,PF281-Las Nieves Oriente / esq. Ángel Pimentel,-33.587063,-70.557045
+PF283,PF283-Ramón Venegas / esq. Punta Blanca,-33.583616,-70.555444
+PF284,PF284-Ramón Venegas / esq. El Abanico,-33.581939,-70.555707
+PF285,PF285-Ramón Venegas / esq. Avenida El Peñón,-33.579791,-70.555959
+PF286,PF286-Avenida El Peñón / esq. Angostura,-33.579640,-70.554494
+PF287,PF287-Parada / Mall Plaza Tobalaba - El Peral,-33.571524,-70.556548
+PF288,PF288-El Peral / esq. Las Nieves-Oriente,-33.571934,-70.560786
+PF289,PF289-Las Nieves Oriente / esq. Alejandro Carpinter,-33.569299,-70.562080
+PF29,PF29-Av. Gabriela Oriente / esq. Psje.Carlos Pomar M.,-33.575792,-70.561309
+PF290,PF290-Las Nieves Oriente / esq. Avenida Los Toros,-33.567278,-70.562894
+PF291,PF291-Avenida Los Toros / esq. Navarra,-33.566662,-70.557770
+PF293,PF293-Parada 1 / Hospital El Peral,-33.579149,-70.552003
+PF294,PF294-Avenida El Peñón / esq. Cura de Arz,-33.579437,-70.554444
+PF295,PF295-Ramón Venegas / esq. Paine,-33.579958,-70.556246
+PF296,PF296-Ramón Venegas / esq. El Abanico,-33.581577,-70.555997
+PF297,PF297-Parada / CESFAM Padre Manuel Villaseca,-33.584152,-70.555716
+PF299,PF299-Las Nieves Oriente / esq. Av. L. Matte Larraín,-33.586806,-70.556988
+PF3,PF3-Parada 1 / Mall Plaza Tobalaba,-33.569152,-70.554883
+PF30,PF30-Av. Gabriela Oriente / esq. Nieves Oriente,-33.575659,-70.560102
+PF300,PF300-Las Nieves Oriente / esq. Av. L. Matte Larraín,-33.584710,-70.557517
+PF301,PF301-Las Nieves Oriente / esq. Guanta,-33.583098,-70.557902
+PF302,PF302-Las Nieves Oriente / esq. Avenida El Peñón,-33.579956,-70.558619
+PF303,PF303-Avenida El Peñón / esq. Avenida México,-33.579836,-70.563309
+PF304,PF304-Avenida El Peñón / esq. Las Camelias,-33.579976,-70.566232
+PF305,PF305-Avenida El Peñón / esq. Nonato Coo,-33.580037,-70.568787
+PF31,PF31-Av. Gabriela Oriente / esq. San Fernando,-33.575366,-70.557407
+PF310,PF310-Parada 6 / Hospital de Niños,-33.573928,-70.582311
+PF311,PF311-Parada 3 / (M) Hospital Sótero del Río,-33.577086,-70.582571
+PF313,PF313-Av. Ejército Libertador / esq. Omar Herrera G.,-33.577308,-70.598322
+PF314,PF314-Bahía Fitzroy / esq. Bahía India,-33.572978,-70.601781
+PF315,PF315-Bahía Fitzroy / esq. Creta-Norte,-33.573278,-70.603702
+PF316,PF316-Creta Norte / esq. Cabo Leones,-33.575038,-70.604083
+PF317,PF317-Bahía Catalina / esq. Psje. Cabo De Hornos,-33.574462,-70.608415
+PF319,PF319-Luis Matte Larraín / esq. Blanca,-33.588859,-70.604960
+PF32,PF32-Av. Gabriela Oriente / esq. Av.Camilo Henríquez,-33.574406,-70.554797
+PF320,PF320-Luis Matte Larraín / esq. Creta,-33.588319,-70.601321
+PF322,PF322-Luis Matte Larraín / esq. El Abra,-33.587944,-70.598629
+PF323,PF323-Luis Matte Larraín / esq. Ejército Libertador,-33.587711,-70.596855
+PF324,PF324-Luis Matte Larraín / esq. J. de Dios Malebrán,-33.586960,-70.591358
+PF325,PF325-Juan de Dios Malebrán / esq. Matico,-33.584001,-70.591734
+PF326,PF326-Juan de Dios Malebrán / esq. Avenida Gabriela,-33.580918,-70.592328
+PF33,PF33-Av. Gabriela Oriente / esq. San Gabriel,-33.574391,-70.555171
+PF331,PF331-Avenida México / esq. Ángel Pimentel,-33.587914,-70.563225
+PF332,PF332-Avenida México / esq. San Hugo,-33.590373,-70.561709
+PF333,PF333-Avenida México / esq. Las Nieves-Oriente,-33.592257,-70.560649
+PF334,PF334-Avenida México / esq. Cerro Sn.Cristóbal,-33.594815,-70.559014
+PF335,PF335-Avenida México / esq. Av. San Carlos,-33.596152,-70.558197
+PF339,PF339-Tomé / esq. Domingo Tocornal,-33.601098,-70.558005
+PF34,PF34-Av. Gabriela Oriente / esq. Nev. Ojos del Salado,-33.575244,-70.557634
+PF342,PF342-Avenida México / esq. San Alberto,-33.594098,-70.559209
+PF343,PF343-Avenida México / esq. Las Nieves-Oriente,-33.592517,-70.560127
+PF344,PF344-Avenida México / esq. San Hugo,-33.590562,-70.561351
+PF345,PF345-Avenida México / esq. Ángel Pimentel,-33.588653,-70.562509
+PF35,PF35-Av. Gabriela Oriente / esq. Las Nieves-Oriente,-33.575472,-70.559783
+PF350,PF350-Av. Gabriela Oriente / esq. La Campiña,-33.576770,-70.575907
+PF351,PF351-Juan de Dios Malebrán / esq. El Palqui,-33.584038,-70.591862
+PF352,PF352-Juan de Dios Malebrán / esq. Av. L. Matte Larraín,-33.586692,-70.591309
+PF353,PF353-Luis Matte Larraín / esq. Mesa Mavida,-33.586881,-70.591545
+PF354,PF354-Luis Matte Larraín / esq. Ejército Libertador,-33.587528,-70.596280
+PF355,PF355-Luis Matte Larraín / esq. Tignamar,-33.587875,-70.598810
+PF356,PF356-Luis Matte Larraín / esq. Mulliri,-33.588084,-70.600399
+PF357,PF357-Luis Matte Larraín / esq. La Fragua,-33.588811,-70.605329
+PF359,PF359-Las Nieves Oriente / esq. Av. Gabriela Oriente,-33.575210,-70.560107
+PF36,PF36-Av. Gabriela Oriente / esq. Anakena,-33.575700,-70.561870
+PF360,PF360-Las Nieves Oriente / esq. Valle Central,-33.577139,-70.559533
+PF361,PF361-Las Nieves Oriente / esq. Avenida El Peñón,-33.579381,-70.558885
+PF365,PF365-Las Nieves Oriente / esq. Líbano,-33.592495,-70.563221
+PF366,PF366-Las Nieves Oriente / esq. Nonato Coo,-33.592702,-70.566249
+PF367,PF367-Las Nieves Oriente / esq. Troncal Sn.Francisco,-33.593309,-70.569370
+PF368,PF368-Las Nieves Oriente / esq. Nemesio Vicuña,-33.593590,-70.572643
+PF369,PF369-Avenida San Carlos / esq. Av. Concha y Toro,-33.597663,-70.574978
+PF37,PF37-Av. Gabriela Oriente / esq. Avenida México,-33.575979,-70.564427
+PF370,PF370-Parada 6 / Paradero 37 Av.Vicuña Mackenna,-33.597899,-70.577677
+PF371,PF371-Avenida San Carlos / esq. Parque Italia,-33.598567,-70.581641
+PF372,PF372-Avenida San Carlos / esq. Coquimbo,-33.598858,-70.583791
+PF373,PF373-Coquimbo / esq. Av. J. Ross Ossa-Norte,-33.595708,-70.584602
+PF374,PF374-Coquimbo / esq. Los Robles,-33.590844,-70.585485
+PF375,PF375-Coquimbo / esq. Los Castaños,-33.588592,-70.585893
+PF376,PF376-Luis Matte Larraín / esq. Pampa Tamarugal,-33.586305,-70.587238
+PF377,PF377-Creta / esq. Mauvidanche,-33.591264,-70.600699
+PF379,PF379-Creta / esq. Verónica,-33.591257,-70.600572
+PF38,PF38-Av. Gabriela Oriente / esq. Los Azahares,-33.576230,-70.566667
+PF380,PF380-Creta / esq. Av. L. Matte Larraín,-33.588389,-70.601046
+PF381,PF381-Luis Matte Larraín / esq. Paihuano,-33.586458,-70.587672
+PF382,PF382-Coquimbo / esq. Las Vilcas,-33.588799,-70.585985
+PF383,PF383-Coquimbo / esq. Los Robles,-33.590477,-70.585683
+PF384,PF384-Coquimbo / esq. Av. J. Ross Ossa-Sur,-33.595813,-70.584728
+PF385,PF385-Coquimbo / esq. Av. San Carlos,-33.598744,-70.584203
+PF386,PF386-Avenida San Carlos / esq. Alto Pinar,-33.598811,-70.582039
+PF387,PF387-Parada 3 / Municipalidad de Puente Alto,-33.594237,-70.578181
+PF388,PF388-Las Nieves Oriente / esq. Puerto Mayor,-33.594093,-70.575647
+PF389,PF389-Las Nieves Oriente / esq. Nemesio Vicuña,-33.593848,-70.573475
+PF39,PF39-Av. Gabriela Oriente / esq. Nonato Coo,-33.576593,-70.569983
+PF390,PF390-Las Nieves Oriente / esq. Troncal Sn.Francisco,-33.593501,-70.569667
+PF391,PF391-Las Nieves Oriente / esq. Nonato Coo,-33.592910,-70.566724
+PF392,PF392-Las Nieves Oriente / esq. Cerro Sta. Lucía,-33.592758,-70.564503
+PF393,PF393-Las Nieves Oriente / esq. Avenida México,-33.592465,-70.560631
+PF396,PF396-Las Nieves Oriente / esq. Valle Central,-33.577717,-70.559241
+PF397,PF397-Las Nieves Oriente / esq. Av. Gabriela Oriente,-33.575805,-70.559807
+PF398,PF398-Las Nieves Oriente / esq. Avenida El Peral,-33.572278,-70.560867
+PF399,PF399-Creta / esq. Sagasca,-33.586103,-70.601508
+PF4,PF4-Av. Camilo Henríquez / esq. Av. Gabriela Oriente,-33.574032,-70.554839
+PF40,PF40-Nonato Coo / esq. Avenida El Peñón,-33.579837,-70.569182
+PF400,PF400-Miguel Ángel / esq. Rodas,-33.584131,-70.600960
+PF402,PF402-Av. Gabriela Oriente / esq. El Capitel,-33.576955,-70.572472
+PF405,PF405-Diego Portales / esq. Casa Real,-33.559661,-70.550807
+PF406,PF406-Diego Portales / esq. Camino de La Viña,-33.560284,-70.547799
+PF407,PF407-Diego Portales / esq. Cam. del Acueducto,-33.561119,-70.543895
+PF408,PF408-Diego Portales / esq. Monte Verde,-33.560857,-70.543678
+PF409,PF409-Diego Portales / esq. Sta. Rosa del Peral,-33.559994,-70.547809
+PF41,PF41-Nonato Coo / esq. Maestro Palomo,-33.582227,-70.568735
+PF410,PF410-Diego Portales / esq. La Marquesa,-33.559277,-70.551150
+PF411,PF411-Diego Portales / esq. Avenida Tobalaba,-33.558700,-70.553803
+PF412,PF412-Diego Portales / esq. Pasaje Escarcha,-33.558876,-70.555970
+PF413,PF413-Av. Gabriela Oriente / esq. Ciprés de Guaitecas,-33.576783,-70.572152
+PF416,PF416-Creta / esq. Sagasca,-33.585727,-70.601649
+PF417,PF417-Creta / esq. Av. L. Matte Larraín,-33.588119,-70.601218
+PF418,PF418-Domingo Tocornal / esq. Los Diaguitas,-33.600910,-70.560298
+PF419,PF419-Domingo Tocornal / esq. Nonato Coo,-33.601245,-70.565015
+PF42,PF42-Nonato Coo / esq. Av. L. Matte Larraín,-33.585304,-70.568241
+PF420,PF420-Domingo Tocornal / esq. Ignacio Domeyko,-33.601679,-70.568374
+PF424,PF424-Parada 3 / Paradero 37 Av.Vicuña Mackenna,-33.598019,-70.576894
+PF425,PF425-Avenida San Carlos / esq. Pedro Montt Montt,-33.597829,-70.574663
+PF426,PF426-Avenida San Carlos / esq. Nemesio Vicuña,-33.597642,-70.572670
+PF427,PF427-Avenida San Carlos / esq. Bernardo Leighton,-33.597356,-70.569193
+PF428,PF428-Avenida San Carlos / esq. Nonato Coo,-33.597136,-70.566460
+PF429,PF429-Avenida San Carlos / esq. Caleta Victor,-33.596825,-70.562061
+PF43,PF43-Nonato Coo / esq. Ángel Pimentel,-33.588320,-70.567746
+PF430,PF430-Avenida San Carlos / esq. Avenida México,-33.596605,-70.558668
+PF431,PF431-Avenida México / esq. Av. L. Matte Larraín,-33.585555,-70.563150
+PF432,PF432-Avenida México / esq. Los Salesianos,-33.583577,-70.563293
+PF433,PF433-Avenida México / esq. Avenida El Peñón,-33.580205,-70.563520
+PF435,PF435-Avenida México / esq. Av. Gabriela Oriente,-33.576289,-70.564436
+PF436,PF436-Avenida México / esq. El Peral,-33.572624,-70.565641
+PF437,PF437-Avenida México / esq. Puerto Montt,-33.570004,-70.566165
+PF438,PF438-Avenida México / esq. Avenida Los Toros,-33.567608,-70.566587
+PF439,PF439-Avenida Los Toros / esq. Nuevo Continente,-33.567643,-70.568896
+PF44,PF44-Nonato Coo / esq. San Hugo,-33.590866,-70.567057
+PF440,PF440-Avenida Los Toros / esq. Nonato Coo,-33.568029,-70.572146
+PF441,PF441-Avenida Los Toros / esq. Río Claro,-33.568442,-70.575640
+PF444,PF444-Parque El Arrayán / esq. Nemesio Vicuña,-33.571095,-70.577550
+PF445,PF445-Nemesio Vicuña / esq. El Labrador,-33.573442,-70.577471
+PF446,PF446-Parada 5 / (M) Elisa Correa,-33.569273,-70.581625
+PF447,PF447-Avenida Los Toros / esq. Nemesio Vicuña,-33.568922,-70.578726
+PF448,PF448-Avenida Los Toros / esq. Nonato Coo,-33.568178,-70.572526
+PF449,PF449-Avenida Los Toros / esq. Nuevo Continente,-33.567786,-70.569221
+PF45,PF45-Nonato Coo / esq. Las Nieves-Oriente,-33.592542,-70.566584
+PF450,PF450-Avenida Los Toros / esq. Avenida México,-33.567519,-70.566958
+PF451,PF451-Avenida México / esq. Los Pequenes,-33.569876,-70.566399
+PF452,PF452-Avenida México / esq. El Peral,-33.572360,-70.565941
+PF453,PF453-Avenida México / esq. Av. Gabriela Oriente,-33.575843,-70.564845
+PF454,PF454-Avenida México / esq. Valle Central,-33.577748,-70.564297
+PF455,PF455-Avenida México / esq. Avenida El Peñón,-33.579642,-70.563829
+PF456,PF456-Avenida México / esq. Apóstol Pablo,-33.583280,-70.563516
+PF457,PF457-Avenida México / esq. Av. L. Matte Larraín,-33.584995,-70.563413
+PF458,PF458-Avenida San Carlos / esq. Bernardo Leighton,-33.597144,-70.568798
+PF459,PF459-Avenida San Carlos / esq. Nemesio Vicuña,-33.597434,-70.572122
+PF46,PF46-Nonato Coo / esq. Abogado,-33.594981,-70.566796
+PF460,PF460-Parada 1 / (M) Las Mercedes,-33.601724,-70.577555
+PF462,PF462-Domingo Tocornal / esq. Santa Elena,-33.602654,-70.574624
+PF463,PF463-Domingo Tocornal / esq. Nemesio Vicuña,-33.602274,-70.571749
+PF464,PF464-Domingo Tocornal / esq. Ignacio Domeyko,-33.601863,-70.568687
+PF465,PF465-Domingo Tocornal / esq. Nonato Coo,-33.601469,-70.565590
+PF467,PF467-Avenida Juanita / esq. Weber,-33.629136,-70.611931
+PF468,PF468-Weber / esq. Av. Juanita-Oriente,-33.628977,-70.611859
+PF469,PF469-San Guillermo / esq. El Silo,-33.628438,-70.607353
+PF47,PF47-Nonato Coo / esq. Av. San Carlos,-33.596859,-70.566272
+PF470,PF470-San Guillermo / esq. La Lechería,-33.624843,-70.607481
+PF471,PF471-San Guillermo / esq. El Rodeo,-33.623055,-70.607731
+PF472,PF472-San Guillermo / esq. Sargento Menadier,-33.620737,-70.608063
+PF473,PF473-San Guillermo / esq. Viento Norte,-33.618596,-70.608285
+PF474,PF474-San Guillermo / esq. Av. Eyzaguirre,-33.616833,-70.608483
+PF475,PF475-Nonato Coo / esq. Avenida Gabriela,-33.576884,-70.570038
+PF476,PF476-Nonato Coo / esq. Los Jardines,-33.574950,-70.570691
+PF477,PF477-Nonato Coo / esq. Avenida El Peral,-33.572402,-70.571543
+PF478,PF478-Nonato Coo / esq. Portezuelo de Colina,-33.569506,-70.571968
+PF479,PF479-Nonato Coo / esq. Avenida Los Toros,-33.568255,-70.572247
+PF48,PF48-Nonato Coo / esq. El Octante,-33.599221,-70.565803
+PF480,PF480-Avenida Los Toros / esq. Avenida Las Torres,-33.567082,-70.563418
+PF481,PF481-Parada 4 / Mall Plaza Tobalaba,-33.567767,-70.555240
+PF482,PF482-Avenida Los Toros / esq. Navarra,-33.566453,-70.556506
+PF483,PF483-Avenida Los Toros / esq. Juan I. Molina,-33.566887,-70.562415
+PF484,PF484-Avenida Los Toros / esq. Avenida México,-33.567341,-70.566397
+PF485,PF485-Nonato Coo / esq. Parque Los Reyes,-33.569899,-70.572018
+PF486,PF486-Nonato Coo / esq. Avenida El Peral,-33.572013,-70.571724
+PF487,PF487-Nonato Coo / esq. Oslo,-33.574693,-70.570891
+PF488,PF488-Nonato Coo / esq. Avenida Gabriela,-33.576484,-70.570291
+PF489,PF489-San Guillermo / esq. Viento Norte,-33.618380,-70.608497
+PF49,PF49-Domingo Tocornal / esq. Calle 1,-33.601075,-70.560547
+PF490,PF490-San Guillermo / esq. Sargento Menadier,-33.620184,-70.608249
+PF491,PF491-San Guillermo / esq. El Rodeo,-33.622532,-70.607903
+PF492,PF492-San Guillermo / esq. La Lechería,-33.624433,-70.607625
+PF493,PF493-San Guillermo / esq. Weber,-33.628467,-70.607426
+PF494,PF494-Avenida Juanita / esq. Río Cochiguas,-33.629799,-70.612054
+PF495,PF495-Parada / Colegio Almenar Del Maipo,-33.597923,-70.514369
+PF496,PF496-Parada / Mampato Las Vizcachas,-33.597966,-70.517344
+PF497,PF497-Cam.Sn.José de Maipo / esq. Altura del 05800,-33.598127,-70.522493
+PF498,PF498-Parada / Club Las Vizcachas,-33.598223,-70.525056
+PF499,PF499-Parada / Retén Las Vizcachas,-33.598585,-70.529668
+PF5,PF5-Parada 2 / Hospital El Peral,-33.577420,-70.552562
+PF50,PF50-Domingo Tocornal / esq. Avenida México,-33.600872,-70.557096
+PF500,PF500-Avenida Eyzaguirre / esq. Hermanos Carrera,-33.599633,-70.531327
+PF501,PF501-Parada / Balneario Puente Alto,-33.602321,-70.532833
+PF502,PF502-Av. Paseo Pie Andino / esq. Manuel Campos G.,-33.611372,-70.549867
+PF503,PF503-Av. Circunvalación / esq. Hector Salamanca,-33.613175,-70.548781
+PF504,PF504-Parada / CESFAM Madre Teresa de Calcuta,-33.614009,-70.552863
+PF505,PF505-Av. Circunvalación / esq. Tomé,-33.614461,-70.554847
+PF509,PF509-Sargento Menadier / esq. C. Aguirres Luco,-33.615476,-70.568992
+PF51,PF51-Parada / Condominio Valle Verde,-33.568267,-70.598044
+PF510,PF510-Sargento Menadier / esq. V. Pérez Rosales,-33.615771,-70.571129
+PF511,PF511-Sargento Menadier / esq. Augusto D'halmar,-33.616112,-70.573594
+PF512,PF512-Parada 2 / (M) Plaza de Puente Alto,-33.609154,-70.574406
+PF515,PF515-Santa Elena / esq. Av. Eduardo Cordero,-33.605372,-70.573940
+PF516,PF516-Carlos Aguirre Luco / esq. Sargento Menadier,-33.615433,-70.569434
+PF52,PF52-Parada / Escuela Gabriela,-33.571121,-70.598943
+PF520,PF520-Av. Circunvalación / esq. Tomé,-33.614722,-70.555313
+PF521,PF521-Parada / CESFAM Madre Teresa de Calcuta,-33.614102,-70.552551
+PF522,PF522-Luis Moreno Paz / esq. Bombero de Pte. Alto,-33.611828,-70.551917
+PF523,PF523-Luis Moreno Paz / esq. Av. Eyzaguirre,-33.610320,-70.553156
+PF525,PF525-Parada / Balneario Puente Alto,-33.602185,-70.532664
+PF526,PF526-Avenida Eyzaguirre / esq. Av.Camilo Henríquez,-33.599732,-70.531281
+PF527,PF527-Parada / Retén Las Vizcachas,-33.598833,-70.528979
+PF528,PF528-Parada / Club Las Vizcachas,-33.598426,-70.525501
+PF529,PF529-Cam.Sn.José de Maipo / esq. Altura del 05800,-33.598278,-70.522486
+PF53,PF53-Av. Ejército Libertador / esq. Omar Herrera G.,-33.573046,-70.599527
+PF530,PF530-Parada / Mampato Las Vizcachas,-33.598305,-70.518662
+PF531,PF531-Parada / Colegio Almenar Del Maipo,-33.598054,-70.514821
+PF532,PF532-Avenida Juanita / esq. La Lechería,-33.625507,-70.612392
+PF533,PF533-Avenida Juanita / esq. Estación Temuco,-33.623248,-70.612477
+PF534,PF534-Avenida Juanita / esq. Sargento Menadier,-33.621442,-70.612550
+PF535,PF535-Avenida Juanita / esq. Lagunillas,-33.618440,-70.612911
+PF536,PF536-Óscar Bonilla / esq. Hermano Domingo,-33.616463,-70.593759
+PF537,PF537-Óscar Bonilla / esq. Sargento Menadier,-33.618623,-70.593260
+PF538,PF538-Sargento Menadier / esq. Valle Central,-33.619625,-70.596842
+PF539,PF539-Valle Central / esq. Punta de Damas,-33.622132,-70.596600
+PF54,PF54-Av. Ejército Libertador / esq. Pedro Núñez F.,-33.575944,-70.598905
+PF540,PF540-Valle Central / esq. San Pedro,-33.624100,-70.596204
+PF541,PF541-San Pedro / esq. Nocedal,-33.624477,-70.594342
+PF542,PF542-Nocedal / esq. El Tronco,-33.626351,-70.593782
+PF543,PF543-Nocedal / esq. Las Achiras,-33.628837,-70.593298
+PF544,PF544-Nocedal / esq. El Timbal,-33.630786,-70.592914
+PF545,PF545-Camino Internacional / esq. Ejército Libertador,-33.632023,-70.590009
+PF546,PF546-Av. Ejército Libertador / esq. Conquistadores,-33.630539,-70.589405
+PF547,PF547-Av. Ejército Libertador / esq. Las Achiras,-33.628612,-70.589571
+PF548,PF548-Av. Ejército Libertador / esq. Los Heraldos,-33.626256,-70.589764
+PF549,PF549-Av. Ejército Libertador / esq. San Pedro,-33.624117,-70.589941
+PF55,PF55-Av. Ejército Libertador / esq. Pedro Núñez F.,-33.577997,-70.598485
+PF550,PF550-Parada / CESFAM San Gerónimo,-33.623813,-70.587941
+PF551,PF551-San Pedro / esq. Las Frambuesas,-33.623589,-70.585962
+PF552,PF552-San Pedro / esq. Juan Beisa,-33.623096,-70.582958
+PF553,PF553-San Pedro / esq. Uruguay,-33.622762,-70.580889
+PF554,PF554-San Pedro / esq. Pdte. Alessandri,-33.622368,-70.578529
+PF555,PF555-San Pedro / esq. Las Rosas,-33.622037,-70.576587
+PF556,PF556-San Pedro / esq. Concha y Toro,-33.621609,-70.574027
+PF557,PF557-San Pedro / esq. Juan Antonio Ríos,-33.621853,-70.575904
+PF558,PF558-San Pedro / esq. Pdte. Alessandri,-33.622248,-70.578255
+PF559,PF559-San Pedro / esq. Uruguay,-33.622618,-70.580444
+PF56,PF56-Av. Ejército Libertador / esq. Avenida Gabriela,-33.580977,-70.597708
+PF560,PF560-San Pedro / esq. Enrique Ibaceta,-33.622841,-70.581828
+PF561,PF561-San Pedro / esq. Las Frambuesas,-33.623467,-70.585587
+PF562,PF562-Parada / CESFAM San Gerónimo,-33.623712,-70.587549
+PF563,PF563-Av. Ejército Libertador / esq. La Reconquista,-33.626109,-70.590124
+PF564,PF564-Av. Ejército Libertador / esq. Las Achiras,-33.628250,-70.589950
+PF565,PF565-Av. Ejército Libertador / esq. Quebrada Honda,-33.629774,-70.589815
+PF566,PF566-Av. Ejército Libertador / esq. Cam. Internacional,-33.631415,-70.589682
+PF569,PF569-Nocedal / esq. Sócrates,-33.626388,-70.593710
+PF57,PF57-Av. Ejército Libertador / esq. Ángel Pimentel,-33.583370,-70.597488
+PF570,PF570-Nocedal / esq. San Pedro,-33.624454,-70.594079
+PF571,PF571-San Pedro / esq. Valle Central,-33.624353,-70.595677
+PF572,PF572-Valle Central / esq. Punta de Damas,-33.622432,-70.596437
+PF573,PF573-Valle Central / esq. Sargento Menadier,-33.619837,-70.596957
+PF574,PF574-Sargento Menadier / esq. Oscar Bonilla,-33.619130,-70.593267
+PF575,PF575-Óscar Bonilla / esq. Arturo Prat,-33.616347,-70.593668
+PF576,PF576-Arturo Prat / esq. Av. Eyzaguirre,-33.615044,-70.595624
+PF577,PF577-Avenida Juanita / esq. Lagunillas,-33.618093,-70.613165
+PF578,PF578-Avenida Juanita / esq. Sargento Menadier,-33.621029,-70.612824
+PF579,PF579-Avenida Juanita / esq. La Lechería,-33.623247,-70.612693
+PF58,PF58-Av. Ejército Libertador / esq. Psje.Ob. Oscar Romero,-33.585429,-70.597127
+PF580,PF580-Avenida Juanita / esq. La Lechería,-33.625087,-70.612660
+PF581,PF581-Avenida Juanita / esq. Estación El Canelo,-33.627691,-70.612318
+PF582,PF582-Parada / CESFAM Cardenal R.Silva Henríquez,-33.628126,-70.615757
+PF583,PF583-San Pedro / esq. El Sauce,-33.628542,-70.619233
+PF584,PF584-San Pedro / esq. Puqueldón,-33.628915,-70.621811
+PF585,PF585-San Pedro / esq. Quitalmahue,-33.629418,-70.624554
+PF586,PF586-San Pedro / esq. Av. Santa Rosa,-33.629468,-70.628631
+PF587,PF587-Avenida Santa Rosa / esq. Curaco de Vélez,-33.625707,-70.628125
+PF588,PF588-Parada 1 / Liceo Chiloé,-33.626371,-70.624584
+PF589,PF589-Curaco de Vélez / esq. Queilén,-33.626236,-70.620188
+PF59,PF59-Av. Ejército Libertador / esq. Luis Matte Larraín,-33.587508,-70.596787
+PF590,PF590-La Lechería / esq. Est. Las Vertientes,-33.625844,-70.616341
+PF591,PF591-La Lechería / esq. Avenida Juanita,-33.625390,-70.612910
+PF593,PF593-Avenida Los Toros / esq. Nemesio Vicuña,-33.568835,-70.578931
+PF594,PF594-Parada 7 / (M) Elisa Correa,-33.569273,-70.582661
+PF596,PF596-La Lechería / esq. Est. Las Vertientes,-33.625739,-70.616039
+PF597,PF597-La Lechería / esq. El Sauce,-33.626169,-70.619303
+PF598,PF598-Curaco de Vélez / esq. Castro,-33.626387,-70.622837
+PF599,PF599-Curaco de Vélez / esq. Camino El Retiro,-33.625397,-70.627886
+PF6,PF6-Av. Camilo Henríquez / esq. Av. Gabriela Oriente,-33.574287,-70.554282
+PF60,PF60-Parada / Consultorio Laura Vicuña,-33.590128,-70.596295
+PF600,PF600-San Pedro / esq. Chiloé,-33.629498,-70.625604
+PF601,PF601-San Pedro / esq. Puqueldón,-33.629025,-70.622039
+PF602,PF602-San Pedro / esq. El Sauce,-33.628633,-70.619638
+PF603,PF603-Parada / CESFAM Cardenal R.Silva Henríquez,-33.628263,-70.615964
+PF604,PF604-San Pedro / esq. Av. Juanita-Oriente,-33.627891,-70.612430
+PF606,PF606-Parada / CESFAM Bernardo Leighton,-33.584533,-70.603969
+PF608,PF608-Creta / esq. Avenida Gabriela,-33.582239,-70.602227
+PF610,PF610-Parada / CESFAM Padre Manuel Villaseca,-33.584379,-70.556531
+PF611,PF611-Luis Matte Larraín / esq. Avenida México,-33.585281,-70.563009
+PF614,PF614-Ángel Pimentel / esq. Las Nieves-Oriente,-33.587308,-70.557097
+PF615,PF615-Avenida El Peñón / esq. Las Nieves-Oriente,-33.579627,-70.558542
+PF616,PF616-Creta / esq. Platón,-33.582402,-70.602311
+PF617,PF617-Creta / esq. Miguel Angel,-33.584032,-70.601986
+PF618,PF618-Parada / CESFAM Bernardo Leighton,-33.584385,-70.603595
+PF619,PF619-Miguel Ángel / esq. 4 Oriente,-33.585177,-70.609346
+PF62,PF62-Av. Ejército Libertador / esq. Luis Matte Larraín,-33.587817,-70.596433
+PF620,PF620-Belén / esq. Río Maihue,-33.629347,-70.614866
+PF621,PF621-Belén / esq. El Soldador,-33.629696,-70.617618
+PF622,PF622-Sargento Menadier / esq. Del Arquitecto,-33.620987,-70.610852
+PF623,PF623-Sargento Menadier / esq. San Guillermo,-33.620582,-70.608334
+PF626,PF626-Av. Ejército Libertador / esq. Real Audiencia,-33.622928,-70.590040
+PF627,PF627-Av. Ejército Libertador / esq. Los Comendadores,-33.621109,-70.590174
+PF628,PF628-Av. Ejército Libertador / esq. Sargento Menadier,-33.618915,-70.590373
+PF629,PF629-Av. Ejército Libertador / esq. Arturo Prat,-33.616649,-70.590549
+PF63,PF63-Av. Ejército Libertador / esq. Puquios,-33.585276,-70.596865
+PF630,PF630-Av. Ejército Libertador / esq. Av. Eyzaguirre,-33.614590,-70.590755
+PF631,PF631-Av. Ejército Libertador / esq. Leonardo Da Vinci,-33.612851,-70.591081
+PF632,PF632-Pedro Duarte / esq. La Uva,-33.610456,-70.595020
+PF633,PF633-Pedro Duarte / esq. Calle Nocedal,-33.610585,-70.596469
+PF638,PF638-Domingo Tocornal / esq. Gral. J. Mackenna,-33.604692,-70.590883
+PF639,PF639-Domingo Tocornal / esq. J. de Dios Malebrán,-33.604339,-70.587906
+PF64,PF64-Av. Ejército Libertador / esq. Avenida Gabriela,-33.581692,-70.597313
+PF640,PF640-Central / esq. Teniente Bello,-33.605760,-70.585156
+PF641,PF641-Central / esq. 1 Sur,-33.606633,-70.584978
+PF642,PF642-Av. Ernesto Alvear / esq. Coquimbo,-33.607471,-70.582617
+PF643,PF643-Av. Ernesto Alvear / esq. Tocornal Grez,-33.606394,-70.579916
+PF645,PF645-Av. Ernesto Alvear / esq. Diagonal Norte,-33.606269,-70.580171
+PF646,PF646-Av. Ernesto Alvear / esq. Coquimbo,-33.606938,-70.582014
+PF647,PF647-Av. Ernesto Alvear / esq. Central,-33.608125,-70.584156
+PF648,PF648-Central / esq. Teniente Bello,-33.606320,-70.584953
+PF649,PF649-Central / esq. Domingo Tocornal,-33.604253,-70.585354
+PF65,PF65-Av. Ejército Libertador / esq. Pedro Núñez F.,-33.578412,-70.598279
+PF650,PF650-Domingo Tocornal / esq. J. de Dios Malebrán,-33.604059,-70.587614
+PF651,PF651-Domingo Tocornal / esq. Gral. J. Mackenna,-33.604403,-70.590548
+PF659,PF659-Nocedal / esq. Tocornal,-33.610363,-70.596816
+PF66,PF66-Av. Ejército Libertador / esq. Bahía Fitz Roy,-33.575699,-70.598641
+PF660,PF660-Pedro Duarte / esq. Lope de Vega,-33.610375,-70.593427
+PF661,PF661-Pedro Duarte / esq. Ejército Libertador,-33.610197,-70.592110
+PF662,PF662-Av. Ejército Libertador / esq. Virginia Woolf,-33.612771,-70.591438
+PF663,PF663-Av. Ejército Libertador / esq. Avenida Eyzaguirre,-33.614143,-70.591152
+PF664,PF664-Av. Ejército Libertador / esq. Coyhaique,-33.616911,-70.590879
+PF665,PF665-Av. Ejército Libertador / esq. Real Audiencia,-33.622525,-70.590420
+PF669,PF669-Sargento Menadier / esq. San Guillermo,-33.620362,-70.607918
+PF67,PF67-Av. Ejército Libertador / esq. Bahía Fitz Roy,-33.573155,-70.599162
+PF670,PF670-Sargento Menadier / esq. Del Arquitecto,-33.620707,-70.610552
+PF671,PF671-Sargento Menadier / esq. Avenida Juanita,-33.621069,-70.612423
+PF672,PF672-Belén / esq. El Soldador,-33.629777,-70.617768
+PF673,PF673-Belén / esq. Río Maihue,-33.629458,-70.615178
+PF674,PF674-Belén / esq. Avenida Juanita,-33.629067,-70.612248
+PF675,PF675-Juan de Dios Malebrán / esq. Los Castaños,-33.588885,-70.591520
+PF676,PF676-Juan de Dios Malebrán / esq. Los Robles,-33.590837,-70.591178
+PF678,PF678-La Primavera / esq. Parque Portugal,-33.592386,-70.588146
+PF679,PF679-La Primavera / esq. Coquimbo,-33.592085,-70.585695
+PF68,PF68-Parada / Escuela Gabriela,-33.571063,-70.598338
+PF680,PF680-Av. Jorge Ross Ossa / esq. Parque Italia,-33.595948,-70.584146
+PF681,PF681-Av. Jorge Ross Ossa / esq. Las Nieves,-33.595688,-70.581835
+PF684,PF684-Av. Jorge Ross Ossa / esq. Parque Italia,-33.595458,-70.581997
+PF685,PF685-Av. Jorge Ross Ossa / esq. Coquimbo,-33.595637,-70.584395
+PF689,PF689-Juan de Dios Malebrán / esq. Los Mañíos,-33.590474,-70.591099
+PF69,PF69-Parada / Condominio Valle Verde,-33.569244,-70.597658
+PF690,PF690-Juan de Dios Malebrán / esq. Av. L. Matte Larraín,-33.587079,-70.591141
+PF691,PF691-Tomé / esq. Los Loros,-33.611922,-70.555128
+PF692,PF692-El Nogal / esq. Av. Eyzaguirre,-33.607718,-70.536858
+PF694,PF694-Av. Camilo Henríquez / esq. Paso Alto,-33.593473,-70.538174
+PF695,PF695-Av. Camilo Henríquez / esq. Altura del 900,-33.589794,-70.541450
+PF696,PF696-Av. Camilo Henríquez / esq. Altura del 1200,-33.588571,-70.542329
+PF697,PF697-Av. Camilo Henríquez / esq. Palabra de Vida,-33.582839,-70.547707
+PF698,PF698-Parada 4 / Hospital El Peral,-33.579482,-70.551218
+PF7,PF7-Parada 2 / Mall Plaza Tobalaba,-33.569242,-70.554511
+PF70,PF70-Avenida Gabriela / esq. Cleopatra,-33.582613,-70.605939
+PF703,PF703-Av. Camilo Henríquez / esq. Ángel Pimentel,-33.583062,-70.547795
+PF704,PF704-Av. Camilo Henríquez / esq. Altura del 1200,-33.587660,-70.543324
+PF705,PF705-Parada 1 / Aguas Andinas - Las Vizcachas,-33.593982,-70.538522
+PF706,PF706-Parada 2 / Aguas Andinas - Las Vizcachas,-33.595727,-70.536011
+PF707,PF707-El Nogal / esq. 27 de Septiembre,-33.608188,-70.536868
+PF708,PF708-Tomé / esq. Los Loros,-33.612586,-70.555030
+PF709,PF709-Tomé / esq. Av. Eyzaguirre,-33.610366,-70.554945
+PF71,PF71-Avenida Gabriela / esq. Creta,-33.582207,-70.602950
+PF710,PF710-El Sauce / esq. El Pintor,-33.631744,-70.618970
+PF713,PF713-Quitalmahue / esq. El Bandoneón,-33.630995,-70.624703
+PF714,PF714-Quitalmahue / esq. Chiloé,-33.628026,-70.624539
+PF715,PF715-Parada 4 / Liceo Chiloé,-33.626465,-70.624402
+PF716,PF716-Sargento Menadier / esq. Ejército Libertador,-33.618887,-70.590914
+PF717,PF717-Sargento Menadier / esq. Esmeralda,-33.618400,-70.588423
+PF718,PF718-Sargento Menadier / esq. Av.Pdte. S.Allende,-33.617965,-70.585806
+PF719,PF719-Sargento Menadier / esq. Brasil,-33.617714,-70.584131
+PF72,PF72-Avenida Gabriela / esq. De Los Metales,-33.581840,-70.600086
+PF720,PF720-Sargento Menadier / esq. Uruguay,-33.617335,-70.581646
+PF721,PF721-Sargento Menadier / esq. Tocornal Grez,-33.616803,-70.578184
+PF722,PF722-Tocornal Grez / esq. Arturo Prat,-33.614471,-70.578432
+PF723,PF723-Tocornal Grez / esq. Clavero,-33.611287,-70.578771
+PF724,PF724-Tocornal Grez / esq. Santa Josefina,-33.609931,-70.579028
+PF725,PF725-Parada 4 / (M) Plaza de Puente Alto,-33.609359,-70.576343
+PF726,PF726-Gandarillas / esq. Tocornal Grez,-33.607525,-70.579286
+PF727,PF727-Tocornal Grez / esq. Tocornal,-33.608869,-70.579320
+PF728,PF728-Tocornal Grez / esq. Clavero,-33.610860,-70.578946
+PF729,PF729-Tocornal Grez / esq. Arturo Prat,-33.614118,-70.578450
+PF73,PF73-Avenida Gabriela / esq. Los Retamos,-33.581124,-70.594830
+PF730,PF730-Sargento Menadier / esq. Ramón Núñez,-33.616874,-70.579092
+PF731,PF731-Sargento Menadier / esq. Uruguay,-33.617186,-70.581245
+PF732,PF732-Sargento Menadier / esq. Brasil,-33.617557,-70.583732
+PF733,PF733-Sargento Menadier / esq. Av.Pdte. S.Allende,-33.617804,-70.585308
+PF734,PF734-Sargento Menadier / esq. Almirante Latorre,-33.618263,-70.588779
+PF735,PF735-Sargento Menadier / esq. Ejército Libertador,-33.618480,-70.590249
+PF736,PF736-Sargento Menadier / esq. Rapel,-33.618841,-70.592657
+PF737,PF737-Quitalmahue / esq. Chiloé,-33.628251,-70.624664
+PF738,PF738-Quitalmahue / esq. San Pedro,-33.629307,-70.624776
+PF739,PF739-Quitalmahue / esq. El Bandoneón,-33.630436,-70.624819
+PF74,PF74-Avenida Gabriela / esq. J. de Dios Malebrán,-33.580816,-70.592543
+PF742,PF742-El Sauce / esq. El Estucador,-33.631711,-70.618887
+PF743,PF743-Central / esq. Ernesto Alvear,-33.608035,-70.584534
+PF744,PF744-Parada 3 / Paradero 31 Av.Vicuña Mackenna,-33.579123,-70.582062
+PF745,PF745-Parada 3 / Hospital de Niños,-33.573920,-70.583063
+PF746,PF746-Parada 5 / (M) Hospital Sótero del Río,-33.575565,-70.582753
+PF747,PF747-Parada 4 / Paradero 32 Av.Vicuña Mackenna,-33.581908,-70.581048
+PF748,PF748-Parada 6 / (M) Hospital Sótero del Río,-33.577945,-70.581792
+PF75,PF75-Avenida Gabriela / esq. Rimbaud,-33.580379,-70.589384
+PF754,PF754-Parada 3 / Paradero 38 Av.Vicuña Mackenna,-33.602909,-70.576472
+PF755,PF755-Parada 5 / Paradero 39 Av.Vicuña Mackenna,-33.606013,-70.576961
+PF757,PF757-Sargento Menadier / esq. Osa Mayor,-33.620290,-70.605297
+PF758,PF758-Parada 1 / (M) Hospital Sótero del Río,-33.576067,-70.582396
+PF759,PF759-Parada 4 / (M) Hospital Sótero del Río,-33.576935,-70.582122
+PF76,PF76-Parada / Col. Sta. María de la Cordillera,-33.580135,-70.587522
+PF760,PF760-Parada 5 / Paradero 31 Av.Vicuña Mackenna,-33.579112,-70.582199
+PF761,PF761-Parada 4 / Paradero 38 Av.Vicuña Mackenna,-33.602974,-70.577744
+PF763,PF763-Juan de Dios Malebrán / esq. Arqto. Eugenio Cerda,-33.588822,-70.591395
+PF764,PF764-Parada 2 / (M) Elisa Correa,-33.568095,-70.583731
+PF77,PF77-Avenida Gabriela / esq. Calle 1,-33.579746,-70.584752
+PF770,PF770-Parada 4 / Portal Concha Y Toro,-33.571332,-70.583132
+PF773,PF773-Nocedal / esq. Genaro Prieto,-33.607665,-70.597034
+PF774,PF774-Av. Ejército Libertador / esq. Pedro Duarte,-33.610261,-70.591603
+PF775,PF775-Gandarillas / esq. Santo Domingo,-33.607212,-70.577149
+PF779,PF779-Parada 3 / Paradero 39 Av.Vicuña Mackenna,-33.605711,-70.576858
+PF78,PF78-Parada 7 / Paradero 31 Av.Vicuña Mackenna,-33.579420,-70.582425
+PF780,PF780-Ramón Venegas / esq. Carahue,-33.586708,-70.555062
+PF781,PF781-4 Oriente / esq. Cabo Vírgenes,-33.577659,-70.610064
+PF782,PF782-Av.Pdte. Salvador Allende / esq. Uruguay,-33.620609,-70.580447
+PF783,PF783-Av.Pdte. Salvador Allende / esq. Luis Frez Magallanes,-33.616027,-70.586595
+PF784,PF784-Av.Pdte. Salvador Allende / esq. Juanita de Aguirre,-33.619933,-70.584304
+PF785,PF785-Av.Pdte. Salvador Allende / esq. Uruguay,-33.620949,-70.581815
+PF786,PF786-Av.Pdte. Salvador Allende / esq. Sargento Menadier,-33.617615,-70.585828
+PF787,PF787-Av.Pdte. Salvador Allende / esq. Arturo Prat,-33.615952,-70.586504
+PF788,PF788-Av.Pdte. Salvador Allende / esq. P. Aguirre Cerda,-33.618792,-70.575314
+PF789,PF789-Av.Pdte. Salvador Allende / esq. Bombero Núñez,-33.620876,-70.582476
+PF79,PF79-Parada 1 / Paradero 32 Av.Vicuña Mackenna,-33.582686,-70.581114
+PF790,PF790-Av.Pdte. Salvador Allende / esq. Sargento Menadier,-33.618100,-70.585417
+PF791,PF791-Av.Pdte. Salvador Allende / esq. Pdte. Gonzáles,-33.619889,-70.578068
+PF792,PF792-Av.Pdte. Salvador Allende / esq. Marmaduque Grove,-33.619362,-70.584804
+PF793,PF793-Av.Pdte. Salvador Allende / esq. Argentina,-33.620654,-70.580246
+PF794,PF794-Cabo Vírgenes / esq. Los Cipreses,-33.577557,-70.606767
+PF796,PF796-Domingo Tocornal / esq. Ejército Libertador,-33.604956,-70.593194
+PF798,PF798-Av. Ernesto Alvear / esq. J. de Dios Malebrán,-33.609474,-70.586560
+PF799,PF799-Av. Ernesto Alvear / esq. El Greco,-33.611488,-70.587575
+PF8,PF8-Parada / Liceo Juan Mackenna,-33.564364,-70.555032
+PF80,PF80-Parada 1 / Paradero 33 Av.Vicuña Mackenna,-33.585729,-70.580506
+PF800,PF800-Av. Ernesto Alvear / esq. Coquimbo,-33.608173,-70.583891
+PF801,PF801-Av. Ernesto Alvear / esq. Manuel Bulnes,-33.609801,-70.586780
+PF802,PF802-Av. Ernesto Alvear / esq. Manuel Rodríguez,-33.611711,-70.587381
+PF804,PF804-Luis Matte Larraín / esq. Pasaje Caren,-33.584954,-70.560342
+PF808,PF808-Av. Ejército Libertador / esq. Sargento Menadier,-33.618214,-70.590768
+PF809,PF809-Av. Ejército Libertador / esq. Marcos Pérez,-33.619759,-70.590641
+PF81,PF81-Parada 1 / (M) Protectora de la Infancia,-33.589625,-70.579753
+PF810,PF810-Domingo Tocornal / esq. Manuel de Falla,-33.602540,-70.574844
+PF811,PF811-Domingo Tocornal / esq. Nemesio Vicuña,-33.602077,-70.571343
+PF812,PF812-Nemesio Vicuña / esq. Las Nieves-Oriente,-33.593985,-70.573172
+PF814,PF814-Troncal Sn. Francisco / esq. El Basamento,-33.579062,-70.572671
+PF815,PF815-Camino El Rodeo / esq. Hidra,-33.619076,-70.603390
+PF816,PF816-Nemesio Vicuña / esq. Av. San Carlos,-33.597279,-70.572565
+PF817,PF817-Sargento Menadier / esq. Camino El Rodeo,-33.620094,-70.603441
+PF818,PF818-Parada / Paradero 46 Santa Rosa,-33.613116,-70.626464
+PF819,PF819-Parada 4 / Paradero 47 Santa Rosa,-33.615737,-70.626399
+PF82,PF82-Parada / Paradero 35 Av.Vicuña Mackenna,-33.590701,-70.579787
+PF820,PF820-Domingo Tocornal / esq. Pasaje 4,-33.603343,-70.579662
+PF821,PF821-Domingo Tocornal / esq. Coquimbo,-33.603785,-70.583326
+PF823,PF823-Av.Pdte. Salvador Allende / esq. Tocornal Grez,-33.619435,-70.577255
+PF824,PF824-Parada 4 / Hospital de Niños,-33.574395,-70.582510
+PF827,PF827-Cabo de Hornos / esq. Bahía Catalina,-33.574201,-70.608334
+PF829,PF829-Av. Camilo Henríquez / esq. Dr. Carlos Laison,-33.576128,-70.553291
+PF83,PF83-Parada 1 / Municipalidad de Puente Alto,-33.593900,-70.579170
+PF830,PF830-Camino Internacional / esq. Nocedal,-33.631403,-70.592553
+PF831,PF831-Parada / CESFAM Karol Wojtyla,-33.625522,-70.626179
+PF832,PF832-Curaco de Vélez / esq. Ancud,-33.625556,-70.627833
+PF833,PF833-Parada 2 / Liceo Chiloé,-33.626246,-70.624253
+PF834,PF834-Parada / CESFAM Karol Wojtyla,-33.625363,-70.626164
+PF837,PF837-Domingo Tocornal / esq. Coquimbo,-33.603538,-70.582912
+PF838,PF838-Domingo Tocornal / esq. Central,-33.604058,-70.585599
+PF839,PF839-Dr. Eduardo Cordero / esq. Pasaje 14,-33.604268,-70.562406
+PF84,PF84-Parada 1 / Paradero 37 Av.Vicuña Mackenna,-33.597655,-70.578427
+PF840,PF840-Dr. Eduardo Cordero / esq. Pasaje 14,-33.604106,-70.562251
+PF841,PF841-Av. Ejército Libertador / esq. Adolfo Bioy,-33.605192,-70.592984
+PF842,PF842-Av. Ejército Libertador / esq. Genaro Prieto,-33.606971,-70.592613
+PF843,PF843-Av. Ejército Libertador / esq. Pasaje Chacabuco,-33.583317,-70.597221
+PF844,PF844-Av. Ejército Libertador / esq. Domingo Tocornal,-33.604972,-70.592686
+PF845,PF845-Av. Ejército Libertador / esq. Pedro Duarte,-33.609975,-70.592004
+PF847,PF847-Parada 3 / Hospital El Peral,-33.579679,-70.551777
+PF848,PF848-El Sauce / esq. San Pedro,-33.628741,-70.619383
+PF849,PF849-El Sauce / esq. San Pedro,-33.628422,-70.619485
+PF85,PF85-Parada 3 / (M) Las Mercedes,-33.600145,-70.577900
+PF850,PF850-Avenida Eyzaguirre / esq. El Nogal,-33.607849,-70.537503
+PF851,PF851-Avenida Eyzaguirre / esq. 27 de Septiembre,-33.608309,-70.538289
+PF852,PF852-Avenida Gabriela / esq. Ejército Libertador,-33.581488,-70.597690
+PF853,PF853-Parada / Col. Sta. María de la Cordillera,-33.579947,-70.587196
+PF854,PF854-Genaro Prieto / esq. Calle 1,-33.607283,-70.594811
+PF855,PF855-Genaro Prieto / esq. Ejército Libertador,-33.607111,-70.592722
+PF857,PF857-Genaro Prieto / esq. Dr. O. Henríquez,-33.607711,-70.599338
+PF858,PF858-Genaro Prieto / esq. Nocedal,-33.607463,-70.596944
+PF859,PF859-Genaro Prieto / esq. Calle 1,-33.607370,-70.595074
+PF86,PF86-Parada 1 / Paradero 38 Av.Vicuña Mackenna,-33.603430,-70.577203
+PF860,PF860-Genaro Prieto / esq. Alc. Manuel Muñoz B.,-33.607677,-70.599535
+PF861,PF861-Genaro Prieto / esq. Nocedal,-33.607475,-70.597296
+PF862,PF862-Hijuelas / esq. Av. Eyzaguirre,-33.615826,-70.603312
+PF863,PF863-Avenida Juanita / esq. Tucapel,-33.627457,-70.612132
+PF864,PF864-La Lechería / esq. Est. Carampangue,-33.626177,-70.618759
+PF865,PF865-Las Nieves Oriente / esq. Puerto Mayor,-33.593843,-70.575450
+PF866,PF866-Las Nieves Oriente / esq. Troncal Sn.Francisco,-33.588603,-70.556742
+PF867,PF867-Parada 4 / Municipalidad de Puente Alto,-33.594103,-70.578528
+PF868,PF868-Las Nieves Oriente / esq. Parque Cordillera,-33.588517,-70.556634
+PF869,PF869-Los Cipreses / esq. Cabo Leones,-33.575757,-70.606797
+PF87,PF87-Parada 1 / Paradero 39 Av.Vicuña Mackenna,-33.605615,-70.576770
+PF870,PF870-Luis Matte Larraín / esq. Valle del Elqui,-33.589349,-70.608320
+PF871,PF871-Luis Matte Larraín / esq. Bulileo,-33.587327,-70.594052
+PF872,PF872-Luis Matte Larraín / esq. Pemuco,-33.587212,-70.593994
+PF873,PF873-Luis Matte Larraín / esq. La Serena,-33.589322,-70.608074
+PF874,PF874-Avenida México / esq. Valle Central,-33.578111,-70.563995
+PF875,PF875-Nocedal / esq. Las Achiras,-33.629048,-70.593175
+PF876,PF876-Nonato Coo / esq. Los Loros,-33.613051,-70.562929
+PF877,PF877-Nonato Coo / esq. Av. Eyzaguirre,-33.611813,-70.563182
+PF878,PF878-Nonato Coo / esq. Av. Circunvalación,-33.616152,-70.563272
+PF879,PF879-Av. Paseo Pie Andino / esq. Av. Eduardo Cordero,-33.603443,-70.554895
+PF88,PF88-Parada 1 / (M) Plaza de Puente Alto,-33.608400,-70.576277
+PF880,PF880-Av. Paseo Pie Andino / esq. Cerro Providencia,-33.602302,-70.555824
+PF881,PF881-Rafael Alberti / esq. Dalí,-33.613154,-70.588449
+PF882,PF882-Rafael Alberti / esq. Ejército Libertador,-33.613442,-70.590726
+PF883,PF883-San Guillermo / esq. El Tambillo,-33.626798,-70.607366
+PF884,PF884-San Guillermo / esq. Lluta,-33.616729,-70.608721
+PF885,PF885-San Guillermo / esq. La Melga,-33.626490,-70.607328
+PF886,PF886-Santa Elena / esq. Juan S. Bach,-33.602991,-70.574411
+PF887,PF887-Santa Elena / esq. Domingo Tocornal,-33.602804,-70.574357
+PF888,PF888-Sargento Menadier / esq. Est. Cherquenco,-33.622040,-70.616943
+PF889,PF889-Sargento Menadier / esq. Est. Sierra Nevada,-33.621737,-70.615204
+PF89,PF89-Av. Concha y Toro / esq. Av. Eyzaguirre,-33.611874,-70.575533
+PF890,PF890-Sargento Menadier / esq. Osa Mayor,-33.620070,-70.604985
+PF891,PF891-Sargento Menadier / esq. Estación 3 Pinos,-33.621874,-70.617085
+PF892,PF892-Sargento Menadier / esq. Est. Sierra Nevada,-33.621501,-70.614937
+PF893,PF893-Sargento Menadier / esq. Avenida Juanita,-33.621335,-70.612902
+PF894,PF894-Tocornal Grez / esq. Sargento Menadier,-33.616473,-70.578100
+PF895,PF895-Parada / Hacienda El Peñón,-33.597863,-70.511836
+PF896,PF896-Parada / Hacienda El Peñón,-33.597997,-70.512140
+PF897,PF897-Claudio Matte / esq. Pedro Ramírez,-33.628813,-70.579032
+PF898,PF898-Parada 5 / Paradero 38 Av.Vicuña Mackenna,-33.603091,-70.577523
+PF899,PF899-Avenida Juanita / esq. Avenida Eyzaguirre,-33.617014,-70.613059
+PF9,PF9-Parada / Colegio Mayor,-33.561893,-70.556023
+PF90,PF90-Arturo Prat / esq. Tocornal Grez,-33.614166,-70.578115
+PF900,PF900-Av.Pdte. Salvador Allende / esq. Jerónimo Méndez,-33.618846,-70.575062
+PF901,PF901-Av. Jorge Ross Ossa / esq. Parque Portugal,-33.595309,-70.587341
+PF902,PF902-Av. Jorge Ross Ossa / esq. J. de Dios Malebrán,-33.595534,-70.589775
+PF903,PF903-Hijuelas / esq. Hidra,-33.616059,-70.603401
+PF904,PF904-Río Queltehues / esq. Río Yeso,-33.615135,-70.619023
+PF905,PF905-Río Queltehues / esq. Río Yeso,-33.616319,-70.618554
+PF906,PF906-Río Yeso / esq. Caiquenos,-33.615989,-70.623691
+PF907,PF907-Río Yeso / esq. Estero Puangue,-33.616178,-70.625224
+PF908,PF908-Río Yeso / esq. Río Los Baños,-33.615625,-70.620856
+PF909,PF909-Río Puelche / esq. Río Pangal,-33.612104,-70.623306
+PF910,PF910-Río Puelche / esq. Río Chalaco,-33.611852,-70.625648
+PF914,PF914-Creta / esq. Miguel Angel,-33.584329,-70.601821
+PF915,PF915-Domingo Tocornal / esq. Central,-33.603742,-70.584925
+PF916,PF916-Domingo Tocornal / esq. Tomé,-33.600928,-70.558420
+PF917,PF917-Dr. Eduardo Cordero / esq. Santa Elena,-33.605517,-70.573620
+PF919,PF919-Avenida Eyzaguirre / esq. Central,-33.611986,-70.568341
+PF92,PF92-Av. Concha y Toro / esq. Genaro Salinas,-33.615085,-70.574650
+PF921,PF921-La Lechería / esq. El Tranque,-33.624835,-70.609056
+PF923,PF923-Avenida Los Toros / esq. Canope,-33.568516,-70.575382
+PF925,PF925-Luis Matte Larraín / esq. Pasaje Caren,-33.585064,-70.560710
+PF926,PF926-Luis Matte Larraín / esq. Las Nieves-Oriente,-33.584603,-70.557783
+PF927,PF927-Avenida México / esq. Caleta Brava,-33.598128,-70.557012
+PF928,PF928-Avenida México / esq. Domingo Tocornal,-33.600528,-70.556468
+PF93,PF93-Balmaceda / esq. Av. Eyzaguirre,-33.612591,-70.574257
+PF933,PF933-Nemesio Vicuña / esq. Av. Eduardo Cordero,-33.605613,-70.570927
+PF934,PF934-Nonato Coo / esq. Laguna Verde,-33.564791,-70.574801
+PF935,PF935-Nonato Coo / esq. Avenida Los Toros,-33.567912,-70.572458
+PF936,PF936-Nonato Coo / esq. Bahía Inglesa,-33.564038,-70.574817
+PF938,PF938-Río Claro / esq. Lago Lanalhue,-33.566793,-70.576627
+PF939,PF939-Tomé / esq. Av. Circunvalación,-33.614142,-70.555215
+PF94,PF94-Balmaceda / esq. 21 de Mayo,-33.610927,-70.574645
+PF940,PF940-Weber / esq. Bartok,-33.629073,-70.609933
+PF941,PF941-Juan de Dios Malebrán / esq. La Primavera,-33.592569,-70.590844
+PF942,PF942-Juan de Dios Malebrán / esq. Llantén,-33.581099,-70.592431
+PF943,PF943-Juan de Dios Malebrán / esq. La Primavera,-33.592864,-70.590664
+PF946,PF946-Del Empresario / esq. Avenida Juanita,-33.624761,-70.612202
+PF947,PF947-La Serena / esq. Mauvidanche,-33.592556,-70.607355
+PF948,PF948-Mauvidanche / esq. Palo de Rosa,-33.591680,-70.602009
+PF949,PF949-4 Oriente / esq. Sargento Menadier,-33.620098,-70.598518
+PF95,PF95-Parada 2 / Paradero 39 Av.Vicuña Mackenna,-33.606501,-70.575557
+PF950,PF950-4 Oriente / esq. Cerro Mármoles,-33.621511,-70.598225
+PF951,PF951-4 Oriente / esq. Cerro Yaretas,-33.624019,-70.597660
+PF952,PF952-Las Achiras / esq. Nocedal,-33.628853,-70.592924
+PF953,PF953-Las Achiras / esq. Ejército Libertador,-33.628537,-70.590135
+PF954,PF954-Av. Paseo Pie Andino / esq. Cerro Paranal,-33.594474,-70.554469
+PF955,PF955-Av. Paseo Pie Andino / esq. Cerro Paranal,-33.594767,-70.553867
+PF956,PF956-Av. Paseo Pie Andino / esq. Troncal Sn.Francisco,-33.593184,-70.552767
+PF957,PF957-Parada / CESFAM Sn. Alberto Hurtado,-33.596285,-70.556431
+PF958,PF958-Parada / CESFAM Sn. Alberto Hurtado,-33.596492,-70.556525
+PF96,PF96-Parada 2 / Paradero 38 Av.Vicuña Mackenna,-33.603275,-70.576983
+PF960,PF960-Santa Elena / esq. José Luis Coo,-33.609144,-70.573106
+PF961,PF961-Valle Central / esq. Cerro Hornilla,-33.620385,-70.596937
+PF965,PF965-La Primavera / esq. Charwa,-33.593695,-70.602136
+PF966,PF966-La Primavera / esq. Creta,-33.593497,-70.600530
+PF968,PF968-Parada 4 / Paradero 26 Av. La Florida,-33.559136,-70.557695
+PF969,PF969-Diego Portales / esq. Avenida Las Torres,-33.558883,-70.554693
+PF97,PF97-Parada 2 / (M) Las Mercedes,-33.600917,-70.577440
+PF970,PF970-Miguel Ángel / esq. Psje. Miguel Ángel,-33.585244,-70.609082
+PF971,PF971-Parada 4 / Paradero 37 Av.Vicuña Mackenna,-33.596860,-70.578141
+PF972,PF972-Las Nieves Oriente / esq. Aries,-33.590344,-70.556205
+PF973,PF973-Las Nieves Oriente / esq. Paranal,-33.592173,-70.557069
+PF974,PF974-Las Nieves Oriente / esq. Avenida México,-33.592356,-70.560146
+PF975,PF975-Las Nieves Oriente / esq. Aries,-33.590288,-70.556121
+PF976,PF976-Las Nieves Oriente / esq. Aries,-33.592285,-70.557084
+PF977,PF977-Av. Circunvalación / esq. Holanda,-33.615286,-70.558595
+PF978,PF978-Av. Circunvalación / esq. Nonato Coo,-33.616206,-70.562879
+PF979,PF979-Av. Circunvalación / esq. Central,-33.616764,-70.566096
+PF98,PF98-Parada 2 / Paradero 37 Av.Vicuña Mackenna,-33.598445,-70.577811
+PF980,PF980-Av. Circunvalación / esq. G. Ebbinghauss,-33.617096,-70.567606
+PF982,PF982-Av. Circunvalación / esq. Nonato Coo,-33.616455,-70.563320
+PF983,PF983-Av. Circunvalación / esq. Laja,-33.616795,-70.565836
+PF984,PF984-Nonato Coo / esq. Enrique Soro,-33.603903,-70.564803
+PF985,PF985-Los Pinos / esq. El Volcán,-33.609184,-70.521599
+PF986,PF986-Alcalde Luis Osorio / esq. Del Huerto,-33.609224,-70.600858
+PF987,PF987-Alcalde Luis Osorio / esq. El Romero,-33.609827,-70.600702
+PF988,PF988-El Volcán / esq. El Quisco,-33.608277,-70.517913
+PF989,PF989-Arturo Prat / esq. Cachapoal,-33.616242,-70.593546
+PF99,PF99-Parada 2 / Municipalidad de Puente Alto,-33.594519,-70.578740
+PF990,PF990-Pedro Duarte / esq. Alc. Manuel Muñoz,-33.610956,-70.599078
+PF991,PF991-Pedro Duarte / esq. Nocedal,-33.610694,-70.597048
+PF992,PF992-Pedro Duarte / esq. Alc.Manuel Muñoz B,-33.611117,-70.599503
+PF993,PF993-11 de Septiembre / esq. El Mirador,-33.610794,-70.521889
+PF994,PF994-11 de Septiembre / esq. El Bambú,-33.609842,-70.519214
+PF995,PF995-Los Suspiros / esq. El Volcán,-33.608948,-70.525062
+PF996,PF996-El Volcán / esq. Los Suspiros,-33.610019,-70.524631
+PF997,PF997-El Volcán / esq. El Bambú,-33.609105,-70.519964
+PF998,PF998-El Volcán / esq. El Ombú,-33.609728,-70.521728
+PF999,PF999-Independencia / esq. Alto Pinar,-33.600892,-70.581261
+PG1655,PG1655-Avenida Santa Rosa / esq. Quellón,-33.629744,-70.628916
+PG2026,PG2026-Acceso Sur Calet.-Oriente / esq. Rosa Ester,-33.581006,-70.610283
+PG2145,PG2145-Acceso Sur Calet.-Oriente / esq. Islas Canarias,-33.588099,-70.608880
+PG2146,PG2146-Acceso Sur Calet.-Oriente / esq. L. Matte Larraín,-33.590123,-70.608144

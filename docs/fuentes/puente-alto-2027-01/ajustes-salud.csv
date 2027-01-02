@@ -1,0 +1,27 @@
+codigo,omitir,une_con,nombre,direccion,telefono,horario,lat,lng,fuente_punto,fuente,nota
+114301,,,CESFAM y SAPU Dr. Alejandro del Río,Gandarillas N° 105,224854128,,,,,pa-muni-salud,
+114801,,114301,,,,,,,,,
+114322,,,,Avenida Luis Matte Larraín N° 02312,224854305,,,,,pa-muni-salud,
+114822,,114322,,,,,,,,,
+114312,,,,Avenida San Pedro N° 1203,224855700,,,,,pa-muni-salud,
+114812,,114312,,,,,,,,,
+114320,,,,Miguel Ángel N° 1929,224854259,,,,,pa-muni-salud,
+114820,,114320,,,,,,,,,
+114326,,,,"Curaco de Vélez N° 4110, Villa Pedro Lira",224854560,,,,,pa-muni-salud,
+114826,,114326,,,,,,,,,
+114321,,,CESFAM y SAPU Cardenal Raúl Silva Henríquez,"San Pedro N° 3345, Villa El Volcán",224854202,,,,,pa-muni-salud,
+114821,,114321,,,,,,,,,MINSAL anota el nombre antiguo de la calle (Estación El Canelo)
+114332,,,,"Avenida Ejército Libertador N° 2433, Villa La Foresta",224854608,,,,,pa-muni-salud,
+202406,,114332,,,,,,,,,
+114313,,,,"El Volcán N° 04549, Villa San Alberto, Casas Viejas",224855651,,,,,pa-muni-salud,MINSAL anota Los Pinos 275; su punto coincide con la dirección municipal
+202404,,114313,,,,,,,,,
+200375,,,Centro de Especialidades Primarias San Lázaro,Avenida Sargento Menadier N° 1092,224854446,,,,,pa-muni-salud,
+200468,,,COSAM CEIF Norte,Avenida Concha y Toro N° 2531,227975495,,,,,pa-muni-salud,
+114613,,,COSAM CEIF Centro,Tocornal N° 70,227975490,,-,,,pa-muni-salud,El punto de MINSAL queda a 800 m de la dirección municipal: va sin punto hasta confirmarlo
+114611,si,,,,,,,,,,Tocornal 152 no aparece en el listado municipal de centros y su punto queda a 560 m de la dirección
+114323,,,CESFAM Madre Teresa de Calcuta,Avenida Circunvalación N° 1815,,,,,,,Red de Salud UC CHRISTUS
+114329,,,CESFAM San Alberto Hurtado,Avenida San Carlos N° 1693,,,,,,,Red de Salud UC CHRISTUS
+200282,,,Centro de Referencia de Salud (CRS) Provincia Cordillera,Avenida Eyzaguirre N° 2061,,,,,,,
+114204,,,Hospital Josefina Martínez,Avenida Camilo Henríquez N° 3691,,,,,,,
+114101,,,Hospital Dr. Sótero del Río,Avenida Concha y Toro N° 3459,,,,,,,
+113170,,,Hospital Psiquiátrico El Peral,Avenida Camilo Henríquez N° 2451,,,,,,,

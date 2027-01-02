@@ -1,0 +1,15 @@
+codigo,tipo,nombre,via,numero,telefono,urgencia,administra,lat,lng
+113312,Centro de Salud Familiar (CESFAM),Centro de Salud Familiar Dr. Carlos Lorca Tobar,Claudina Parra,11028,225470523,no,Municipal,-33.55415,-70.66697
+113314,Centro de Salud Familiar (CESFAM),Centro de Salud Familiar Cóndores de Chile,Agusto D`Almar,555,800500452,no,Municipal,-33.56136,-70.67469
+113317,Centro de Salud Familiar (CESFAM),Centro de Salud Familiar Santa Laura,Indio Gerónimo,10460,800500453,no,Municipal,-33.55249,-70.68881
+113323,Centro de Salud Familiar (CESFAM),Centro de Salud Familiar Dr. Mario Salcedo,Mar Báltico,13256,,no,Municipal,-33.58208,-70.66877
+113324,Centro de Salud Familiar (CESFAM),Centro de Salud Familiar Dra. Haydeé López Casoou,Lo Martínez,862,225761451,no,Municipal,-33.57010603,-70.66706145
+113329,Centro de Salud Familiar (CESFAM),Centro de Salud Familiar Canciller Orlando Letelier,Lo Moreno,890,800500454,no,Municipal,-33.57804,-70.67785
+113337,Centro Comunitario de Salud Mental (COSAM),COSAM El Bosque,Padre Hurtado,11480,228218480,no,Municipal,-33.568335,-70.672247
+113717,Centro Comunitario de Salud Familiar (CECOSF),Centro Comunitario de Salud Familiar Villa 4 de septiembre,Picton,1050,,no,Municipal,-33.54616,-70.68416
+113812,Servicio de Atención Primaria de Urgencia (SAPU),SAPU Dr. Carlos Lorca,El Pajar,10675,225470523,si,Municipal,-33.55933,-70.669491
+113814,Servicio de Atención Primaria de Urgencia (SAPU),SAPU Cóndores de Chile,Gran Avenida José Miguel Carrera,9902,225614085,si,Municipal,-33.550691,-70.671985
+113823,Servicio de Atención Primaria de Urgencia de Alta Resolutividad (SAR),SAR Haydee López,Lo Martínez,862,226187000,si,Municipal,-33.572174,-70.667283
+200010,Servicio de Atención Primaria de Urgencia (SAPU),SAPU Santa Laura,Picton,1050,225583822,si,Municipal,-33.546191,-70.683983
+200962,Centro Comunitario de Salud Familiar (CECOSF),Centro Comunitario de Salud Familiar Los Sauces,Portales,1071,226187095,no,Municipal,-33.562694,-70.663764
+202042,Centro de Especialidades de Atención Primaria (CEAP),Centro de Especialidades Médicas y Odontológicas,General Korner,315,226187096,no,Municipal,-33.55010129,-70.67650739

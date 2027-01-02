@@ -1,0 +1,260 @@
+codigo,nombre,lat,lng
+PG10,PG10-Parada 4 / (M) El Bosque,-33.546146,-70.668842
+PG1000,PG1000-Avenida Lo Blanco / esq. General Silva,-33.584849,-70.664530
+PG1001,PG1001-Avenida Lo Blanco / esq. Pablo VI,-33.584451,-70.666529
+PG1002,PG1002-Avenida Lo Blanco / esq. Las Quintas,-33.583697,-70.670332
+PG1038,PG1038-Ochagavía / esq. El Belloto,-33.572673,-70.700630
+PG1039,PG1039-Ochagavía / esq. Garces Gana,-33.568078,-70.698543
+PG1040,PG1040-Ochagavía / esq. Camino la Vara,-33.566684,-70.697900
+PG11,PG11-Parada / Paradero 29 Gran Avenida,-33.548869,-70.671006
+PG1171,PG1171-Julio Covarrubias / esq. Avenida Sur,-33.554746,-70.661036
+PG1188,PG1188-Eleuterio Ramírez / esq. Avenida Sur,-33.554698,-70.663463
+PG1189,PG1189-Eleuterio Ramírez / esq. Los Aviadores,-33.553304,-70.663102
+PG1190,PG1190-Eleuterio Ramírez / esq. 1 Sur,-33.551753,-70.662693
+PG1191,PG1191-Eleuterio Ramírez / esq. Esperanza,-33.549563,-70.662135
+PG1192,PG1192-Eleuterio Ramírez / esq. Riquelme,-33.547589,-70.661549
+PG1193,PG1193-Avenida Lo Blanco / esq. Juan de Saavedra,-33.577521,-70.689084
+PG1194,PG1194-Avenida Lo Blanco / esq. Volcán Villarrica,-33.575520,-70.694146
+PG1195,PG1195-Avenida Lo Blanco / esq. Los Alicantos,-33.575056,-70.695329
+PG12,PG12-Parada 1 / Paradero 30 Gran Avenida,-33.550795,-70.672513
+PG1235,PG1235-Av. Observatorio / esq. Los Alerces,-33.559243,-70.677445
+PG1236,PG1236-Av. Observatorio / esq. Mariano Latorre,-33.559748,-70.674218
+PG1237,PG1237-Parada 2 / (M) Observatorio,-33.560452,-70.669599
+PG1238,PG1238-Av. Observatorio / esq. Los Maquis,-33.560749,-70.667656
+PG1239,PG1239-Av. Observatorio / esq. Los Pinares,-33.562092,-70.659350
+PG1240,PG1240-Av. Observatorio / esq. San Francisco,-33.562454,-70.657122
+PG1267,PG1267-Av. Observatorio / esq. Las Araucarias,-33.562139,-70.658273
+PG1268,PG1268-Av. Observatorio / esq. Julio Covarrubias,-33.561549,-70.661977
+PG1269,PG1269-Av. Observatorio / esq. Los Avellanos,-33.561180,-70.664256
+PG1270,PG1270-Av. Observatorio / esq. Baquedano,-33.560713,-70.667146
+PG1271,PG1271-Parada 3 / (M) Observatorio,-33.560238,-70.670079
+PG1272,PG1272-Los Tréboles / esq. Los Quillayes,-33.558847,-70.670562
+PG1273,PG1273-Los Tréboles / esq. Mariano Latorre,-33.558309,-70.673059
+PG1274,PG1274-Parada 4 / Esc.Especialidades FACH,-33.557419,-70.677107
+PG1276,PG1276-Lo Martínez / esq. Esmeralda,-33.571884,-70.670317
+PG1277,PG1277-Parada 4 / (M) Copa Lo Martínez,-33.571361,-70.673105
+PG1282,PG1282-Parada 3 / (M) Hospital El Pino,-33.582599,-70.675649
+PG1283,PG1283-Parada 3 / (M) Copa Lo Martínez,-33.571478,-70.673118
+PG1284,PG1284-Lo Martínez / esq. Cochoa,-33.571924,-70.670615
+PG1285,PG1285-Julio Covarrubias / esq. Avenida Sur,-33.555070,-70.661005
+PG1286,PG1286-Julio Covarrubias / esq. Los Aviadores,-33.553661,-70.660679
+PG13,PG13-Parada 1 / Paradero 31 Gran Avenida,-33.553899,-70.674962
+PG14,PG14-Parada / Paradero 32 Gran Avenida,-33.556044,-70.676629
+PG1404,PG1404-Ochagavía / esq. Teniente Merino,-33.565184,-70.697211
+PG1405,PG1405-Ochagavía / esq. Ochagavía,-33.561412,-70.696594
+PG1406,PG1406-Ochagavía / esq. Millantu,-33.552982,-70.691604
+PG1407,PG1407-El Pillán / esq. Indio Jerónimo,-33.551583,-70.689002
+PG1408,PG1408-El Pillán / esq. Rengo,-33.552664,-70.685600
+PG1409,PG1409-Rengo / esq. L. Barros Borgoño,-33.551149,-70.684738
+PG1410,PG1410-Rengo / esq. General Körner,-33.549175,-70.684122
+PG1411,PG1411-General Körner / esq. Ruben Dario,-33.549372,-70.682161
+PG1412,PG1412-General Körner / esq. Lautaro,-33.549673,-70.680531
+PG1413,PG1413-General Körner / esq. General Arteaga,-33.550181,-70.677873
+PG1414,PG1414-Parada 3 / Paradero 30 Gran Avenida,-33.551127,-70.673116
+PG1416,PG1416-Víctor Plaza Mayorga / esq. Las Veronicas,-33.548577,-70.673689
+PG1417,PG1417-Víctor Plaza Mayorga / esq. Los Gladiolos,-33.548047,-70.676854
+PG1418,PG1418-Víctor Plaza Mayorga / esq. Gabriela Mistral,-33.547658,-70.679417
+PG1419,PG1419-Víctor Plaza Mayorga / esq. Predro González,-33.547233,-70.681830
+PG1420,PG1420-Víctor Plaza Mayorga / esq. Antonio Borquez,-33.546989,-70.683405
+PG1421,PG1421-Víctor Plaza Mayorga / esq. Capricornio,-33.546565,-70.685901
+PG1422,PG1422-El Pillán / esq. Ochagavía,-33.551009,-70.690498
+PG1439,PG1439-Avenida Lo Blanco / esq. Peñablanca,-33.583122,-70.673160
+PG1458,PG1458-Indio Jerónimo / esq. El Pillan,-33.551499,-70.688689
+PG1459,PG1459-Indio Jerónimo / esq. Central,-33.549422,-70.687772
+PG15,PG15-Parada 1 / Esc.Especialidades FACH,-33.558252,-70.678360
+PG150,PG150-Av. San Francisco / esq. General Carvajal,-33.575578,-70.660717
+PG151,PG151-Av. San Francisco / esq. San Clemente,-33.578013,-70.661365
+PG152,PG152-Av. San Francisco / esq. Sargento Rebolledo,-33.579954,-70.661902
+PG153,PG153-Av. San Francisco / esq. Vecinar Sur,-33.581912,-70.662434
+PG16,PG16-Parada / Paradero 33 Gran Avenida,-33.559461,-70.679304
+PG1639,PG1639-Avenida Lo Blanco / esq. Gran Avenida,-33.576415,-70.691886
+PG1671,PG1671-Parada / CECOSF Sta. Laura,-33.546021,-70.684180
+PG1672,PG1672-Julio Covarrubias / esq. Alejandro Guzman,-33.556650,-70.661468
+PG1673,PG1673-Los Raulíes / esq. Antonio varas,-33.562841,-70.665646
+PG17,PG17-Parada / Escuela de Aviación,-33.561604,-70.680990
+PG1712,PG1712-Ochagavía / esq. El Pillan,-33.551124,-70.690756
+PG1730,PG1730-Tomás Yavar / esq. Patricio Lynch,-33.549402,-70.657040
+PG1761,PG1761-Av. San Francisco / esq. Las Parcelas,-33.583477,-70.662856
+PG1796,PG1796-Francisco de Camargo / esq. Avenida Lo Blanco,-33.578877,-70.685210
+PG18,PG18-Parada / Paradero 35 Gran Avenida,-33.563729,-70.682690
+PG1804,PG1804-Parada / Condominio Aires del Sur,-33.554955,-70.692510
+PG1848,PG1848-Ochagavía / esq. Auka,-33.570643,-70.699555
+PG19,PG19-Parada / Paradero 36 Gran Avenida,-33.566093,-70.684625
+PG1942,PG1942-Parada / Est. Lo Blanco,-33.573885,-70.697893
+PG1943,PG1943-Avenida Lo Blanco / esq. Fco. de Camargo,-33.579309,-70.684549
+PG1944,PG1944-Avenida Lo Blanco / esq. Antonio Smith,-33.581421,-70.679312
+PG1945,PG1945-Parada / Estadio Lo Blanco,-33.580007,-70.682788
+PG20,PG20-Parada 1 / Paradero 36 1/2 Gran Avenida,-33.568110,-70.686282
+PG2049,PG2049-Parada 6 / (M) Hospital El Pino,-33.581956,-70.677846
+PG2050,PG2050-Parada 3 / (M) El Bosque,-33.546790,-70.666902
+PG2051,PG2051-Parada 10 / (M) Hospital El Pino,-33.581572,-70.678280
+PG2058,PG2058-Peñuelas / esq. Las Canteras,-33.574101,-70.671930
+PG2088,PG2088-El Libertador / esq. Pacífico,-33.569280,-70.670318
+PG2089,PG2089-El Libertador / esq. Las Esmeraldas,-33.569380,-70.670223
+PG21,PG21-Parada / Paradero 37 Gran Avenida,-33.570900,-70.688342
+PG2126,PG2126-Av. J. J. Prieto Vial / esq. Camilo Henríquez,-33.548762,-70.689686
+PG2127,PG2127-Parada / Condominio La Estancia II,-33.546495,-70.688651
+PG2128,PG2128-Parada / Resiter,-33.543170,-70.687122
+PG2133,PG2133-Lo Moreno / esq. Mauricio Rugendas,-33.574986,-70.688405
+PG2134,PG2134-Lo Moreno / esq. León XIII,-33.575560,-70.686642
+PG2135,PG2135-Lo Moreno / esq. Martín de Solís,-33.578668,-70.677535
+PG2137,PG2137-Lo Moreno / esq. Gran Avenida,-33.574343,-70.689915
+PG2138,PG2138-Lo Moreno / esq. Estadio Lo Blanco,-33.577593,-70.680444
+PG2140,PG2140-Parada / CESFAM Canciller Orlando Letelier,-33.578042,-70.678638
+PG2147,PG2147-Lo Moreno / esq. Pasaje Calafquén,-33.576748,-70.683389
+PG2189,PG2189-Indio Jerónimo / esq. General Körner,-33.548111,-70.687176
+PG22,PG22-Parada / Paradero 38 Gran Avenida,-33.573683,-70.690367
+PG23,PG23-Parada 1 / Paradero 39 Gran Avenida,-33.575915,-70.691997
+PG251,PG251-Avenida Lo Espejo / esq. Nabus,-33.543675,-70.673083
+PG252,PG252-Parada 6 / (M) El Bosque,-33.545340,-70.668539
+PG299,PG299-Av. San Francisco / esq. Alejandro Guzman,-33.558038,-70.655858
+PG300,PG300-Av. San Francisco / esq. Florida,-33.559205,-70.656154
+PG301,PG301-Av. San Francisco / esq. Los Peucos,-33.561840,-70.656787
+PG302,PG302-Av. San Francisco / esq. Los Sauces,-33.565154,-70.657686
+PG303,PG303-Av. San Francisco / esq. Santa Elena,-33.567036,-70.658212
+PG304,PG304-Av. San Francisco / esq. Santa Eduviges,-33.568989,-70.658742
+PG305,PG305-Av. San Francisco / esq. Psje.Baños Morales,-33.571669,-70.659575
+PG306,PG306-Av. San Francisco / esq. Lo Martínez,-33.573565,-70.660063
+PG344,PG344-Av. Padre Hurtado / esq. Laura León Coloma,-33.549300,-70.667540
+PG345,PG345-Av. Padre Hurtado / esq. Los Aviadores,-33.551870,-70.668264
+PG346,PG346-Av. Padre Hurtado / esq. Alejandro Guzman,-33.554591,-70.669022
+PG347,PG347-Av. Padre Hurtado / esq. Jorge Luco,-33.557502,-70.669848
+PG348,PG348-Parada 4 / (M) Observatorio,-33.560042,-70.670539
+PG349,PG349-Av. Padre Hurtado / esq. Ramón Carnicer,-33.563085,-70.671401
+PG350,PG350-Av. Padre Hurtado / esq. Claudio Arrau,-33.566332,-70.672302
+PG351,PG351-Av. Padre Hurtado / esq. Los Guindos,-33.568530,-70.672908
+PG352,PG352-Parada 1 / (M) Copa Lo Martínez,-33.570913,-70.673560
+PG353,PG353-Av. Padre Hurtado / esq. Las Piñas,-33.574210,-70.674442
+PG354,PG354-Av. Padre Hurtado / esq. Mallorca,-33.576582,-70.675089
+PG355,PG355-Av. Padre Hurtado / esq. Lo Moreno,-33.578861,-70.675743
+PG356,PG356-Parada 5 / (M) Hospital El Pino,-33.582098,-70.676728
+PG375,PG375-Parada 4 / (M) Hospital El Pino,-33.581823,-70.676388
+PG376,PG376-Av. Padre Hurtado / esq. Vecinal Sur,-33.579511,-70.675699
+PG377,PG377-Av. Padre Hurtado / esq. Madrid,-33.576643,-70.674889
+PG378,PG378-Av. Padre Hurtado / esq. Las Canteras,-33.574061,-70.674201
+PG379,PG379-Parada 5 / (M) Copa Lo Martínez,-33.570953,-70.673323
+PG380,PG380-Av. Padre Hurtado / esq. El Libertador,-33.569034,-70.672824
+PG381,PG381-Av. Padre Hurtado / esq. El Conquistador,-33.566544,-70.672152
+PG382,PG382-Av. Padre Hurtado / esq. Los Sauces,-33.563191,-70.671242
+PG383,PG383-Parada 1 / (M) Observatorio,-33.560611,-70.670517
+PG384,PG384-Av. Padre Hurtado / esq. Jorge Luco,-33.557847,-70.669733
+PG385,PG385-Av. Padre Hurtado / esq. Alejandro Guzman,-33.555763,-70.669135
+PG386,PG386-Av. Padre Hurtado / esq. Los Aviadores,-33.552297,-70.668124
+PG387,PG387-Av. Padre Hurtado / esq. Esmeralda,-33.548960,-70.667355
+PG411,PG411-Avenida Lo Espejo / esq. Pasaje 9,-33.539757,-70.683811
+PG412,PG412-Avenida Lo Espejo / esq. Los Nogales,-33.540699,-70.681237
+PG413,PG413-Avenida Lo Espejo / esq. Pérez Román,-33.542289,-70.676880
+PG46,PG46-Parada / Paradero 38 Gran Avenida,-33.574474,-70.690630
+PG47,PG47-Parada / Paradero 37 Gran Avenida,-33.571798,-70.688651
+PG48,PG48-Parada 2 / Paradero 36 1/2 Gran Avenida,-33.568685,-70.686419
+PG49,PG49-Parada / Paradero 36 Gran Avenida,-33.566421,-70.684569
+PG50,PG50-Parada / Paradero 35 Gran Avenida,-33.564229,-70.682787
+PG51,PG51-Parada / Escuela de Aviación,-33.561628,-70.680728
+PG52,PG52-Parada / Paradero 33 Gran Avenida,-33.559228,-70.678847
+PG53,PG53-Parada 2 / Esc.Especialidades FACH,-33.557610,-70.677574
+PG54,PG54-Parada / Paradero 32 Gran Avenida,-33.555723,-70.676082
+PG55,PG55-Parada 2 / Paradero 31 Gran Avenida,-33.553770,-70.674543
+PG56,PG56-Parada 2 / Paradero 30 Gran Avenida,-33.551345,-70.672624
+PG562,PG562-Parada 3 / Paradero 31 Gran Avenida,-33.553787,-70.673712
+PG563,PG563-Alejandro Guzmán / esq. Av. Padre Hurtado,-33.554864,-70.669389
+PG564,PG564-Alejandro Guzmán / esq. Baquedano,-33.555588,-70.666505
+PG565,PG565-Alejandro Guzmán / esq. Eleuterio Ramírez,-33.556143,-70.664133
+PG566,PG566-Alejandro Guzmán / esq. Julio Covarrubias,-33.556749,-70.661655
+PG567,PG567-Julio Covarrubias / esq. Jorge Luco,-33.559179,-70.661709
+PG568,PG568-Julio Covarrubias / esq. Av. Observatorio,-33.561357,-70.662192
+PG569,PG569-Los Mimbres / esq. Antonio varas,-33.563360,-70.662607
+PG57,PG57-Parada / Paradero 29 Gran Avenida,-33.549225,-70.670974
+PG570,PG570-Los Sauces / esq. Los Ligues,-33.564259,-70.663793
+PG571,PG571-Los Sauces / esq. Los Raulíes,-33.563945,-70.665521
+PG572,PG572-Los Raulíes / esq. Santa Elena,-33.565413,-70.666260
+PG573,PG573-Los Raulíes / esq. El Conquistador,-33.567205,-70.666717
+PG574,PG574-Los Raulíes / esq. El Libertador,-33.569718,-70.667401
+PG575,PG575-Los Raulíes / esq. Lo Martínez,-33.572218,-70.668052
+PG576,PG576-Parada / CESFAM Haydée López,-33.572581,-70.667060
+PG577,PG577-Lo Martínez / esq. Los Minbres,-33.572976,-70.664871
+PG578,PG578-Lo Martínez / esq. San Francisco,-33.573758,-70.660396
+PG58,PG58-Parada 5 / (M) El Bosque,-33.545897,-70.668331
+PG628,PG628-Lo Martínez / esq. Los Andes,-33.573174,-70.663068
+PG629,PG629-Parada / CESFAM Haydée López,-33.572498,-70.666977
+PG630,PG630-Los Raulíes / esq. El Libertador,-33.570121,-70.667376
+PG631,PG631-Los Raulíes / esq. Los Avellanos,-33.568383,-70.666914
+PG632,PG632-Los Raulíes / esq. Santa Elena,-33.565441,-70.666164
+PG633,PG633-Los Raulíes / esq. Antonio varas,-33.563257,-70.665659
+PG634,PG634-Los Raulíes / esq. Av. Observatorio,-33.561336,-70.665229
+PG635,PG635-Av. Observatorio / esq. Los Avellanos,-33.561231,-70.664650
+PG636,PG636-Av. Observatorio / esq. Los Mimbres,-33.561586,-70.662390
+PG637,PG637-Julio Covarrubias / esq. Jorge Luco,-33.559471,-70.661691
+PG638,PG638-Julio Covarrubias / esq. Alejandro Guzman,-33.556937,-70.661439
+PG639,PG639-Alejandro Guzmán / esq. Eleuterio Ramírez,-33.556195,-70.663641
+PG640,PG640-Alejandro Guzmán / esq. Baquedano,-33.555567,-70.666212
+PG641,PG641-Alejandro Guzmán / esq. Av. Padre Hurtado,-33.554962,-70.668638
+PG642,PG642-Parada 4 / Paradero 31 Gran Avenida,-33.553739,-70.673500
+PG644,PG644-Indio Jerónimo / esq. L. Barros Borgoño,-33.549789,-70.687818
+PG645,PG645-Indio Jerónimo / esq. Llancahue,-33.547785,-70.686855
+PG646,PG646-Capricornio / esq. Víctor Plaza M.,-33.546724,-70.686293
+PG647,PG647-Los Nogales / esq. José Dgo. Gómez,-33.543802,-70.682672
+PG648,PG648-Los Nogales / esq. Avenida Lo Espejo,-33.541044,-70.681183
+PG681,PG681-Los Nogales / esq. 18 de Septiembre,-33.542614,-70.682174
+PG682,PG682-Los Nogales / esq. Pasaje 35,-33.544354,-70.683146
+PG683,PG683-Parada / CECOSF Sta. Laura,-33.545886,-70.683988
+PG684,PG684-A. Bórquez del Solar / esq. Víctor Plaza M.,-33.546837,-70.683627
+PG685,PG685-A. Bórquez del Solar / esq. General Körner,-33.548671,-70.684107
+PG686,PG686-Rengo / esq. Cayumanqui,-33.551159,-70.684850
+PG687,PG687-Rengo / esq. Pillan,-33.552415,-70.685361
+PG688,PG688-El Pillán / esq. Lincoyán,-33.552106,-70.687065
+PG689,PG689-El Pillán / esq. Indio Jerónimo,-33.551684,-70.688386
+PG775,PG775-Vecinal Sur / esq. Peñablanca,-33.580039,-70.672522
+PG776,PG776-Vecinal Sur / esq. Las Quintas,-33.580596,-70.669860
+PG777,PG777-Vecinal Sur / esq. Océano Atlantico,-33.581274,-70.666534
+PG778,PG778-Vecinal Sur / esq. General Silva,-33.581634,-70.664754
+PG779,PG779-General Silva / esq. Sargento Rebolledo,-33.579860,-70.664020
+PG780,PG780-General Silva / esq. Imperial,-33.577564,-70.663402
+PG783,PG783-Imperial / esq. General Silva,-33.577325,-70.663044
+PG784,PG784-General Silva / esq. Valle Esperanza,-33.579375,-70.664006
+PG785,PG785-General Silva / esq. Vecinar Sur,-33.581451,-70.664589
+PG786,PG786-Vecinal Sur / esq. Océano Atlantico,-33.581299,-70.666038
+PG787,PG787-Vecinal Sur / esq. Las Quintas,-33.580611,-70.669375
+PG788,PG788-Vecinal Sur / esq. Peñablanca,-33.580048,-70.672134
+PG789,PG789-Vecinal Sur / esq. Av. Padre Hurtado,-33.579397,-70.675299
+PG791,PG791-Lo Moreno / esq. Placilla,-33.576780,-70.682148
+PG793,PG793-Avenida Lo Blanco / esq. Pedro de Mendoza,-33.578389,-70.686868
+PG814,PG814-Julio Covarrubias / esq. Sargento Aldea,-33.548633,-70.659427
+PG815,PG815-Julio Covarrubias / esq. Juan Solar Parra,-33.550273,-70.659890
+PG816,PG816-Julio Covarrubias / esq. 1 Sur,-33.551624,-70.660253
+PG817,PG817-Julio Covarrubias / esq. Los Aviadores,-33.553269,-70.660710
+PG818,PG818-Los Aviadores / esq. Almirante Riveros,-33.553957,-70.657456
+PG819,PG819-Los Aviadores / esq. Nueva Oriente,-33.554356,-70.655076
+PG846,PG846-Los Aviadores / esq. Almirante Riveros,-33.553981,-70.656803
+PG847,PG847-Los Aviadores / esq. Julio Covarrubias,-33.553393,-70.660358
+PG848,PG848-Julio Covarrubias / esq. 1 Sur,-33.552218,-70.660276
+PG849,PG849-Julio Covarrubias / esq. Juan Solar Parra,-33.550719,-70.659862
+PG850,PG850-Julio Covarrubias / esq. Riquelme,-33.547915,-70.659092
+PG865,PG865-Imperial / esq. Huepil,-33.576692,-70.666511
+PG866,PG866-Imperial / esq. La Pampa,-33.575989,-70.670233
+PG867,PG867-Imperial / esq. Peñuelas,-33.575643,-70.672055
+PG869,PG869-Central / esq. Los Sauces,-33.572231,-70.674315
+PG870,PG870-Central / esq. Los Jazmines,-33.571040,-70.678361
+PG871,PG871-Central / esq. Los Cipreses,-33.570334,-70.680565
+PG872,PG872-Central / esq. Los Acantos,-33.569665,-70.682588
+PG873,PG873-Parada 4 / Paradero 36 1/2 Gran Avenida,-33.568533,-70.685989
+PG875,PG875-Lo Martínez / esq. Los Rosales,-33.567724,-70.684833
+PG876,PG876-Lo Martínez / esq. Los Alamos,-33.568631,-70.682086
+PG877,PG877-Lo Martínez / esq. Los Boldos,-33.569387,-70.679717
+PG878,PG878-Lo Martínez / esq. Los Retamos,-33.570366,-70.676681
+PG879,PG879-Parada 2 / (M) Copa Lo Martínez,-33.571297,-70.673836
+PG880,PG880-Las Canteras / esq. Guayacan,-33.574050,-70.673506
+PG881,PG881-Las Canteras / esq. La Pampa,-33.574644,-70.670294
+PG882,PG882-Las Canteras / esq. Tucapel,-33.575303,-70.667052
+PG883,PG883-Tucapel / esq. Imperial,-33.576405,-70.667209
+PG884,PG884-Imperial / esq. Cordillera,-33.577087,-70.664776
+PG885,PG885-Imperial / esq. General Silva,-33.577359,-70.663543
+PG886,PG886-Imperial / esq. San Francisco,-33.577701,-70.661561
+PG887,PG887-Av. San Francisco / esq. Avenida Lo Blanco,-33.584890,-70.663236
+PG951,PG951-Alejandro Guzmán / esq. Almirante Riveros,-33.557659,-70.657702
+PG952,PG952-Almirante Riveros / esq. Calle Sur,-33.555825,-70.657461
+PG953,PG953-Almirante Riveros / esq. Los Aviadores,-33.554176,-70.657072
+PG954,PG954-Almirante Riveros / esq. Juan Solar Parra,-33.551252,-70.656455
+PG955,PG955-Juan Solar Parra / esq. Julio Covarrubias,-33.550524,-70.659489
+PG959,PG959-Nueva Oriente / esq. Yavar,-33.549788,-70.653836
+PG960,PG960-Nueva Oriente / esq. Laura León Coloma,-33.551933,-70.654324
+PG961,PG961-Nueva Oriente / esq. Los Aviadores,-33.554188,-70.654831

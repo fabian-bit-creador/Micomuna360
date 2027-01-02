@@ -1,0 +1,214 @@
+codigo,nombre,lat,lng
+PE113,PE113-Parada 2 / Paradero 26 Santa Rosa,-33.545596,-70.633575
+PE1294,PE1294-Parada 3 / Paradero 28 Santa Rosa,-33.550210,-70.632812
+PE294,PE294-Los Franciscanos / esq. Av. Santa Rosa,-33.545232,-70.633993
+PE362,PE362-Av. Fernández Albano / esq. Alvear,-33.527079,-70.644510
+PE363,PE363-Av. Fernández Albano / esq. Rivadavia,-33.527514,-70.641794
+PE364,PE364-Av. Fernández Albano / esq. Industria,-33.527943,-70.638968
+PE365,PE365-Parada 3 / Paradero 20 Santa Rosa,-33.528319,-70.635763
+PE433,PE433-Av. Fernández Albano / esq. Industria,-33.527743,-70.638469
+PE434,PE434-Av. Fernández Albano / esq. Rivadavia,-33.527340,-70.641158
+PE435,PE435-Av. Fernández Albano / esq. Alvear,-33.526912,-70.643952
+PE436,PE436-Av. Fernández Albano / esq. San Francisco,-33.526067,-70.646936
+PE64,PE64-Parada 2 / Paradero 27 Santa Rosa,-33.546800,-70.633341
+PE65,PE65-Parada 3 / (M) Santa Rosa,-33.543617,-70.633936
+PG1091,PG1091-Galvarino / esq. Sgto. Candelaria,-33.556678,-70.632624
+PG1092,PG1092-Galvarino / esq. Esperanza,-33.554366,-70.632865
+PG1093,PG1093-Esperanza / esq. Pasaje Guacolda,-33.553695,-70.635663
+PG1097,PG1097-Parada / CESFAM La Bandera,-33.546341,-70.643463
+PG1098,PG1098-Juan Luis Sanfuentes / esq. Ecuador,-33.537627,-70.645023
+PG1099,PG1099-Juan Luis Sanfuentes / esq. Paraguay,-33.534506,-70.644135
+PG1100,PG1100-Juan Luis Sanfuentes / esq. Uruguay,-33.533105,-70.643727
+PG1101,PG1101-Juan Luis Sanfuentes / esq. Argentina,-33.531698,-70.643335
+PG1102,PG1102-Juan Luis Sanfuentes / esq. Avenida El Parrón,-33.529633,-70.642751
+PG1103,PG1103-Rivadavia / esq. Elías Fernández A.,-33.527721,-70.641496
+PG1104,PG1104-Rivadavia / esq. Santa Ana,-33.524960,-70.640911
+PG1105,PG1105-Rivadavia / esq. Parroquia,-33.522093,-70.640172
+PG1106,PG1106-Rivadavia / esq. Avenida Lo Ovalle,-33.518621,-70.639305
+PG1109,PG1109-Rivadavia / esq. Mirador,-33.519544,-70.639656
+PG111,PG111-Parada 1 / Paradero 18 Santa Rosa,-33.520130,-70.636551
+PG1110,PG1110-Rivadavia / esq. Parroquia,-33.521766,-70.640177
+PG1111,PG1111-Rivadavia / esq. Santa Ana,-33.524676,-70.640878
+PG1112,PG1112-Rivadavia / esq. Elías Fernández A.,-33.527186,-70.641484
+PG1113,PG1113-Rivadavia / esq. Avenida El Parrón,-33.529228,-70.642739
+PG1114,PG1114-Juan Luis Sanfuentes / esq. Argentina,-33.531281,-70.643327
+PG1115,PG1115-Juan Luis Sanfuentes / esq. Uruguay,-33.532691,-70.643722
+PG1116,PG1116-Juan Luis Sanfuentes / esq. Paraguay,-33.534179,-70.644135
+PG1117,PG1117-Juan Luis Sanfuentes / esq. Ecuador,-33.537057,-70.644957
+PG1118,PG1118-Juan Luis Sanfuentes / esq. Bolivia,-33.538491,-70.645357
+PG1119,PG1119-Bolivia / esq. Carlos Dávila,-33.539168,-70.642745
+PG112,PG112-Parada 3 / Paradero 19 Santa Rosa,-33.525238,-70.635992
+PG1120,PG1120-Avenida La Bandera / esq. Riquelme,-33.549186,-70.646086
+PG1121,PG1121-Avenida La Bandera / esq. Juan Williams,-33.551987,-70.646647
+PG1122,PG1122-Esperanza / esq. Almirante Latorre,-33.552435,-70.644926
+PG1123,PG1123-Esperanza / esq. Aurora de Chile,-33.552909,-70.641683
+PG1124,PG1124-Esperanza / esq. Luis Durand,-33.553297,-70.638951
+PG1125,PG1125-Esperanza / esq. Pasaje Arturo Prat,-33.553780,-70.635600
+PG1126,PG1126-Esperanza / esq. Pasaje Caupolicán,-33.553997,-70.634033
+PG1127,PG1127-Parada 3 / Paradero 30 Santa Rosa,-33.556606,-70.631431
+PG113,PG113-Parada 1 / Paradero 20 Santa Rosa,-33.527799,-70.635697
+PG114,PG114-Parada 3 / Paradero 22 Santa Rosa,-33.532637,-70.634893
+PG115,PG115-Parada 3 / Paradero 23 Santa Rosa,-33.537060,-70.634634
+PG116,PG116-Parada 8 / (M) Santa Rosa,-33.541857,-70.634242
+PG117,PG117-Parada 1 / Paradero 28 Santa Rosa,-33.551103,-70.632618
+PG1299,PG1299-Ismael Tocornal / esq. Sgto. Candelaria,-33.553557,-70.651448
+PG1300,PG1300-Ismael Tocornal / esq. Marta Brunet,-33.550955,-70.650900
+PG1301,PG1301-Ismael Tocornal / esq. Riquelme,-33.548871,-70.650474
+PG1302,PG1302-Ismael Tocornal / esq. Alpatacal,-33.547085,-70.650092
+PG1303,PG1303-Ismael Tocornal / esq. Vicuña Mackenna,-33.545494,-70.649772
+PG1304,PG1304-Ismael Tocornal / esq. Goycolea,-33.543820,-70.649431
+PG1305,PG1305-Goycolea / esq. Cerro Negro,-33.543238,-70.651382
+PG1310,PG1310-Ecuador / esq. Elías Fernández A.,-33.536597,-70.648578
+PG1311,PG1311-Ecuador / esq. Juan L. Sanfuentes,-33.537291,-70.645220
+PG1312,PG1312-Doñihue / esq. Cuncumén,-33.537164,-70.641911
+PG1313,PG1313-Doñihue / esq. La Obra,-33.537381,-70.640461
+PG1314,PG1314-Doñihue / esq. Laraquete,-33.537860,-70.636312
+PG1315,PG1315-Parada 7 / Paradero 23 Santa Rosa,-33.537788,-70.634681
+PG1316,PG1316-Parada 8 / Paradero 22 Santa Rosa,-33.534116,-70.635099
+PG1317,PG1317-Uruguay / esq. Juan Antonio Ríos,-33.533832,-70.638476
+PG1318,PG1318-Uruguay / esq. Carlos Dávila,-33.533374,-70.640913
+PG1319,PG1319-Uruguay / esq. Juan L. Sanfuentes,-33.532904,-70.643428
+PG1320,PG1320-Uruguay / esq. La Granja,-33.531831,-70.648643
+PG1326,PG1326-Uruguay / esq. Elías Fernández A.,-33.532181,-70.647321
+PG1327,PG1327-Argentina / esq. Ismael Tocornal,-33.530927,-70.646079
+PG1328,PG1328-Argentina / esq. Juan L. Sanfuentes,-33.531460,-70.643521
+PG1329,PG1329-Argentina / esq. Carlos Dávila,-33.531955,-70.640894
+PG1330,PG1330-Argentina / esq. Juan Antonio Ríos,-33.532427,-70.638411
+PG1331,PG1331-Argentina / esq. Colombia,-33.533003,-70.635330
+PG1332,PG1332-Parada 6 / Paradero 23 Santa Rosa,-33.537719,-70.635067
+PG1333,PG1333-Doñihue / esq. Prof. David Catilao,-33.537814,-70.636812
+PG1334,PG1334-Doñihue / esq. La Obra,-33.537360,-70.639987
+PG1335,PG1335-Doñihue / esq. Carlos Dávila,-33.537057,-70.641889
+PG1336,PG1336-Ecuador / esq. Juan L. Sanfuentes,-33.537269,-70.644732
+PG1337,PG1337-Ecuador / esq. Elías Fernández A.,-33.536601,-70.648213
+PG1338,PG1338-Ecuador / esq. La Granja,-33.536236,-70.649938
+PG1341,PG1341-Ismael Tocornal / esq. Alpatacal,-33.546730,-70.650117
+PG1342,PG1342-Ismael Tocornal / esq. Domingo Espiñeira,-33.548981,-70.650574
+PG1343,PG1343-Ismael Tocornal / esq. Juan Williams,-33.551413,-70.651088
+PG1344,PG1344-Ismael Tocornal / esq. Sgto. Candelaria,-33.553119,-70.651445
+PG1345,PG1345-Ismael Tocornal / esq. Venancia Leiva,-33.555153,-70.651856
+PG1349,PG1349-Caupolicán / esq. Riquelme,-33.551977,-70.633359
+PG1350,PG1350-Riquelme / esq. La Corbeta,-33.551074,-70.634850
+PG1351,PG1351-Riquelme / esq. P. Aguirre Cerda,-33.550751,-70.636398
+PG1352,PG1352-Pedro Aguirre Cerda / esq. Alpatacal,-33.549034,-70.636588
+PG1353,PG1353-Pedro Aguirre Cerda / esq. Vicuña Mackenna,-33.547327,-70.636656
+PG1354,PG1354-Pedro Aguirre Cerda / esq. Los Franciscanos,-33.545050,-70.636727
+PG1355,PG1355-Pedro Aguirre Cerda / esq. Av. A. Vespucio,-33.542495,-70.636650
+PG1356,PG1356-Pedro Aguirre Cerda / esq. Vicuña Mackenna,-33.546871,-70.636776
+PG1357,PG1357-Pedro Aguirre Cerda / esq. Alpatacal,-33.548585,-70.636689
+PG1358,PG1358-Pedro Aguirre Cerda / esq. Riquelme,-33.550513,-70.636615
+PG1359,PG1359-Riquelme / esq. El Acorazado,-33.551299,-70.634215
+PG1360,PG1360-Esperanza / esq. Río Amazonas,-33.553307,-70.638434
+PG1361,PG1361-Esperanza / esq. Aurora de Chile,-33.552907,-70.641167
+PG1362,PG1362-Esperanza / esq. Almirante Latorre,-33.552426,-70.644537
+PG1437,PG1437-La Granja / esq. Avenida El Parrón,-33.528965,-70.647986
+PG1465,PG1465-Almirante Latorre / esq. Riquelme,-33.549918,-70.644152
+PG1466,PG1466-Parada / Parroquia Altura del 1700,-33.522263,-70.637820
+PG1468,PG1468-Av. Vicuña Mackenna / esq. Ismael Tocornal,-33.545253,-70.649991
+PG1609,PG1609-Parroquia / esq. Rivadavia,-33.521948,-70.639815
+PG1611,PG1611-Parada 5 / Paradero 30 Santa Rosa,-33.557818,-70.631264
+PG1616,PG1616-Parada 12 / (M) Santa Rosa,-33.543779,-70.634153
+PG1618,PG1618-Parada 1 / Hospital Padre Hurtado,-33.554603,-70.631858
+PG1619,PG1619-Parada 1 / Paradero 30 Santa Rosa,-33.557720,-70.631170
+PG1621,PG1621-Esperanza / esq. Av. Santa Rosa,-33.554068,-70.632412
+PG1622,PG1622-Riquelme / esq. Av. Santa Rosa,-33.551545,-70.633017
+PG1623,PG1623-Parada 1 / Sgto.Candelaria - Santa Rosa,-33.555954,-70.631681
+PG1624,PG1624-Parada 3 / Paradero 26 Santa Rosa,-33.544692,-70.634007
+PG1625,PG1625-Parada 3 / Paradero 27 Santa Rosa,-33.547120,-70.633523
+PG1626,PG1626-Avenida Santa Rosa / esq. Alpatacal,-33.549016,-70.633171
+PG1627,PG1627-Parada 6 / Paradero 30 Santa Rosa,-33.558130,-70.631942
+PG1708,PG1708-Venancia Leiva / esq. P. Aguirre Cerda,-33.557404,-70.637372
+PG1716,PG1716-Uruguay / esq. Elías Fernández A.,-33.532166,-70.646984
+PG1723,PG1723-Parada / Paradero 17 Santa Rosa,-33.518855,-70.636961
+PG1724,PG1724-Esperanza / esq. San Francisco,-33.550081,-70.652900
+PG1725,PG1725-Esperanza / esq. Ismael Tocornal,-33.550420,-70.650625
+PG1726,PG1726-Esperanza / esq. Juan L. Sanfuentes,-33.550829,-70.647772
+PG1727,PG1727-Esperanza / esq. Av. La Bandera,-33.551235,-70.644956
+PG1728,PG1728-Esperanza / esq. Ismael Tocornal,-33.550425,-70.651009
+PG1729,PG1729-Esperanza / esq. Juan L. Sanfuentes,-33.550850,-70.648057
+PG1772,PG1772-Av. Américo Vespucio / esq. Juan L. Sanfuentes,-33.540622,-70.645733
+PG1775,PG1775-Juan Luis Sanfuentes / esq. Bolivia,-33.538943,-70.645410
+PG1793,PG1793-Ismael Tocornal / esq. Vicuña Mackenna,-33.545095,-70.649795
+PG1794,PG1794-Ismael Tocornal / esq. Goycolea,-33.543450,-70.649458
+PG1795,PG1795-Avenida La Bandera / esq. Avenida Ossa,-33.542159,-70.644727
+PG197,PG197-Av. Américo Vespucio / esq. Independencia,-33.541687,-70.638071
+PG198,PG198-Parada 2 / (M) San Ramón,-33.541026,-70.642785
+PG199,PG199-Av. Américo Vespucio / esq. Aníbal Zañartu,-33.540492,-70.646536
+PG200,PG200-Av. Américo Vespucio / esq. La Granja,-33.539856,-70.650831
+PG216,PG216-Av. Américo Vespucio / esq. Av. La Bandera,-33.540978,-70.646722
+PG217,PG217-Parada 1 / (M) San Ramón,-33.541512,-70.643157
+PG218,PG218-Av. Américo Vespucio / esq. P. Aguirre Cerda,-33.542257,-70.637501
+PG219,PG219-Parada 6 / (M) Santa Rosa,-33.542632,-70.634810
+PG254,PG254-Parada 1 / Paradero 26 Santa Rosa,-33.545911,-70.633652
+PG286,PG286-Avenida Lo Ovalle / esq. Alvear,-33.517895,-70.642171
+PG287,PG287-Avenida Lo Ovalle / esq. Rivadavia,-33.518425,-70.639507
+PG288,PG288-Rivadavia / esq. Mirador,-33.519893,-70.639646
+PG295,PG295-Av. San Francisco / esq. Torreblanca,-33.547434,-70.652527
+PG296,PG296-Av. San Francisco / esq. Yavar,-33.549952,-70.653213
+PG297,PG297-Av. San Francisco / esq. Sgto. Candelaria,-33.552828,-70.654014
+PG298,PG298-Av. San Francisco / esq. Venancia Leiva,-33.554822,-70.654566
+PG316,PG316-Av. San Francisco / esq. Gabriela Mistral,-33.552237,-70.653762
+PG317,PG317-Av. San Francisco / esq. Domingo Espiñeira,-33.549286,-70.652945
+PG318,PG318-Av. San Francisco / esq. Alpatacal,-33.546768,-70.652234
+PG327,PG327-Avenida La Bandera / esq. Goycolea,-33.543891,-70.645001
+PG328,PG328-Avenida La Bandera / esq. Alpatacal,-33.547317,-70.645700
+PG329,PG329-Avenida La Bandera / esq. Esperanza,-33.550870,-70.646427
+PG330,PG330-Avenida La Bandera / esq. Sgto. Candelaria,-33.553763,-70.647016
+PG331,PG331-Avenida La Bandera / esq. Venancia Leiva,-33.555862,-70.647434
+PG335,PG335-Almirante Latorre / esq. Sgto. Candelaria,-33.554886,-70.645197
+PG336,PG336-Almirante Latorre / esq. Esperanza,-33.552631,-70.644749
+PG337,PG337-Almirante Latorre / esq. Alpatacal,-33.548070,-70.643821
+PG338,PG338-Bolivia / esq. Ayacara,-33.539008,-70.643090
+PG339,PG339-Bolivia / esq. Juan L. Sanfuentes,-33.538716,-70.645147
+PG340,PG340-Almirante Latorre / esq. Goycolea,-33.544649,-70.643126
+PG341,PG341-Almirante Latorre / esq. Avenida Ossa,-33.542861,-70.642747
+PG394,PG394-Av. Vicuña Mackenna / esq. Emiliano Figueroa,-33.545102,-70.650913
+PG397,PG397-Avenida Ossa / esq. Av. La Bandera,-33.542363,-70.644302
+PG398,PG398-Parada / Parque Automotriz,-33.542080,-70.646313
+PG399,PG399-Avenida Ossa / esq. Av. La Bandera,-33.542109,-70.646777
+PG400,PG400-Parada / CESFAM La Bandera,-33.545634,-70.645355
+PG402,PG402-Alpatacal / esq. San Francisco,-33.546597,-70.651939
+PG403,PG403-Cerro Negro / esq. Goycolea,-33.543570,-70.651733
+PG404,PG404-Cerro Negro / esq. Avenida Ossa,-33.541721,-70.651194
+PG405,PG405-Bolivia / esq. Emiliano Figueroa,-33.537886,-70.649935
+PG423,PG423-Parada 10 / (M) Santa Rosa,-33.541327,-70.634337
+PG432,PG432-Santa Ana / esq. Alvear,-33.524296,-70.643803
+PG433,PG433-Santa Ana / esq. Rivadavia,-33.524854,-70.641061
+PG434,PG434-Santa Ana / esq. Carlos Dávila,-33.525199,-70.638305
+PG435,PG435-Parada 5 / Paradero 19 Santa Rosa,-33.525497,-70.636067
+PG436,PG436-Santa Ana / esq. Pasaje Marcela,-33.525084,-70.638562
+PG437,PG437-Santa Ana / esq. Rivadavia,-33.524809,-70.640697
+PG438,PG438-Santa Ana / esq. Alvear,-33.524294,-70.643456
+PG439,PG439-Santa Ana / esq. San Francisco,-33.523339,-70.646102
+PG474,PG474-La Granja / esq. Argentina,-33.530673,-70.648483
+PG475,PG475-El Parrón / esq. Ismael Tocornal,-33.529033,-70.645546
+PG476,PG476-El Parrón / esq. Juan L. Sanfuentes,-33.529432,-70.642958
+PG477,PG477-El Parrón / esq. Carlos Dávila,-33.529812,-70.640461
+PG478,PG478-El Parrón / esq. Juan Antonio Ríos,-33.530185,-70.637934
+PG479,PG479-Parada 5 / Paradero 21 Santa Rosa,-33.530566,-70.635455
+PG480,PG480-El Parrón / esq. Juan Antonio Ríos,-33.530172,-70.637460
+PG481,PG481-El Parrón / esq. Carlos Dávila,-33.529786,-70.639974
+PG482,PG482-El Parrón / esq. Rivadavia,-33.529414,-70.642488
+PG483,PG483-El Parrón / esq. 1 Poniente,-33.529067,-70.644840
+PG484,PG484-El Parrón / esq. San Francisco,-33.528632,-70.647681
+PG496,PG496-Pedro Aguirre Cerda / esq. Avenida Ossa,-33.543246,-70.636793
+PG497,PG497-Los Franciscanos / esq. P. Aguirre Cerda,-33.544776,-70.636383
+PG498,PG498-Los Franciscanos / esq. Monte Albenia,-33.545019,-70.634262
+PG500,PG500-Caupolicán / esq. Esperanza,-33.553548,-70.633812
+PG836,PG836-Venancia Leiva / esq. Lautaro,-33.557889,-70.633937
+PG837,PG837-Venancia Leiva / esq. Javiera Carrera,-33.557693,-70.635268
+PG839,PG839-Venancia Leiva / esq. Luis Durand,-33.557132,-70.639300
+PG840,PG840-Venancia Leiva / esq. Aurora de Chile,-33.556842,-70.641553
+PG841,PG841-Venancia Leiva / esq. Almirante Latorre,-33.556333,-70.645261
+PG842,PG842-Venancia Leiva / esq. Jacinto Benavente,-33.555957,-70.647783
+PG843,PG843-Venancia Leiva / esq. Aníbal Zañartu,-33.555556,-70.650253
+PG844,PG844-Venancia Leiva / esq. Ismael Tocornal,-33.555355,-70.651618
+PG845,PG845-Venancia Leiva / esq. San Francisco,-33.555004,-70.654330
+PG90,PG90-Parada 3 / Paradero 18 Santa Rosa,-33.522333,-70.636325
+PG91,PG91-Parada 1 / Paradero 19 Santa Rosa,-33.525982,-70.635905
+PG92,PG92-Parada 1 / Paradero 21 Santa Rosa,-33.529897,-70.635347
+PG93,PG93-Parada 1 / Paradero 22 Santa Rosa,-33.533677,-70.634765
+PG94,PG94-Parada 1 / Paradero 23 Santa Rosa,-33.538534,-70.634489
+PG95,PG95-Parada 5 / (M) Santa Rosa,-33.542982,-70.634139
+PG96,PG96-Parada 1 / Paradero 27 Santa Rosa,-33.547198,-70.633399
+PG97,PG97-Parada 3 / Hospital Padre Hurtado,-33.553427,-70.632113

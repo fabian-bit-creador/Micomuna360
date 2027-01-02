@@ -1,0 +1,38 @@
+id,name,address,levels,dependency,monthlyFee,specialties,integration,pace,lat,lng,coordsSourceId,sourceId
+sr-col-25014,Centro de Educación Paula Jaraquemada,Almirante Latorre N° 9921,parvularia|basica|adultos,particular_subvencionado,gratuito,,True,False,-33.55182,-70.64481,cl-mineduc-directorio,cl-mineduc-directorio
+sr-col-9608,Centro Educacional Mirador,Avenida Mirador N° 1470,media|media_tp,slep,gratuito,Electrónica|Gastronomía,True,True,-33.51935,-70.64109,cl-mineduc-directorio,cl-mineduc-directorio
+sr-col-9601,Centro Educacional Municipal San Ramón,Almirante Latorre N° 9701,media|media_tp|adultos,slep,gratuito,Atención de Adultos Mayores|Atención de Enfermería|Construcción|Electricidad,True,True,-33.54977,-70.64463,cl-mineduc-directorio,cl-mineduc-directorio
+sr-col-9669,Colegio Nuestro Mundo,América Central N° 1731,parvularia|basica,particular_subvencionado,gratuito,,False,False,-33.53063,-70.64247,cl-mineduc-directorio,cl-mineduc-directorio
+sr-col-9646,Colegio Polivalente Francisco Ramírez,Santa Ana N° 1901,media|media_tp,particular_subvencionado,gratuito,Contabilidad,False,False,-33.52547,-70.63694,cl-mineduc-directorio,cl-mineduc-directorio
+sr-col-9674,Escuela Básica Alas de Águila,Santa Rosa N° 6499,basica,particular_subvencionado,gratuito,,True,False,-33.52069,-70.63652,cl-mineduc-directorio,cl-mineduc-directorio
+sr-col-9629,Escuela Básica Aliven,Almirante Latorre N° 9835,parvularia|basica,slep,gratuito,,True,False,-33.55088,-70.64459,cl-mineduc-directorio,cl-mineduc-directorio
+sr-col-9593,Escuela Básica Educadores de Chile,Doñihue N° 1887,parvularia|basica,slep,gratuito,,True,False,-33.53762,-70.64004,cl-mineduc-directorio,cl-mineduc-directorio
+sr-col-9614,Escuela Básica Karelmapu,Almirante Latorre N° 9299,parvularia|basica,slep,gratuito,,True,False,-33.54573,-70.64376,cl-mineduc-directorio,cl-mineduc-directorio
+sr-col-11806,Escuela Básica Particular Armi,Avenida El Parrón N° 1357,parvularia|basica,particular_subvencionado,gratuito,,True,False,-33.52892,-70.64661,cl-mineduc-directorio,cl-mineduc-directorio
+sr-col-24400,Escuela Básica Particular Deutschland,Avenida Lo Ovalle N° 1295,basica,particular_subvencionado,$50.001 a $100.000,,False,False,-33.51768,-70.64363,cl-mineduc-directorio,cl-mineduc-directorio
+sr-col-9592,Escuela Básica Sendero del Saber,Carlos Dávila N° 7551,parvularia|basica,slep,gratuito,,True,False,-33.5266,-70.63856,cl-mineduc-directorio,cl-mineduc-directorio
+sr-col-9611,Escuela Básica Tupahue,Aurora de Chile N° 10104,parvularia|basica,slep,gratuito,,True,False,-33.55382,-70.64142,cl-mineduc-directorio,cl-mineduc-directorio
+sr-col-9625,Escuela Básica Villa La Cultura,Galvarino N° 10252,parvularia|basica,slep,gratuito,,True,False,-33.55541,-70.63302,cl-mineduc-directorio,cl-mineduc-directorio
+sr-col-9659,Escuela Colegio Alberto Blest Gana,Avenida Mirador N° 1674,parvularia|basica|media,particular_subvencionado,gratuito,,False,False,-33.5199,-70.63828,cl-mineduc-directorio,cl-mineduc-directorio
+sr-col-31330,Escuela de Lenguaje Chile,Los Clarines N° 8153,especial,particular_subvencionado,gratuito,,False,False,-33.53402,-70.64201,cl-mineduc-directorio,cl-mineduc-directorio
+sr-col-25688,Escuela de Párvulos Particular Mi Pequeño Mundo de San Ramón,Parroquia N° 1508,especial,particular_subvencionado,gratuito,,False,False,-33.52146,-70.64067,cl-mineduc-directorio,cl-mineduc-directorio
+sr-col-26227,Escuela Especial Arca de los Niños,Parroquia N° 1267,especial,particular_subvencionado,gratuito,,False,False,-33.52135,-70.6447,cl-mineduc-directorio,cl-mineduc-directorio
+sr-col-9631,Escuela Especial de Adultos,Santa Rosa N° 9449,adultos,slep,gratuito,,True,False,-33.54907,-70.63332,cl-mineduc-directorio,cl-mineduc-directorio
+sr-col-31365,Escuela Especial Mis Primeros Pasitos,Ramón Barros Luco N° 8094,especial,particular_subvencionado,gratuito,,False,False,-33.53222,-70.64522,cl-mineduc-directorio,cl-mineduc-directorio
+sr-col-16812,Escuela Especial Parapeques,Juan Luis Sanfuentes N° 8338,especial,particular_subvencionado,,,False,False,-33.53631,-70.64461,cl-mineduc-directorio,cl-mineduc-directorio
+sr-col-25787,Escuela Especial Particular Diego Thompson,La Granja N° 8552,especial,particular_subvencionado,gratuito,,False,False,-33.53632,-70.6497,cl-mineduc-directorio,cl-mineduc-directorio
+sr-col-12143,Escuela Especial Particular Galvarino,Américo Vespucio N° 1670,especial,particular_subvencionado,gratuito,,False,False,-33.54037,-70.64583,cl-mineduc-directorio,cl-mineduc-directorio
+sr-col-20631,Escuela Hospitalaria Padre Hurtado,Esperanza N° 2150,parvularia|basica|media,particular_subvencionado,,,False,False,-33.55262,-70.63536,cl-mineduc-directorio,cl-mineduc-directorio
+sr-col-9600,Escuela Nanihue,Riquelme N° 1922,parvularia|basica,slep,gratuito,,True,False,-33.55014,-70.64044,cl-mineduc-directorio,cl-mineduc-directorio
+sr-col-9673,Escuela Particular Arturo Matte Larraín,Aníbal Zañartu N° 9567,parvularia|basica|media|media_tp,particular_subvencionado,gratuito,Programación,True,False,-33.54829,-70.64905,cl-mineduc-directorio,cl-mineduc-directorio
+sr-col-9639,Escuela Particular Ema Díaz Sierra,Juan Luis Sanfuentes N° 7910,parvularia|basica,particular_subvencionado,gratuito,,True,False,-33.52976,-70.64273,cl-mineduc-directorio,cl-mineduc-directorio
+sr-col-9667,Escuela Particular Especial Nuestro Mundo,América del Norte N° 2001,especial,particular_subvencionado,gratuito,,False,False,-33.53085,-70.63715,cl-mineduc-directorio,cl-mineduc-directorio
+sr-col-9648,Escuela Particular Francisco de Miranda,América del Norte N° 2086,parvularia|basica,particular_subvencionado,gratuito,,True,False,-33.53126,-70.63572,cl-mineduc-directorio,cl-mineduc-directorio
+sr-col-9654,Escuela Particular Francisco Ramírez,América del Sur N° 2041,parvularia|basica,particular_subvencionado,gratuito,,False,False,-33.53209,-70.6362,cl-mineduc-directorio,cl-mineduc-directorio
+sr-col-11809,Escuela Particular Maurice and Nataly School,Venezuela N° 2095 (básica) y N° 2027 (prebásica),parvularia|basica,particular_subvencionado,gratuito,,False,False,-33.5349,-70.6353,cl-mineduc-directorio,cl-mineduc-directorio
+sr-col-25417,Escuela Particular N° 1788 Edén de San Ramón,Quintín Romero N° 2020,especial,particular_subvencionado,gratuito,,False,False,-33.5472,-70.6367,cl-mineduc-directorio,cl-mineduc-directorio
+sr-col-9660,Escuela Particular Parroquial Domingo Savio,Bolivia N° 1574,parvularia|basica|media|media_tp,particular_subvencionado,gratuito,Contabilidad|Electricidad,True,False,-33.5385,-70.64662,cl-mineduc-directorio,cl-mineduc-directorio
+sr-col-9586,Liceo Araucanía,Profesor David Catilao Riveros N° 8153,parvularia|basica|adultos,slep,gratuito,,True,False,-33.53481,-70.63725,cl-mineduc-directorio,cl-mineduc-directorio
+sr-col-9647,Liceo Bicentenario San Francisco,Santa Rosa N° 9093,parvularia|basica|media,particular_subvencionado,gratuito,,True,False,-33.54412,-70.6342,cl-mineduc-directorio,cl-mineduc-directorio
+sr-col-9584,Liceo Comercial Vate Vicente Huidobro,Doñihue N° 2030,media|media_tp,administracion_delegada,gratuito,Administración|Contabilidad|Programación,False,True,-33.53761,-70.6365,cl-mineduc-directorio,cl-mineduc-directorio
+sr-col-9599,Liceo Municipal Purkuyen,Pasaje Profesor David Catilao Riveros N° 8450,parvularia|basica|media|media_tp,slep,gratuito,Administración|Atención de Enfermería,True,True,-33.5373,-70.63732,cl-mineduc-directorio,cl-mineduc-directorio

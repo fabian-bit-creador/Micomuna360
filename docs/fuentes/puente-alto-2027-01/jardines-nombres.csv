@@ -1,0 +1,67 @@
+codigo,nombre,direccion,punto,lat,lng,revisado,nota
+120101,Los Conejitos,,,,,si,"La tabla lo pone en Puente Alto, pero es de Natales según la capa de MINEDUC"
+120102,Hielos Patagónicos,,,,,si,"La tabla lo pone en Puente Alto, pero es de Natales según la capa de MINEDUC"
+13201001,Villa Puente Alto,Joaquín Palacios N° 793,capa,,,si,
+13201004,Horas Felices,"Las Rosas N° 0280, Población Teniente Merino",junji,,,si,"La capa lo pone en la otra calle Las Rosas, a 5 km"
+13201005,Lucerito de los Andes,"Las Loicas N° 0311, Población Los Andes",capa,,,si,
+13201006,Artístico Semillita,Los Cerezos N° 920,capa,,,si,
+13201007,Pequeños y Pequeñas Artistas,Profesor Alcaíno N° 100,capa,,,si,
+13201008,La Palmerita,La Colonia N° 1040,capa,,,si,
+13201009,Carritos de Ilusión,"Avenida Ejército Libertador N° 0865, Población San Gerónimo",junji,,,si,"La capa omite el cero inicial y cae a 1,5 km"
+13201010,Peñi-Mapu,Leonardo da Vinci N° 955,capa,,,si,
+13201025,Francisco Coloane,Calle de Servicio N° 4085,capa,,,si,
+13201026,Rosa Valdés,Hidras N° 2522,capa,,,si,
+13201036,Volcán San José,La Lechería N° 3461,capa,,,si,
+13201043,Sargento Menadier,Pasaje Lago Bolsena N° 547,capa,,,si,
+13201044,Ray Mapu,Alarifes N° 1105,capa,,,si,
+13201050,Padre Hurtado,Llongol N° 2341,capa,,,si,
+13201057,Andes del Sur,Martín Pescador N° 0126,capa,,,si,
+13201061,Chiloé,"Calle Nueva N° 3644, Villa Chiloé",capa,,,si,
+13201062,Troncal San Francisco,Borde Sur N° 2175,capa,,,si,
+13201068,Ernesto Pinto Lagarrigue,Avenida Concha y Toro N° 1898,junji,,,si,Número par: el punto de JUNJI queda en la vereda que corresponde
+13201069,Altué,Alfonso Leng N° 0675,capa,,,si,
+13201070,Raíz de Sueños,Reloj del Sol N° 376,capa,,,si,
+13201071,El Mariscal,Bandurrias esquina Colorado,capa,,,si,
+13201073,San Miguel I,Pasaje Leo N° 2766,capa,,,si,
+13201074,Humberto Díaz Casanueva,Pasaje Las Toltecas N° 1000,capa,,,si,
+13201075,Las Azaleas,"Río Arguelles N° 3781, Villa Las Azaleas",junji,,,si,La capa cae a 5 km
+13201076,Pacífico Sur,Frutillar N° 2145,capa,,,si,
+13201077,Francisco Coloane II,Avenida Chiloé N° 01341,osm,-33.629931,-70.626174,si,Las dos fuentes oficiales caen a 5 km; OpenStreetMap lo tiene en su dirección (way 822870417)
+13201079,Los Canales,Canal El Reguero N° 2627,capa,,,si,
+13201081,Ferroviaria,Pitrufquén N° 3200,capa,,,si,
+13201082,Bernardo Leighton,El Fundador N° 411,capa,,,si,
+13201083,Vista Hermosa,Manuel Rodríguez N° 05103,junji,,,si,"La capa omite el cero inicial y cae a 4,7 km"
+13201085,Cerrito Arriba,Cerro Castillo N° 1493,capa,,,si,
+13201086,Alto Belén,Pasaje Parraguirre N° 3675,capa,,,si,
+13201087,Lomas Oriente,Avenida Paseo Pie Andino N° 508,capa,,,si,"JUNJI lo pone a 1,1 km de la calle"
+13201088,Casas Viejas,Los Naranjos N° 0168,capa,,,si,
+13201089,Don Vicente,Troncal San Francisco N° 2002,capa,,,si,
+13201090,Nocedal,San Pedro N° 1841,capa,,,si,
+13201091,Los Nogales,Poseidón N° 3037,capa,,,si,
+13201092,Monseñor Alvear,Weber N° 2877,capa,,,si,
+13201097,Pedro Lira,Curaco de Vélez N° 4235,capa,,,si,
+13201098,San Pedro y San Pablo,Apóstol Santiago N° 1790,capa,,,si,
+13201099,Almendral,Pasaje Charango N° 1241,capa,,,si,
+13201100,San José de la Construcción,El Capataz N° 1680,capa,,,si,
+13201101,Niño Jesús de Praga,Avenida Concha y Toro N° 2188,capa,,,si,Es el punto más cercano al número
+13201102,Ingeniero Luis Falcone,Avenida Chiloé N° 01583,junji,,,si,Es el punto más cercano al número
+13201106,Sor Teresa,Pasaje Jessica N° 2620,capa,,,si,
+13201107,Creación,Marcos Pérez,junji,,,si,La capa cae a 570 m de la calle
+13201111,La Frontera,Pasaje Panqui N° 4363,capa,,,si,
+13201112,Los Robles,Avenida Ejército Libertador N° 3941,capa,,,si,
+13201113,Árbol de Colores,Hidra N° 2737,capa,,,si,
+13201114,Lomas de Eyzaguirre,Lomas del Viento N° 0216,osm,-33.614501,-70.536119,si,"El punto de JUNJI cae a 2,4 km; se usa el centro de la calle en OpenStreetMap (way 102602375)"
+13201117,Concha y Toro,"Avenida Concha y Toro, sin número",junji,,,si,
+133601,Cordillera,Pasaje Marcos Pérez N° 1330,capa,,,si,
+133602,Las Vizcachitas,Pasaje Cleopatra N° 3155,capa,,,si,
+133603,Los Copihues Rojos,Calle 3 N° 673,capa,,,si,
+133605,Soldaditos de Jesús,Santo Domingo N° 90,capa,,,si,
+133607,Casa Belén,Profesor Alcaíno N° 1335,capa,,,si,
+133609,Juanita,Glinca N° 1550,capa,,,si,
+133611,Nocedal III,Valle Central N° 1021,capa,,,si,
+133620,Peumayen,Rosa Ester N° 3760,capa,,,si,
+133621,Carlos Aguirre Luco,Carlos Aguirre Luco N° 2569,capa,,,si,
+133622,Mussa,Avenida Santa Rosa N° 499,capa,,,si,
+133623,Los Cerezos,Los Cerezos N° 971,capa,,,si,
+133624,Centro Cívico,Estación La Obra N° 3214,capa,,,si,
+133625,Villa Cerro Morado,Avenida Chiloé N° 1120,capa,,,si,

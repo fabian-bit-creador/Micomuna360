@@ -1,0 +1,11 @@
+codigo,tipo,nombre,via,numero,telefono,urgencia,administra,lat,lng
+114103,Hospital,Hospital Padre Alberto Hurtado (San Ramón),Esperanza,2150,225760600,si,Servicio de Salud,-33.5525,-70.635024
+114307,Centro de Salud Familiar (CESFAM),Centro de Salud Familiar La Bandera,Vicuña Mackenna,1758,225592932,no,Municipal,-33.54543,-70.64482
+114314,Centro de Salud Familiar (CESFAM),Centro de Salud Familiar Dr. Salvador Allende (Ex Consultorio San Ramón),Los Claveles,8097,225464191,no,Municipal,-33.532855,-70.642517
+114328,Centro de Salud Familiar (CESFAM),Centro de Salud Familiar Poetisa Gabriela Mistral,Aurora de Chile,9872,225765551,no,Municipal,-33.55161,-70.64073
+114606,Centro Comunitario de Salud Mental (COSAM),COSAM La Bandera,La Bandera,9696,225761806,no,Municipal,-33.549614,-70.645854
+114607,Centro Comunitario de Salud Mental (COSAM),COSAM La Rinconada,Rinconada,8460,225412271,no,Municipal,-33.536665,-70.640814
+114714,Centro Comunitario de Salud Familiar (CECOSF),Centro Comunitario de Salud Familiar Modelo,Alvear,6543,225769980,no,Municipal,-33.519808,-70.642705
+114807,Servicio de Atención Primaria de Urgencia de Alta Resolutividad (SAR),SAR La Bandera,La Bandera,9250,224058830,si,Municipal,-33.545766,-70.644722
+114814,Servicio de Atención Primaria de Urgencia (SAPU),SAPU San Ramón,Uruguay,1760,225714957,si,Municipal,-33.537991,-70.640711
+114828,Servicio de Atención Primaria de Urgencia (SAPU),SAPU Poetisa Gabriela Mistral,Aurora de Chile,9872,225765551,si,Municipal,-33.551808,-70.640914
