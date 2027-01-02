@@ -42,8 +42,8 @@ Se comprobó el 2 de enero de 2027 con la etiqueta real de Google y todos los
 envíos interceptados. Lo que va en `gtag("set", …)` antes de `gtag("js", …)` sí
 se respeta, con la opción activa o apagada, y se envía una sola visita.
 
-Las visitas anteriores a la publicación de este arreglo no se pueden repartir
-por página: en los informes quedan en `/medicion.html`.
+El arreglo está en línea desde el 2 de enero de 2027. Las visitas anteriores no
+se pueden repartir por página: en los informes quedan en `/medicion.html`.
 
 ## Cómo mirar una comuna en los informes
 
