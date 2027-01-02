@@ -101,10 +101,12 @@ export function BenefitFinder({
   return (
     <div>
       <fieldset className="rounded-xl border bg-card p-5">
-        <legend className="px-2 text-sm font-bold text-primary">
+        {/* Flotado, el título queda dentro del recuadro: sobre el borde, en un
+            teléfono angosto se partía en dos líneas y lo cruzaba. */}
+        <legend className="float-left w-full text-base font-bold text-primary">
           ¿Cuál de estas situaciones se parece a la tuya?
         </legend>
-        <p className="mb-4 text-sm text-muted-foreground">
+        <p className="clear-both mb-4 pt-1 text-sm text-muted-foreground">
           Marca todas las que correspondan. Puedes marcar varias o ninguna.
         </p>
         <div className="grid gap-2 sm:grid-cols-2">

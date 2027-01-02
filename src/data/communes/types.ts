@@ -57,6 +57,8 @@ export interface TerritoryArea {
   name: string;
   /** Rótulo corto en el mapa (unidades vecinales: «UV 7»). */
   shortName?: string;
+  /** Centro de salud que le corresponde, cuando la red local atiende así. */
+  healthPlaceId?: string;
   /** Punto interior donde va el rótulo [lat, lng]. */
   label: [number, number];
   /** Anillo exterior [lat, lng]. */
@@ -68,6 +70,10 @@ export interface CommuneTerritory {
   sourceId: string;
   /** Vacío cuando la municipalidad no publica sectores. */
   sectors: TerritoryArea[];
+  /** Fuente de los sectores, si es distinta de la de las unidades vecinales. */
+  sectorsSourceId?: string;
+  /** Los sectores dejan zonas sin cubrir (una base aérea, un parque). */
+  gaps?: boolean;
   /** No siempre cubren toda la comuna: puede haber zonas sin unidad. */
   neighborhoodUnits: TerritoryArea[];
 }

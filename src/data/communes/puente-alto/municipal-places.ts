@@ -127,7 +127,7 @@ export const municipalPlaces: Place[] = [
   {
     id: "pa-pl-casa-adulto-mayor",
     name: "Casa del Adulto Mayor",
-    category: "municipal",
+    category: "comunitario",
     description:
       "Talleres, podología y clubes para personas mayores. La asistencia social se pide al 22 731 5302.",
     address: "Doctor Eduardo Cordero N° 0101",
@@ -161,7 +161,7 @@ export const municipalPlaces: Place[] = [
   {
     id: "pa-pl-extension-bajos-de-mena",
     name: "Centro de Extensión Bajos de Mena",
-    category: "municipal",
+    category: "comunitario",
     description:
       "Ayuda social, Registro Social de Hogares y tótem de certificados. Subsidios: martes y miércoles; vivienda: jueves, de 9:00 a 13:30. El Registro Civil atiende dos viernes al mes con hora.",
     address: "La Lechería N° 3162, esquina Juanita",
@@ -177,7 +177,7 @@ export const municipalPlaces: Place[] = [
   {
     id: "pa-pl-extension-santa-faustina",
     name: "Centro de Extensión Santa Faustina",
-    category: "municipal",
+    category: "comunitario",
     description:
       "Ayuda social con número de atención, kinesiología, punto limpio, canchas, parque y vivero de flora nativa.",
     address: "Valle Central N° 01037, Villa Nocedal",
@@ -193,7 +193,7 @@ export const municipalPlaces: Place[] = [
   {
     id: "pa-pl-extension-don-ramon",
     name: "Centro de Extensión Don Ramón",
-    category: "municipal",
+    category: "comunitario",
     description:
       "Ayuda social, sala con 22 computadores, kinesiología, talleres y clubes de personas mayores.",
     address: "Avenida Luis Matte Larraín N° 02472, Villa Don Ramón",
@@ -209,7 +209,7 @@ export const municipalPlaces: Place[] = [
   {
     id: "pa-pl-extension-laurita-vicuna",
     name: "Centro de Extensión Laurita Vicuña",
-    category: "municipal",
+    category: "comunitario",
     description:
       "Ayuda social con número de atención, certificados del Registro Social de Hogares, kinesiología, canchas de tenis y futbolito, y reciclaje.",
     address: "Avenida Ejército Libertador N° 02341, Villa La Foresta",
@@ -225,7 +225,7 @@ export const municipalPlaces: Place[] = [
   {
     id: "pa-pl-el-encuentro",
     name: "Centro Comunitario El Encuentro",
-    category: "municipal",
+    category: "comunitario",
     description:
       "Talleres de oficios y cultura, atenciones para personas mayores (podología, nutrición, kinesiología) y salas para reuniones de vecinos.",
     address: "Rada de Iquique N° 1245, Villa Venezuela",
@@ -243,7 +243,7 @@ export const municipalPlaces: Place[] = [
   {
     id: "pa-pl-biblioteca",
     name: "Biblioteca Central",
-    category: "municipal",
+    category: "comunitario",
     description:
       "Biblioteca pública con 15 mil libros, préstamo a domicilio, 25 computadores y wifi. También coordina los bibliobuses, con 27 paradas semanales.",
     address: "Avenida Concha y Toro N° 507",
@@ -259,7 +259,7 @@ export const municipalPlaces: Place[] = [
   {
     id: "pa-pl-biblioninos",
     name: "Biblioniños",
-    category: "municipal",
+    category: "comunitario",
     description:
       "Biblioteca pública para niñas y niños, junto al Centro Bibliotecario.",
     address: "José Manuel Balmaceda N° 428",
@@ -275,7 +275,7 @@ export const municipalPlaces: Place[] = [
   {
     id: "pa-pl-bibliotren",
     name: "Bibliotrén",
-    category: "municipal",
+    category: "comunitario",
     description:
       "Biblioteca pública en un antiguo vagón de tren, en la Plaza Arturo Prat.",
     address: "Sargento Menadier con Avenida Concha y Toro",
@@ -291,7 +291,7 @@ export const municipalPlaces: Place[] = [
   {
     id: "pa-pl-centro-cultural",
     name: "Centro Cultural de Puente Alto",
-    category: "municipal",
+    category: "comunitario",
     description:
       "Exposiciones, música, danza y talleres. La cartelera se publica en culturapuentealto.cl.",
     address: "Avenida Eyzaguirre N° 02115",

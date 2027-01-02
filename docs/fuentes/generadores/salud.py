@@ -8,7 +8,9 @@ Escribe health-places.ts. Con los originales rehace antes salud.csv
 Un CESFAM y su urgencia (SAPU o SAR) en la misma dirección van en una sola
 ficha. Lo que se corrige a mano va en ajustes-salud.csv, con su fuente:
 
-- `nombre`, `direccion`, `telefono`, `horario`: reemplazan a MINSAL.
+- `nombre`, `direccion`, `telefono`, `horario`: reemplazan a MINSAL; un `-` en
+  `telefono` lo quita.
+- `detalle`: frase que se agrega a la descripción (columna opcional).
 - `lat` y `lng` con `fuente_punto`: reemplazan la ubicación; un `-` en `lat`
   la quita (queda en el directorio, sin punto en el mapa).
 - `une_con`: código del centro con que comparte recinto, aunque MINSAL anote
@@ -25,7 +27,7 @@ from comun import argumentos, encabezado, escribir, fuera_por, leer, limite, pla
 
 COLUMNAS = ["codigo", "tipo", "nombre", "via", "numero", "telefono", "urgencia", "administra", "lat", "lng"]
 AJUSTES = ["codigo", "omitir", "une_con", "nombre", "direccion", "telefono", "horario", "lat", "lng",
-           "fuente_punto", "fuente", "nota"]
+           "fuente_punto", "fuente", "detalle", "nota"]
 MAX_METROS = 60
 
 # Tipo de MINSAL → (clase, sigla o nombre corto, qué es, ícono).
@@ -45,7 +47,7 @@ URGENCIAS = {"sapu", "sar"}
 PREFIJO = re.compile(
     r"^(Centro de Salud Familiar|Centro Comunitario de Salud Familiar|Centro de Salud|CESFAM|CECOSF|COSAM|SAPU|SAR)\s+", re.I)
 SOBRANTE = re.compile(r"\s*\((?:Ex|Santiago|San Ram|D\)|D$|S\.S)[^)]*\)?|\s*\(D\)|\s+de Puente Alto$|\s+Red de Salud UC CHRISTUS$", re.I)
-ERRATAS = {"Agusto D`Almar": "Augusto D'Halmar", "Haydeé López Casoou": "Haydeé López Cassou", "San Lazaro": "San Lázaro"}
+ERRATAS = {"Agusto D`Almar": "Augusto D'Halmar", "Haydeé López Casoou": "Haydée López Cassou", "San Lazaro": "San Lázaro"}
 
 
 def extraer(c, originales) -> None:
@@ -63,7 +65,8 @@ def extraer(c, originales) -> None:
 
 
 def fono(valor: str) -> str | None:
-    """«224854128» → «2 2485 4128»; «800500454» → «800 500 454»."""
+    """«224854128» → «2 2485 4128»; «800500454» → «800 500 454»;
+    «954119613» → «+56 9 5411 9613»."""
     n = re.sub(r"\D", "", valor)
     if not n:
         return None
@@ -73,6 +76,8 @@ def fono(valor: str) -> str | None:
         return f"{n[:3]} {n[3:6]} {n[6:]}"
     if len(n) != 9:
         sys.exit(f"Teléfono con un largo que no corresponde: {valor}")
+    if n.startswith("9"):
+        return f"+56 {n[0]} {n[1:5]} {n[5:]}"
     return f"{n[0]} {n[1:5]} {n[5:]}"
 
 
@@ -150,9 +155,11 @@ def main() -> None:
             lat, lng, fuente_punto = float(a["lat"]), float(a["lng"]), a["fuente_punto"]
         if lat is not None and fuera_por(lat, lng, anillo) > MAX_METROS:
             sys.exit(f"{codigo} {nombre}: su punto cae fuera de la comuna")
-        telefono = fono(a.get("telefono") or r["telefono"] or (urgencia or {}).get("telefono", ""))
+        telefono = None if a.get("telefono") == "-" else fono(
+            a.get("telefono") or r["telefono"] or (urgencia or {}).get("telefono", ""))
+        detalle = f" {a['detalle']}" if a.get("detalle") else ""
         lugares.append({
-            "id": c.id("salud", codigo), "name": nombre, "category": "salud", "description": que + ".",
+            "id": c.id("salud", codigo), "name": nombre, "category": "salud", "description": f"{que}.{detalle}",
             "address": r["direccion"], "sectorId": None, "schedule": a.get("horario") or None, "phone": telefono,
             "icon": "Siren" if urgencia and urgencia["clase"] == "sar" else r["icono"],
             "lat": lat, "lng": lng, "coordsSourceId": fuente_punto,

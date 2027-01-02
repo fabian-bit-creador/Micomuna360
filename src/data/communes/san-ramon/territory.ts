@@ -2,8 +2,8 @@ import type { CommuneTerritory } from "../types";
 
 /**
  * Unidades vecinales de San Ramón: cubierta nacional del Ministerio de
- * Desarrollo Social (junio de 2026), en [lat, lng] con 5 decimales. La
- * comuna no publica una capa de sectores.
+ * Desarrollo Social (junio de 2026), en [lat, lng] con 5 decimales.
+ * La comuna no publica una capa de sectores.
  * Archivo generado por docs/fuentes/generadores/territorio.py: no se edita a
  * mano.
  */

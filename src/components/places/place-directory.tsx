@@ -35,7 +35,7 @@ const groups: {
   { category: "salud", title: "Salud", color: "sky" },
   { category: "educacion", title: "Educación y cultura", color: "amber" },
   { category: "deporte", title: "Deporte", color: "terracotta" },
-  { category: "comunitario", title: "Espacios comunitarios", color: "teal" },
+  { category: "comunitario", title: "Cultura y comunidad", color: "teal" },
   { category: "medioambiente", title: "Medioambiente", color: "green" },
   { category: "seguridad", title: "Seguridad y emergencias", color: "slate" },
   { category: "transporte", title: "Metro y tren", color: "navy" },

@@ -46,6 +46,7 @@ import {
   getPlaces,
   getSectionPhoto,
   getSportsPrograms,
+  getSectorHealth,
   getStreetMarkets,
   getUpcomingEvents,
   getUsefulPhones,
@@ -258,7 +259,11 @@ async function communeFacts(commune: CommuneConfig): Promise<Fact[]> {
     facts.push({
       value: String(territory.sectors.length),
       label: "sectores",
-      detail: units ? `y ${units} unidades vecinales` : undefined,
+      detail: territory.sectors.every((s) => s.healthPlaceId)
+        ? "cada uno con su CESFAM"
+        : units
+          ? `y ${units} unidades vecinales`
+          : undefined,
       href: `${base}/mapa`,
     });
   } else if (units) {
@@ -269,8 +274,12 @@ async function communeFacts(commune: CommuneConfig): Promise<Fact[]> {
       href: `${base}/mapa`,
     });
   }
+  /* La farmacia municipal va en «Salud», pero no es un centro de atención. */
   const health = places.filter(
-    (p) => p.category === "salud" && typeof p.lat === "number"
+    (p) =>
+      p.category === "salud" &&
+      typeof p.lat === "number" &&
+      !p.name.startsWith("Farmacia")
   ).length;
   if (health) {
     facts.push({
@@ -350,6 +359,7 @@ export async function PilotoHome({ commune }: { commune: CommuneConfig }) {
     facts,
     streets,
     lastReviewed,
+    sectorHealth,
   ] = await Promise.all([
     getOfficialSites(commune.id),
     getSectionPhoto(commune.id, "home"),
@@ -361,9 +371,16 @@ export async function PilotoHome({ commune }: { commune: CommuneConfig }) {
     communeFacts(commune),
     features.history ? getHistory(commune.id) : null,
     getLastReviewed(commune.id, commune.updatedAt),
+    features.realMap ? getSectorHealth(commune.id) : [],
   ]);
   const sections = await availableFor(commune);
-  const outline = boundary ? communeOutline(boundary, territory) : null;
+  const outline = boundary
+    ? communeOutline(boundary, territory, {
+        healthOf: new Map(
+          sectorHealth.map(({ sector, place }) => [sector.id, place.name])
+        ),
+      })
+    : null;
   const todayMarkets: TodayMarket[] = markets.map((m) => ({
     id: m.id,
     name: m.name,
@@ -464,7 +481,13 @@ export async function PilotoHome({ commune }: { commune: CommuneConfig }) {
             </div>
             <ul className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-5">
               {emergencies.slice(0, MAX_EMERGENCIES).map((phone) => (
-                <li key={phone.id}>
+                <li
+                  key={phone.id}
+                  /* Un número largo ocupa la fila completa en el celular. */
+                  className={cn(
+                    phone.number.length > 4 && "col-span-2 sm:col-span-1"
+                  )}
+                >
                   <a
                     href={telHref(phone.number)}
                     className="flex min-h-14 items-center gap-3 rounded-md border px-3 py-2 transition-colors hover:border-brand-terracotta hover:bg-brand-terracotta/5"
@@ -640,9 +663,13 @@ export async function PilotoHome({ commune }: { commune: CommuneConfig }) {
                   : "¿Cuál es tu unidad vecinal?"}
               </h3>
               <p className="mt-1 text-sm text-muted-foreground">
-                {outline.sectors.length > 0
-                  ? "Elige tu sector y verás en el mapa sus centros de salud, ferias y recintos."
-                  : "Toca «Cerca de mí» en el mapa y te decimos en cuál estás y qué hay alrededor. Tu ubicación no sale de tu teléfono."}
+                {outline.sectors.length === 0
+                  ? "Toca «Cerca de mí» en el mapa y te decimos en cuál estás y qué hay alrededor. Tu ubicación no sale de tu teléfono."
+                  : sectorHealth.length > 0
+                    ? "Cada sector tiene su CESFAM. Elige el tuyo y verás en el mapa qué hay cerca."
+                    : markets.length > 0
+                      ? "Elige tu sector y verás en el mapa sus centros de salud, ferias y recintos."
+                      : "Elige tu sector y verás en el mapa qué lugares tiene."}
               </p>
               <CommuneOutline
                 tone="paper"

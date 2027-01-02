@@ -65,12 +65,13 @@ const MapView3D = dynamic(() => import("./map-view-3d"), {
  * seguridad, ferias, educación y comercio pasan el validador de dataviz
  * (peor par para daltonismo: deporte–salud, ΔE 9,2). Más colores ya no se
  * distinguirían entre sí, por eso los jardines llevan el de los colegios con
- * otra figura. El Metro tampoco tiene un color libre: lleva el azul marino de
- * los paraderos en un marcador cuadrado. Paraderos y áreas verdes se ven
- * solos, nunca junto a otra categoría. Comunitario y medioambiente aún no
- * aparecen en ningún mapa real; al sumarlas hay que volver a validar. El color
- * nunca es la única pista: cada marcador, filtro y fila de la lista lleva su
- * figura.
+ * otra figura y los espacios de cultura y comunidad, el de las oficinas
+ * municipales. El Metro tampoco tiene un color libre: lleva el azul marino de
+ * los paraderos en un marcador cuadrado. Las capas a pedido (paraderos, carga
+ * de la tarjeta bip!, áreas verdes) se ven solas, nunca junto a otra
+ * categoría. Medioambiente aún no aparece en ningún mapa real; al sumarla hay
+ * que volver a validar. El color nunca es la única pista: cada marcador,
+ * filtro y fila de la lista lleva su figura.
  */
 const categoryColors: Record<string, string> = {
   municipal: "#2a78d6",
@@ -84,7 +85,7 @@ const categoryColors: Record<string, string> = {
   transporte: "#17375e",
   paradero: "#17375e",
   verde: "#008300",
-  comunitario: "#e87ba4",
+  comunitario: "#2a78d6",
   medioambiente: "#008300",
 };
 
@@ -94,7 +95,7 @@ const categoryLabels: Record<string, string> = {
   educacion: "Colegios",
   jardin: "Jardines infantiles",
   deporte: "Deporte",
-  comunitario: "Comunitario",
+  comunitario: "Cultura y comunidad",
   medioambiente: "Medioambiente",
   seguridad: "Seguridad",
   feria: "Ferias",
@@ -326,6 +327,10 @@ function CommuneMapBase({
   /* Sector y unidad vecinal del vecino: se calculan en su navegador. */
   const myZone = position ? findArea(position, zones) : null;
   const myUnit = position && bySector ? findArea(position, units) : null;
+  /* El centro de salud del sector elegido o, si no eligió, del suyo. */
+  const healthZone = zone ?? myZone;
+  const zoneHealth =
+    places.find((p) => p.id === healthZone?.healthPlaceId) ?? null;
 
   /* El día se lee en el navegador: la página se genera cada hora en el
      servidor y no puede saber qué día es para el vecino. */
@@ -725,7 +730,8 @@ function CommuneMapBase({
                 <option value="">{copy.all}</option>
                 {zones.map((z) => (
                   <option key={z.id} value={z.id}>
-                    {z.name} ({inCategory.filter((p) => inZone(p, z.name)).length})
+                    {bySector ? (z.shortName ?? z.name) : z.name} (
+                    {inCategory.filter((p) => inZone(p, z.name)).length})
                   </option>
                 ))}
               </select>
@@ -785,6 +791,20 @@ function CommuneMapBase({
             </button>
           )}
         </p>
+        {zoneHealth && healthZone && (
+          <p className="mb-1 flex min-h-9 flex-wrap items-center gap-x-1.5 text-foreground">
+            {zone
+              ? `Al sector ${zone.name} le corresponde:`
+              : "Por tu sector te corresponde:"}
+            <button
+              type="button"
+              onClick={() => goTo(zoneHealth.id)}
+              className="inline-flex min-h-9 items-center font-semibold text-brand-teal-ink underline underline-offset-4"
+            >
+              {zoneHealth.name}
+            </button>
+          </p>
+        )}
         {locate.state === "error" && <p>{locate.message}</p>}
         {position && (
           <>

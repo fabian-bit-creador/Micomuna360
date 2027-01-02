@@ -596,8 +596,18 @@ export function validateCommuneData(
 
   if (data.territory) {
     const territory = data.territory;
-    if (!sourceIds.has(territory.sourceId)) {
-      fail(`el territorio referencia la fuente inexistente "${territory.sourceId}"`);
+    for (const id of [territory.sourceId, territory.sectorsSourceId]) {
+      if (id && !sourceIds.has(id)) {
+        fail(`el territorio referencia la fuente inexistente "${id}"`);
+      }
+    }
+    const healthCentres = new Set(
+      data.places.filter((p) => p.category === "salud").map((p) => p.id)
+    );
+    for (const sector of territory.sectors) {
+      if (sector.healthPlaceId && !healthCentres.has(sector.healthPlaceId)) {
+        fail(`el sector "${sector.id}" apunta al centro de salud inexistente "${sector.healthPlaceId}"`);
+      }
     }
     const areaIds = new Set<string>();
     for (const area of [...territory.sectors, ...territory.neighborhoodUnits]) {
@@ -624,7 +634,7 @@ export function validateCommuneData(
         ? [{ id: p.id, lat: p.lat, lng: p.lng }]
         : []
     );
-    if (territory.sectors.length > 0) {
+    if (territory.sectors.length > 0 && !territory.gaps) {
       // Capas municipales: cubren toda la comuna, sin excepciones.
       for (const point of [...places, ...data.schools]) {
         if (!findArea(point, territory.sectors)) {
@@ -636,18 +646,25 @@ export function validateCommuneData(
           fail(`lugar "${point.id}" no cae en ninguna unidad vecinal`);
         }
       }
-    } else if (territory.neighborhoodUnits.length > 0) {
-      // Capa nacional de unidades vecinales: deja zonas sin cubrir (un cerro,
-      // un parque, una avenida ancha). Se exige que calce la gran mayoría.
+    } else {
+      // Capas que dejan zonas sin cubrir (un cerro, un parque, una base
+      // aérea, una avenida ancha). Se exige que calce la gran mayoría.
       const points = [...places, ...data.schools, ...data.nurseries];
-      const outside = points.filter((p) => !findArea(p, territory.neighborhoodUnits));
-      if (outside.length > points.length * 0.05) {
-        fail(
-          `${outside.length} de ${points.length} puntos no caen en ninguna unidad vecinal: ${outside
-            .slice(0, 5)
-            .map((p) => p.id)
-            .join(", ")}`
-        );
+      const layers = [
+        { name: "ningún sector", areas: territory.sectors },
+        { name: "ninguna unidad vecinal", areas: territory.neighborhoodUnits },
+      ];
+      for (const { name, areas } of layers) {
+        if (areas.length === 0) continue;
+        const outside = points.filter((p) => !findArea(p, areas));
+        if (outside.length > points.length * 0.05) {
+          fail(
+            `${outside.length} de ${points.length} puntos no caen en ${name}: ${outside
+              .slice(0, 8)
+              .map((p) => p.id)
+              .join(", ")}`
+          );
+        }
       }
     }
   }
@@ -707,7 +724,11 @@ export function validateCommuneData(
     if (!insideRing(lat, lng, market.ring)) {
       fail(`el marcador de la feria "${market.id}" cae fuera de su tramo`);
     }
-    if (data.territory?.sectors.length && !findArea({ lat, lng }, data.territory.sectors)) {
+    if (
+      data.territory?.sectors.length &&
+      !data.territory.gaps &&
+      !findArea({ lat, lng }, data.territory.sectors)
+    ) {
       fail(`feria "${market.id}" no cae en ningún sector`);
     }
   }

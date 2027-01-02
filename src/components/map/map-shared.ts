@@ -80,6 +80,9 @@ export const glyphs: Record<string, string> = {
     '<path d="M3 21h18M5 21V10M19 21V10M9 21V10M15 21V10M2 10h20L12 3z" stroke="#fff" stroke-width="2.2" fill="none" stroke-linejoin="round"/>',
   salud:
     '<path d="M12 5v14M5 12h14" stroke="#fff" stroke-width="3.6" stroke-linecap="round"/>',
+  /* Dos vecinos: el mismo color de las oficinas municipales, otra figura. */
+  comunitario:
+    '<circle cx="8.6" cy="8" r="3.4" fill="#fff"/><path d="M2 19.5c0-4 2.8-6.6 6.6-6.6s6.6 2.6 6.6 6.6z" fill="#fff"/><circle cx="17" cy="9.2" r="2.6" fill="#fff"/><path d="M15.4 13.6c3.9-1 6.8 1.5 6.8 5.9h-5.1c0-2.4-.6-4.4-1.7-5.9z" fill="#fff"/>',
   deporte:
     '<circle cx="12" cy="12" r="7" stroke="#fff" stroke-width="2.4" fill="none"/><path d="M5 12h14M12 5c3 3 3 11 0 14M12 5c-3 3-3 11 0 14" stroke="#fff" stroke-width="1.6" fill="none"/>',
   seguridad:

@@ -20,7 +20,12 @@ import { BreadcrumbJsonLd } from "@/components/shared/json-ld";
 import { getCommune } from "@/config/communes";
 import { routesNear } from "@/lib/buses";
 import { shopKinds } from "@/lib/commerce";
-import { formatMonthYear, formatNumber, listInSpanish } from "@/lib/format";
+import {
+  formatMonthYear,
+  formatNumber,
+  listInSpanish,
+  telHref,
+} from "@/lib/format";
 import { findArea } from "@/lib/maps";
 import { nurseryDetails } from "@/lib/nurseries";
 import { schoolCost, schoolLevels } from "@/lib/schools";
@@ -37,6 +42,7 @@ import {
   getNurseries,
   getPlaces,
   getSchools,
+  getSectorHealth,
   getStreetMarkets,
 } from "@/lib/repositories";
 import { communeMetadata } from "@/lib/seo";
@@ -88,6 +94,7 @@ export default async function MapaPage({
     { shops },
     network,
     greenAreas,
+    sectorHealth,
   ] = await Promise.all([
     getPlaces(commune.id),
     getCommuneBoundary(commune.id),
@@ -99,11 +106,25 @@ export default async function MapaPage({
     getCommerce(commune.id),
     getBusNetwork(commune.id),
     getGreenAreas(commune.id),
+    getSectorHealth(commune.id),
   ]);
   const sourceOf = async (record: { sourceId: string } | null | undefined) =>
     record ? ((await getDataSource(commune.id, record.sourceId)) ?? null) : null;
   const marketsSource = await sourceOf(markets[0]);
   const territorySource = await sourceOf(territory);
+  /* Los sectores pueden venir de otra institución que las unidades. */
+  const sectorsSource = territory?.sectorsSourceId
+    ? await sourceOf({ sourceId: territory.sectorsSourceId })
+    : territorySource;
+  const unitsText =
+    "unidades vecinales, el territorio de cada junta de vecinos";
+  const credit = (source: typeof territorySource) =>
+    source ? ` (${source.institution})` : "";
+  const territoryCredit = !territory?.sectors.length
+    ? `Las ${unitsText}, son una capa oficial${credit(territorySource)}.`
+    : sectorsSource?.institution !== territorySource?.institution
+      ? `Los sectores${credit(sectorsSource)} y las ${unitsText}${credit(territorySource)}, son capas oficiales.`
+      : `Los sectores y las ${unitsText}, son capas oficiales${credit(territorySource)}.`;
   /* De dónde sale la ubicación de los lugares del directorio. */
   const pointSources = new Set<string>();
   for (const id of new Set(
@@ -377,6 +398,60 @@ export default async function MapaPage({
             </ul>
           </section>
 
+          {sectorHealth.length > 0 && (
+            <section aria-labelledby="cesfam" className="mt-14">
+              <h2
+                id="cesfam"
+                className="scroll-mt-24 text-2xl font-bold md:text-3xl"
+              >
+                ¿Qué CESFAM te corresponde?
+              </h2>
+              <p className="mt-2 mb-5 max-w-2xl text-muted-foreground">
+                {commune.name} se divide en {sectorHealth.length} sectores y
+                cada uno tiene su centro de salud familiar. Si no sabes cuál es
+                el tuyo, toca «Cerca de mí» en el mapa.
+              </p>
+              <ul className="grid gap-x-10 md:grid-cols-2">
+                {sectorHealth.map(({ sector, place }) => (
+                  <li key={sector.id} className="flex gap-4 border-t py-3">
+                    <a
+                      href={`#${sector.id}`}
+                      className="inline-flex min-h-11 w-20 shrink-0 items-center font-display text-lg font-bold text-brand-teal-ink underline underline-offset-4"
+                    >
+                      {sector.shortName ?? sector.name}
+                      <span className="sr-only">: ver en el mapa</span>
+                    </a>
+                    <div className="min-w-0">
+                      <a
+                        href={`#${placeCardId(place.id)}`}
+                        className="inline-flex min-h-6 items-center font-semibold text-primary underline-offset-4 hover:underline"
+                      >
+                        {place.name}
+                      </a>
+                      <p className="text-sm text-muted-foreground">
+                        {place.address}
+                        {place.phone && (
+                          <>
+                            {" · "}
+                            <a
+                              href={telHref(place.phone)}
+                              className="font-semibold text-brand-teal-ink"
+                            >
+                              {place.phone}
+                            </a>
+                          </>
+                        )}
+                      </p>
+                    </div>
+                  </li>
+                ))}
+              </ul>
+              {sectorsSource && (
+                <SourceBadge source={sectorsSource} className="mt-3" />
+              )}
+            </section>
+          )}
+
           {marketCards.length > 0 && (
             <section aria-labelledby="ferias" className="mt-14">
               <h2
@@ -418,8 +493,7 @@ export default async function MapaPage({
               ` La ubicación de los lugares viene de ${listInSpanish([...pointSources])}; cuando no es la misma fuente de la ficha, ahí se indica.`}
             {network &&
               " «Micros a menos de 300 m» se mide en línea recta desde cada lugar."}
-            {territory &&
-              ` ${territory.sectors.length > 0 ? "Los sectores y las unidades vecinales" : "Las unidades vecinales"} (el territorio de cada junta de vecinos) son las capas oficiales de ${territorySource?.institution ?? "la municipalidad"}.`}{" "}
+            {territory && ` ${territoryCredit}`}{" "}
             En una emergencia llama al 131 (ambulancia), 132 (bomberos) o 133
             (Carabineros).
           </p>

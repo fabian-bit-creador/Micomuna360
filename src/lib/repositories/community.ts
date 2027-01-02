@@ -2,6 +2,7 @@ import {
   getCommuneData,
   type CommuneBoundary,
   type CommuneTerritory,
+  type TerritoryArea,
 } from "@/data/communes";
 import type {
   BusNetwork,
@@ -39,6 +40,27 @@ export async function getCommuneTerritory(
   communeId: string
 ): Promise<CommuneTerritory | null> {
   return getCommuneData(communeId).territory;
+}
+
+/** Un sector con el centro de salud que le corresponde. */
+export interface SectorHealth {
+  sector: TerritoryArea;
+  place: Place;
+}
+
+/**
+ * Centro de salud de cada sector, en las comunas donde la red municipal
+ * atiende así. Vacío si la comuna no lo publica.
+ */
+export async function getSectorHealth(
+  communeId: string
+): Promise<SectorHealth[]> {
+  const { territory, places } = getCommuneData(communeId);
+  const byId = new Map(places.map((p) => [p.id, p]));
+  return (territory?.sectors ?? []).flatMap((sector) => {
+    const place = sector.healthPlaceId && byId.get(sector.healthPlaceId);
+    return place ? [{ sector, place }] : [];
+  });
 }
 
 /** Jardines infantiles y salas cuna públicos. */

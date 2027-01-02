@@ -1,4 +1,4 @@
-"""Límite comunal y unidades vecinales de una comuna.
+"""Límite comunal, sectores y unidades vecinales de una comuna.
 
     python3 docs/fuentes/generadores/territorio.py <comuna> [originales]
 
@@ -11,6 +11,11 @@ limite.geojson y unidades-vecinales.geojson; ese paso necesita `shapely` y
 - Unidades vecinales: cubierta nacional del Ministerio de Desarrollo Social
   (unidades_vecinales_junio2026_v1.shp), que los municipios mantienen.
 
+- Sectores: solo si la municipalidad publica un mapa con ellos. Se guardan en
+  la carpeta de respaldo como sectores.kml (Google My Maps lo entrega con
+  /maps/d/kml?mid=<id>&forcekml=1), y sectores.csv dice cómo se llama cada
+  polígono, qué rótulo lleva, qué centro de salud le corresponde y la fuente.
+
 Se detiene si las unidades vecinales no cubren la comuna o si un nombre se
 repite. El área que la capa marca «SIN DEF COMUNAL» no se publica.
 """
@@ -20,7 +25,9 @@ import math
 import re
 import sys
 
-from comun import argumentos, dentro, encabezado, escribir, uno
+from xml.etree import ElementTree
+
+from comun import argumentos, dentro, encabezado, escribir, leer as leer_csv, uno
 
 TOLERANCIA = 0.0001  # unos 10 metros: no cambia en qué unidad cae cada lugar
 SIN_DEFINIR = "SIN DEF COMUNAL"
@@ -129,6 +136,44 @@ def legible(codigo: str, nombre: str) -> tuple[str, str, str]:
     return f"uv-{corto.lower()}", f"Unidad vecinal {corto}{propio}", f"UV {corto}"
 
 
+def sectores(c, limite) -> tuple[list[dict], str | None, bool]:
+    """Sectores municipales, su fuente y si dejan parte de la comuna sin cubrir."""
+    if not c.respaldo("sectores.kml").exists():
+        return [], None, False
+    ns = {"k": "http://www.opengis.net/kml/2.2"}
+    poligonos = {}
+    for marca in ElementTree.parse(c.respaldo("sectores.kml")).iterfind(".//k:Placemark", ns):
+        anillo_kml = marca.find(".//k:Polygon//k:coordinates", ns)
+        if anillo_kml is not None:
+            puntos = [tuple(round(float(x), 5) for x in reversed(t.split(",")[:2])) for t in anillo_kml.text.split()]
+            poligonos[marca.findtext("k:name", "", ns).strip()] = puntos[:-1] if puntos[0] == puntos[-1] else puntos
+    filas = leer_csv(c.respaldo("sectores.csv"))
+    if {f["kml"] for f in filas} != set(poligonos):
+        sys.exit(f"{c.nombre}: sectores.csv y sectores.kml no calzan: {sorted({f['kml'] for f in filas} ^ set(poligonos))}")
+    salida = [{"id": f["id"], "name": f["nombre"], "shortName": f["rotulo"], "label": rotulo(poligonos[f["kml"]]),
+               "ring": poligonos[f["kml"]], "healthPlaceId": f["centro_de_salud"] or None} for f in filas]
+    lats, lngs = [p[0] for p in limite], [p[1] for p in limite]
+    dentro_comuna = fuera = 0
+    for a in range(120):
+        for b in range(120):
+            lat = min(lats) + (max(lats) - min(lats)) * (a + 0.5) / 120
+            lng = min(lngs) + (max(lngs) - min(lngs)) * (b + 0.5) / 120
+            if dentro(lat, lng, limite):
+                dentro_comuna += 1
+                fuera += not any(dentro(lat, lng, s["ring"]) for s in salida)
+    print(f"{c.nombre}: {len(salida)} sectores; {fuera / dentro_comuna:.1%} de la comuna no tiene sector")
+    return salida, filas[0]["fuente"], fuera / dentro_comuna > 0.005
+
+
+def area_ts(a: dict) -> list[str]:
+    puntos = ", ".join(f"[{lat}, {lng}]" for lat, lng in a["ring"])
+    lineas = ["    {", f'      id: "{a["id"]}",', f'      name: "{a["name"]}",', f'      shortName: "{a["shortName"]}",',
+              f"      label: [{a['label'][0]}, {a['label'][1]}],", f"      ring: [{puntos}],"]
+    if a.get("healthPlaceId"):
+        lineas.append(f'      healthPlaceId: "{a["healthPlaceId"]}",')
+    return lineas + ["    },"]
+
+
 def main() -> None:
     c, originales = argumentos()
     if originales:
@@ -158,20 +203,21 @@ def main() -> None:
         resumen.append([codigo, largo, len(puntos), f"{superficie(puntos):.3f}"])
     if len({u["id"] for u in unidades}) != len(unidades):
         sys.exit(f"{c.nombre}: unidades vecinales con el mismo nombre")
+    zonas, fuente, huecos = sectores(c, limite)
+    nota = ["La comuna no publica una capa de sectores."] if not zonas else [
+        "Los sectores son los del mapa municipal (sectores.kml)."]
     lineas = encabezado("CommuneTerritory", [
         f"Unidades vecinales de {c.nombre}: cubierta nacional del Ministerio de",
-        "Desarrollo Social (junio de 2026), en [lat, lng] con 5 decimales. La",
-        "comuna no publica una capa de sectores.",
+        "Desarrollo Social (junio de 2026), en [lat, lng] con 5 decimales.", *nota,
     ], "territorio.py")
     lineas[0] = 'import type { CommuneTerritory } from "../types";'
-    lineas += ["export const territory: CommuneTerritory = {", '  sourceId: "cl-mds-unidades-vecinales",',
-               "  sectors: [],", "  neighborhoodUnits: ["]
-    for u in unidades:
-        puntos = ", ".join(f"[{lat}, {lng}]" for lat, lng in u["ring"])
-        lineas += ["    {", f'      id: "{u["id"]}",', f'      name: "{u["name"]}",',
-                   f'      shortName: "{u["shortName"]}",',
-                   f"      label: [{u['label'][0]}, {u['label'][1]}],", f"      ring: [{puntos}],", "    },"]
-    lineas += ["  ],", "};", ""]
+    lineas += ["export const territory: CommuneTerritory = {", '  sourceId: "cl-mds-unidades-vecinales",']
+    if zonas:
+        lineas += [f'  sectorsSourceId: "{fuente}",'] + (["  gaps: true,"] if huecos else [])
+        lineas += ["  sectors: [", *(linea for z in zonas for linea in area_ts(z)), "  ],"]
+    else:
+        lineas.append("  sectors: [],")
+    lineas += ["  neighborhoodUnits: [", *(linea for u in unidades for linea in area_ts(u)), "  ],", "};", ""]
     c.salida("territory.ts").write_text("\n".join(lineas), encoding="utf-8")
     escribir(c.respaldo("unidades-vecinales.csv"), ["codigo", "nombre_publicado", "puntos", "superficie_km2"], resumen)
 

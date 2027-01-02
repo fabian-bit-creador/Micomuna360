@@ -6,7 +6,15 @@ export interface CommuneOutlineShape {
   height: number;
   /** Límite comunal, como un trazo cerrado. */
   boundary: string;
-  sectors: { id: string; name: string; d: string }[];
+  sectors: {
+    id: string;
+    name: string;
+    /** Se entiende solo: «Centro», o «Sector 1» si el sector es un número. */
+    label: string;
+    /** Centro de salud que le corresponde, si la red atiende por sector. */
+    health: string | null;
+    d: string;
+  }[];
   /** Unidades vecinales, solo si la comuna no publica sectores. */
   units: string[];
 }
@@ -51,12 +59,20 @@ function simplify(points: [number, number][], tolerance: number) {
  * Proyecta el límite comunal y los sectores (anillos [lat, lng]) a un
  * dibujo de `width` unidades de ancho, con el norte arriba. A la escala de
  * una comuna basta corregir la longitud por el coseno de la latitud.
+ * `healthOf` da el nombre del centro de salud de un sector, por su id.
  */
 export function communeOutline(
   boundary: CommuneBoundary,
   territory: CommuneTerritory | null,
-  width = 400,
-  padding = 6
+  {
+    width = 400,
+    padding = 6,
+    healthOf,
+  }: {
+    width?: number;
+    padding?: number;
+    healthOf?: ReadonlyMap<string, string>;
+  } = {}
 ): CommuneOutlineShape {
   const lats = boundary.coordinates.map((c) => c[0]);
   const lngs = boundary.coordinates.map((c) => c[1]);
@@ -84,6 +100,8 @@ export function communeOutline(
     sectors: sectors.map((s) => ({
       id: s.id,
       name: s.name,
+      label: s.shortName ?? s.name,
+      health: healthOf?.get(s.id) ?? null,
       d: path(s.ring, 0.3),
     })),
     units: sectors.length

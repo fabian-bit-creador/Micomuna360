@@ -115,6 +115,7 @@ function SectorOutline({
   const [active, setActive] = useState<string | null>(null);
   const current = shape.sectors.find((s) => s.id === active) ?? null;
   const onPlate = tone === "plate";
+  const withHealth = shape.sectors.every((s) => s.health);
 
   return (
     <div className={className}>
@@ -128,7 +129,9 @@ function SectorOutline({
           <a
             key={sector.id}
             href={`${mapHref}#${sector.id}`}
-            aria-label={`Sector ${sector.name}: ver sus lugares en el mapa`}
+            aria-label={`Sector ${sector.name}${
+              sector.health ? `, ${sector.health}` : ""
+            }: ver sus lugares en el mapa`}
             onMouseEnter={() => setActive(sector.id)}
             onMouseLeave={() => setActive(null)}
             onFocus={() => setActive(sector.id)}
@@ -179,14 +182,21 @@ function SectorOutline({
               <strong className="font-semibold text-white">
                 Sector {current.name}
               </strong>{" "}
-              · ver sus lugares en el mapa
+              · {current.health ?? "ver sus lugares en el mapa"}
             </span>
+          ) : withHealth ? (
+            `${shape.sectors.length} sectores, cada uno con su CESFAM. Elige el tuyo.`
           ) : (
             `${shape.sectors.length} sectores. Elige el tuyo para ver sus lugares.`
           )}
         </p>
       ) : (
-        <ul className="mt-4 flex flex-wrap gap-1.5">
+        <ul
+          className={cn(
+            "mt-4 gap-1.5",
+            withHealth ? "grid sm:grid-cols-2" : "flex flex-wrap"
+          )}
+        >
           {shape.sectors.map((sector) => (
             <li key={sector.id}>
               <Link
@@ -196,11 +206,19 @@ function SectorOutline({
                 onFocus={() => setActive(sector.id)}
                 onBlur={() => setActive(null)}
                 className={cn(
-                  "inline-flex min-h-10 items-center rounded-md border bg-card px-3 text-sm font-semibold text-primary transition-colors hover:border-primary/60",
+                  "min-h-10 rounded-md border bg-card px-3 text-sm font-semibold text-primary transition-colors hover:border-primary/60",
+                  sector.health
+                    ? "flex flex-col justify-center py-2"
+                    : "inline-flex items-center",
                   active === sector.id && "border-brand-amber bg-brand-amber/25"
                 )}
               >
-                {sector.name}
+                {sector.label}
+                {sector.health && (
+                  <span className="font-normal text-muted-foreground">
+                    {sector.health}
+                  </span>
+                )}
               </Link>
             </li>
           ))}

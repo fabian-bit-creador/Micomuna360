@@ -18,7 +18,7 @@ export const elBosque: CommuneConfig = {
   /** Rectángulo del límite comunal (IDE Chile, 2023), redondeado hacia afuera. */
   center: { lat: -33.5621, lng: -70.677 },
   zoom: 13,
-  bounds: { south: -33.5853, west: -70.7009, north: -33.5391, east: -70.6534 },
+  bounds: { south: -33.5853, west: -70.7009, north: -33.5391, east: -70.6528 },
   updatedAt: "2027-01-02",
   features: {
     news: false,
