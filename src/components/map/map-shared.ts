@@ -32,6 +32,18 @@ export interface MapPlace {
   buses?: string[];
   /** Enlace oficial propio del lugar. */
   link?: { label: string; href: string };
+  /** Foto real del lugar, con su crédito. */
+  photo?: PlacePhoto;
+}
+
+export interface PlacePhoto {
+  src: string;
+  srcSet?: string;
+  alt: string;
+  author: string;
+  sourceUrl: string;
+  license: string;
+  licenseUrl: string;
 }
 
 /** Lo que comparten el mapa plano (Leaflet) y el mapa en 3D (MapLibre). */
@@ -105,6 +117,9 @@ export const glyphs: Record<string, string> = {
   /* Tren de frente. */
   transporte:
     '<path d="M7 2.5h10a3 3 0 013 3V14a3 3 0 01-3 3H7a3 3 0 01-3-3V5.5a3 3 0 013-3z" fill="#fff"/><path d="M6.5 6h11v4.6h-11z" fill="#17375e"/><circle cx="8" cy="13.8" r="1.3" fill="#17375e"/><circle cx="16" cy="13.8" r="1.3" fill="#17375e"/><path d="M8 18.4L5.8 21.6M16 18.4l2.2 3.2" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/>',
+  /* Tarjeta con chip. */
+  bip:
+    '<rect x="2" y="5" width="20" height="14" rx="2.4" fill="#fff"/><path d="M5.2 9.2h4.6v3.6H5.2z" fill="#17375e"/><path d="M5.2 15.8h7.6" stroke="#17375e" stroke-width="1.6"/><path d="M14.6 9a4 4 0 010 4M17.2 7.6a7 7 0 010 6.8" stroke="#17375e" stroke-width="1.6" fill="none" stroke-linecap="round"/>',
   /* Árbol. */
   verde:
     '<path d="M12 2.5l6.5 8.5h-3l4 6h-15l4-6h-3z" fill="#fff"/><path d="M12 16v6" stroke="#fff" stroke-width="2.6"/>',
@@ -161,7 +176,15 @@ export function popupHtml(place: MapPlace): string {
         `<li style="display:flex;gap:8px;padding:3px 0"><b style="flex:0 0 42px;color:#17375e">${escapeHtml(l.route)}</b><span>${escapeHtml(lineTo(l))}</span></li>`
     )
     .join("");
+  const { photo } = place;
+  const credit = (text: string, href: string) =>
+    `<a href="${escapeHtml(href)}" target="_blank" rel="noopener noreferrer" style="color:#4b5563">${escapeHtml(text)}</a>`;
   return `<div style="min-width:200px">
+    ${
+      photo
+        ? `<img src="${escapeHtml(photo.src)}"${photo.srcSet ? ` srcset="${escapeHtml(photo.srcSet)}"` : ""} alt="${escapeHtml(photo.alt)}" width="320" height="160" style="display:block;width:100%;height:120px;object-fit:cover;border-radius:6px"><span style="display:block;margin:2px 0 8px;font-size:11px;color:#4b5563">Foto: ${credit(photo.author, photo.sourceUrl)} · ${credit(photo.license, photo.licenseUrl)}</span>`
+        : ""
+    }
     <strong style="display:block;font-size:14px;padding-right:14px">${escapeHtml(place.name)}</strong>
     ${place.address ? line(place.address) : ""}
     ${place.schedule ? line(place.schedule, "margin-top:4px;font-weight:700;color:#374151") : ""}

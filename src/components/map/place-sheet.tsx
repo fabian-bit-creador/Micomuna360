@@ -185,6 +185,42 @@ export function PlaceSheet({
         )}
       </div>
 
+      {place.photo && (
+        <figure className="mt-4">
+          {/* eslint-disable-next-line @next/next/no-img-element -- ya viene
+              optimizada desde la página (getImageProps) */}
+          <img
+            src={place.photo.src}
+            srcSet={place.photo.srcSet}
+            alt={place.photo.alt}
+            width={320}
+            height={160}
+            loading="lazy"
+            className="h-40 w-full rounded-lg object-cover"
+          />
+          <figcaption className="pt-1 text-[11px] text-muted-foreground">
+            Foto:{" "}
+            <a
+              href={place.photo.sourceUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="underline decoration-dotted underline-offset-2"
+            >
+              {place.photo.author}
+            </a>{" "}
+            ·{" "}
+            <a
+              href={place.photo.licenseUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="underline decoration-dotted underline-offset-2"
+            >
+              {place.photo.license}
+            </a>
+          </figcaption>
+        </figure>
+      )}
+
       {nearby.length > 0 && (
         <div className="mt-5">
           <h3 className="text-sm font-bold">Cerca de este lugar</h3>

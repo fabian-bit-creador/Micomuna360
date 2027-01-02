@@ -13,6 +13,7 @@ import {
   CivicIconChip,
   type CivicChipColor,
 } from "@/components/shared/civic-icon";
+import { PhotoFigure } from "@/components/shared/photo-figure";
 import { SourceBadge } from "@/components/shared/source-badge";
 import { Card, CardContent } from "@/components/ui/card";
 import type { CommuneConfig } from "@/config/communes";
@@ -22,6 +23,7 @@ import {
   getCommuneTerritory,
   getDataSource,
   getLocations,
+  getPhotos,
   getPlaces,
 } from "@/lib/repositories";
 import type { PlaceCategory } from "@/types";
@@ -61,11 +63,13 @@ export async function PlaceDirectory({
   withMap?: boolean;
   headingLevel?: "h2" | "h3";
 }) {
-  const [places, locations, territory] = await Promise.all([
+  const [places, locations, territory, photos] = await Promise.all([
     getPlaces(commune.id),
     getLocations(commune.id),
     getCommuneTerritory(commune.id),
+    getPhotos(commune.id),
   ]);
+  const photoOf = new Map(photos.map((p) => [p.placeId, p]));
   const placeSources = new Map(
     await Promise.all(
       places.map(
@@ -115,20 +119,30 @@ export async function PlaceDirectory({
             <GroupHeading className="mb-4 text-xl font-bold">
               {group.title}
             </GroupHeading>
-            <div className="grid gap-4 md:grid-cols-2">
+            {/* En columnas y no en filas: una ficha con foto no deja hueco. */}
+            <div className="gap-4 md:columns-2">
               {groupPlaces.map((place) => {
                 const hasCoords =
                   typeof place.lat === "number" && typeof place.lng === "number";
                 const urls = hasCoords
                   ? googleMapsUrls({ lat: place.lat!, lng: place.lng! })
                   : null;
+                const photo = photoOf.get(place.id);
                 const where = [place.address, zoneOf(place)].filter(Boolean);
                 return (
                   <Card
                     key={place.id}
                     id={withMap ? placeCardId(place.id) : place.id}
-                    className="scroll-mt-24 gap-0 py-5 target:ring-2 target:ring-brand-teal"
+                    className="mb-4 scroll-mt-24 break-inside-avoid gap-0 overflow-hidden py-5 target:ring-2 target:ring-brand-teal"
                   >
+                    {photo && (
+                      <PhotoFigure
+                        photo={photo}
+                        className="-mt-5 mb-4 [&_figcaption]:px-5"
+                        imageClassName="aspect-[5/2]"
+                        sizes="(min-width: 768px) 36rem, 100vw"
+                      />
+                    )}
                     <CardContent className="flex gap-4 px-5">
                       <CivicIconChip name={place.icon} color={group.color} />
                       <div className="min-w-0 space-y-1">
