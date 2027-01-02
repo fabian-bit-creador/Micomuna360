@@ -22,7 +22,7 @@ La información vieja es el mayor riesgo del sitio.
 
 | Tarea | Detalle |
 |---|---|
-| Agenda | La cartelera cultural se revisa cada mes, mejor a mediados (su fuente vence el 2027-01-15). Las actividades pasadas se ocultan solas; las nuevas se cargan con `capturar.py` y `generar.py` de la última carpeta `docs/fuentes/la-pintana-agenda-*` (habilidad `cargar-fuente`). |
+| Agenda | La cartelera cultural se revisa cada mes, mejor a mediados (sus fuentes vencen el 2027-01-31), junto con el Instagram de Cultura La Pintana. Las actividades pasadas se ocultan solas; las nuevas se cargan con `capturar.py` y `generar.py` de la última carpeta `docs/fuentes/la-pintana-agenda-*` (habilidad `cargar-fuente`). |
 | Números de emergencia | 131, 132, 133 y 134 confirmados desde Chile el 2026-10-03; se revisan de nuevo antes del 2027-04-03. |
 | Colegios | Los cupos de la admisión 2027 salen entre marzo y abril de 2027 (Datos Abiertos de MINEDUC). «Anótate en la Lista» y los convenios con INACAP y Duoc UC vencen el 2027-03-31; las páginas de los colegios, el 2027-06-30. |
 | Revisión de fuentes | Cada fuente tiene `validUntil`. Deportes vence el 2027-03-31 (inicio del primer semestre) y la mayoría de las fuentes municipales el 2027-03-19. Al vencer, la ficha se muestra como «revisión vencida» sola. |
