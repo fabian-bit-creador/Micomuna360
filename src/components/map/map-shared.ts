@@ -99,10 +99,26 @@ export const glyphs: Record<string, string> = {
   /* Micro de frente. */
   paradero:
     '<path d="M6.5 3h11A2.5 2.5 0 0120 5.5V18H4V5.5A2.5 2.5 0 016.5 3zM6 18h3.5v3H6zM14.5 18H18v3h-3.5z" fill="#fff"/><path d="M6.5 7h11v4.5h-11z" fill="#17375e"/><circle cx="7.7" cy="14.8" r="1.2" fill="#17375e"/><circle cx="16.3" cy="14.8" r="1.2" fill="#17375e"/>',
+  /* Tren de frente. */
+  transporte:
+    '<path d="M7 2.5h10a3 3 0 013 3V14a3 3 0 01-3 3H7a3 3 0 01-3-3V5.5a3 3 0 013-3z" fill="#fff"/><path d="M6.5 6h11v4.6h-11z" fill="#17375e"/><circle cx="8" cy="13.8" r="1.3" fill="#17375e"/><circle cx="16" cy="13.8" r="1.3" fill="#17375e"/><path d="M8 18.4L5.8 21.6M16 18.4l2.2 3.2" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/>',
   /* Árbol. */
   verde:
     '<path d="M12 2.5l6.5 8.5h-3l4 6h-15l4-6h-3z" fill="#fff"/><path d="M12 16v6" stroke="#fff" stroke-width="2.6"/>',
 };
+
+/**
+ * Categorías con marcador cuadrado. Ya no quedan colores que se distingan de
+ * los demás (ver `categoryColors`), así que al Metro lo separa su forma.
+ */
+const squareCategories = new Set(["transporte"]);
+export const isSquare = (category: string) => squareCategories.has(category);
+
+/** Sector del lugar o, si la comuna no publica sectores, su unidad vecinal. */
+export const zoneText = (place: Pick<MapPlace, "sector" | "unit">) =>
+  place.sector
+    ? `Sector ${place.sector}${place.unit ? ` · ${place.unit}` : ""}`
+    : (place.unit ?? null);
 
 export function escapeHtml(text: string): string {
   return text.replace(
@@ -121,17 +137,21 @@ export function escapeHtml(text: string): string {
 export const NEAR_LABEL = "Micros a menos de 300 m";
 
 /** «Alameda» o «Mapocho (lunes a viernes)». */
-export const lineTo = (line: BusLine) =>
-  `${line.to[0].toUpperCase()}${line.to.slice(1)}${line.weekdaysOnly ? " (lunes a viernes)" : ""}`;
+export const lineTo = (line: BusLine) => {
+  const days = line.weekdaysOnly
+    ? " (lunes a viernes)"
+    : line.notSundays
+      ? " (lunes a sábado)"
+      : "";
+  return `${line.to[0].toUpperCase()}${line.to.slice(1)}${days}`;
+};
 
 /** Contenido de la ventana emergente de un lugar, igual en los dos mapas. */
 export function popupHtml(place: MapPlace): string {
   const urls = googleMapsUrls(place);
   const line = (text: string, style = "margin-top:2px;color:#4b5563") =>
     `<span style="display:block;${style}">${escapeHtml(text)}</span>`;
-  const sector = place.sector
-    ? `Sector ${place.sector}${place.unit ? ` · ${place.unit}` : ""}`
-    : null;
+  const zone = zoneText(place);
   const lines = (place.lines ?? [])
     .map(
       (l) =>
@@ -145,7 +165,7 @@ export function popupHtml(place: MapPlace): string {
     ${(place.details ?? []).map((d) => line(d, "margin-top:4px;color:#374151")).join("")}
     ${lines ? `<ul style="list-style:none;margin:6px 0 0;padding:0;max-height:170px;overflow-y:auto;color:#374151">${lines}</ul>` : ""}
     ${place.buses?.length ? line(`${NEAR_LABEL}: ${place.buses.join(", ")}`, "margin-top:4px;color:#374151") : ""}
-    ${sector ? line(sector) : ""}
+    ${zone ? line(zone) : ""}
     <span style="display:flex;flex-direction:column;gap:4px;margin-top:8px">
       ${
         place.href

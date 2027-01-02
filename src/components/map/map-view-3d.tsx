@@ -11,7 +11,7 @@ import {
 import type { Feature, FeatureCollection, Position } from "geojson";
 
 import { MapControls } from "./map-controls";
-import { glyphs, popupHtml, type MapViewProps } from "./map-shared";
+import { glyphs, isSquare, popupHtml, type MapViewProps } from "./map-shared";
 
 import "maplibre-gl/dist/maplibre-gl.css";
 
@@ -61,10 +61,16 @@ function boundsOf(points: [number, number][]): LngLatBounds {
   return bounds;
 }
 
-/** Dibuja el marcador de una categoría (círculo de color y glifo blanco). */
-async function markerImage(color: string, glyph: string): Promise<ImageData> {
+/** Dibuja el marcador de una categoría (color, glifo blanco y su forma). */
+async function markerImage(
+  color: string,
+  glyph: string,
+  square: boolean
+): Promise<ImageData> {
   const size = 64;
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 32 32"><circle cx="16" cy="16" r="15" fill="#fff"/><circle cx="16" cy="16" r="13" fill="${color}"/><svg x="8.5" y="8.5" width="15" height="15" viewBox="0 0 24 24">${glyph}</svg></svg>`;
+  const shape = (r: number, fill: string) =>
+    `<rect x="${16 - r}" y="${16 - r}" width="${r * 2}" height="${r * 2}" rx="${square ? r * 0.54 : r}" fill="${fill}"/>`;
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 32 32">${shape(15, "#fff")}${shape(13, color)}<svg x="8.5" y="8.5" width="15" height="15" viewBox="0 0 24 24">${glyph}</svg></svg>`;
   const image = new Image(size, size);
   image.src = `data:image/svg+xml,${encodeURIComponent(svg)}`;
   await image.decode();
@@ -155,7 +161,10 @@ export default function MapView3D({
       const images = await Promise.all(
         Object.entries(colors).map(
           async ([category, color]) =>
-            [category, await markerImage(color, glyphs[category] ?? "")] as const
+            [
+              category,
+              await markerImage(color, glyphs[category] ?? "", isSquare(category)),
+            ] as const
         )
       );
       if (cancelled) return;

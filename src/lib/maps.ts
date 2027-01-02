@@ -13,6 +13,10 @@ export function googleMapsUrls({ lat, lng }: { lat: number; lng: number }) {
   };
 }
 
+/** Búsqueda de una dirección escrita, para un lugar sin punto verificado. */
+export const googleMapsSearch = (address: string) =>
+  `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(address)}`;
+
 /**
  * Enlace interno a un lugar del directorio. Con mapa real, el lugar se abre
  * en el mapa (o baja a su ficha si no tiene coordenadas), que comparten la

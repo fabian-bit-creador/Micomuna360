@@ -31,6 +31,7 @@ const stops = (data: StopCollection): MapPlace[] =>
       route: r.recorrido,
       to: r.destino,
       ...(r.solo_lunes_a_viernes && { weekdaysOnly: true }),
+      ...(r.solo_lunes_a_sabado && { notSundays: true as const }),
     })),
     link: { label: "¿Cuándo llega la micro?", href: p.cuando_llega },
   }));

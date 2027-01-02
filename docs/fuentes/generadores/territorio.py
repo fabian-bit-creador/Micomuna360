@@ -22,7 +22,7 @@ import sys
 
 from comun import argumentos, dentro, encabezado, escribir, uno
 
-TOLERANCIA = 0.00005  # unos 5 metros, como las capas de La Pintana
+TOLERANCIA = 0.0001  # unos 10 metros: no cambia en qué unidad cae cada lugar
 SIN_DEFINIR = "SIN DEF COMUNAL"
 
 

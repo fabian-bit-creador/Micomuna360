@@ -17,7 +17,12 @@ interface Zone {
 export interface StopProperties extends Zone {
   codigo: string;
   nombre: string;
-  recorridos: { recorrido: string; destino: string; solo_lunes_a_viernes?: true }[];
+  recorridos: {
+    recorrido: string;
+    destino: string;
+    solo_lunes_a_viernes?: true;
+    solo_lunes_a_sabado?: true;
+  }[];
   cuando_llega: string;
 }
 
@@ -81,11 +86,12 @@ export function stopCollection(
         codigo: stop.code,
         nombre: stop.name,
         recorridos: stop.lines.map((i) => {
-          const { route, to, weekdaysOnly } = network.lines[i];
+          const { route, to, weekdaysOnly, notSundays } = network.lines[i];
           return {
             recorrido: route,
             destino: to,
             ...(weekdaysOnly && { solo_lunes_a_viernes: true as const }),
+            ...(notSundays && { solo_lunes_a_sabado: true as const }),
           };
         }),
         cuando_llega: arrivalsHref(stop.code),

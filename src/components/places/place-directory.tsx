@@ -6,6 +6,7 @@ import {
   NavigationIcon,
   PhoneCallIcon,
   ScanEyeIcon,
+  SearchIcon,
 } from "lucide-react";
 
 import {
@@ -16,7 +17,7 @@ import { SourceBadge } from "@/components/shared/source-badge";
 import { Card, CardContent } from "@/components/ui/card";
 import type { CommuneConfig } from "@/config/communes";
 import { telHref } from "@/lib/format";
-import { findArea, googleMapsUrls } from "@/lib/maps";
+import { findArea, googleMapsSearch, googleMapsUrls } from "@/lib/maps";
 import {
   getCommuneTerritory,
   getDataSource,
@@ -37,6 +38,7 @@ const groups: {
   { category: "comunitario", title: "Espacios comunitarios", color: "teal" },
   { category: "medioambiente", title: "Medioambiente", color: "green" },
   { category: "seguridad", title: "Seguridad y emergencias", color: "slate" },
+  { category: "transporte", title: "Metro y tren", color: "navy" },
 ];
 
 /** Ancla de la ficha de un lugar cuando va en la misma página que el mapa. */
@@ -86,13 +88,17 @@ export async function PlaceDirectory({
         )
     )
   );
-  const sectorOf = (place: (typeof places)[number]): string | null => {
+  /* Sector municipal o, si la comuna no los publica, unidad vecinal. */
+  const zoneOf = (place: (typeof places)[number]): string | null => {
     if (place.sectorId) {
       return locations.find((l) => l.id === place.sectorId)?.name ?? null;
     }
     if (territory && typeof place.lat === "number" && typeof place.lng === "number") {
-      const sector = findArea({ lat: place.lat, lng: place.lng }, territory.sectors);
-      return sector ? `Sector ${sector.name}` : null;
+      const point = { lat: place.lat, lng: place.lng };
+      const sector = findArea(point, territory.sectors);
+      if (sector) return `Sector ${sector.name}`;
+      if (territory.sectors.length > 0) return null;
+      return findArea(point, territory.neighborhoodUnits)?.name ?? null;
     }
     return null;
   };
@@ -116,7 +122,7 @@ export async function PlaceDirectory({
                 const urls = hasCoords
                   ? googleMapsUrls({ lat: place.lat!, lng: place.lng! })
                   : null;
-                const sector = sectorOf(place);
+                const where = [place.address, zoneOf(place)].filter(Boolean);
                 return (
                   <Card
                     key={place.id}
@@ -133,11 +139,12 @@ export async function PlaceDirectory({
                           {place.description}
                         </p>
                         <div className="space-y-1 pt-1.5 text-xs text-muted-foreground">
-                          <p className="flex items-start gap-1.5">
-                            <MapPinIcon className="mt-0.5 size-3.5 shrink-0 text-brand-terracotta-ink" />
-                            {place.address}
-                            {sector ? ` · ${sector}` : ""}
-                          </p>
+                          {where.length > 0 && (
+                            <p className="flex items-start gap-1.5">
+                              <MapPinIcon className="mt-0.5 size-3.5 shrink-0 text-brand-terracotta-ink" />
+                              {where.join(" · ")}
+                            </p>
+                          )}
                           {place.schedule && (
                             <p className="flex items-center gap-1.5">
                               <ClockIcon className="size-3.5 shrink-0 text-brand-sky-ink" />
@@ -195,6 +202,21 @@ export async function PlaceDirectory({
                                 Ver la calle
                               </a>
                             </>
+                          )}
+                          {!urls && place.address && (
+                            /* Sin ubicación verificada: se busca la dirección
+                               publicada, no un punto nuestro. */
+                            <a
+                              href={googleMapsSearch(
+                                `${place.address}, ${commune.name}, Chile`
+                              )}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="inline-flex min-h-9 items-center gap-1.5 rounded-full border px-3.5 py-1 text-sm font-semibold text-muted-foreground transition-colors hover:bg-accent hover:text-accent-foreground"
+                            >
+                              <SearchIcon className="size-3.5" />
+                              Buscar la dirección en Maps
+                            </a>
                           )}
                           {hasCoords && withMap && (
                             /* Mismo documento: el mapa escucha el cambio de #. */

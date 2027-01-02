@@ -13,7 +13,7 @@ import { telHref } from "@/lib/format";
 import { formatDistance, googleMapsUrls } from "@/lib/maps";
 import { cn } from "@/lib/utils";
 
-import { lineTo, NEAR_LABEL, type MapPlace } from "./map-shared";
+import { lineTo, NEAR_LABEL, zoneText, type MapPlace } from "./map-shared";
 
 interface PlaceSheetProps {
   place: MapPlace;
@@ -44,6 +44,7 @@ export function PlaceSheet({
   overlay = false,
 }: PlaceSheetProps) {
   const urls = googleMapsUrls(place);
+  const zone = zoneText(place);
   const titleRef = useRef<HTMLHeadingElement>(null);
 
   /* Al cambiar de lugar, el foco va al título para que se lea la ficha. */
@@ -109,12 +110,7 @@ export function PlaceSheet({
               {NEAR_LABEL}: {place.buses.join(", ")}
             </p>
           )}
-          {place.sector && (
-            <p className="text-sm text-muted-foreground">
-              Sector {place.sector}
-              {place.unit && ` · ${place.unit}`}
-            </p>
-          )}
+          {zone && <p className="text-sm text-muted-foreground">{zone}</p>}
         </div>
         <button
           type="button"

@@ -9,6 +9,7 @@ import { MapControls } from "./map-controls";
 import {
   escapeHtml,
   glyphs,
+  isSquare,
   popupHtml,
   type MapViewProps,
 } from "./map-shared";
@@ -228,10 +229,11 @@ export default function MapView({
     for (const place of places) {
       const color = colors[place.category] ?? "#2a78d6";
       const glyph = glyphs[place.category] ?? "";
+      const radius = isSquare(place.category) ? 7 : 999;
       const icon = L.divIcon({
         className: "",
         /* Anillo blanco de 2px: separa marcadores que se tocan. */
-        html: `<span style="display:flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:999px;background:${color};box-shadow:0 0 0 2px #fff,0 1px 4px rgba(0,0,0,.45)"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true">${glyph}</svg></span>`,
+        html: `<span style="display:flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:${radius}px;background:${color};box-shadow:0 0 0 2px #fff,0 1px 4px rgba(0,0,0,.45)"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true">${glyph}</svg></span>`,
         iconSize: [26, 26],
         iconAnchor: [13, 13],
         popupAnchor: [0, -15],
