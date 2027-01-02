@@ -3,7 +3,7 @@ import type { AdmissionProcess } from "@/types";
 /**
  * Admisión 2027 a la educación superior, en hora de Chile continental. Las
  * fechas pasadas dejan de mostrarse solas. Cada año se reemplaza por la del
- * calendario nuevo.
+ * calendario nuevo. Es la misma para todas las comunas.
  */
 export const admission: AdmissionProcess = {
   year: 2027,

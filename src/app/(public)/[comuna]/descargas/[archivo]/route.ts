@@ -5,6 +5,7 @@ import { shopKinds } from "@/lib/commerce";
 import { findArea } from "@/lib/maps";
 import { nurseryLevels } from "@/lib/nurseries";
 import { greenCollection, stopCollection, zoneOf } from "@/lib/open-data";
+import { communePhones } from "@/lib/phones";
 import {
   categoryLabels,
   courseName,
@@ -134,21 +135,23 @@ export async function GET(
   const territory = data.territory;
 
   const places = data.places
-    .filter((p) => typeof p.lat === "number" && typeof p.lng === "number")
     .map((p) => {
-      const point = { lat: p.lat as number, lng: p.lng as number };
+      const point =
+        typeof p.lat === "number" && typeof p.lng === "number"
+          ? { lat: p.lat, lng: p.lng }
+          : null;
+      const zone = point
+        ? zoneOf(point, territory)
+        : { sector: null, unidad_vecinal: null };
       const source = p.sourceId ? sources.get(p.sourceId) : undefined;
       return {
         nombre: p.name,
         categoria: p.category,
         direccion: p.address,
         telefono: p.phone,
-        latitud: point.lat,
-        longitud: point.lng,
-        sector: territory ? (findArea(point, territory.sectors)?.name ?? null) : null,
-        unidad_vecinal: territory
-          ? (findArea(point, territory.neighborhoodUnits)?.name ?? null)
-          : null,
+        latitud: point?.lat ?? null,
+        longitud: point?.lng ?? null,
+        ...zone,
         fuente: source ? `${source.institution} — ${source.pageName}` : null,
         fuente_url: source?.url ?? null,
         verificado: source?.verifiedAt ?? null,
@@ -164,9 +167,14 @@ export async function GET(
   if (archivo === "lugares.geojson") {
     const geojson = {
       type: "FeatureCollection",
+      /* Un lugar sin ubicación verificada va igual, con geometría nula
+         (RFC 7946): así el CSV y el GeoJSON traen las mismas filas. */
       features: places.map(({ latitud, longitud, ...properties }) => ({
         type: "Feature",
-        geometry: { type: "Point", coordinates: [longitud, latitud] },
+        geometry:
+          latitud === null
+            ? null
+            : { type: "Point", coordinates: [longitud, latitud] },
         properties,
       })),
     };
@@ -456,7 +464,7 @@ export async function GET(
     );
   }
 
-  const phones = data.phones.map((p) => {
+  const phones = communePhones(data).map((p) => {
     const source = p.sourceId ? sources.get(p.sourceId) : undefined;
     return [
       p.name,

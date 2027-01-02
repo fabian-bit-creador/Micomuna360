@@ -12,7 +12,9 @@ export const laPintana: CommuneConfig = {
   id: "la-pintana",
   name: "La Pintana",
   region: "Región Metropolitana",
+  code: "13112",
   status: "activa",
+  editorial: "publicada",
   isDemo: false,
   tagline:
     "Trámites, beneficios, deporte, lugares y cifras de la comuna, con fuente y fecha.",

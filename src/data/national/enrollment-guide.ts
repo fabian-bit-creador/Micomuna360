@@ -3,7 +3,8 @@ import type { EnrollmentGuide } from "@/types";
 /**
  * Cómo pedir un cupo para 2027. La postulación principal y la complementaria
  * ya cerraron: queda la lista por orden de llegada. Cuando el ministerio abra
- * la admisión siguiente, se reemplaza por sus fechas.
+ * la admisión siguiente, se reemplaza por sus fechas. `opensOn` es la
+ * fecha de la Región Metropolitana.
  */
 export const enrollmentGuide: EnrollmentGuide = {
   year: 2027,

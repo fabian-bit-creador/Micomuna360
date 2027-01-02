@@ -2,7 +2,9 @@ import type { CommuneConfig } from "@/config/communes";
 import { getCommuneData } from "@/data/communes";
 import { shopKinds } from "@/lib/commerce";
 import { foldText } from "@/lib/format";
+import { collectsLess } from "@/lib/balance";
 import { nurseryLevels } from "@/lib/nurseries";
+import { communePhones, isDirectoryPhone } from "@/lib/phones";
 import { schoolCost, schoolLevels } from "@/lib/schools";
 import { todayInChile } from "@/lib/sources";
 import { formatMarketSchedule } from "@/lib/weekdays";
@@ -67,7 +69,7 @@ export function buildSearchIndex(commune: CommuneConfig): SearchEntry[] {
     }
     entries.push({
       title: "Escuelas y talleres deportivos",
-      description: `${data.sportsPrograms.length} escuelas y talleres de la Corporación Municipal de Deportes, con días, horario y lugar.`,
+      description: `${data.sportsPrograms.length} escuelas y talleres, con días, horario y lugar.`,
       href: `${base}/deportes`,
       group: "Deportes",
       external: false,
@@ -205,7 +207,9 @@ export function buildSearchIndex(commune: CommuneConfig): SearchEntry[] {
         external: false,
       },
       {
-        title: "¿Por qué el municipio recauda poco por habitante?",
+        title: collectsLess(data.communeBalance)
+          ? "¿Por qué el municipio recauda poco por habitante?"
+          : "¿Cuánto recauda el municipio por habitante?",
         description: "Contribuciones, patentes, trabajo en otras comunas e informalidad",
         href: `${base}/balance#recaudacion`,
         group: "Datos",
@@ -245,7 +249,9 @@ export function buildSearchIndex(commune: CommuneConfig): SearchEntry[] {
       const href = placeHref(commune, p);
       entries.push({
         title: p.name,
-        description: `${p.address} · ${p.description}`,
+        description: [p.address, p.phone, p.description]
+          .filter(Boolean)
+          .join(" · "),
         href,
         group: "Lugares",
         external: false,
@@ -321,7 +327,11 @@ export function buildSearchIndex(commune: CommuneConfig): SearchEntry[] {
     }
   }
   if (commune.features.phones) {
-    for (const t of data.phones) {
+    /* Los centros de salud ya salen en «Lugares», con su teléfono. */
+    const listed = communePhones(data).filter(
+      (p) => !commune.features.directory || !isDirectoryPhone(p)
+    );
+    for (const t of listed) {
       entries.push({
         title: `${t.name} (${t.number})`,
         description: t.description,

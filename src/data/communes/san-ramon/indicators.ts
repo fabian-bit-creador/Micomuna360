@@ -502,7 +502,7 @@ export const enrollment: EnrollmentByDependency[] = [
       administracion_delegada: 22138
     },
     schools: 38,
-    slep: "SANTA ROSA",
+    slep: "Santa Rosa",
     sourceId: "cl-mineduc-matricula"
   },
   {
@@ -520,7 +520,7 @@ export const enrollment: EnrollmentByDependency[] = [
       administracion_delegada: 21753
     },
     schools: 37,
-    slep: "SANTA ROSA",
+    slep: "Santa Rosa",
     sourceId: "cl-mineduc-matricula"
   }
 ];

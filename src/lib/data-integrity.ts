@@ -154,7 +154,7 @@ const serviceSchema = z.object({
 const placeSchema = z.object({
   id: z.string().min(1),
   name: z.string().min(1),
-  address: z.string().min(1),
+  address: z.string().min(1).nullable(),
   schedule: z.string().nullable(),
   phone: z.string().nullable(),
   sourceId: z.string().nullable().optional(),
@@ -595,16 +595,37 @@ export function validateCommuneData(
         fail(`el rótulo del área "${area.id}" cae fuera de su polígono`);
       }
     }
-    // Cada lugar del mapa debe caer en un sector y en una unidad vecinal:
-    // si no, las capas no calzan con las coordenadas publicadas.
-    for (const place of data.places) {
-      if (typeof place.lat !== "number" || typeof place.lng !== "number") continue;
-      const point = { lat: place.lat, lng: place.lng };
-      if (!findArea(point, territory.sectors)) {
-        fail(`lugar "${place.id}" no cae en ningún sector`);
+    // Cada punto del mapa debe calzar con las divisiones publicadas: si no,
+    // las capas no corresponden a las coordenadas.
+    const places = data.places.flatMap((p) =>
+      typeof p.lat === "number" && typeof p.lng === "number"
+        ? [{ id: p.id, lat: p.lat, lng: p.lng }]
+        : []
+    );
+    if (territory.sectors.length > 0) {
+      // Capas municipales: cubren toda la comuna, sin excepciones.
+      for (const point of [...places, ...data.schools]) {
+        if (!findArea(point, territory.sectors)) {
+          fail(`"${point.id}" no cae en ningún sector`);
+        }
       }
-      if (!findArea(point, territory.neighborhoodUnits)) {
-        fail(`lugar "${place.id}" no cae en ninguna unidad vecinal`);
+      for (const point of places) {
+        if (!findArea(point, territory.neighborhoodUnits)) {
+          fail(`lugar "${point.id}" no cae en ninguna unidad vecinal`);
+        }
+      }
+    } else if (territory.neighborhoodUnits.length > 0) {
+      // Capa nacional de unidades vecinales: deja zonas sin cubrir (un cerro,
+      // un parque, una avenida ancha). Se exige que calce la gran mayoría.
+      const points = [...places, ...data.schools, ...data.nurseries];
+      const outside = points.filter((p) => !findArea(p, territory.neighborhoodUnits));
+      if (outside.length > points.length * 0.05) {
+        fail(
+          `${outside.length} de ${points.length} puntos no caen en ninguna unidad vecinal: ${outside
+            .slice(0, 5)
+            .map((p) => p.id)
+            .join(", ")}`
+        );
       }
     }
   }
@@ -664,7 +685,7 @@ export function validateCommuneData(
     if (!insideRing(lat, lng, market.ring)) {
       fail(`el marcador de la feria "${market.id}" cae fuera de su tramo`);
     }
-    if (data.territory && !findArea({ lat, lng }, data.territory.sectors)) {
+    if (data.territory?.sectors.length && !findArea({ lat, lng }, data.territory.sectors)) {
       fail(`feria "${market.id}" no cae en ningún sector`);
     }
   }
@@ -681,9 +702,6 @@ export function validateCommuneData(
     if (school.levels.length === 0) fail(`colegio "${school.id}" no tiene niveles`);
     if (data.boundary && !insideRing(school.lat, school.lng, data.boundary.coordinates)) {
       fail(`colegio "${school.id}" cae fuera del límite comunal`);
-    }
-    if (data.territory && !findArea(school, data.territory.sectors)) {
-      fail(`colegio "${school.id}" no cae en ningún sector`);
     }
   }
 
@@ -1043,9 +1061,44 @@ export function validateCommuneData(
     }
   }
 
+  if (data.officeHours && !sourceIds.has(data.officeHours.sourceId)) {
+    fail(`horario municipal: no existe la fuente "${data.officeHours.sourceId}"`);
+  }
+
   if (problems.length > 0) {
     throw new Error(
       `Datos inválidos en la comuna "${communeId}":\n  - ${problems.join("\n  - ")}`
     );
+  }
+}
+
+/**
+ * Las comunas comparten páginas, no datos: un mismo id en dos comunas es casi
+ * siempre una fila copiada de la otra, y se mezclarían al cambiar de comuna.
+ */
+export function validateSeparation(communes: Record<string, CommuneData>): void {
+  const owner = new Map<string, string>();
+  const repeated: string[] = [];
+  for (const [communeId, data] of Object.entries(communes)) {
+    const rows = [
+      data.places,
+      data.schools,
+      data.nurseries,
+      data.shops,
+      data.streetMarkets,
+      data.greenAreas,
+      data.phones,
+      data.services,
+      data.events,
+      data.photos,
+    ].flat();
+    for (const { id } of rows) {
+      const other = owner.get(id);
+      if (other && other !== communeId) repeated.push(`${id} (${other} y ${communeId})`);
+      owner.set(id, communeId);
+    }
+  }
+  if (repeated.length > 0) {
+    throw new Error(`Datos repetidos entre comunas:\n  - ${repeated.join("\n  - ")}`);
   }
 }

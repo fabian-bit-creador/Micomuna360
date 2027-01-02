@@ -7,6 +7,13 @@
 
 export type CommuneStatus = "demo" | "piloto" | "activa";
 
+/**
+ * Estado editorial. «borrador»: se revisa en la vista previa y no existe en
+ * producción. «publicada»: aprobada para el público. Dónde se ve un borrador
+ * lo decide `src/config/visibility.ts`.
+ */
+export type EditorialState = "borrador" | "publicada";
+
 /** Funcionalidades activas por comuna (las páginas se ocultan si están off). */
 export interface CommuneFeatures {
   /** Noticias y anuncios. */
@@ -54,7 +61,13 @@ export interface CommuneConfig {
   id: string;
   name: string;
   region: string;
+  /**
+   * Código Único Territorial (CUT) de la comuna, con el que se buscan sus
+   * datos en las bases nacionales. Ausente en la comuna de ejemplo.
+   */
+  code?: string;
   status: CommuneStatus;
+  editorial: EditorialState;
   /** true = todos los datos son ficticios y la UI debe señalarlo. */
   isDemo: boolean;
   /** Lema corto de la comuna dentro de la plataforma. */

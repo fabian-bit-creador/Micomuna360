@@ -43,8 +43,8 @@ SINIM_INDICADORES = [
         "reading": "Cuenta a las personas de FONASA inscritas y validadas en los centros de salud municipales, en relación "
                    "con la población comunal. Un porcentaje alto indica que mucha gente depende de la atención primaria "
                    "municipal; no mide la calidad de la atención.",
-        "caveat": "2023 sin dato: no fue informado a SINIM. El promedio regional considera solo las comunas con dato "
-                  "válido; varias no administran salud primaria.",
+        "hueco": "{años} sin dato: no fue informado a SINIM.",
+        "caveat": "El promedio regional considera solo las comunas con dato válido; varias no administran salud primaria.",
     },
     {
         "id": "salud-gasto-inscrito", "area": "salud", "codigo": "ISAL23", "unit": "clp",
@@ -53,8 +53,8 @@ SINIM_INDICADORES = [
         "headline": "En {year}, la salud municipal gastó {value} por cada persona inscrita.",
         "reading": "Es el gasto anual del área de salud municipal dividido por la población inscrita. Gastar más no "
                    "significa por sí solo atender mejor: depende de la población, sus necesidades y los programas.",
-        "caveat": "2023 sin dato informado. Montos en pesos de diciembre de 2025 (factor de actualización de SINIM), "
-                  "redondeados a miles.",
+        "hueco": "{años} sin dato informado.",
+        "caveat": "Montos en pesos de diciembre de 2025 (factor de actualización de SINIM), redondeados a miles.",
     },
     {
         "id": "finanzas-dependencia-fcm", "area": "finanzas", "codigo": "IADM75", "unit": "percent",
@@ -122,6 +122,18 @@ def series(codigo: str, cut: str):
     region = [{"year": a, "value": entero(round(sum(valores[a].values()) / len(valores[a]), 2)) if valores[a] else None,
                "communes": len(valores[a])} for a in AÑOS]
     return propia, region
+
+
+def lista(valores: list[str]) -> str:
+    """«2021», «2021 y 2023», «2021, 2022 y 2023»."""
+    return valores[0] if len(valores) == 1 else f"{', '.join(valores[:-1])} y {valores[-1]}"
+
+
+def advertencia(t: dict, propia: list[dict]) -> str | None:
+    """La advertencia del indicador, con los años que la comuna no informó."""
+    años = [str(p["year"]) for p in propia if p["value"] is None]
+    hueco = t.get("hueco", "{años} sin dato informado.").format(años=lista(años)) if años else ""
+    return " ".join(x for x in (hueco, t["caveat"]) if x) or None
 
 
 def tabla(nombre: str) -> list[dict]:
@@ -218,10 +230,11 @@ def main() -> None:
             print(f"  {t['codigo']} no se publica: su último dato es de {ultimo or 'ningún año'}")
             continue
         indicadores.append({k: t[k] for k in ("id", "area", "question", "title", "unit", "headline")}
-                           | {"series": propia, "regional": region, "reading": t["reading"], "caveat": t["caveat"],
+                           | {"series": propia, "regional": region, "reading": t["reading"],
+                              "caveat": advertencia(t, propia),
                               "sourceCode": t["codigo"], "sourceId": "cl-sinim"})
 
-    slep = {r["NOMBRE_SLEP"] for r in leer(c.respaldo("colegios-directorio.csv")) if r["NOMBRE_SLEP"].strip()} \
+    slep = {r["NOMBRE_SLEP"].strip().title() for r in leer(c.respaldo("colegios-directorio.csv")) if r["NOMBRE_SLEP"].strip()} \
         if c.respaldo("colegios-directorio.csv").exists() else set()
     filas = leer(c.respaldo("matricula-anual.csv"))
     matricula = []

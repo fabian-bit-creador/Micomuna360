@@ -466,7 +466,8 @@ export type PlaceCategory =
   | "deporte"
   | "comunitario"
   | "medioambiente"
-  | "seguridad";
+  | "seguridad"
+  | "transporte";
 
 /** Lugar o servicio útil del directorio comunal. */
 export interface Place {
@@ -474,7 +475,8 @@ export interface Place {
   name: string;
   category: PlaceCategory;
   description: string;
-  address: string;
+  /** Dirección; null si ninguna fuente la publica (la ficha lo dice). */
+  address: string | null;
   /** Sector; null cuando la comuna aún no define unidades territoriales. */
   sectorId: string | null;
   /** Horario de atención; null si no está verificado (nunca inventar). */
@@ -619,6 +621,8 @@ export interface BusLine {
   to: string;
   /** Pasa solo de lunes a viernes. */
   weekdaysOnly?: true;
+  /** Pasa de lunes a sábado. */
+  notSundays?: true;
 }
 
 export interface BusStop {

@@ -1,14 +1,15 @@
 import type { MetadataRoute } from "next";
 
-import { listCommunes } from "@/config/communes";
+import { isDraft, listPublicCommunes } from "@/config/communes";
 import { siteUrl } from "@/config/site";
 import { getLastReviewed, getNews, getProcedures } from "@/lib/repositories";
 
 /**
  * Mapa del sitio: se construye desde el registro de comunas y sus
- * funcionalidades activas, así que una comuna nueva entra sola. Solo incluye
- * comunas con datos reales: la comuna de demostración y las secciones
- * desactivadas quedan fuera (y llevan noindex, ver lib/seo.ts).
+ * funcionalidades activas, así que una comuna nueva entra sola al publicarse.
+ * Solo incluye comunas con datos reales y publicadas: la comuna de
+ * demostración, los borradores y las secciones desactivadas quedan fuera (y
+ * llevan noindex, ver lib/seo.ts).
  */
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const entries: MetadataRoute.Sitemap = [
@@ -16,7 +17,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${siteUrl}/nosotros`, changeFrequency: "monthly", priority: 0.6 },
   ];
 
-  for (const commune of listCommunes().filter((c) => !c.isDemo)) {
+  for (const commune of listPublicCommunes().filter((c) => !isDraft(c))) {
     const base = `${siteUrl}/${commune.id}`;
     const lastModified = new Date(
       `${await getLastReviewed(commune.id, commune.updatedAt)}T12:00:00-04:00`

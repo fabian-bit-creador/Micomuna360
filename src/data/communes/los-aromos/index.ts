@@ -1,3 +1,4 @@
+import { emptyCommuneData } from "../empty";
 import type { CommuneData } from "../types";
 import { categories } from "./categories";
 import { events } from "./events";
@@ -13,6 +14,7 @@ import { requests } from "./requests";
 
 /** Dataset demo de Los Aromos: 100% ficticio. */
 export const losAromosData: CommuneData = {
+  ...emptyCommuneData(),
   categories,
   locations,
   profiles,
@@ -24,41 +26,4 @@ export const losAromosData: CommuneData = {
   phones,
   places,
   organizations,
-  services: [],
-  sources: [],
-  budget: [],
-  financialReports: [],
-  budgetDocumentIndex: [],
-  reportedLiabilities: [],
-  accountingBalance: [],
-  benefits: [],
-  boundary: null,
-  territory: null,
-  contextIndicators: [],
-  enrollment: [],
-  sportsPrograms: [],
-  streetMarkets: [],
-  schools: [],
-  schoolResults: [],
-  schoolReference: null,
-  graduateOutcomes: null,
-  admission: null,
-  performance: null,
-  schoolProfiles: null,
-  enrollmentGuide: null,
-  technicalLinks: null,
-  technicalNotes: [],
-  nurseries: [],
-  busNetwork: null,
-  greenAreas: [],
-  shops: [],
-  commerce: null,
-  history: null,
-  streetMap: null,
-  communeBalance: null,
-  keyPlaces: [],
-  addressSectors: [],
-  photos: [],
-  sectionSources: {},
-  sectionPhotos: {},
 };

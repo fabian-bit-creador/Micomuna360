@@ -9,6 +9,8 @@ export const losAromos: CommuneConfig = {
   name: "Los Aromos",
   region: "Región Metropolitana (ficticia)",
   status: "demo",
+  /* Se abre por su URL, sin indexar y fuera de la navegación (`isDemo`). */
+  editorial: "publicada",
   isDemo: true,
   tagline: "Comuna de ejemplo con datos ficticios, para probar funcionalidades",
   center: { lat: -33.58, lng: -70.632 },

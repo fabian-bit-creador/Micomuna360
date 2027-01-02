@@ -66,7 +66,9 @@ export interface TerritoryArea {
 /** Divisiones territoriales oficiales, para ubicarse en el mapa. */
 export interface CommuneTerritory {
   sourceId: string;
+  /** Vacío cuando la municipalidad no publica sectores. */
   sectors: TerritoryArea[];
+  /** No siempre cubren toda la comuna: puede haber zonas sin unidad. */
   neighborhoodUnits: TerritoryArea[];
 }
 
@@ -82,6 +84,13 @@ export interface AddressSector {
   sourceId: string;
 }
 
+/** Horario general de atención de la municipalidad, con su fuente. */
+export interface OfficeHours {
+  /** «lunes a jueves de 8:30 a 14:00…», sin punto final. */
+  text: string;
+  sourceId: string;
+}
+
 /** Dataset completo de una comuna. Los repositorios leen de aquí. */
 export interface CommuneData {
   categories: Category[];
@@ -93,6 +102,8 @@ export interface CommuneData {
   indicators: Indicator[];
   procedures: Procedure[];
   phones: UsefulPhone[];
+  /** Horario general de la municipalidad; null si ninguna fuente lo publica. */
+  officeHours: OfficeHours | null;
   places: Place[];
   organizations: Organization[];
   /** Servicios ciudadanos con enlace oficial (pilotos). */

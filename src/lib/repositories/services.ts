@@ -1,9 +1,11 @@
 import {
   getCommuneData,
   type AddressSector,
+  type OfficeHours,
   type SectionPhotos,
   type SectionSources,
 } from "@/data/communes";
+import { communePhones } from "@/lib/phones";
 import { todayInChile } from "@/lib/sources";
 import type {
   AdmissionProcess,
@@ -203,10 +205,18 @@ export async function getProcedureBySlug(
   );
 }
 
+/** Números útiles y centros de salud del directorio, sin repetir. */
 export async function getUsefulPhones(
   communeId: string,
   category?: PhoneCategory
 ): Promise<UsefulPhone[]> {
-  const all = getCommuneData(communeId).phones;
-  return category ? all.filter((p) => p.category === category) : [...all];
+  const all = communePhones(getCommuneData(communeId));
+  return category ? all.filter((p) => p.category === category) : all;
+}
+
+/** Horario general de la municipalidad, si una fuente lo publica. */
+export async function getOfficeHours(
+  communeId: string
+): Promise<OfficeHours | null> {
+  return getCommuneData(communeId).officeHours;
 }

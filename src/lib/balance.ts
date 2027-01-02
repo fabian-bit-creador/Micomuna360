@@ -33,26 +33,33 @@ const decimal = (value: number) =>
   value.toLocaleString("es-CL", { maximumFractionDigits: 1 });
 export const percent = (value: number) => `${decimal(value)} %`;
 
-/** Cierre de la lectura general, según el nivel. */
-export const overallSummary: Record<CommuneBalance["overall"], string> = {
-  bajo: "Las cuentas tienen holgura: el desafío es mantenerla.",
-  medio_bajo: "Las cuentas están ordenadas, con algunos puntos que conviene cuidar.",
-  medio: "Las cuentas están como en la mayoría de las comunas: sin alarma, con poco espacio para errores.",
-  medio_alto:
-    "No es una crisis: es una comuna con poco margen, que necesita ordenar el ritmo del gasto antes de que se acabe el ahorro.",
-  alto: "La comuna está entre las más expuestas de la región y necesita un plan para equilibrar sus cuentas.",
-};
-
-/** Primera letra en mayúscula, para empezar una frase. */
-export function sentence(text: string): string {
-  return text.charAt(0).toUpperCase() + text.slice(1);
+/** Cierre de la lectura general, según el nivel y las señales en rojo. */
+export function overallSummary({ overall, signals }: CommuneBalance): string {
+  const high = (id: BalanceSignal["id"]) =>
+    signals.some((s) => s.id === id && s.level === "alto");
+  switch (overall) {
+    case "bajo":
+      return "Las cuentas tienen holgura: el desafío es mantenerla.";
+    case "medio_bajo":
+      return "Las cuentas están ordenadas, con algunos puntos que conviene cuidar.";
+    case "medio":
+      return "Las cuentas están como en la mayoría de las comunas: sin alarma, con poco espacio para errores.";
+    case "medio_alto": {
+      const need = high("ritmo")
+        ? ", que necesita ordenar el ritmo del gasto antes de que se acabe el ahorro"
+        : high("recaudacion")
+          ? ", que necesita que sus ingresos propios vuelvan a crecer"
+          : "";
+      return `No es una crisis: es una comuna con poco margen${need}.`;
+    }
+    case "alto":
+      return "La comuna está entre las más expuestas de la región y necesita un plan para equilibrar sus cuentas.";
+  }
 }
 
-/** «a, b y c» */
-export function joinPhrases(items: string[]): string {
-  return items.length < 2
-    ? (items[0] ?? "")
-    : `${items.slice(0, -1).join(", ")} y ${items[items.length - 1]}`;
+/** Recauda por habitante menos que la comuna del medio de la región. */
+export function collectsLess({ ownIncome }: CommuneBalance): boolean {
+  return ownIncome.commune < ownIncome.median;
 }
 
 interface SignalCopy {
@@ -95,7 +102,12 @@ export const signalCopy: Record<BalanceSignal["id"], SignalCopy> = {
     show: percent,
     meaning: (_, { accounts }) => {
       const [first, last] = [accounts[0], accounts[accounts.length - 1]];
-      return `El aporte municipal a la salud pasó de $${formatNumber(Math.round(first.healthK / 1000))} millones en ${first.year} a $${formatNumber(Math.round(last.healthK / 1000))} millones en ${last.year}.`;
+      const change = `El aporte municipal a la salud pasó de $${formatNumber(Math.round(first.healthK / 1000))} millones en ${first.year} a $${formatNumber(Math.round(last.healthK / 1000))} millones en ${last.year}.`;
+      /* Un cero puede ser que no hubo aporte o que se registró en otra
+         cuenta: se publica lo informado y se dice. */
+      return last.healthK > 0
+        ? change
+        : `${change} Es lo que el municipio informó al Estado: vale la pena preguntarle si no puso plata o si la registró en otra cuenta.`;
     },
     why: "Poner más plata en salud no es malo. El riesgo es que el aporte del Estado no alcance y el municipio deba cubrir cada vez más.",
   },

@@ -106,6 +106,18 @@ export function formatPeriod(period: string): string {
   return name ? `${name} de ${year}` : period;
 }
 
+/** Primera letra en mayúscula, para empezar una frase. */
+export function sentence(text: string): string {
+  return text.charAt(0).toUpperCase() + text.slice(1);
+}
+
+/** «a, b y c» */
+export function joinPhrases(items: string[]): string {
+  return items.length < 2
+    ? (items[0] ?? "")
+    : `${items.slice(0, -1).join(", ")} y ${items[items.length - 1]}`;
+}
+
 /** "Gastronomía, Gráfica y Programación". */
 export function listInSpanish(items: string[]): string {
   return new Intl.ListFormat("es", { type: "conjunction" }).format(items);

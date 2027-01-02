@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 
-import { getCommune, type CommuneConfig } from "@/config/communes";
+import { getCommune, isDraft, type CommuneConfig } from "@/config/communes";
 import { siteConfig } from "@/config/site";
 
 type Feature = keyof CommuneConfig["features"];
@@ -22,9 +22,10 @@ interface CommunePageMeta {
  * Metadatos de una página de comuna: título con el nombre de la comuna, URL
  * canónica propia y la misma URL en la vista previa para redes.
  *
- * Solo se ofrecen a los buscadores las páginas con contenido real: la comuna
- * de demostración (datos ficticios) y las secciones desactivadas llevan
- * `noindex`, y tampoco aparecen en el sitemap (`app/sitemap.ts`).
+ * Solo se ofrecen a los buscadores las páginas con contenido real y ya
+ * publicado: la comuna de demostración (datos ficticios), las comunas en
+ * borrador y las secciones desactivadas llevan `noindex`, y tampoco aparecen
+ * en el sitemap (`app/sitemap.ts`).
  */
 export function communeMetadata(
   communeId: string,
@@ -41,7 +42,9 @@ export function communeMetadata(
     : description;
   const url = `/${commune.id}${path}`;
   const indexable =
-    !commune.isDemo && (feature === undefined || commune.features[feature]);
+    !commune.isDemo &&
+    !isDraft(commune) &&
+    (feature === undefined || commune.features[feature]);
 
   return {
     title: pageTitle,

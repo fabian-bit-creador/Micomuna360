@@ -1,3 +1,9 @@
+import {
+  emergencyPhones,
+  healthAdvicePhone,
+  suicidePreventionPhone,
+} from "@/data/national/phones";
+import type { OfficeHours } from "@/data/communes/types";
 import type { UsefulPhone } from "@/types";
 
 /**
@@ -9,42 +15,7 @@ import type { UsefulPhone } from "@/types";
  */
 export const phones: UsefulPhone[] = [
   // ── Emergencias ───────────────────────────────────────────────────────
-  {
-    id: "lp-tel-131",
-    name: "Ambulancia (SAMU)",
-    number: "131",
-    description: "Urgencias médicas y accidentes",
-    category: "emergencia",
-    available: "24 horas",
-    sourceId: "cl-emergencias",
-  },
-  {
-    id: "lp-tel-132",
-    name: "Bomberos",
-    number: "132",
-    description: "Incendios, rescates y fugas de gas",
-    category: "emergencia",
-    available: "24 horas",
-    sourceId: "cl-emergencias",
-  },
-  {
-    id: "lp-tel-133",
-    name: "Carabineros",
-    number: "133",
-    description: "Delitos en curso y emergencias policiales",
-    category: "emergencia",
-    available: "24 horas",
-    sourceId: "cl-emergencias",
-  },
-  {
-    id: "lp-tel-134",
-    name: "PDI",
-    number: "134",
-    description: "Policía de Investigaciones",
-    category: "emergencia",
-    available: "24 horas",
-    sourceId: "cl-emergencias",
-  },
+  ...emergencyPhones("lp"),
   {
     id: "lp-tel-seguridad-municipal",
     name: "Seguridad municipal",
@@ -211,15 +182,7 @@ export const phones: UsefulPhone[] = [
   },
 
   // ── Salud ─────────────────────────────────────────────────────────────
-  {
-    id: "lp-tel-salud-responde",
-    name: "Salud Responde",
-    number: "600 360 7777",
-    description: "Orientación de salud por profesionales, del Ministerio de Salud",
-    category: "salud",
-    available: null,
-    sourceId: "cl-minsal-salud-responde",
-  },
+  healthAdvicePhone("lp"),
   {
     id: "lp-tel-depto-salud",
     name: "Departamento de Salud municipal",
@@ -231,15 +194,7 @@ export const phones: UsefulPhone[] = [
   },
 
   // ── Líneas de apoyo ───────────────────────────────────────────────────
-  {
-    id: "lp-tel-4141",
-    name: "Prevención del suicidio",
-    number: "*4141",
-    description: "Apoyo profesional gratuito y confidencial, del Ministerio de Salud",
-    category: "apoyo",
-    available: "24 horas, todos los días",
-    sourceId: "cl-minsal-4141",
-  },
+  suicidePreventionPhone("lp"),
   {
     id: "lp-tel-mujer",
     name: "Área de la Mujer",
@@ -268,3 +223,9 @@ export const phones: UsefulPhone[] = [
     sourceId: "lp-muni-direcciones",
   },
 ];
+
+/** Horario general de la municipalidad. */
+export const officeHours: OfficeHours = {
+  text: "lunes a jueves de 8:30 a 14:00 y de 15:00 a 17:00; viernes de 8:30 a 14:00 y de 15:00 a 16:00",
+  sourceId: "lp-muni-direcciones",
+};

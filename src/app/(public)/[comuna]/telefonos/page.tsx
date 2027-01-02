@@ -13,9 +13,13 @@ import { FeatureUnavailable } from "@/components/layout/feature-unavailable";
 import { SectionHeader } from "@/components/layout/section-header";
 import { getCommune } from "@/config/communes";
 import { SourceBadge } from "@/components/shared/source-badge";
-import { getDataSource, getPlaces, getUsefulPhones } from "@/lib/repositories";
+import {
+  getDataSource,
+  getOfficeHours,
+  getUsefulPhones,
+} from "@/lib/repositories";
 import type { DataSource, PhoneCategory, UsefulPhone } from "@/types";
-import { telHref } from "@/lib/format";
+import { joinPhrases, sentence, telHref } from "@/lib/format";
 import { communeMetadata } from "@/lib/seo";
 
 export async function generateMetadata({
@@ -41,6 +45,14 @@ const groups: {
   { category: "salud", title: "Salud", icon: HeartPulseIcon },
   { category: "apoyo", title: "Líneas de apoyo", icon: HandHeartIcon },
 ];
+
+/** Cómo se nombra cada grupo en la bajada de la página. */
+const topics: Record<PhoneCategory, string> = {
+  emergencia: "emergencias",
+  municipal: "oficinas municipales",
+  salud: "salud",
+  apoyo: "líneas de apoyo",
+};
 
 function PhoneRow({ phone }: { phone: UsefulPhone }) {
   return (
@@ -73,29 +85,18 @@ export default async function TelefonosPage({
     return <FeatureUnavailable commune={commune} title="Teléfonos útiles" />;
   }
 
-  /* Los teléfonos de salud del directorio se suman aquí con su fuente, sin
-     copiarlos a otro dataset. */
-  const [listed, places] = await Promise.all([
+  const [phones, officeHours] = await Promise.all([
     getUsefulPhones(commune.id),
-    getPlaces(commune.id),
+    getOfficeHours(commune.id),
   ]);
-  const fromDirectory: UsefulPhone[] = places
-    .filter((p) => p.category === "salud" && p.phone)
-    .map((p) => ({
-      id: `dir-${p.id}`,
-      name: p.name,
-      number: p.phone!,
-      description: p.address,
-      category: "salud",
-      available: p.schedule,
-      sourceId: p.sourceId ?? null,
-    }));
-  const phones = [...listed, ...fromDirectory];
   const sourceOf = new Map<string, DataSource>();
   for (const id of new Set(phones.map((p) => p.sourceId).filter(Boolean))) {
     const source = await getDataSource(commune.id, id as string);
     if (source) sourceOf.set(source.id, source);
   }
+  const covered = groups
+    .filter((g) => phones.some((p) => p.category === g.category))
+    .map((g) => topics[g.category]);
 
   return (
     <div className="mx-auto max-w-4xl px-4 py-12">
@@ -107,7 +108,7 @@ export default async function TelefonosPage({
         description={
           commune.isDemo
             ? "Toca cualquier número para llamar. Los números nacionales de emergencia son oficiales; los municipales son ficticios."
-            : `Toca cualquier número para llamar. Emergencias, oficinas municipales, salud y líneas de apoyo de ${commune.name}, cada uno con su fuente.`
+            : `Toca cualquier número para llamar. ${sentence(joinPhrases(covered))} de ${commune.name}, cada uno con su fuente.`
         }
       />
       <div className="space-y-10">
@@ -122,10 +123,9 @@ export default async function TelefonosPage({
                 <group.icon className="size-5 text-brand-terracotta-ink" />
                 {group.title}
               </h2>
-              {group.category === "municipal" && !commune.isDemo && (
+              {group.category === "municipal" && officeHours && (
                 <p className="-mt-2 mb-3 text-sm text-muted-foreground">
-                  Atención municipal: lunes a jueves de 8:30 a 14:00 y de
-                  15:00 a 17:00; viernes de 8:30 a 14:00 y de 15:00 a 16:00.
+                  Atención municipal: {officeHours.text}.
                 </p>
               )}
               <div className="grid gap-2.5 sm:grid-cols-2">

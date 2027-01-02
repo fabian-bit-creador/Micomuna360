@@ -502,7 +502,7 @@ export const enrollment: EnrollmentByDependency[] = [
       administracion_delegada: 22138
     },
     schools: 90,
-    slep: "DEL PINO",
+    slep: "Del Pino",
     sourceId: "cl-mineduc-matricula"
   },
   {
@@ -520,7 +520,7 @@ export const enrollment: EnrollmentByDependency[] = [
       administracion_delegada: 21753
     },
     schools: 89,
-    slep: "DEL PINO",
+    slep: "Del Pino",
     sourceId: "cl-mineduc-matricula"
   }
 ];
