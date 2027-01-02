@@ -33,7 +33,7 @@ import { foldText, telHref } from "@/lib/format";
 import { todayInChile } from "@/lib/weekdays";
 import { cn } from "@/lib/utils";
 
-import { loadLayer, type MapLayer } from "./map-layers";
+import { categoryHashes, loadLayer, type MapLayer } from "./map-layers";
 import { glyphs, isSquare, type MapPlace } from "./map-shared";
 import { PlaceSheet } from "./place-sheet";
 
@@ -448,6 +448,18 @@ function CommuneMapBase({
               ?.scrollIntoView({ behavior: "smooth", block: "center" });
             return;
           }
+          /* #salud, #colegios: solo esa categoría. */
+          const category = categoryHashes[id];
+          if (category && categories.includes(category)) {
+            setActive(category);
+            setQuery("");
+            setZoneId(null);
+            setSelectedId(null);
+            document
+              .getElementById("mapa-comunal")
+              ?.scrollIntoView({ behavior: "smooth", block: "center" });
+            return;
+          }
           if (!places.some((p) => p.id === id)) return;
           setActive(null);
           setQuery("");
@@ -460,7 +472,7 @@ function CommuneMapBase({
         },
         { initial: true }
       ),
-    [places, zones, layers, openLayer]
+    [places, zones, layers, openLayer, categories]
   );
 
   function findMe() {

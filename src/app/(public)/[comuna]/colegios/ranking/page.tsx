@@ -19,8 +19,8 @@ export async function generateMetadata({
   return communeMetadata(comuna, {
     path: "/colegios/ranking",
     title: "Ranking de colegios por dato",
-    description:
-      "Elige un dato y mira el orden de los colegios: Simce, PAES, convivencia, cuántos siguen estudiando y título técnico, con datos oficiales.",
+    description: (name) =>
+      `Elige un dato y mira el orden de los colegios de ${name}: Simce, PAES, convivencia, cuántos siguen estudiando y título técnico, con datos oficiales.`,
     feature: "schools",
   });
 }

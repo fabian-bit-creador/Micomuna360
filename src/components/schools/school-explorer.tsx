@@ -30,20 +30,39 @@ const levelFilters: { value: SchoolLevel; label: string }[] = [
   { value: "adultos", label: "Adultos" },
 ];
 
+/** Quién administra el colegio, como lo elige una familia. */
+type SchoolKind = "publico" | "subvencionado" | "pagado";
+const kinds: { value: SchoolKind; label: string }[] = [
+  { value: "publico", label: "Públicos" },
+  { value: "subvencionado", label: "Particulares subvencionados" },
+  { value: "pagado", label: "Particulares pagados" },
+];
+const kindOf: Record<School["dependency"], SchoolKind> = {
+  slep: "publico",
+  municipal: "publico",
+  /* Liceos del Estado que administra una corporación. */
+  administracion_delegada: "publico",
+  particular_subvencionado: "subvencionado",
+  particular_pagado: "pagado",
+};
+
+/* Con más colegios que `LONG_LIST`, la lista muestra los primeros y el resto
+   a pedido: 193 filas son veinte pantallas de un celular. */
+const LONG_LIST = 80;
+const SHOWN = 50;
+
 const none = {
   query: "",
   grade: "",
   sector: "",
   level: "" as SchoolLevel | "",
-  kind: "" as "" | "publico" | "subvencionado",
+  kind: "" as "" | SchoolKind,
   specialty: "",
   activity: "",
   integration: false,
 };
 type Filters = typeof none;
 
-const isPublic = (s: School) =>
-  s.dependency === "slep" || s.dependency === "municipal";
 const byName = (a: string, b: string) => a.localeCompare(b, "es");
 const unique = (values: string[]) => [...new Set(values)].sort(byName);
 const activities = ({ profile: { declared } }: SchoolCard) =>
@@ -84,7 +103,7 @@ function Choice({
 }
 
 /**
- * Una ficha de la lista. El detalle se arma recién al abrirla: son 68 y la
+ * Una ficha de la lista. El detalle se arma recién al abrirla: con todos, la
  * página pesaría el doble.
  */
 function SchoolItem({
@@ -218,6 +237,7 @@ export function SchoolExplorer({
 }) {
   const [filters, setFilters] = useState<Filters>(none);
   const [more, setMore] = useState(false);
+  const [all, setAll] = useState(false);
   const set = (changes: Partial<Filters>) =>
     setFilters((current) => ({ ...current, ...changes }));
 
@@ -231,6 +251,12 @@ export function SchoolExplorer({
       sectors: named(cards.flatMap((c) => (c.sector ? [c.sector] : []))),
       specialties: named(cards.flatMap((c) => c.school.specialties)),
       activities: named(cards.flatMap(activities)),
+      kinds: kinds.filter((k) =>
+        cards.some((c) => kindOf[c.school.dependency] === k.value)
+      ),
+      levels: levelFilters.filter((f) =>
+        cards.some((c) => c.school.levels.includes(f.value))
+      ),
       grades: [...grades]
         .sort((a, b) => a - b)
         .map((g) => ({ value: String(g), label: courseName(g) })),
@@ -252,13 +278,14 @@ export function SchoolExplorer({
         openCourses(card.profile).some((c) => c.grade === chosenGrade)) &&
       (!sector || card.sector === sector) &&
       (!level || school.levels.includes(level)) &&
-      (!kind || (kind === "publico") === isPublic(school)) &&
+      (!kind || kindOf[school.dependency] === kind) &&
       (!specialty || school.specialties.includes(specialty)) &&
       (!activity || activities(card).includes(activity)) &&
       (!integration || school.integration)
     );
   });
   const filtered = Object.values(filters).some(Boolean);
+  const limit = all || visible.length <= LONG_LIST ? visible.length : SHOWN;
   /* Los que en el celular quedan bajo «Más filtros». */
   const hidden = [level, kind, specialty, activity, integration].filter(Boolean)
     .length;
@@ -270,6 +297,8 @@ export function SchoolExplorer({
       const id = decodeURIComponent(window.location.hash.slice(1));
       const card = id ? document.getElementById(id) : null;
       if (card instanceof HTMLDetailsElement) {
+        /* Más allá del corte de la lista: primero se muestran todos. */
+        if (card.closest("li[hidden]")) flushSync(() => setAll(true));
         card.open = true;
         card.scrollIntoView({ block: "start" });
       }
@@ -307,13 +336,15 @@ export function SchoolExplorer({
             empty="Cualquiera"
             options={options.grades}
           />
-          <Choice
-            label="Sector"
-            value={sector}
-            onChange={(v) => set({ sector: v })}
-            empty="Toda la comuna"
-            options={options.sectors}
-          />
+          {options.sectors.length > 0 && (
+            <Choice
+              label="Sector"
+              value={sector}
+              onChange={(v) => set({ sector: v })}
+              empty="Toda la comuna"
+              options={options.sectors}
+            />
+          )}
         </div>
         <button
           type="button"
@@ -353,10 +384,7 @@ export function SchoolExplorer({
               value={kind}
               onChange={(v) => set({ kind: v as Filters["kind"] })}
               empty="Todos"
-              options={[
-                { value: "publico", label: "Públicos" },
-                { value: "subvencionado", label: "Particulares subvencionados" },
-              ]}
+              options={options.kinds}
             />
           </div>
           <fieldset>
@@ -364,7 +392,7 @@ export function SchoolExplorer({
               Enseñanza
             </legend>
             <div className="flex flex-wrap gap-1.5">
-              {levelFilters.map((f) => (
+              {options.levels.map((f) => (
                 <button
                   key={f.value}
                   type="button"
@@ -411,23 +439,37 @@ export function SchoolExplorer({
 
       {visible.length === 0 ? (
         <p className="rounded-lg border bg-muted px-4 py-6 text-center text-sm text-muted-foreground">
-          No hay colegios con esa combinación. Prueba con otro sector o quita
-          los filtros.
+          No hay colegios con esa combinación. Prueba con otra o quita los
+          filtros.
         </p>
       ) : (
-        <ul className="space-y-2">
-          {visible.map((card) => (
-            <li key={card.school.id}>
-              <SchoolItem
-                card={card}
-                grade={chosenGrade}
-                years={years}
-                base={base}
-                hasMap={hasMap}
-              />
-            </li>
-          ))}
-        </ul>
+        <>
+          {/* Los que pasan del corte quedan en la página, ocultos: los
+              enlaces a una ficha y los buscadores los encuentran igual. */}
+          <ul className="space-y-2">
+            {visible.map((card, i) => (
+              <li key={card.school.id} hidden={i >= limit}>
+                <SchoolItem
+                  card={card}
+                  grade={chosenGrade}
+                  years={years}
+                  base={base}
+                  hasMap={hasMap}
+                />
+              </li>
+            ))}
+          </ul>
+          {limit < visible.length && (
+            <Button
+              variant="outline"
+              size="lg"
+              className="mt-4 w-full"
+              onClick={() => setAll(true)}
+            >
+              Ver los {visible.length} colegios
+            </Button>
+          )}
+        </>
       )}
     </div>
   );

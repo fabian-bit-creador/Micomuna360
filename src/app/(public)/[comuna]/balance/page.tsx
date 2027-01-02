@@ -29,7 +29,7 @@ import {
   formatClp,
   formatClpCompact,
   formatNumber,
-  joinPhrases,
+  listInSpanish,
   sentence,
 } from "@/lib/format";
 import { getCommuneBalance, getDataSource } from "@/lib/repositories";
@@ -119,7 +119,7 @@ export default async function BalancePage({
     },
     now.outsidePct >= 50 && {
       title: "Se trabaja en otra parte",
-      body: `De ${formatNumber(now.workers)} personas con trabajo, el ${percent(now.outsidePct)} trabaja en otra comuna, sobre todo en ${joinPhrases(balance.destinations.map((d) => d.name))}. Lo que producen deja patentes y contribuciones allá, no aquí.`,
+      body: `De ${formatNumber(now.workers)} personas con trabajo, el ${percent(now.outsidePct)} trabaja en otra comuna, sobre todo en ${listInSpanish(balance.destinations.map((d) => d.name))}. Lo que producen deja patentes y contribuciones allá, no aquí.`,
     },
     {
       title: "Parte del trabajo es informal",
@@ -177,14 +177,14 @@ export default async function BalancePage({
             {high.length} de {balance.signals.length} señales están en el cuarto
             más expuesto de la región
             {high.length > 0 &&
-              `: ${joinPhrases(high.map((s) => signalCopy[s.id].worry))}`}
+              `: ${listInSpanish(high.map((s) => signalCopy[s.id].worry))}`}
             .{saved < 0 && ` Además, ${accumulated}`}
           </p>
           {(low.length > 0 || saved >= 0) && (
             <p>
               <strong className="text-white">Lo que ayuda.</strong>{" "}
               {low.length > 0 &&
-                `${sentence(joinPhrases(low.map((s) => signalCopy[s.id].help)))}.`}
+                `${sentence(listInSpanish(low.map((s) => signalCopy[s.id].help)))}.`}
               {saved >= 0 &&
                 (low.length > 0
                   ? ` Además, ${accumulated}`

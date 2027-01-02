@@ -20,7 +20,7 @@ import { BreadcrumbJsonLd } from "@/components/shared/json-ld";
 import { getCommune } from "@/config/communes";
 import { routesNear } from "@/lib/buses";
 import { shopKinds } from "@/lib/commerce";
-import { formatNumber } from "@/lib/format";
+import { formatMonthYear, formatNumber, listInSpanish } from "@/lib/format";
 import { findArea } from "@/lib/maps";
 import { nurseryDetails } from "@/lib/nurseries";
 import { schoolCost, schoolLevels } from "@/lib/schools";
@@ -33,6 +33,7 @@ import {
   getDataSource,
   getGreenAreas,
   getKeyPlaces,
+  getMapTopics,
   getNurseries,
   getPlaces,
   getSchools,
@@ -44,11 +45,16 @@ export async function generateMetadata({
   params,
 }: PageProps<"/[comuna]/mapa">): Promise<Metadata> {
   const { comuna } = await params;
+  const topics = (await getMapTopics(comuna)).map((t) => t.long);
   return communeMetadata(comuna, {
     path: "/mapa",
-    title: "Mapa, ferias libres y lugares",
+    title: topics.includes("ferias libres")
+      ? "Mapa, ferias libres y lugares"
+      : "Mapa y lugares",
     description: (name) =>
-      `Mapa de ${name}: centros de salud, colegios, jardines, comercio, ferias libres, paraderos y plazas, con su fuente y cómo llegar.`,
+      topics.length > 0
+        ? `Mapa de ${name}: ${listInSpanish(topics)}, con su fuente y cómo llegar.`
+        : `Mapa de ${name} con sus lugares, su fuente y cómo llegar a cada uno.`,
     feature: "realMap",
   });
 }
@@ -97,6 +103,17 @@ export default async function MapaPage({
   const sourceOf = async (record: { sourceId: string } | null | undefined) =>
     record ? ((await getDataSource(commune.id, record.sourceId)) ?? null) : null;
   const marketsSource = await sourceOf(markets[0]);
+  const territorySource = await sourceOf(territory);
+  /* De dónde sale la ubicación de los lugares del directorio. */
+  const pointSources = new Set<string>();
+  for (const id of new Set(
+    places
+      .filter((p) => typeof p.lat === "number")
+      .map((p) => p.coordsSourceId ?? p.sourceId)
+  )) {
+    const source = id ? await getDataSource(commune.id, id) : null;
+    if (source) pointSources.add(source.institution);
+  }
   const areasOf = (point: { lat: number; lng: number }) => ({
     sector: territory ? (findArea(point, territory.sectors)?.name ?? null) : null,
     unit: territory
@@ -209,7 +226,7 @@ export default async function MapaPage({
       },
       {
         count: nurseries.length,
-        text: `${nurseries.length} jardines infantiles y salas cuna de JUNJI e Integra, con sus niveles.`,
+        text: `${nurseries.length} jardines infantiles y salas cuna de la red pública, con sus niveles.`,
         record: nurseries[0],
         link: null,
       },
@@ -370,8 +387,10 @@ export default async function MapaPage({
               </h2>
               <p className="mt-2 mb-5 max-w-2xl text-muted-foreground">
                 Qué feria hay cada día, dónde se instala y su horario. Son los
-                datos del registro municipal, actualizado en diciembre de
-                2022: pueden cambiar en festivos o por decisión municipal.
+                datos del registro municipal
+                {marketsSource?.publishedAt &&
+                  `, actualizado en ${formatMonthYear(marketsSource.publishedAt)}`}
+                : pueden cambiar en festivos o por decisión municipal.
               </p>
               <MarketWeek markets={marketCards} />
               {marketsSource && (
@@ -394,16 +413,15 @@ export default async function MapaPage({
 
           <p className="mt-10 rounded-lg bg-muted px-4 py-3 text-sm text-muted-foreground">
             Mapa base: © colaboradores de OpenStreetMap; la vista 3D usa los
-            mismos datos, servidos por OpenFreeMap. Las coordenadas
-            vienen del geoportal municipal y se contrastaron con
-            OpenStreetMap; cuando el geoportal no tiene un lugar, usamos
-            OpenStreetMap y lo indicamos en su ficha.
+            mismos datos, servidos por OpenFreeMap.
+            {pointSources.size > 0 &&
+              ` La ubicación de los lugares viene de ${listInSpanish([...pointSources])}; cuando no es la misma fuente de la ficha, ahí se indica.`}
             {network &&
               " «Micros a menos de 300 m» se mide en línea recta desde cada lugar."}
             {territory &&
-              " Los sectores y las unidades vecinales (el territorio de cada junta de vecinos) son las capas oficiales del mismo geoportal."}{" "}
-            En una emergencia llama
-            al 131 (ambulancia), 132 (bomberos) o 133 (Carabineros).
+              ` ${territory.sectors.length > 0 ? "Los sectores y las unidades vecinales" : "Las unidades vecinales"} (el territorio de cada junta de vecinos) son las capas oficiales de ${territorySource?.institution ?? "la municipalidad"}.`}{" "}
+            En una emergencia llama al 131 (ambulancia), 132 (bomberos) o 133
+            (Carabineros).
           </p>
         </>
       ) : (

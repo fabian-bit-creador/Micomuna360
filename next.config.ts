@@ -1,8 +1,10 @@
 import type { NextConfig } from "next";
 
 /**
- * Rutas públicas previas a la arquitectura multicomuna. Redirigen de forma
- * permanente a la comuna demo Los Aromos para no romper enlaces compartidos.
+ * Rutas públicas previas a la arquitectura multicomuna, sin nombre de comuna.
+ * Llevan a la portada, donde el vecino elige la suya: antes iban a la comuna
+ * de ejemplo, que tiene datos ficticios. No son permanentes, para que el
+ * navegador no las recuerde si una de ellas vuelve a usarse.
  */
 const legacyPublicPaths = [
   "noticias",
@@ -96,8 +98,8 @@ const nextConfig: NextConfig = {
       },
       ...legacyPublicPaths.map((path) => ({
         source: `/${path}/:rest*`,
-        destination: `/los-aromos/${path}/:rest*`,
-        permanent: true,
+        destination: "/",
+        permanent: false,
       })),
     ];
   },

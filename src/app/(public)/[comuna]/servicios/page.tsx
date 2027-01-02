@@ -18,8 +18,10 @@ import { siteConfig } from "@/config/site";
 import {
   getCitizenServices,
   getDataSource,
+  getFrequentServices,
   getPlaces,
 } from "@/lib/repositories";
+import { listInSpanish, sentence } from "@/lib/format";
 import { placeHref } from "@/lib/maps";
 import { cn } from "@/lib/utils";
 import type { CitizenService } from "@/types";
@@ -29,11 +31,14 @@ export async function generateMetadata({
   params,
 }: PageProps<"/[comuna]/servicios">): Promise<Metadata> {
   const { comuna } = await params;
+  const frequent = await getFrequentServices(comuna);
   return communeMetadata(comuna, {
     path: "/servicios",
     title: "Trámites y servicios",
     description: (name) =>
-      `Permiso de circulación, licencia de conducir, Registro Social de Hogares y otros trámites en ${name}: qué necesitas y el enlace al sitio oficial.`,
+      frequent.length > 0
+        ? `${sentence(listInSpanish([...frequent, `otros trámites en ${name}`]))}: qué necesitas y el enlace al sitio oficial.`
+        : `Trámites y apoyos en ${name}: qué necesitas para cada uno y el enlace al sitio oficial donde se hace.`,
     feature: "services",
   });
 }

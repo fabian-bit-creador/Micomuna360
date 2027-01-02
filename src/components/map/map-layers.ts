@@ -16,6 +16,19 @@ export interface MapLayer {
   hash: string;
 }
 
+/**
+ * Fragmentos que abren el mapa con los lugares de una categoría
+ * (`/mapa#salud`). Las ferias no van aquí: `#ferias` es su sección semanal.
+ */
+export const categoryHashes: Record<string, string> = {
+  salud: "salud",
+  oficinas: "municipal",
+  metro: "transporte",
+  colegios: "educacion",
+  jardines: "jardin",
+  comercio: "comercio",
+};
+
 const stops = (data: StopCollection): MapPlace[] =>
   data.features.map(({ properties: p, geometry }) => ({
     id: p.codigo,

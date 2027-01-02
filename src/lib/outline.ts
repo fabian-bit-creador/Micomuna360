@@ -7,6 +7,8 @@ export interface CommuneOutlineShape {
   /** Límite comunal, como un trazo cerrado. */
   boundary: string;
   sectors: { id: string; name: string; d: string }[];
+  /** Unidades vecinales, solo si la comuna no publica sectores. */
+  units: string[];
 }
 
 /* Simplificación de Douglas-Peucker: el límite oficial trae cientos de
@@ -74,14 +76,18 @@ export function communeOutline(
       .map(([x, y], i) => `${i ? "L" : "M"}${x.toFixed(1)} ${y.toFixed(1)}`)
       .join("") + "Z";
 
+  const sectors = territory?.sectors ?? [];
   return {
     width,
     height,
     boundary: path(boundary.coordinates, 0.6),
-    sectors: (territory?.sectors ?? []).map((s) => ({
+    sectors: sectors.map((s) => ({
       id: s.id,
       name: s.name,
       d: path(s.ring, 0.3),
     })),
+    units: sectors.length
+      ? []
+      : (territory?.neighborhoodUnits ?? []).map((u) => path(u.ring, 0.5)),
   };
 }

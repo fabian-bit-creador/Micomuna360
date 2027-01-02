@@ -5,16 +5,23 @@ import { ArrowRightIcon } from "lucide-react";
 import { BrandIntro } from "@/components/layout/brand-intro";
 import { CommuneSilhouette } from "@/components/shared/commune-silhouette";
 import { SiteJsonLd } from "@/components/shared/json-ld";
-import { listPublicCommunes } from "@/config/communes";
+import { isDraft, listPublicCommunes } from "@/config/communes";
 import { siteConfig } from "@/config/site";
+import { listInSpanish } from "@/lib/format";
 import { portalMetadata } from "@/lib/seo";
+
+/** Las comunas publicadas se nombran solas; un borrador no se anuncia. */
+const published = listPublicCommunes()
+  .filter((c) => !isDraft(c))
+  .map((c) => c.name);
 
 export const metadata: Metadata = {
   ...portalMetadata({
     path: "/",
     title: "MiComuna360 — Tu comuna en un solo lugar",
-    description:
-      "Trámites, beneficios, teléfonos, colegios, mapa y presupuesto de tu comuna, con la fuente de cada dato. Sitio ciudadano independiente. Ya disponible: La Pintana.",
+    description: `Trámites, teléfonos, colegios, mapa y presupuesto de tu comuna, con la fuente de cada dato. Sitio ciudadano independiente. ${
+      published.length > 1 ? "Comunas" : "Ya disponible"
+    }: ${listInSpanish(published)}.`,
   }),
   title: { absolute: "MiComuna360 — Tu comuna en un solo lugar" },
 };
@@ -75,14 +82,19 @@ export default function PortalPage() {
                     href={`/${commune.id}`}
                     className="group flex items-center gap-4 rounded-lg bg-card px-4 py-4 text-card-foreground outline-none focus-visible:ring-[3px] focus-visible:ring-white/70"
                   >
-                    <CommuneSilhouette communeId={commune.id} />
+                    <span className="flex w-16 shrink-0 justify-center">
+                      <CommuneSilhouette
+                        communeId={commune.id}
+                        className="h-auto max-h-14 w-auto max-w-full"
+                      />
+                    </span>
                     <span className="min-w-0 flex-1">
                       <span className="block font-display text-2xl leading-tight font-extrabold text-primary group-hover:underline group-hover:underline-offset-4">
                         {commune.name}
                       </span>
                       <span className="block text-sm text-muted-foreground">
                         {commune.region}
-                        {commune.isDemo ? " · datos ficticios" : ""}
+                        {isDraft(commune) ? " · borrador" : ""}
                       </span>
                     </span>
                     <ArrowRightIcon

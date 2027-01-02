@@ -18,21 +18,23 @@ import { SourceBadge } from "@/components/shared/source-badge";
 import {
   getDataSource,
   getOfficeHours,
+  getPhoneCategories,
   getUsefulPhones,
 } from "@/lib/repositories";
 import type { DataSource, PhoneCategory, UsefulPhone } from "@/types";
-import { joinPhrases, sentence, telHref } from "@/lib/format";
+import { listInSpanish, sentence, telHref } from "@/lib/format";
 import { communeMetadata } from "@/lib/seo";
 
 export async function generateMetadata({
   params,
 }: PageProps<"/[comuna]/telefonos">): Promise<Metadata> {
   const { comuna } = await params;
+  const covered = await getPhoneCategories(comuna);
   return communeMetadata(comuna, {
     path: "/telefonos",
     title: "Teléfonos útiles y de emergencia",
     description: (name) =>
-      `Teléfonos de ${name}: emergencias, servicios municipales, centros de salud y líneas de apoyo, listos para llamar con un toque.`,
+      `Teléfonos de ${name}: ${listInSpanish(covered.map((c) => topics[c].long))}, listos para llamar con un toque.`,
     feature: "phones",
   });
 }
@@ -48,12 +50,12 @@ const groups: {
   { category: "apoyo", title: "Líneas de apoyo", icon: HandHeartIcon },
 ];
 
-/** Cómo se nombra cada grupo en la bajada de la página. */
-const topics: Record<PhoneCategory, string> = {
-  emergencia: "emergencias",
-  municipal: "oficinas municipales",
-  salud: "salud",
-  apoyo: "líneas de apoyo",
+/** Cómo se nombra cada grupo en la bajada y en los buscadores. */
+const topics: Record<PhoneCategory, { short: string; long: string }> = {
+  emergencia: { short: "emergencias", long: "emergencias" },
+  municipal: { short: "oficinas municipales", long: "servicios municipales" },
+  salud: { short: "salud", long: "centros de salud" },
+  apoyo: { short: "líneas de apoyo", long: "líneas de apoyo" },
 };
 
 function PhoneRow({ phone }: { phone: UsefulPhone }) {
@@ -98,7 +100,7 @@ export default async function TelefonosPage({
   }
   const covered = groups
     .filter((g) => phones.some((p) => p.category === g.category))
-    .map((g) => topics[g.category]);
+    .map((g) => topics[g.category].short);
 
   return (
     <div className="mx-auto max-w-4xl px-4 py-12">
@@ -111,7 +113,7 @@ export default async function TelefonosPage({
         description={
           commune.isDemo
             ? "Toca cualquier número para llamar. Los números nacionales de emergencia son oficiales; los municipales son ficticios."
-            : `Toca cualquier número para llamar. ${sentence(joinPhrases(covered))} de ${commune.name}, cada uno con su fuente.`
+            : `Toca cualquier número para llamar. ${sentence(listInSpanish(covered))} de ${commune.name}, cada uno con su fuente.`
         }
       />
       <div className="space-y-10">

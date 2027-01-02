@@ -7,7 +7,11 @@ import { MoreNav } from "@/components/layout/more-nav";
 import { NavLink } from "@/components/layout/nav-link";
 import { SkipLink } from "@/components/layout/skip-link";
 import { Button } from "@/components/ui/button";
-import { listPublicCommunes, type CommuneConfig } from "@/config/communes";
+import {
+  isDraft,
+  listPublicCommunes,
+  type CommuneConfig,
+} from "@/config/communes";
 import { communeNav, reportHref, splitNav } from "@/config/nav";
 
 export function SiteHeader({ commune }: { commune: CommuneConfig }) {
@@ -16,7 +20,11 @@ export function SiteHeader({ commune }: { commune: CommuneConfig }) {
   const option = (c: CommuneConfig) => ({
     id: c.id,
     name: c.name,
-    isDemo: c.isDemo,
+    note: c.isDemo
+      ? "ejemplo con datos ficticios"
+      : isDraft(c)
+        ? "borrador en revisión"
+        : null,
   });
 
   return (

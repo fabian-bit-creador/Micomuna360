@@ -19,17 +19,30 @@ import {
 } from "@/components/shared/section-icon";
 import type { CommuneConfig } from "@/config/communes";
 import { siteConfig } from "@/config/site";
-import { formatDate, formatNumber, telHref } from "@/lib/format";
+import { collectsLess } from "@/lib/balance";
+import {
+  formatDate,
+  formatNumber,
+  listInSpanish,
+  sentence,
+  telHref,
+} from "@/lib/format";
 import { findArea } from "@/lib/maps";
 import { communeOutline } from "@/lib/outline";
 import {
+  getBusNetwork,
+  getCitizenServices,
+  getCommuneBalance,
   getCommuneBoundary,
   getCommuneTerritory,
   getContextIndicators,
   getEnrollment,
   getHistory,
   getLastReviewed,
+  getMapTopics,
+  getNurseries,
   getOfficialSites,
+  getPhoneCategories,
   getPlaces,
   getSectionPhoto,
   getSportsPrograms,
@@ -39,19 +52,41 @@ import {
 } from "@/lib/repositories";
 import { buildSearchIndex, searchSuggestions } from "@/lib/search";
 import { getSourceFreshness } from "@/lib/sources";
+import type { CitizenService, PhoneCategory } from "@/types";
+
+/* Cómo se nombra cada grupo de teléfonos en su casilla. */
+const phoneTopics: Record<PhoneCategory, string> = {
+  emergencia: "emergencias",
+  municipal: "oficinas municipales",
+  salud: "CESFAM",
+  apoyo: "líneas de apoyo",
+};
 
 /*
  * Lo publicado se arma desde las feature flags de la comuna: cuando un módulo
- * se enciende aparece aquí solo, sin que haya que acordarse de esta lista.
+ * se enciende aparece aquí solo, sin que haya que acordarse de esta lista. Las
+ * bajadas que enumeran contenido salen de lo que la comuna tiene cargado.
  */
-function availableFor(commune: CommuneConfig) {
+async function availableFor(commune: CommuneConfig) {
   const { features } = commune;
+  const [mapTopics, phones, balance, services] = await Promise.all([
+    getMapTopics(commune.id),
+    getPhoneCategories(commune.id),
+    getCommuneBalance(commune.id),
+    getCitizenServices(commune.id),
+  ]);
+  const has = (category: CitizenService["category"]) =>
+    services.some((s) => s.category === category);
+  const serviceTopics = [
+    has("pagos") && "pagos",
+    services.some((s) => /licencia/i.test(s.title)) ? "licencias" : "trámites",
+    has("social") && "apoyos sociales",
+  ].filter((t) => typeof t === "string");
   return [
     {
       title: "Servicios y trámites",
       art: "servicios" as SectionIconName,
-      description:
-        "Pagos, licencias, apoyos sociales y más, cada uno con su sitio oficial.",
+      description: `${sentence(serviceTopics.join(", "))} y más, cada uno con su sitio oficial.`,
       href: "/servicios",
       enabled: features.services,
     },
@@ -74,8 +109,7 @@ function availableFor(commune: CommuneConfig) {
     {
       title: "Teléfonos útiles",
       art: "telefonos" as SectionIconName,
-      description:
-        "Emergencias, oficinas municipales, CESFAM y líneas de apoyo, para llamar con un toque.",
+      description: `${sentence(listInSpanish(phones.map((c) => phoneTopics[c])))}, para llamar con un toque.`,
       href: "/telefonos",
       enabled: features.phones,
     },
@@ -106,8 +140,11 @@ function availableFor(commune: CommuneConfig) {
     {
       title: "Balance de la comuna",
       art: "balance" as SectionIconName,
-      description:
-        "Cómo está la plata del municipio, qué riesgos hay y por qué se recauda poco por habitante.",
+      description: `Cómo está la plata del municipio, qué riesgos hay y ${
+        balance && !collectsLess(balance)
+          ? "cuánto se recauda por habitante"
+          : "por qué se recauda poco por habitante"
+      }.`,
       href: "/balance",
       enabled: features.balance,
     },
@@ -147,14 +184,15 @@ function availableFor(commune: CommuneConfig) {
     {
       title: "Mapa y lugares",
       art: "mapa" as SectionIconName,
-      description:
-        "Salud, colegios, jardines, comercio, ferias, paraderos y plazas sobre el mapa, con cómo llegar a cada lugar.",
+      description: `${sentence(listInSpanish(mapTopics.map((t) => t.short)))} sobre el mapa, con cómo llegar a cada lugar.`,
       href: "/mapa",
       enabled: features.realMap,
     },
   ].filter((item) => item.enabled);
 }
 
+/* Cuántas cifras caben al lado de la foto. */
+const MAX_FACTS = 6;
 
 interface Fact {
   value: string;
@@ -171,35 +209,59 @@ interface Fact {
 async function communeFacts(commune: CommuneConfig): Promise<Fact[]> {
   const base = `/${commune.id}`;
   const { features } = commune;
-  const [indicators, enrollment, territory, places, markets, sports] =
-    await Promise.all([
-      features.dataPage ? getContextIndicators(commune.id) : [],
-      features.dataPage ? getEnrollment(commune.id) : [],
-      features.realMap ? getCommuneTerritory(commune.id) : null,
-      features.realMap ? getPlaces(commune.id) : [],
-      features.realMap ? getStreetMarkets(commune.id) : [],
-      features.sports ? getSportsPrograms(commune.id) : [],
-    ]);
+  const [
+    indicators,
+    enrollment,
+    territory,
+    places,
+    markets,
+    sports,
+    network,
+    nurseries,
+  ] = await Promise.all([
+    features.dataPage ? getContextIndicators(commune.id) : [],
+    features.dataPage ? getEnrollment(commune.id) : [],
+    features.realMap ? getCommuneTerritory(commune.id) : null,
+    features.realMap ? getPlaces(commune.id) : [],
+    features.realMap ? getStreetMarkets(commune.id) : [],
+    features.sports ? getSportsPrograms(commune.id) : [],
+    features.realMap ? getBusNetwork(commune.id) : null,
+    features.realMap ? getNurseries(commune.id) : [],
+  ]);
   const facts: Fact[] = [];
 
-  const population = indicators
-    .find((i) => i.unit === "people")
-    ?.series.findLast((p) => p.value !== null);
-  if (population?.value) {
+  /* La proyección y el Censo no coinciden: se dicen las dos. */
+  const lastPoint = (id: string) =>
+    indicators
+      .find((i) => i.id === id)
+      ?.series.findLast((p) => p.value !== null);
+  const projection = lastPoint("comuna-poblacion");
+  const census = lastPoint("comuna-censo");
+  if (projection?.value) {
     facts.push({
-      value: formatNumber(population.value),
+      value: formatNumber(projection.value),
       label: "habitantes",
-      detail: `Proyección del INE para ${population.year}`,
+      detail: `Proyección del INE para ${projection.year}${
+        census?.value
+          ? `; el Censo ${census.year} contó ${formatNumber(census.value)}`
+          : ""
+      }`,
       href: `${base}/datos`,
     });
   }
+  const units = territory?.neighborhoodUnits.length ?? 0;
   if (territory?.sectors.length) {
     facts.push({
       value: String(territory.sectors.length),
       label: "sectores",
-      detail: territory.neighborhoodUnits.length
-        ? `y ${territory.neighborhoodUnits.length} unidades vecinales`
-        : undefined,
+      detail: units ? `y ${units} unidades vecinales` : undefined,
+      href: `${base}/mapa`,
+    });
+  } else if (units) {
+    facts.push({
+      value: String(units),
+      label: "unidades vecinales",
+      detail: "el territorio de cada junta de vecinos",
       href: `${base}/mapa`,
     });
   }
@@ -247,6 +309,24 @@ async function communeFacts(commune: CommuneConfig): Promise<Fact[]> {
       href: features.schools ? `${base}/colegios` : `${base}/datos`,
     });
   }
+  /* Las comunas sin ferias ni deporte publicados completan la lista con
+     otros lugares de su mapa. */
+  if (network && facts.length < MAX_FACTS) {
+    facts.push({
+      value: formatNumber(network.stops.length),
+      label: "paraderos",
+      detail: "con las micros que paran en cada uno",
+      href: `${base}/mapa#paraderos`,
+    });
+  }
+  if (nurseries.length && facts.length < MAX_FACTS) {
+    facts.push({
+      value: String(nurseries.length),
+      label: "jardines infantiles",
+      detail: "y salas cuna de la red pública",
+      href: `${base}/mapa#jardines`,
+    });
+  }
   return facts;
 }
 
@@ -278,7 +358,7 @@ export async function PilotoHome({ commune }: { commune: CommuneConfig }) {
     features.history ? getHistory(commune.id) : null,
     getLastReviewed(commune.id, commune.updatedAt),
   ]);
-  const sections = availableFor(commune);
+  const sections = await availableFor(commune);
   const outline = boundary ? communeOutline(boundary, territory) : null;
   const todayMarkets: TodayMarket[] = markets.map((m) => ({
     id: m.id,
@@ -317,8 +397,9 @@ export async function PilotoHome({ commune }: { commune: CommuneConfig }) {
               className="mt-5 block h-1.5 w-16 bg-brand-amber"
             />
             <p className="mt-5 max-w-xl text-lg text-brand-ivory/90">
-              Trámites, beneficios, deporte y lugares de la comuna en un solo
-              lugar, con la fuente y la fecha de cada dato.
+              Trámites, beneficios, {features.sports ? "deporte" : "colegios"} y
+              lugares de la comuna en un solo lugar, con la fuente y la fecha de
+              cada dato.
             </p>
             <div className="mt-6">
               <SearchBox
@@ -539,12 +620,17 @@ export async function PilotoHome({ commune }: { commune: CommuneConfig }) {
             )}
           </div>
           {/* En el celular el contorno va aquí, con los sectores en lista */}
-          {outline && outline.sectors.length > 0 && (
+          {outline && (
             <div className="mt-10 lg:hidden">
-              <h3 className="text-xl font-bold">¿En qué sector vives?</h3>
+              <h3 className="text-xl font-bold">
+                {outline.sectors.length > 0
+                  ? "¿En qué sector vives?"
+                  : "¿Cuál es tu unidad vecinal?"}
+              </h3>
               <p className="mt-1 text-sm text-muted-foreground">
-                Elige tu sector y verás en el mapa sus centros de salud,
-                ferias y recintos.
+                {outline.sectors.length > 0
+                  ? "Elige tu sector y verás en el mapa sus centros de salud, ferias y recintos."
+                  : "Toca «Cerca de mí» en el mapa y te decimos en cuál estás y qué hay alrededor. Tu ubicación no sale de tu teléfono."}
               </p>
               <CommuneOutline
                 tone="paper"
@@ -592,10 +678,16 @@ export async function PilotoHome({ commune }: { commune: CommuneConfig }) {
 
       {/* Sitios oficiales */}
       <section className="mx-auto max-w-6xl px-4 pt-14 md:pt-20">
+        {officialSites.length > 0 && (
+          <>
         <SectionHeader
           eyebrow="Enlaces verificados"
           title="Los sitios oficiales de la comuna"
-          description={`El ecosistema digital de ${commune.name} está repartido en varios sitios. Aquí están los principales, con la fecha en que revisamos cada enlace.`}
+          description={`${
+            officialSites.length > 2
+              ? `El ecosistema digital de ${commune.name} está repartido en varios sitios. Aquí están los principales`
+              : "Aquí está la información municipal"
+          }, con la fecha en que revisamos cada enlace.`}
         />
         <div className="overflow-hidden rounded-lg border bg-card">
         <ul className="-mb-px grid md:grid-cols-2">
@@ -635,6 +727,8 @@ export async function PilotoHome({ commune }: { commune: CommuneConfig }) {
           })}
         </ul>
         </div>
+          </>
+        )}
         <p className="mt-4 max-w-3xl text-sm text-muted-foreground">
           {siteConfig.name} no administra estos trámites ni servicios: cada
           enlace te lleva al sitio de la institución responsable. Si un

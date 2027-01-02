@@ -42,6 +42,15 @@ export function formatWeekday(iso: string): string {
   }).format(new Date(iso));
 }
 
+/** "diciembre de 2022" */
+export function formatMonthYear(iso: string): string {
+  return new Intl.DateTimeFormat("es-CL", {
+    month: "long",
+    year: "numeric",
+    timeZone: TIME_ZONE,
+  }).format(toDate(iso));
+}
+
 /** Mes corto: "jul" */
 export function formatMonth(iso: string): string {
   return new Intl.DateTimeFormat("es-CL", {
@@ -109,13 +118,6 @@ export function formatPeriod(period: string): string {
 /** Primera letra en mayúscula, para empezar una frase. */
 export function sentence(text: string): string {
   return text.charAt(0).toUpperCase() + text.slice(1);
-}
-
-/** «a, b y c» */
-export function joinPhrases(items: string[]): string {
-  return items.length < 2
-    ? (items[0] ?? "")
-    : `${items.slice(0, -1).join(", ")} y ${items[items.length - 1]}`;
 }
 
 /** "Gastronomía, Gráfica y Programación". */
