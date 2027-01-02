@@ -60,7 +60,28 @@ const securityHeaders = [
 
 const nextConfig: NextConfig = {
   async headers() {
-    return [{ source: "/:path*", headers: securityHeaders }];
+    // La política habitual sigue intacta fuera de la página técnica.
+    const measurement = [
+      "default-src 'none'",
+      "script-src 'unsafe-inline' https://www.googletagmanager.com",
+      "connect-src https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com",
+      "img-src https://*.google-analytics.com https://*.googletagmanager.com",
+      "frame-ancestors 'self'",
+      "base-uri 'none'",
+      "form-action 'none'",
+    ].join("; ");
+    return [
+      { source: "/:path*", headers: securityHeaders },
+      {
+        source: "/medicion.html",
+        headers: [
+          { key: "Content-Security-Policy", value: measurement },
+          { key: "X-Frame-Options", value: "SAMEORIGIN" },
+          { key: "Referrer-Policy", value: "no-referrer" },
+          { key: "X-Robots-Tag", value: "noindex" },
+        ],
+      },
+    ];
   },
   async redirects() {
     return legacyPublicPaths.map((path) => ({
