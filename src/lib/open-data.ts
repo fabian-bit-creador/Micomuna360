@@ -5,9 +5,10 @@ import { findArea } from "@/lib/maps";
 import type { BipNetwork, BusNetwork, DataSource, GreenArea } from "@/types";
 
 /*
- * Paraderos, puntos de carga bip! y áreas verdes en GeoJSON. Es a la vez la descarga de datos
- * abiertos y lo que el mapa pide cuando el vecino elige una de estas capas
- * (components/map/map-layers.ts), así que las dos muestran lo mismo.
+ * Paraderos, puntos de carga bip! y áreas verdes en GeoJSON. Es a la vez la
+ * descarga de datos abiertos y lo que el mapa pide cuando el vecino elige una
+ * de estas capas (components/map/map-layers.ts), así que las dos muestran lo
+ * mismo.
  */
 
 interface Zone {
