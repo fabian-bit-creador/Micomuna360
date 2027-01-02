@@ -2,7 +2,12 @@ import type { MetadataRoute } from "next";
 
 import { isDraft, listPublicCommunes } from "@/config/communes";
 import { siteUrl } from "@/config/site";
-import { getLastReviewed, getNews, getProcedures } from "@/lib/repositories";
+import {
+  financesIndexable,
+  getLastReviewed,
+  getNews,
+  getProcedures,
+} from "@/lib/repositories";
 
 /**
  * Mapa del sitio: se construye desde el registro de comunas y sus
@@ -16,6 +21,14 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: siteUrl, changeFrequency: "weekly", priority: 1 },
     { url: `${siteUrl}/nosotros`, changeFrequency: "monthly", priority: 0.6 },
   ];
+  /* El comparador existe para los buscadores con dos comunas publicadas. */
+  if (financesIndexable()) {
+    entries.push({
+      url: `${siteUrl}/finanzas`,
+      changeFrequency: "monthly",
+      priority: 0.7,
+    });
+  }
 
   for (const commune of listPublicCommunes().filter((c) => !isDraft(c))) {
     const base = `${siteUrl}/${commune.id}`;

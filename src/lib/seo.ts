@@ -85,15 +85,19 @@ export function portalMetadata({
   path,
   title,
   description,
+  index = true,
 }: {
   path: string;
   title: string;
   description: string;
+  /** false mientras dependa de comunas en borrador. */
+  index?: boolean;
 }): Metadata {
   return {
     title,
     description,
     alternates: { canonical: path },
+    robots: index ? undefined : { index: false, follow: true },
     openGraph: {
       type: "website",
       siteName: siteConfig.name,

@@ -8,6 +8,7 @@ import { SiteJsonLd } from "@/components/shared/json-ld";
 import { isDraft, listPublicCommunes } from "@/config/communes";
 import { siteConfig } from "@/config/site";
 import { listInSpanish } from "@/lib/format";
+import { financesAvailable } from "@/lib/repositories";
 import { portalMetadata } from "@/lib/seo";
 
 /** Las comunas publicadas se nombran solas; un borrador no se anuncia. */
@@ -117,6 +118,30 @@ export default function PortalPage() {
           </div>
         </div>
       </section>
+
+      {/* Lo que se puede mirar entre comunas */}
+      {financesAvailable() && (
+        <section className="mx-auto max-w-6xl px-4 pt-12 md:pt-16">
+          <Link
+            href="/finanzas"
+            className="group flex items-center justify-between gap-6 rounded-lg border bg-card p-5 outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50 sm:p-6"
+          >
+            <span>
+              <span className="block font-display text-2xl leading-tight font-extrabold text-primary group-hover:underline group-hover:underline-offset-4">
+                Compara la plata de los municipios
+              </span>
+              <span className="mt-1 block max-w-2xl text-muted-foreground">
+                Cuánto recibió cada uno, cuánto gastó y cuánto es por habitante,
+                con la fuente de cada cifra.
+              </span>
+            </span>
+            <ArrowRightIcon
+              aria-hidden="true"
+              className="size-6 shrink-0 text-muted-foreground transition-transform group-hover:translate-x-1 group-hover:text-primary"
+            />
+          </Link>
+        </section>
+      )}
 
       {/* Cómo se publica */}
       <section className="mx-auto max-w-6xl px-4 pt-12 md:pt-16">

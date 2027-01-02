@@ -4,8 +4,10 @@ import { shopKinds } from "@/lib/commerce";
 import { foldText } from "@/lib/format";
 import { collectsLess } from "@/lib/balance";
 import { currentBenefits } from "@/lib/benefits";
+import { budgetWords } from "@/lib/budget";
 import { nurseryLevels } from "@/lib/nurseries";
 import { communePhones, isDirectoryPhone } from "@/lib/phones";
+import { financesAvailable } from "@/lib/repositories/finances";
 import { schoolCost, schoolLevels } from "@/lib/schools";
 import { todayInChile } from "@/lib/sources";
 import { formatMarketSchedule } from "@/lib/weekdays";
@@ -94,11 +96,16 @@ export function buildSearchIndex(commune: CommuneConfig): SearchEntry[] {
       group: "Transparencia",
       external: false,
     });
-    if (data.budget.length > 0) {
+    if (data.budget.length > 0 && data.budgetReading) {
+      const { done } = budgetWords(data.budgetReading.basis);
+      const health = data.budget.some((l) => l.area === "salud");
       entries.push({
         title: "Presupuesto municipal: en qué se usa y de dónde viene",
-        description:
-          "Cuánto se ha comprometido y pagado, el Fondo Común Municipal y el presupuesto de salud.",
+        description: `Cuánto se ha ${done} y pagado, el Fondo Común Municipal y ${
+          health
+            ? "el presupuesto de salud"
+            : "lo que cuestan el aseo, las plazas y la luz"
+        }.`,
         href: `${base}/transparencia#presupuesto`,
         group: "Transparencia",
         external: false,
@@ -217,6 +224,15 @@ export function buildSearchIndex(commune: CommuneConfig): SearchEntry[] {
         external: false,
       }
     );
+    if (financesAvailable()) {
+      entries.push({
+        title: "Comparar la plata del municipio con la de otras comunas",
+        description: "Ingresos, gastos y presupuesto, en total y por habitante",
+        href: "/finanzas",
+        group: "Datos",
+        external: false,
+      });
+    }
   }
   if (commune.features.commerce && data.shops.length > 0) {
     entries.push({

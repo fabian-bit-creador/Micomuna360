@@ -2,6 +2,7 @@ import { getCommune, listCommunes, type CommuneConfig } from "@/config/communes"
 import { getCommuneData } from "@/data/communes";
 import { arrivalsHref } from "@/lib/buses";
 import { shopKinds } from "@/lib/commerce";
+import { csv, origin, originColumns } from "@/lib/csv";
 import { findArea } from "@/lib/maps";
 import { nurseryLevels } from "@/lib/nurseries";
 import {
@@ -22,7 +23,7 @@ import {
   shiftNames,
   takesApplications,
 } from "@/lib/schools";
-import type { DataSource, StreetMap } from "@/types";
+import type { StreetMap } from "@/types";
 
 /*
  * Datos abiertos para guardar en el teléfono y usar sin internet, cada fila
@@ -95,22 +96,6 @@ export function generateStaticParams() {
       .map((archivo) => ({ comuna: c.id, archivo }))
   );
 }
-
-/* Punto y coma y BOM: Excel en español lo abre en columnas y con tildes. */
-function csv(rows: (string | number | null | undefined)[][]): string {
-  const cell = (v: string | number | null | undefined) => {
-    const text = v === null || v === undefined ? "" : String(v);
-    return /[";\n]/.test(text) ? `"${text.replace(/"/g, '""')}"` : text;
-  };
-  return "﻿" + rows.map((r) => r.map(cell).join(";")).join("\r\n") + "\r\n";
-}
-
-const origin = (source: DataSource | undefined) => [
-  source ? `${source.institution} — ${source.pageName}` : null,
-  source?.url,
-  source?.verifiedAt,
-];
-const originColumns = ["fuente", "fuente_url", "verificado"];
 
 /** El plano de las calles como imagen, sobre la placa azul. */
 function streetsSvg(map: StreetMap): string {

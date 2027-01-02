@@ -32,7 +32,11 @@ import {
   listInSpanish,
   sentence,
 } from "@/lib/format";
-import { getCommuneBalance, getDataSource } from "@/lib/repositories";
+import {
+  financesAvailable,
+  getCommuneBalance,
+  getDataSource,
+} from "@/lib/repositories";
 import { communeMetadata } from "@/lib/seo";
 import type { CommuneBalance } from "@/types";
 
@@ -245,15 +249,26 @@ export default async function BalancePage({
           diferencia no es lo mismo que la deuda.
         </p>
         <AccountsChart accounts={balance.accounts} />
-        {commune.features.transparency && (
-          <Link
-            href={`/${commune.id}/transparencia#presupuesto`}
-            className="mt-3 inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-brand-teal-ink underline-offset-4 hover:underline"
-          >
-            Ver en qué se usa el presupuesto de este año
-            <ArrowRightIcon aria-hidden="true" className="size-4" />
-          </Link>
-        )}
+        <div className="mt-3 flex flex-wrap gap-x-8">
+          {commune.features.transparency && (
+            <Link
+              href={`/${commune.id}/transparencia#presupuesto`}
+              className="inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-brand-teal-ink underline-offset-4 hover:underline"
+            >
+              Ver en qué se usa el presupuesto de este año
+              <ArrowRightIcon aria-hidden="true" className="size-4" />
+            </Link>
+          )}
+          {financesAvailable() && !commune.isDemo && (
+            <Link
+              href="/finanzas"
+              className="inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-brand-teal-ink underline-offset-4 hover:underline"
+            >
+              Comparar con otras comunas
+              <ArrowRightIcon aria-hidden="true" className="size-4" />
+            </Link>
+          )}
+        </div>
       </section>
 
       <section id="recaudacion" className="mt-14 scroll-mt-24">

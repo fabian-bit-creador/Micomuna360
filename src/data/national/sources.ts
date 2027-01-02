@@ -80,6 +80,21 @@ const registry = {
     notes:
       "El 77 % de las viviendas del país está exento de contribuciones (antes del reavalúo de 2026). No hay cifra oficial por comuna.",
   },
+  "cl-ine-proyecciones": {
+    institution: "Instituto Nacional de Estadísticas",
+    pageName: "Estimaciones y proyecciones de población base 2024, nivel regional",
+    description:
+      "Cuántas personas viven en cada región y cuántas no alcanzó a contar el Censo 2024.",
+    featured: false,
+    url:
+      "https://www.ine.gob.cl/docs/default-source/proyecciones-de-poblacion/publicaciones-y-anuarios/proyecci%C3%B3n-base-2024/estimaciones-y-proyecciones-de-poblaci%C3%B3n-2002-2050_base-2024_nivel_regional_informe-de-resultados.pdf",
+    publishedAt: "2026-11-30",
+    verifiedAt: "2027-01-02",
+    status: "verificado",
+    validUntil: "2027-04-30",
+    notes:
+      "Informe de resultados: omisión del Censo 2024 de 7,0 % en el país y 7,7 % en la Región Metropolitana (anexo 2). Anuncia las proyecciones por comuna para abril de 2027 (nota 2, página 5): al publicarse hay que renovar la población de los balances y del comparador.",
+  },
   "cl-ine-conmutacion": {
     institution: "Instituto Nacional de Estadísticas",
     pageName: "Conmutación laboral, censos 2002 y 2024",
