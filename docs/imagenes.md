@@ -41,10 +41,18 @@ usa el ícono de la categoría, no una foto «parecida».
 - Archivos en `public/images/<comuna>/`, en WebP o JPG, de 1600 px de ancho
   como máximo y menos de 300 KB. Nombre descriptivo:
   `plaza-de-armas-la-pintana.webp`.
-- Cada imagen se registra junto al dato que ilustra, con: texto alternativo
-  (qué se ve, en una frase), autor, licencia, enlace de origen, fecha de
-  consulta y tipo (`foto` o `ilustracion-ia`).
+- Cada foto se registra en `src/data/communes/<comuna>/photos.ts` con: texto
+  alternativo (qué se ve, en una frase), pie, autor, licencia, enlace de
+  origen y fecha de consulta. Con `placeId`, aparece en la ficha de ese lugar
+  en el mapa y en el directorio. La validación del build exige que el archivo
+  exista y que los campos del crédito estén completos.
+- La licencia se lee en la página de **cada** archivo de Wikimedia Commons, no
+  en la categoría: dos fotos del mismo lugar pueden tener condiciones
+  distintas.
 - El crédito se ve en la misma ficha o al pie de la imagen, en letra pequeña.
+- Cuántas hay hoy: La Pintana 4, Puente Alto 9, San Ramón 5 y El Bosque 5,
+  todas de Wikimedia Commons. Faltan fotos propias o con permiso de los CESFAM,
+  las oficinas municipales y los centros culturales.
 - Si el permiso vino por correo, se guarda una copia en
   `docs/fuentes/<comuna>-imagenes/`.
 

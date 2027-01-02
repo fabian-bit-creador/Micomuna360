@@ -11,6 +11,12 @@ fecha. El sitio no usa
 cuentas ni base de datos: las páginas se generan desde los datasets del
 repositorio y se regeneran cada hora.
 
+**Puente Alto, San Ramón y El Bosque** están listas para revisión en la vista
+previa (2027-01-02), como borradores: no existen en producción hasta que Fabián
+lo apruebe. Con dos comunas publicadas aparece además el comparador de
+finanzas. Qué tiene y qué le falta a cada una está en `docs/comunas/`, y los
+pasos para la siguiente, en `docs/nueva-comuna.md`.
+
 Lo que falta para ser una plataforma «con funciones reales» son las cosas en
 que el vecino **aporta** algo (una corrección, un negocio, un reporte) y
 alguien **responde**. Eso necesita base de datos, reglas de privacidad y, para
@@ -26,8 +32,10 @@ La información vieja es el mayor riesgo del sitio.
 | Números de emergencia | 131, 132, 133 y 134 confirmados desde Chile el 2026-10-03; se revisan de nuevo antes del 2027-04-03. |
 | Colegios | Los cupos de la admisión 2027 salen entre marzo y abril de 2027 (Datos Abiertos de MINEDUC). «Anótate en la Lista» y los convenios con INACAP y Duoc UC vencen el 2027-03-31; las páginas de los colegios, el 2027-06-30. |
 | Revisión de fuentes | Cada fuente tiene `validUntil`. Deportes vence el 2027-03-31 (inicio del primer semestre) y la mayoría de las fuentes municipales el 2027-03-19. Al vencer, la ficha se muestra como «revisión vencida» sola. |
+| Salud de las fuentes | Cada lunes, `.github/workflows/fuentes.yml` deja un informe: qué vence, qué páginas oficiales cambiaron, y qué teléfonos o enlaces ya no están. Empieza a correr cuando llega a la rama de producción. Detalle y opciones para automatizar más en `docs/automatizacion.md`. |
+| Población proyectada | El INE publica en abril de 2027 las proyecciones por comuna con base en el Censo 2024. Renovar los montos por habitante de Datos, Balance y el comparador. |
 | Controles automáticos | Hecho el 2026-10-03: `.github/workflows/revision.yml` corre lint, validación de datos y build en la rama de producción, en las ramas `propuesta-*` y en cada pull request. Falta proteger la rama de producción en GitHub (Settings → Branches) para que exija esa revisión. |
-| Pruebas de recorridos | Hecho el 2026-10-03: 42 pruebas en escritorio y celular (`e2e/`): buscar, «lo más buscado», emergencias, beneficios, deportes, mapa, sectores, teléfonos, descargas y navegación. Corren completas en GitHub Actions en cada push (no gastan tokens); en local solo las de la sección tocada (ver «Cómo verificar» en `AGENTS.md`). Sumar una prueba por cada sección nueva. |
+| Pruebas de recorridos | Desde el 2026-10-03, en escritorio y celular (`e2e/`). `comunas.spec.ts` recorre cada comuna del registro, así que una comuna nueva queda cubierta al sumarla. Las demás cubren buscar, «lo más buscado», emergencias, beneficios, deportes, mapa, sectores, teléfonos, descargas y navegación. Corren completas en GitHub Actions en cada push (no gastan tokens); en local solo las de la sección tocada (ver «Cómo verificar» en `AGENTS.md`). Sumar una prueba por cada sección nueva. |
 | Rendimiento | Medir en un celular de gama media con red móvil. Transparencia es la página más pesada: cargar sus tablas largas bajo demanda. |
 
 ## 2. Más información pública (sin cuenta)
@@ -49,8 +57,9 @@ verificada.
 5. **Seguridad**: casos policiales por 100.000 habitantes (CEAD), con
    contexto. En espera por decisión del 2026-10-03.
 6. **Más fotos reales**: propias o con licencia libre, con crédito.
-7. **Una segunda comuna real**: confirma que agregar comunas no requiere
-   tocar las páginas.
+7. **Más comunas**: Puente Alto, San Ramón y El Bosque esperan revisión. La
+   siguiente es La Granja: sus datos nacionales ya se probaron con los
+   generadores y falta todo lo municipal (`docs/nueva-comuna.md`).
 8. **Más fichas de trámite** (para quién, costo, dónde, plazo, paso a paso
    y qué llevar): hechas el permiso de circulación y la licencia de
    conducir (2026-10-05). Siguen los trámites del Departamento Social y

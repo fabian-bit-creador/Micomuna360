@@ -4,6 +4,14 @@ Estado editorial: **borrador** (se ve solo en la vista previa). Código 13131.
 Fuentes de la comuna en `src/data/communes/san-ramon/sources.ts`; respaldos en
 `docs/fuentes/san-ramon-2027-01/`.
 
+## Qué tiene
+
+17 trámites, 27 teléfonos (21 propios), 28 lugares (9 de salud y 2 estaciones
+incluidos), 6 beneficios municipales y los 29 del Estado, 37
+colegios, 14 jardines infantiles, 213 paraderos con 40 recorridos, 22 puntos de
+carga bip!, 21 áreas verdes, 17 locales, 25 unidades vecinales, indicadores,
+balance y 5 fotos. Sin deportes, agenda, historia ni transparencia.
+
 ## Decisiones y correcciones
 
 - **Sitio municipal inestable**: `municipalidadsanramon.cl` responde a ratos y
@@ -38,3 +46,16 @@ Fuentes de la comuna en `src/data/communes/san-ramon/sources.ts`; respaldos en
 - **Ferias libres**: en OpenStreetMap figuran Libertad/Bolivia y Mayo
   (miércoles y sábado), sin confirmar.
 - **Centro Cultural y Oficina de Deportes**: no publican horarios ni talleres.
+
+## Qué se hizo con el trabajo de Diego Quintana
+
+Lo común a las tres comunas está en `procedencia.md`.
+
+| Parte | Reutilizado | Corregido | Descartado | Pendiente |
+|---|---|---|---|---|
+| Trámites | Permiso de circulación, licencia de conducir y centros de salud | 17 fichas con requisitos, pasos y dirección. Los centros de salud pasan al mapa y a Teléfonos | — | Las páginas municipales que no cargaron |
+| Teléfonos | Central municipal, CESFAM La Bandera y CESFAM Gabriela Mistral, comprobados | 21 números propios. El 133 pasa a la lista nacional | — | Seguridad municipal; cuál de los tres números del CESFAM La Bandera sigue vigente |
+| Lugares | Los 5, con la misma dirección y teléfono | 28 lugares. El CESFAM Salvador Allende y el Gabriela Mistral indican su SAPU | — | Centro Arcoíris y Centro Alma |
+| Puntos del mapa | CECOSF Modelo y CESFAM La Bandera coinciden con los del Ministerio de Salud | La municipalidad estaba a 95 m; el Salvador Allende y el Gabriela Mistral no tenían punto | — | Departamento de Salud y atención de la vista (UAPO) |
+| Fotos | Edificio consistorial y Centro Cultural | Cada una en la ficha de su lugar. Se suman 3 | — | Fotos de los CESFAM |
+| Finanzas | La advertencia de que solo hay un presupuesto de 2017 | En el comparador aparece con sus cuentas de 2023 a 2025 (SINIM) y se dice que no hay un presupuesto reciente | El archivo de 2017 en el comparador | Presupuesto 2026, por Transparencia |
