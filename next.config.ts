@@ -84,11 +84,22 @@ const nextConfig: NextConfig = {
     ];
   },
   async redirects() {
-    return legacyPublicPaths.map((path) => ({
-      source: `/${path}/:rest*`,
-      destination: `/los-aromos/${path}/:rest*`,
-      permanent: true,
-    }));
+    return [
+      /* La dirección antigua lleva a la oficial, para que los buscadores no
+         vean dos copias del sitio. Es exacta: las vistas previas de Vercel
+         usan otras direcciones y siguen abriendo. */
+      {
+        source: "/:path*",
+        has: [{ type: "host" as const, value: "micomuna360.vercel.app" }],
+        destination: "https://micomuna360.cl/:path*",
+        permanent: true,
+      },
+      ...legacyPublicPaths.map((path) => ({
+        source: `/${path}/:rest*`,
+        destination: `/los-aromos/${path}/:rest*`,
+        permanent: true,
+      })),
+    ];
   },
 };
 

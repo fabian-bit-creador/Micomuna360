@@ -8,6 +8,7 @@ import { FeatureUnavailable } from "@/components/layout/feature-unavailable";
 import { PageIndex } from "@/components/layout/page-index";
 import { SectionHeader } from "@/components/layout/section-header";
 import { SourceBadge } from "@/components/shared/source-badge";
+import { BreadcrumbJsonLd } from "@/components/shared/json-ld";
 import { getCommune } from "@/config/communes";
 import { shopKinds } from "@/lib/commerce";
 import { formatNumber } from "@/lib/format";
@@ -28,9 +29,9 @@ export async function generateMetadata({
   const { comuna } = await params;
   return communeMetadata(comuna, {
     path: "/comercio",
-    title: "Comercio",
-    description:
-      "Supermercados, farmacias, bancos y bencineras de la comuna con su dirección, y a qué se dedican sus negocios según las patentes municipales.",
+    title: "Supermercados, farmacias y comercio",
+    description: (name) =>
+      `Supermercados, farmacias, bancos y bencineras de ${name} con su dirección, y a qué se dedican sus negocios según las patentes.`,
     feature: "commerce",
   });
 }
@@ -76,6 +77,7 @@ export default async function ComercioPage({
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-12">
+      <BreadcrumbJsonLd commune={commune} path="/comercio" />
       <SectionHeader
         level="h1"
         icon="comercio"

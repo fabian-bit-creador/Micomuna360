@@ -14,6 +14,7 @@ import { FeatureUnavailable } from "@/components/layout/feature-unavailable";
 import { PageIndex } from "@/components/layout/page-index";
 import { SectionHeader } from "@/components/layout/section-header";
 import { SourceBadge } from "@/components/shared/source-badge";
+import { BreadcrumbJsonLd } from "@/components/shared/json-ld";
 import { getCommune } from "@/config/communes";
 import {
   accumulatedK,
@@ -42,8 +43,9 @@ export async function generateMetadata({
   const balance = await getCommuneBalance(comuna);
   return communeMetadata(comuna, {
     path: "/balance",
-    title: "Balance de la comuna",
-    description: `Cómo está la plata del municipio, seis señales de riesgo, ${collectionTopic(balance)} y qué se puede hacer.`,
+    title: "Finanzas municipales y balance",
+    description: (name) =>
+      `Cómo están las finanzas del municipio de ${name}: seis señales de riesgo, ${collectionTopic(balance)} y qué se puede hacer.`,
     feature: "balance",
   });
 }
@@ -131,6 +133,7 @@ export default async function BalancePage({
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-12">
+      <BreadcrumbJsonLd commune={commune} path="/balance" />
       <SectionHeader
         level="h1"
         icon="balance"

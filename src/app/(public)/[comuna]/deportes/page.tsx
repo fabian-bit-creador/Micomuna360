@@ -16,6 +16,7 @@ import { PhotoFigure } from "@/components/shared/photo-figure";
 import { SourceBadge } from "@/components/shared/source-badge";
 import { SportsFinder } from "@/components/sports/sports-finder";
 import { Card, CardContent } from "@/components/ui/card";
+import { BreadcrumbJsonLd } from "@/components/shared/json-ld";
 import { getCommune } from "@/config/communes";
 import {
   getAddressSectors,
@@ -36,9 +37,9 @@ export async function generateMetadata({
   const { comuna } = await params;
   return communeMetadata(comuna, {
     path: "/deportes",
-    title: "Deportes",
-    description:
-      "Escuelas y talleres deportivos de la comuna: qué hay, qué días, a qué hora y dónde, con cómo inscribirse.",
+    title: "Talleres y escuelas deportivas",
+    description: (name) =>
+      `Escuelas y talleres deportivos en ${name}: qué deportes hay, qué días, a qué hora y dónde, y cómo inscribirse.`,
     feature: "sports",
   });
 }
@@ -110,11 +111,12 @@ export default async function DeportesPage({
     <div className="mx-auto max-w-6xl px-4 py-12">
       <div className="grid items-center gap-8 lg:grid-cols-2">
         <div>
+          <BreadcrumbJsonLd commune={commune} path="/deportes" />
           <SectionHeader
             level="h1"
             icon="deportes"
             eyebrow="Deporte en tu barrio"
-            title={`Muévete en ${commune.name}`}
+            title={`Deportes y talleres en ${commune.name}`}
             description={`${programs.length} horarios de ${disciplines} deportes, en recintos municipales y en sedes y canchas de barrio. Elige tu deporte y el día que te acomoda.`}
           />
           <dl className="grid grid-cols-3 gap-3 text-center">

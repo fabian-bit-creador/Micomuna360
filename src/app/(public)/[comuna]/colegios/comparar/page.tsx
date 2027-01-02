@@ -5,6 +5,7 @@ import { FeatureUnavailable } from "@/components/layout/feature-unavailable";
 import { SectionHeader } from "@/components/layout/section-header";
 import { SchoolCompare } from "@/components/schools/school-compare";
 import { SchoolSources } from "@/components/schools/school-sources";
+import { BreadcrumbJsonLd } from "@/components/shared/json-ld";
 import { getCommune } from "@/config/communes";
 import { getEnrollmentGuide } from "@/lib/repositories";
 import { getSchoolCards } from "@/lib/school-cards";
@@ -16,9 +17,9 @@ export async function generateMetadata({
   const { comuna } = await params;
   return communeMetadata(comuna, {
     path: "/colegios/comparar",
-    title: "Comparar dos colegios",
-    description:
-      "Elige dos colegios y mira lado a lado sus cupos, su categoría de la Agencia de Calidad, sus resultados, especialidades y talleres.",
+    title: "Comparar colegios",
+    description: (name) =>
+      `Elige dos colegios de ${name} y mira lado a lado sus cupos, su categoría de la Agencia de Calidad, sus resultados y sus talleres.`,
     feature: "schools",
   });
 }
@@ -40,6 +41,7 @@ export default async function CompararColegiosPage({
   const base = `/${commune.id}`;
   return (
     <div className="mx-auto max-w-6xl px-4 py-12">
+      <BreadcrumbJsonLd commune={commune} path="/colegios/comparar" />
       <SectionHeader
         level="h1"
         icon="colegios"

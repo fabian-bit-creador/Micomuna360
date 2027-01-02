@@ -16,6 +16,7 @@ import {
 import { SourceBadge } from "@/components/shared/source-badge";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
+import { BreadcrumbJsonLd } from "@/components/shared/json-ld";
 import { getCommune } from "@/config/communes";
 import { routesNear } from "@/lib/buses";
 import { shopKinds } from "@/lib/commerce";
@@ -45,9 +46,9 @@ export async function generateMetadata({
   const { comuna } = await params;
   return communeMetadata(comuna, {
     path: "/mapa",
-    title: "Mapa y lugares",
-    description:
-      "Municipio, salud, colegios, jardines, comercio, ferias, paraderos y plazas de la comuna sobre el mapa, con su fuente y cómo llegar.",
+    title: "Mapa, ferias libres y lugares",
+    description: (name) =>
+      `Mapa de ${name}: centros de salud, colegios, jardines, comercio, ferias libres, paraderos y plazas, con su fuente y cómo llegar.`,
     feature: "realMap",
   });
 }
@@ -277,6 +278,7 @@ export default async function MapaPage({
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-12">
+      <BreadcrumbJsonLd commune={commune} path="/mapa" />
       <SectionHeader
         level="h1"
         icon="mapa"

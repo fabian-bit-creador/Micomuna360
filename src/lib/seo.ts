@@ -11,9 +11,13 @@ const cardSize = { width: 1200, height: 630 };
 interface CommunePageMeta {
   /** Ruta dentro de la comuna, p. ej. "/servicios" ("" para la portada). */
   path: string;
-  /** Nombre de la sección, p. ej. "Servicios". */
+  /** Qué hay en la página, como lo buscaría un vecino; en la portada, el
+      título completo. El nombre de la comuna se agrega solo. */
   title: string;
-  description: string;
+  /** Texto, o función que recibe el nombre de la comuna. */
+  description: string | ((communeName: string) => string);
+  /** false: útil para el vecino, pero sin contenido propio para buscadores. */
+  index?: boolean;
   /** Flag que habilita la sección; si está apagado, la página no se indexa. */
   feature?: Feature;
 }
@@ -29,19 +33,20 @@ interface CommunePageMeta {
  */
 export function communeMetadata(
   communeId: string,
-  { path, title, description, feature }: CommunePageMeta
+  { path, title, description, feature, index = true }: CommunePageMeta
 ): Metadata {
   const commune = getCommune(communeId);
   if (!commune) return {};
 
-  const pageTitle = path
-    ? `${title} · ${commune.name}`
-    : `${commune.name} — ${siteConfig.lema}`;
+  const pageTitle = path ? `${title} · ${commune.name}` : title;
+  const text =
+    typeof description === "function" ? description(commune.name) : description;
   const fullDescription = commune.isDemo
-    ? `${description} Comuna de demostración con datos ficticios.`
-    : description;
+    ? `${text} Comuna de demostración con datos ficticios.`
+    : text;
   const url = `/${commune.id}${path}`;
   const indexable =
+    index &&
     !commune.isDemo &&
     !isDraft(commune) &&
     (feature === undefined || commune.features[feature]);

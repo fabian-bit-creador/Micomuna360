@@ -20,6 +20,7 @@ import { PerformanceSection } from "@/components/schools/performance-section";
 import { SchoolExplorer } from "@/components/schools/school-explorer";
 import { SchoolSources } from "@/components/schools/school-sources";
 import { TechnicalSection } from "@/components/schools/technical-section";
+import { BreadcrumbJsonLd } from "@/components/shared/json-ld";
 import { getCommune } from "@/config/communes";
 import { formatNumber, formatPercent, listInSpanish } from "@/lib/format";
 import { getAdmission, getEnrollmentGuide } from "@/lib/repositories";
@@ -33,9 +34,9 @@ export async function generateMetadata({
   const { comuna } = await params;
   return communeMetadata(comuna, {
     path: "/colegios",
-    title: "Colegios: cupos, resultados y especialidades",
-    description:
-      "Cupos, categoría de la Agencia de Calidad, Simce, PAES, especialidades y qué pasa después de 4° medio en cada colegio, con lo que significa cada dato.",
+    title: "Colegios: cupos y resultados",
+    description: (name) =>
+      `Colegios de ${name}: cupos, Simce, PAES, categoría de la Agencia de Calidad y especialidades técnicas, con lo que significa cada dato.`,
     feature: "schools",
   });
 }
@@ -136,6 +137,7 @@ export default async function ColegiosPage({
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-12">
+      <BreadcrumbJsonLd commune={commune} path="/colegios" />
       <SectionHeader
         level="h1"
         icon="colegios"

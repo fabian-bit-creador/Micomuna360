@@ -10,9 +10,9 @@ import { portalMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = portalMetadata({
   path: "/nosotros",
-  title: "Nosotros",
+  title: "Quiénes somos: plataforma ciudadana independiente",
   description:
-    "Qué es MiComuna360, por qué existe y cuál es su compromiso con las comunidades.",
+    "Qué es MiComuna360, por qué existe, cómo verificamos cada dato y cómo contactarnos. No somos el sitio de ninguna municipalidad.",
 });
 
 /* Las reglas con que se publica cada dato (ver AGENTS.md, «Convenciones»). */

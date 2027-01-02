@@ -508,14 +508,14 @@ export async function PilotoHome({ commune }: { commune: CommuneConfig }) {
               </div>
             )}
             {facts.length > 0 && (
-              <dl className="divide-y border-y">
+              <ul className="divide-y border-y">
                 {facts.map((fact) => (
-                  <div key={fact.label}>
+                  <li key={fact.label}>
                     <Link
                       href={fact.href}
                       className="group flex min-h-16 items-center gap-4 py-3"
                     >
-                      <dt className="order-2 min-w-0 flex-1">
+                      <span className="order-2 min-w-0 flex-1">
                         <span className="font-semibold text-foreground group-hover:underline group-hover:underline-offset-4">
                           {fact.label}
                         </span>
@@ -524,18 +524,18 @@ export async function PilotoHome({ commune }: { commune: CommuneConfig }) {
                             {fact.detail}
                           </span>
                         )}
-                      </dt>
-                      <dd className="order-1 w-[4.1em] shrink-0 font-display text-2xl leading-none font-extrabold text-primary sm:text-right sm:text-3xl md:text-4xl">
+                      </span>
+                      <span className="order-1 w-[4.1em] shrink-0 font-display text-2xl leading-none font-extrabold text-primary sm:text-right sm:text-3xl md:text-4xl">
                         {fact.value}
-                      </dd>
+                      </span>
                       <ArrowRightIcon
                         aria-hidden="true"
                         className="order-3 size-4 shrink-0 self-center text-muted-foreground"
                       />
                     </Link>
-                  </div>
+                  </li>
                 ))}
-              </dl>
+              </ul>
             )}
           </div>
           {/* En el celular el contorno va aquí, con los sectores en lista */}
