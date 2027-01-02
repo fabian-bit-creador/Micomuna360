@@ -14,8 +14,8 @@ repositorio.
 `organizaciones.csv` (esta carpeta) dice cómo se nombra a cada empresa o
 institución por su RUT, porque los colegios la escriben a mano con muchas
 variantes. Si el nombre es el de una persona, o el mismo RUT aparece con
-empresas distintas, queda el motivo y no se publica. El generador se detiene
-si falta una organización que habría que nombrar.
+empresas distintas, queda el motivo y no se publica. Si falta alguna que habría
+que nombrar, el generador se detiene y muestra cómo la escribieron los colegios.
 
 `convenios.csv` (en los respaldos de la comuna) se escribe a mano desde las
 páginas de INACAP y Duoc UC; si no existe, se publica sin convenios.
@@ -56,19 +56,21 @@ def extraer(c, o, tecnicos: dict[str, dict]) -> None:
     propio = {r["RBD"]: r["RUT_SOSTENEDOR"].strip() for r in filas(uno(o, "*Directorio_Oficial_EE_2026*.csv"), ";")
               if r["RBD"] in tecnicos and tecnicos[r["RBD"]]["dependency"] in PRIVADOS} | PROPIO_ANTES
     recibe = {i: defaultdict(set) for i in tecnicos}
+    escritos: dict[str, Counter] = defaultdict(Counter)
     todos: dict[str, set[str]] = {i: set() for i in tecnicos}
     for anio in (2024, 2025):
         for r in filas(uno(o, f"*_Titulados_TP_{anio}_PUBL_MRUN.csv"), ";"):
             colegio = r["RBD_EGRESO"]
             if colegio not in recibe or r["ESTADO_PRACTICA"] != APROBADA:
                 continue
-            rut = r["RUT_EMPRESA"].strip()
-            rut = CORREGIDAS.get((rut, " ".join(r["NOMBRE_EMPRESA"].split()).upper()), rut)
+            escrito = " ".join(r["NOMBRE_EMPRESA"].split()).upper()
+            rut = CORREGIDAS.get((r["RUT_EMPRESA"].strip(), escrito), r["RUT_EMPRESA"].strip())
             todos[colegio].add(r["MRUN"])
             if rut.isdigit() and int(rut) >= PRIMERA_ENTIDAD:
                 recibe[colegio][rut].add(r["MRUN"])
+                escritos[rut][escrito] += 1
 
-    resumen, organizaciones, faltan = [], [], []
+    resumen, organizaciones, faltan = [], [], defaultdict(list)
     comuna: dict[str, set[str]] = defaultdict(set)
     propios = 0
 
@@ -77,7 +79,7 @@ def extraer(c, o, tecnicos: dict[str, dict]) -> None:
         juntos: dict[str, set[str]] = defaultdict(set)
         for rut, estudiantes in recibidos.items():
             if len(estudiantes) >= minimo and rut not in nombres:
-                faltan.append(f"{rut} ({quien}, {len(estudiantes)})")
+                faltan[rut].append(f"{quien}, {len(estudiantes)}")
             elif rut in nombres and nombres[rut]["nombre"]:
                 juntos[nombres[rut]["nombre"]] |= estudiantes
         organizaciones.extend([quien, n, len(e)] for n, e in juntos.items() if len(e) >= minimo)
@@ -92,7 +94,10 @@ def extraer(c, o, tecnicos: dict[str, dict]) -> None:
     resumen.append([COMUNA, len(set().union(*todos.values())), len(comuna), propios])
     nombrar(COMUNA, comuna, MINIMO_COMUNA)
     if faltan:
-        sys.exit("Agrega a organizaciones.csv: " + ", ".join(faltan))
+        for rut, donde in sorted(faltan.items()):
+            variantes = " · ".join(f"{n} ×{k}" for n, k in escritos[rut].most_common(4))
+            print(f"{rut}: {variantes} ({'; '.join(donde)})")
+        sys.exit(f"{len(faltan)} organizaciones sin nombre en organizaciones.csv")
     orden = [*tecnicos, COMUNA]
     escribir(c.respaldo("practicas-resumen.csv"), ["rbd", "titulados", "organizaciones", "en_el_propio_colegio"], resumen)
     escribir(c.respaldo("practicas-organizaciones.csv"), ["rbd", "organizacion", "estudiantes"],

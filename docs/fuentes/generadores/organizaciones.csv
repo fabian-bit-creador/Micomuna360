@@ -18,6 +18,7 @@ rut,nombre,motivo_sin_nombre
 61959800,Hospital Luis Tisné,
 61979440,Instituto de Previsión Social (ChileAtiende),
 61981090,,el mismo RUT figura con tres jardines y un liceo
+62000650,,el mismo RUT aparece con jardines distintos
 65020623,Aptus Chile,
 65044065,Protectora de la Infancia,
 65099266,Fundación La Familia de María,
@@ -45,14 +46,17 @@ rut,nombre,motivo_sin_nombre
 69255200,Municipalidad de Lo Barnechea,
 69255300,Municipalidad de El Bosque,
 70012450,Jardín infantil Buen Pastor,
+70016160,Caja La Araucana,
 70023000,Jardín infantil Soldadito de Jesús,
 70083600,Casa de salud Santa María Mazzarello,
+70267000,Coanil,
 70285100,Mutual de Seguridad,
 70543600,Fundación Las Rosas,
 70856400,Corporación Municipal de Puente Alto,
 70880300,Corporación Municipal de Pirque (jardines infantiles),
 70912300,Corporación Educacional de la Construcción,
 70925500,Liceo Valle de Lluta,
+71023600,Asomeduc,
 71178900,Fundación Padre Semería,
 71440700,Prince of Wales Country Club,
 71499900,Liceo Comercial Vate Vicente Huidobro,
@@ -65,6 +69,7 @@ rut,nombre,motivo_sin_nombre
 74252300,OTIC Proforma,
 74805100,Fundación Belén Educa,
 76005082,,consultora con el apellido de sus dueños
+76007413,Sociedad Educacional Christian College,
 76010736,Maribérico,
 76014335,Vanghar,
 76015943,Fusion Zero,
@@ -82,6 +87,7 @@ rut,nombre,motivo_sin_nombre
 76068841,Automotriz Forcenter,
 76071048,Buses Vule,
 76073248,Fuente San José (Alimentos del Barrio),
+76077672,,el mismo RUT aparece con jardines distintos y el nombre de una persona
 76083728,Restaurante Ocean Pacific,
 76084182,Casinos Mores Docmac,
 76086778,Clínica Kinerod,
@@ -90,6 +96,7 @@ rut,nombre,motivo_sin_nombre
 76097045,PSS Envases,
 76099636,,empresa individual con el nombre de una persona
 76105251,Talleres Murúa,
+76106068,Mágico Publicidad,
 76107905,Molymetnos,
 76108978,Grupo Schutz,
 76116923,Hotel Ismael,
@@ -98,6 +105,8 @@ rut,nombre,motivo_sin_nombre
 76137097,Power Cars,
 76141113,ASB Gestión Contable,
 76143528,Olitel,
+76153144,MR Hoteles,
+76171563,Electrodomo,
 76171607,Centro Educacional San Alfonso,
 76177208,,el mismo RUT figura con dos nombres distintos
 76178360,Aramark,
@@ -118,6 +127,7 @@ rut,nombre,motivo_sin_nombre
 76249166,Wilcom,
 76251690,Trigo Technologies,
 76255490,DGC Montajes Eléctricos,
+76265935,Constructora Macec,
 76269819,Andreu,
 76273516,Restaurante La Finestra,
 76278150,Newen Ingeniería,
@@ -129,6 +139,7 @@ rut,nombre,motivo_sin_nombre
 76309127,Daikin,
 76315094,,empresa individual con el nombre de una persona
 76330196,Insoin,
+76330857,Don Pancho,
 76355595,,empresa individual con el nombre de una persona
 76360678,Hotel InterContinental,
 76361680,Garage Inc,
@@ -155,6 +166,7 @@ rut,nombre,motivo_sin_nombre
 76530276,Celmedia Fidelización,
 76532444,MCI,
 76534616,Jardín infantil Celeste,
+76536309,Unifood,
 76541293,Smart Solutions Ingeniería,
 76542736,Comercializadora EYC,
 76546851,Automotriz Jabalquinto,
@@ -236,6 +248,7 @@ rut,nombre,motivo_sin_nombre
 77131456,,sociedad con el nombre de una persona
 77139377,Acerosmas Maestranza,
 77143073,Jardín infantil Casa Kututu,
+77159521,,nombre de una persona
 77166267,,el nombre escrito no dice qué empresa es
 77166818,Hotel Hyatt Place Vitacura,
 77178095,Perge,
@@ -282,6 +295,7 @@ rut,nombre,motivo_sin_nombre
 77614620,Franquicias Amaus,
 77639102,Steel Security,
 77656970,Ingeniería e Inversiones Santa Camila,
+77668844,Imsolam,
 77680540,Construcciones Egos,
 77680941,Dapta,
 77686832,Y Luc Auditores,
@@ -311,6 +325,7 @@ rut,nombre,motivo_sin_nombre
 78194160,,empresa con el nombre de una persona
 78198200,Deira Computación,
 78367350,Elfle,
+78371600,Bip Computer,
 78408990,Cencosud (centros comerciales),
 78542610,Giser,
 78625590,INSSA Ingeniería y Control,
@@ -330,6 +345,7 @@ rut,nombre,motivo_sin_nombre
 79882360,Ingeniería e Informática Asociada,
 79921700,Collins y Collins,
 79937650,Panificadora Lo Saldes,
+79975310,Clínica Santa Elena,
 79975670,Jardín infantil La Barcarola,
 79998220,Hidrocentro,
 80230500,Congregación Salesiana,
@@ -350,6 +366,7 @@ rut,nombre,motivo_sin_nombre
 83274300,Paris,
 83653100,Compagnon Bernabé,
 84071200,Librería Luces,
+84144400,Solucorp,
 84302700,Albin Trotter,
 84524600,,empresa con el nombre de una persona
 84708300,Hilti,
@@ -365,6 +382,7 @@ rut,nombre,motivo_sin_nombre
 88983600,GTD Teleductos,
 89113900,Constructora Concreta,
 89689900,DVP,
+89802500,Lemaco,
 89862200,LATAM Airlines,
 90209000,Volcán,
 90227000,Viña Concha y Toro,
@@ -382,6 +400,7 @@ rut,nombre,motivo_sin_nombre
 95896000,Transportes Cometa,
 96509660,Banco Falabella,
 96529310,Softys,
+96530470,Clínica Dávila,
 96541340,Hotel Corporation of Chile,
 96579920,Audiomusica,
 96591040,Carozzi,
@@ -407,10 +426,12 @@ rut,nombre,motivo_sin_nombre
 96814780,Comisa,
 96834640,Sepper,
 96843030,Hoteles de Chile,
+96847780,Bell Technologies,
 96848750,Volcán,
 96870780,Echeverría Izquierdo,
 96882280,Transagro,
 96888000,Revisiones Técnicas San Dámaso,
+96911160,Comer y Beber,
 96914650,,empresa con el nombre de una persona
 96930440,Keylogistics,
 96938840,Blue Express,
@@ -418,6 +439,8 @@ rut,nombre,motivo_sin_nombre
 96946650,Espacio Riesco,
 96947280,WSS,
 96961250,BYK Producciones,
+96964370,AGQ Chile,
+96967550,Análisis Ambientales,
 96973670,Paris,
 96988830,Shopdog,
 96994080,Instituto Oftalmológico MIC,
@@ -435,5 +458,6 @@ rut,nombre,motivo_sin_nombre
 99538350,Dimensión,
 99540210,Red de Salud UC Christus,
 99554700,Subus,
+99567440,MiBranding,
 99574740,Hotel Las Majadas,
 99586230,Hotel Costanera,

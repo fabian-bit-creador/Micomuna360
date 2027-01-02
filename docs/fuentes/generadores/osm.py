@@ -1,16 +1,19 @@
 """Lectura de los extractos de OpenStreetMap (ODbL) que usan los generadores.
 
-Se bajan con `descargar.py` a la carpeta `osm/` de los originales:
+Se bajan con `capturar.py` a la carpeta `osm/` de los originales, con un
+archivo por comuna o más:
 
-- calles_*.json: calles con nombre, para escribir bien una dirección y saber
-  en qué calle está un punto;
-- comercio.json: farmacias, bancos, supermercados, correos;
+- calles*.json: calles con nombre, para escribir bien una dirección y saber en
+  qué calle está un punto;
+- comercio*.json: farmacias, bancos, supermercados, correos;
+- centros-comerciales*.json: malls y centros comerciales con su contorno;
 - verde*.json: parques y plazas con su contorno.
 """
 
 import json
 import math
 import re
+import sys
 from pathlib import Path
 
 import nombres
@@ -23,8 +26,16 @@ KX, KY = 92_500, 111_000
 LEJOS = 150
 
 
-def elementos(ruta: Path) -> list[dict]:
-    return json.loads(Path(ruta).read_text(encoding="utf-8"))["elements"]
+def elementos(carpeta: Path, patron: str) -> list[dict]:
+    """Elementos de todos los archivos que calzan, sin repetir los del borde."""
+    archivos = sorted(Path(carpeta).glob(patron))
+    if not archivos:
+        sys.exit(f"Falta {patron} en {carpeta}: bájalo con capturar.py")
+    vistos = {}
+    for archivo in archivos:
+        for e in json.loads(archivo.read_text(encoding="utf-8"))["elements"]:
+            vistos.setdefault((e["type"], e["id"]), e)
+    return list(vistos.values())
 
 
 def punto(e: dict) -> tuple[float, float]:
@@ -59,15 +70,10 @@ class Calles:
     def __init__(self, carpeta: Path, caja: tuple[float, float, float, float]):
         sur, oeste, norte, este = caja
         self.lineas: list[tuple[str, list[tuple[float, float]]]] = []
-        vistas = set()
-        for archivo in sorted(carpeta.glob("calles*.json")):
-            for e in elementos(archivo):
-                if e["id"] in vistas:
-                    continue
-                vistas.add(e["id"])
-                linea = [(p["lat"], p["lon"]) for p in e["geometry"]]
-                if any(sur <= y <= norte and oeste <= x <= este for y, x in linea):
-                    self.lineas.append((e["tags"]["name"], linea))
+        for e in elementos(carpeta, "calles*.json"):
+            linea = [(p["lat"], p["lon"]) for p in e["geometry"]]
+            if any(sur <= y <= norte and oeste <= x <= este for y, x in linea):
+                self.lineas.append((e["tags"]["name"], linea))
 
     def cerca(self, lat: float, lng: float, hasta: float) -> list[tuple[float, str]]:
         """Calles a menos de `hasta` metros, de la más cercana a la más lejana."""

@@ -6,7 +6,7 @@ Originales (Centro de Estudios MINEDUC y vitrina de admisión):
     A1_*, A2_*, C1_* y D1_* del Sistema de Admisión Escolar 2025
     *_Registo_publico_AEL_*.csv            lista de espera 2025
     *_Matrícula_unica_2026_*.CSV           matrícula por curso
-    vitrina/<CUT>.jsonl                    de `capturar-vitrina.py`
+    vitrina/<CUT>.jsonl                    de `capturar.py`
 
 Las bases de admisión y matrícula vienen por estudiante, con un identificador
 enmascarado. Aquí solo se guardan totales por colegio y curso: ninguna fila de

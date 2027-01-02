@@ -60,17 +60,18 @@ def nombre_de(r) -> str:
 
 
 def de_la_cne(originales, anillo):
-    datos = json.loads((originales / "comercio/cne-estaciones.json").read_text(encoding="utf-8"))
-    marcas = json.loads((originales / "comercio/cne-marcas.json").read_text(encoding="utf-8"))
-    marcas = marcas.get("data", marcas)
-    for e in datos.get("data", datos) if isinstance(datos, dict) else datos:
+    def lista(archivo):
+        return json.loads((originales / "comercio" / archivo).read_text(encoding="utf-8"))["data"]
+
+    marcas = {m["id"]: m["nombre"] for m in lista("cne-marcas.json")}
+    for e in lista("cne-estaciones.json"):
         try:
             lat, lng = (float(str(e[k]).replace(",", ".")) for k in ("latitud", "longitud"))
         except ValueError:
             continue
         if dentro(lat, lng, anillo) and e["combustibles"]:
             clases = {k["nombre_corto"] for k in e["combustibles"]}
-            yield [f"cne-{e['id']}", "bencinera", marcas[str(e["marca"])], " ".join(e["direccion"].split()), "",
+            yield [f"cne-{e['id']}", "bencinera", marcas[int(e["marca"])], " ".join(e["direccion"].split()), "",
                    "" if clases - {"GLP", "GNC"} else "Solo gas vehicular", lat, lng, ""]
 
 
@@ -102,7 +103,7 @@ def domicilio(t) -> str:
 
 def de_osm(originales, anillo, centros):
     rubro = {"pharmacy": "farmacia", "bank": "banco", "post_office": "servicio", "supermarket": "supermercado", "wholesale": "supermercado"}
-    for e in elementos(originales / "osm/comercio.json"):
+    for e in elementos(originales / "osm", "comercio*.json"):
         t = e["tags"]
         tipo = rubro.get(t.get("amenity")) or rubro.get(t.get("shop"))
         if not tipo or not t.get("name") or FUERA_OSM.match(plano(t["name"])) or not dentro(*punto(e), anillo):
@@ -119,7 +120,7 @@ def de_osm(originales, anillo, centros):
 def extraer(c, originales) -> None:
     anillo = limite(c)
     centros = list({e["id"]: (e["tags"]["name"], [(p["lat"], p["lon"]) for p in e["geometry"]], e["id"], domicilio(e["tags"]))
-                    for e in elementos(originales / "osm/centros-comerciales.json")
+                    for e in elementos(originales / "osm", "centros-comerciales*.json")
                     if e["type"] == "way" and e["tags"].get("name") and e["tags"].get("shop") not in ("supermarket", "department_store")}.values())
     filas = [*de_la_cne(originales, anillo), *del_mtt(originales, anillo), *de_walmart(c), *de_osm(originales, anillo, centros)]
     escribir(c.respaldo("comercio.csv"), CAMPOS,

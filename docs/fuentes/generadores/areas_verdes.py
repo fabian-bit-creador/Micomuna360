@@ -50,19 +50,18 @@ def contornos(e: dict, nodos: dict, vias: dict) -> list[list[tuple[float, float]
 
 def extraer(c, originales) -> None:
     anillo, areas = limite(c), {}
-    for archivo in sorted((originales / "osm").glob("verde*.json")):
-        todos = elementos(archivo)
-        nodos = {e["id"]: (e["lat"], e["lon"]) for e in todos if e["type"] == "node"}
-        vias = {e["id"]: e["nodes"] for e in todos if e["type"] == "way" and "nodes" in e}
-        for e in todos:
-            t = e.get("tags", {})
-            if t.get("leisure") not in ("park", "garden") or not t.get("name") or t.get("access") in ("private", "no"):
-                continue
-            if e["type"] == "way" and "geometry" not in e:
-                continue
-            rings = contornos(e, nodos, vias)
-            if rings and dentro(*medio(max(rings, key=superficie)), anillo):
-                areas[f"{e['type']}/{e['id']}"] = (" ".join(t["name"].split()), rings)
+    todos = elementos(originales / "osm", "verde*.json")
+    nodos = {e["id"]: (e["lat"], e["lon"]) for e in todos if e["type"] == "node"}
+    vias = {e["id"]: e["nodes"] for e in todos if e["type"] == "way" and "nodes" in e}
+    for e in todos:
+        t = e.get("tags", {})
+        if t.get("leisure") not in ("park", "garden") or not t.get("name") or t.get("access") in ("private", "no"):
+            continue
+        if e["type"] == "way" and "geometry" not in e:
+            continue
+        rings = contornos(e, nodos, vias)
+        if rings and dentro(*medio(max(rings, key=superficie)), anillo):
+            areas[f"{e['type']}/{e['id']}"] = (" ".join(t["name"].split()), rings)
     filas = [json.dumps({"type": "Feature", "properties": {"osm": k, "nombre": nombre},
                          "geometry": {"type": "MultiPolygon", "coordinates": [[[[round(x, 6), round(y, 6)] for y, x in r]] for r in rings]}},
                         ensure_ascii=False) for k, (nombre, rings) in sorted(areas.items())]

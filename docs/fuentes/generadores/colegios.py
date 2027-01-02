@@ -7,7 +7,7 @@ Escribe schools.ts. Con los originales rehace antes los extractos:
 - colegios-directorio.csv y matricula.csv: Directorio Oficial y Resumen de
   Matrícula de MINEDUC.
 - colegios-direcciones.csv: dirección de cada sede en la vitrina de admisión
-  (`vitrina/<cut>.jsonl`, de capturar-vitrina.py) y, si no está ahí, en la
+  (`vitrina/<cut>.jsonl`, de capturar.py) y, si no está ahí, en la
   capa de establecimientos de MINEDUC (`direcciones/<cut>.json`).
 
 El nombre y la dirección legibles van en colegios-nombres.csv. Si falta un
