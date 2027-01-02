@@ -55,6 +55,12 @@ export function SiteJsonLd() {
   );
 }
 
+/** Páginas dentro de una sección, que no están en la navegación. */
+const innerPages: Record<string, string> = {
+  "/colegios/comparar": "Comparar",
+  "/colegios/ranking": "Ranking por dato",
+};
+
 /**
  * Ruta de una sección: MiComuna360 › comuna › sección. Los nombres salen de
  * la navegación. La comuna de ejemplo no lleva: no se indexa.
@@ -81,9 +87,7 @@ export function BreadcrumbJsonLd({
       )
       .map(({ title, href }) => ({ name: title, href })),
   ];
-  if (path === "/colegios/comparar") {
-    steps.push({ name: "Comparar", href: base + path });
-  }
+  if (innerPages[path]) steps.push({ name: innerPages[path], href: base + path });
   return (
     <JsonLd
       data={{

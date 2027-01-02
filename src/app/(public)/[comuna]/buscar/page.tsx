@@ -15,8 +15,8 @@ export async function generateMetadata({
   return communeMetadata(comuna, {
     path: "/buscar",
     title: "Buscar",
-    description:
-      "Buscador ciudadano: encuentra servicios, lugares y sitios oficiales de tu comuna.",
+    description: (name) =>
+      `Buscador de ${name}: encuentra trámites, teléfonos, lugares y sitios oficiales de la comuna.`,
     feature: "search",
     /* Solo tiene la caja de búsqueda: los resultados viven en otras páginas. */
     index: false,
