@@ -3,6 +3,7 @@ import { getCommuneData } from "@/data/communes";
 import { shopKinds } from "@/lib/commerce";
 import { foldText } from "@/lib/format";
 import { collectsLess } from "@/lib/balance";
+import { currentBenefits } from "@/lib/benefits";
 import { nurseryLevels } from "@/lib/nurseries";
 import { communePhones, isDirectoryPhone } from "@/lib/phones";
 import { schoolCost, schoolLevels } from "@/lib/schools";
@@ -49,7 +50,7 @@ export function buildSearchIndex(commune: CommuneConfig): SearchEntry[] {
       group: "Beneficios",
       external: false,
     });
-    for (const b of data.benefits) {
+    for (const b of currentBenefits(data.benefits)) {
       /* Llega con su situación ya marcada. Va en el fragmento (#s=), que el
          navegador no envía al servidor. */
       const query = b.triggers.length > 0 ? `#s=${b.triggers[0]}` : "";
@@ -414,11 +415,19 @@ const frequentSearches = [
   "CESFAM",
   "Feria libre",
   "Fútbol",
+  "Farmacia",
 ];
 
+/** Las que caben en la portada sin empujar lo demás. */
+const MAX_SUGGESTIONS = 6;
+
 export function searchSuggestions(entries: SearchEntry[]): string[] {
-  return frequentSearches.filter((term) => {
-    const q = foldText(term);
-    return entries.some((e) => foldText(`${e.title} ${e.description}`).includes(q));
-  });
+  return frequentSearches
+    .filter((term) => {
+      const q = foldText(term);
+      return entries.some((e) =>
+        foldText(`${e.title} ${e.description}`).includes(q)
+      );
+    })
+    .slice(0, MAX_SUGGESTIONS);
 }

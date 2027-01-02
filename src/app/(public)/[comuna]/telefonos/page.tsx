@@ -62,19 +62,17 @@ function PhoneRow({ phone }: { phone: UsefulPhone }) {
   return (
     <a
       href={telHref(phone.number)}
-      className="group flex min-h-14 min-w-0 items-center justify-between gap-3 rounded-lg border bg-card px-4 py-3 transition-colors hover:border-brand-teal/50 hover:bg-accent"
+      className="group grid min-h-14 min-w-0 grid-cols-[minmax(0,1fr)_auto] content-center items-center gap-x-3 gap-y-1.5 rounded-lg border bg-card px-4 py-3 transition-colors hover:border-brand-teal/50 hover:bg-accent"
     >
-      <div className="min-w-0">
-        <p className="font-semibold">{phone.name}</p>
-        <p className="line-clamp-2 text-sm text-muted-foreground">
-          {phone.description}
-          {phone.available && ` · ${phone.available}`}
-        </p>
-      </div>
+      <p className="font-semibold">{phone.name}</p>
       <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-brand-teal/10 px-3 py-1.5 font-display text-base font-bold whitespace-nowrap sm:gap-2 sm:px-3.5 sm:text-lg text-brand-teal-ink transition-colors group-hover:bg-brand-teal-ink group-hover:text-background">
         <PhoneCallIcon className="size-4" />
         {phone.number}
       </span>
+      <div className="col-span-2 text-sm text-muted-foreground">
+        <p>{phone.description}</p>
+        {phone.available && <p>{phone.available}</p>}
+      </div>
     </a>
   );
 }

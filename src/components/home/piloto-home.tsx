@@ -52,6 +52,7 @@ import {
 } from "@/lib/repositories";
 import { buildSearchIndex, searchSuggestions } from "@/lib/search";
 import { getSourceFreshness } from "@/lib/sources";
+import { cn } from "@/lib/utils";
 import type { CitizenService, PhoneCategory } from "@/types";
 
 /* Cómo se nombra cada grupo de teléfonos en su casilla. */
@@ -193,6 +194,9 @@ async function availableFor(commune: CommuneConfig) {
 
 /* Cuántas cifras caben al lado de la foto. */
 const MAX_FACTS = 6;
+
+/** Los números que van en la portada; el resto, en «Teléfonos útiles». */
+const MAX_EMERGENCIES = 5;
 
 interface Fact {
   value: string;
@@ -459,13 +463,18 @@ export async function PilotoHome({ commune }: { commune: CommuneConfig }) {
               </Link>
             </div>
             <ul className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-5">
-              {emergencies.map((phone) => (
+              {emergencies.slice(0, MAX_EMERGENCIES).map((phone) => (
                 <li key={phone.id}>
                   <a
                     href={telHref(phone.number)}
                     className="flex min-h-14 items-center gap-3 rounded-md border px-3 py-2 transition-colors hover:border-brand-terracotta hover:bg-brand-terracotta/5"
                   >
-                    <span className="font-display text-2xl leading-none font-extrabold text-brand-terracotta-ink">
+                    <span
+                      className={cn(
+                        "font-display leading-none font-extrabold whitespace-nowrap text-brand-terracotta-ink",
+                        phone.number.length > 4 ? "text-lg" : "text-2xl"
+                      )}
+                    >
                       {phone.number}
                     </span>
                     <span className="text-sm leading-tight font-semibold text-foreground">
@@ -489,7 +498,10 @@ export async function PilotoHome({ commune }: { commune: CommuneConfig }) {
           {/* Filetes entre casillas; el -mb-px esconde los de la última fila. */}
           <ul className="-mb-px grid sm:grid-cols-2">
             {sections.map((item) => (
-              <li key={item.title} className="border-b sm:odd:border-r">
+              <li
+                key={item.title}
+                className="border-b sm:odd:border-r sm:last:odd:col-span-2 sm:last:odd:border-r-0"
+              >
               <Link
                 href={`${base}${item.href}`}
                 className="group flex h-full items-center gap-4 px-4 py-3 transition-colors hover:bg-accent sm:px-5 sm:py-4"
