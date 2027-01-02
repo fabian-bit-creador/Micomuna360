@@ -423,9 +423,9 @@ export async function PilotoHome({ commune }: { commune: CommuneConfig }) {
               className="mt-5 block h-1.5 w-16 bg-brand-amber"
             />
             <p className="mt-5 max-w-xl text-lg text-brand-ivory/90">
-              Trámites, beneficios, {features.sports ? "deporte" : "colegios"} y
-              lugares de la comuna en un solo lugar, con la fuente y la fecha de
-              cada dato.
+              {features.services ? "Trámites, beneficios" : "Beneficios"},{" "}
+              {features.sports ? "deporte" : "colegios"} y lugares de la comuna
+              en un solo lugar, con la fuente y la fecha de cada dato.
             </p>
             <div className="mt-6">
               <SearchBox
@@ -433,15 +433,18 @@ export async function PilotoHome({ commune }: { commune: CommuneConfig }) {
                 entries={searchEntries}
                 limit={6}
                 suggestions={searchSuggestions(searchEntries)}
-                placeholder="¿Qué necesitas? Ej.: licencia, CESFAM…"
+                placeholder={`¿Qué necesitas? Ej.: ${features.services ? "licencia" : "colegio"}, CESFAM…`}
               />
             </div>
             <p className="mt-6 max-w-xl text-sm text-brand-ivory/80">
               <strong className="font-semibold text-white">
                 Sitio ciudadano independiente:
               </strong>{" "}
-              no es el portal de la Municipalidad de {commune.name}. Cada
-              trámite te lleva a su sitio oficial.{" "}
+              no es el portal de la Municipalidad de {commune.name}. Cada{" "}
+              {features.services
+                ? "trámite te lleva a su sitio oficial"
+                : "dato dice de qué fuente viene"}
+              .{" "}
               <Link
                 href="/nosotros#como-trabajamos"
                 className="font-semibold whitespace-nowrap text-white underline underline-offset-4"
@@ -722,7 +725,8 @@ export async function PilotoHome({ commune }: { commune: CommuneConfig }) {
 
       {/* Sitios oficiales */}
       <section className="mx-auto max-w-6xl px-4 pt-14 md:pt-20">
-        {officialSites.length > 0 && (
+        {/* ChileAtiende está en todas: sin otro sitio, aún no hay de la comuna */}
+        {officialSites.length > 1 && (
           <>
         <SectionHeader
           eyebrow="Enlaces verificados"

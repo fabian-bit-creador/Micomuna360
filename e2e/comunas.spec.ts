@@ -233,10 +233,13 @@ for (const commune of communes) {
       await page.goto(base);
       const box = page.getByRole("searchbox", { name: "Buscador ciudadano" });
       const results = page.getByRole("main");
-      await box.fill("licencia conducir");
-      await expect(
-        results.getByRole("link", { name: /licencia de conducir/i }).first()
-      ).toHaveAttribute("href", new RegExp(`^${base}/servicios#`));
+      // Una comuna recién armada puede no tener todavía sus trámites.
+      if (commune.features.services) {
+        await box.fill("licencia conducir");
+        await expect(
+          results.getByRole("link", { name: /licencia de conducir/i }).first()
+        ).toHaveAttribute("href", new RegExp(`^${base}/servicios#`));
+      }
       await box.fill("matrícula colegio");
       await expect(
         results.getByRole("link", { name: /Cómo pedir un cupo en un colegio/ })
