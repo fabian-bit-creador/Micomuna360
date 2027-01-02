@@ -90,14 +90,20 @@ const eventSchema = z
     "termina antes de empezar"
   );
 
+/* Un solo formato en todo el sitio, para que el mismo número se lea igual en
+   la página, el buscador y las descargas: 133 o *4141, 600 360 7777,
+   2 2810 1600 (Santiago), 32 225 1234 (otras regiones) y +56 9 1234 5678. */
+const phoneNumber = z
+  .string()
+  .regex(
+    /^(\d{3,4}|\*\d{4}|[68]00 \d{3} \d{3,4}|2 [23]\d{3} \d{4}|[3-7]\d \d{3} \d{4}|\+56 9 \d{4} \d{4})$/,
+    "no sigue el formato de teléfonos (133, 600 360 7777, 2 2810 1600, +56 9 1234 5678)"
+  );
+
 const phoneSchema = z.object({
   id: z.string().min(1),
   name: z.string().min(1),
-  /* Dígitos con espacios o paréntesis, con * o + opcional al inicio
-     (*4141, 600 360 7777, (2) 2555 0100). */
-  number: z
-    .string()
-    .regex(/^[*+]?[\d(][\d ()]{1,16}\d$/, "no parece un teléfono"),
+  number: phoneNumber,
   description: z.string().min(1),
   available: z.string().min(1).nullable(),
 });
@@ -145,7 +151,7 @@ const serviceSchema = z.object({
       deadline: z.string().min(1).nullable(),
       placeId: z.string().min(1).nullable(),
       hours: z.string().min(1).nullable(),
-      phone: z.string().min(1).nullable(),
+      phone: phoneNumber.nullable(),
       documents: z.array(z.string().min(1)),
       warnings: z.array(z.string().min(1)),
     })
@@ -157,7 +163,7 @@ const placeSchema = z.object({
   name: z.string().min(1),
   address: z.string().min(1).nullable(),
   schedule: z.string().nullable(),
-  phone: z.string().nullable(),
+  phone: phoneNumber.nullable(),
   sourceId: z.string().nullable().optional(),
   lat: z.number().min(-90).max(90).nullable().optional(),
   lng: z.number().min(-180).max(180).nullable().optional(),
@@ -252,7 +258,7 @@ const benefitSchema = z.object({
     .array(z.object({ text: z.string().min(1), until: isoDate }))
     .optional(),
   hideAfter: isoDate.nullish(),
-  phone: z.string().min(1).nullish(),
+  phone: phoneNumber.nullish(),
   placeId: z.string().min(1).nullish(),
   url: httpsUrl,
   icon: z.string().min(1),

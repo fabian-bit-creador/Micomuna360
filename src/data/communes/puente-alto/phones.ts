@@ -26,7 +26,7 @@ export const phones: UsefulPhone[] = [
   {
     id: "pa-tel-emergencia-municipal",
     name: "Emergencia municipal",
-    number: "22 731 5388",
+    number: "2 2731 5388",
     description: "Equipo municipal de emergencias, en Tocornal Grez 47",
     category: "emergencia",
     available: null,
@@ -37,7 +37,7 @@ export const phones: UsefulPhone[] = [
   {
     id: "pa-tel-central",
     name: "Mesa central",
-    number: "22 810 1600",
+    number: "2 2810 1600",
     description: "Municipalidad de Puente Alto, Concha y Toro 1820",
     category: "municipal",
     available: null,
@@ -46,7 +46,7 @@ export const phones: UsefulPhone[] = [
   {
     id: "pa-tel-informaciones",
     name: "Oficina de Informaciones",
-    number: "22 810 1712",
+    number: "2 2810 1712",
     description: "Qué trámite hacer, dónde y con qué documentos",
     category: "municipal",
     available: null,
@@ -55,7 +55,7 @@ export const phones: UsefulPhone[] = [
   {
     id: "pa-tel-partes",
     name: "Oficina de Partes",
-    number: "22 810 1714",
+    number: "2 2810 1714",
     description: "Cartas y solicitudes por escrito",
     category: "municipal",
     available: "Lunes a viernes de 8:30 a 14:00 y de 15:00 a 17:00",
@@ -64,7 +64,7 @@ export const phones: UsefulPhone[] = [
   {
     id: "pa-tel-permisos",
     name: "Permisos de circulación",
-    number: "22 810 1951",
+    number: "2 2810 1951",
     description: "Pago, traslados y exenciones",
     category: "municipal",
     available: "Lunes a viernes de 8:30 a 13:45 y de 15:00 a 17:00",
@@ -73,7 +73,7 @@ export const phones: UsefulPhone[] = [
   {
     id: "pa-tel-licencias",
     name: "Licencias de conducir",
-    number: "22 810 1920",
+    number: "2 2810 1920",
     description: "Renovaciones, primeras licencias y duplicados",
     category: "municipal",
     available: "Lunes a viernes de 8:30 a 13:45 y de 15:00 a 17:00",
@@ -82,7 +82,7 @@ export const phones: UsefulPhone[] = [
   {
     id: "pa-tel-patentes",
     name: "Patentes comerciales",
-    number: "22 810 1716",
+    number: "2 2810 1716",
     description: "Obtener o renovar la patente de un negocio",
     category: "municipal",
     available: "Lunes a viernes de 8:30 a 14:00 y de 15:00 a 17:00",
@@ -91,7 +91,7 @@ export const phones: UsefulPhone[] = [
   {
     id: "pa-tel-aseo-pago",
     name: "Derechos de aseo",
-    number: "22 810 1791",
+    number: "2 2810 1791",
     description: "Pago, deudas, rebajas y exenciones",
     category: "municipal",
     available: "Lunes a viernes de 8:30 a 14:00 y de 15:00 a 17:00",
@@ -100,7 +100,7 @@ export const phones: UsefulPhone[] = [
   {
     id: "pa-tel-obras",
     name: "Dirección de Obras",
-    number: "22 810 1619",
+    number: "2 2810 1619",
     description: "Permisos de edificación y consultas de obras",
     category: "municipal",
     available: "Lunes a viernes de 8:30 a 14:00 y de 15:00 a 17:18",
@@ -109,7 +109,7 @@ export const phones: UsefulPhone[] = [
   {
     id: "pa-tel-dideco",
     name: "Desarrollo Comunitario (DIDECO)",
-    number: "22 731 5334",
+    number: "2 2731 5334",
     description: "Programas sociales y comunitarios",
     category: "municipal",
     available: null,
@@ -118,7 +118,7 @@ export const phones: UsefulPhone[] = [
   {
     id: "pa-tel-vivienda",
     name: "Vivienda y subsidios habitacionales",
-    number: "22 731 5317",
+    number: "2 2731 5317",
     description: "Orientación para postular a la casa propia o al arriendo",
     category: "municipal",
     available: "Lunes a viernes de 8:30 a 13:00 y de 15:00 a 17:00",
@@ -127,7 +127,7 @@ export const phones: UsefulPhone[] = [
   {
     id: "pa-tel-omil",
     name: "OMIL (empleo)",
-    number: "22 731 5353",
+    number: "2 2731 5353",
     description: "Oficina Municipal de Información Laboral",
     category: "municipal",
     available: "Lunes a viernes de 9:00 a 14:00 y de 15:00 a 17:00",
@@ -136,7 +136,7 @@ export const phones: UsefulPhone[] = [
   {
     id: "pa-tel-fomento",
     name: "Fomento Productivo",
-    number: "22 731 5441",
+    number: "2 2731 5441",
     description: "Apoyo a emprendedores y pequeños negocios",
     category: "municipal",
     available: null,
@@ -145,7 +145,7 @@ export const phones: UsefulPhone[] = [
   {
     id: "pa-tel-organizaciones",
     name: "Organizaciones comunitarias",
-    number: "22 810 1669",
+    number: "2 2810 1669",
     description: "Juntas de vecinos, clubes y centros de madres",
     category: "municipal",
     available: null,
@@ -154,7 +154,7 @@ export const phones: UsefulPhone[] = [
   {
     id: "pa-tel-areas-verdes",
     name: "Poda y retiro de ramas",
-    number: "22 731 5384",
+    number: "2 2731 5384",
     description: "Árboles de la calle y restos de poda",
     category: "municipal",
     available: "Lunes a viernes de 8:30 a 14:00 y de 15:00 a 17:18",
@@ -163,7 +163,7 @@ export const phones: UsefulPhone[] = [
   {
     id: "pa-tel-escombros",
     name: "Retiro de escombros y microbasurales",
-    number: "22 731 5376",
+    number: "2 2731 5376",
     description: "Basura acumulada en la calle o en sitios eriazos",
     category: "municipal",
     available: "Lunes a viernes de 8:30 a 14:00 y de 15:00 a 17:18",
@@ -191,7 +191,7 @@ export const phones: UsefulPhone[] = [
   {
     id: "pa-tel-alumbrado-eepa",
     name: "Alumbrado público, zona EEPA",
-    number: "22 595 8756",
+    number: "2 2595 8756",
     description: "Luminarias apagadas, si tu cuenta de luz es de EEPA",
     category: "municipal",
     available: "24 horas, todos los días",
@@ -200,7 +200,7 @@ export const phones: UsefulPhone[] = [
   {
     id: "pa-tel-reciclaje",
     name: "Puntos limpios y reciclaje",
-    number: "22 731 5454",
+    number: "2 2731 5454",
     description: "Ubicación y horario de los puntos de reciclaje",
     category: "municipal",
     available: null,
@@ -209,7 +209,7 @@ export const phones: UsefulPhone[] = [
   {
     id: "pa-tel-juzgado-1",
     name: "1.er Juzgado de Policía Local",
-    number: "22 810 1660",
+    number: "2 2810 1660",
     description: "Partes y multas de tránsito",
     category: "municipal",
     available: "Lunes a viernes de 8:30 a 13:00",
@@ -218,7 +218,7 @@ export const phones: UsefulPhone[] = [
   {
     id: "pa-tel-juzgado-2",
     name: "2.º Juzgado de Policía Local",
-    number: "22 810 1703",
+    number: "2 2810 1703",
     description: "Partes y multas de tránsito",
     category: "municipal",
     available: "Lunes a viernes de 8:30 a 13:00",
@@ -227,7 +227,7 @@ export const phones: UsefulPhone[] = [
   {
     id: "pa-tel-biblioteca",
     name: "Biblioteca Municipal",
-    number: "22 434 4760",
+    number: "2 2434 4760",
     description: "Biblioteca central, Concha y Toro 507",
     category: "municipal",
     available: "Lunes a viernes de 9:00 a 17:45 · sábado de 10:00 a 13:45",
@@ -236,7 +236,7 @@ export const phones: UsefulPhone[] = [
   {
     id: "pa-tel-deportes",
     name: "Corporación de Deportes",
-    number: "22 731 5248",
+    number: "2 2731 5248",
     description: "Talleres y recintos deportivos",
     category: "municipal",
     available: null,
@@ -245,7 +245,7 @@ export const phones: UsefulPhone[] = [
   {
     id: "pa-tel-corporacion",
     name: "Corporación Municipal",
-    number: "22 434 4710",
+    number: "2 2434 4710",
     description: "Colegios municipales, salud y atención de menores",
     category: "municipal",
     available: "Lunes a jueves de 8:30 a 17:30",
@@ -257,7 +257,7 @@ export const phones: UsefulPhone[] = [
   {
     id: "pa-tel-salud-corporacion",
     name: "Salud municipal",
-    number: "22 485 4908",
+    number: "2 2485 4908",
     description: "Área de Salud de la Corporación Municipal",
     category: "salud",
     available: null,
@@ -268,7 +268,7 @@ export const phones: UsefulPhone[] = [
   {
     id: "pa-tel-registro-social",
     name: "Registro Social de Hogares: pedir hora",
-    number: "22 731 5474",
+    number: "2 2731 5474",
     description: "Ingreso, actualización y corrección de tu registro",
     category: "apoyo",
     available:
@@ -278,7 +278,7 @@ export const phones: UsefulPhone[] = [
   {
     id: "pa-tel-subsidios",
     name: "Subsidios y pensiones: pedir hora",
-    number: "22 731 5337",
+    number: "2 2731 5337",
     description: "Agua potable, Subsidio Familiar y PGU",
     category: "apoyo",
     available: "Lunes a viernes de 8:30 a 14:00 y de 15:00 a 17:00",
@@ -287,7 +287,7 @@ export const phones: UsefulPhone[] = [
   {
     id: "pa-tel-ayuda-social",
     name: "Ayuda social inmediata",
-    number: "22 731 5316",
+    number: "2 2731 5316",
     description: "Alimentos, pañales y gas, según evaluación social",
     category: "apoyo",
     available: "Lunes a viernes de 8:30 a 14:00 y de 15:00 a 17:00",
@@ -296,7 +296,7 @@ export const phones: UsefulPhone[] = [
   {
     id: "pa-tel-personas-mayores",
     name: "Personas mayores",
-    number: "22 731 5355",
+    number: "2 2731 5355",
     description: "Programas municipales para personas mayores",
     category: "apoyo",
     available: null,
@@ -305,7 +305,7 @@ export const phones: UsefulPhone[] = [
   {
     id: "pa-tel-discapacidad",
     name: "Departamento de Discapacidad",
-    number: "22 731 5327",
+    number: "2 2731 5327",
     description: "Rehabilitación, credencial de discapacidad y orientación",
     category: "apoyo",
     available: "Lunes a viernes de 8:30 a 17:18",
@@ -314,7 +314,7 @@ export const phones: UsefulPhone[] = [
   {
     id: "pa-tel-oln",
     name: "Oficina Local de la Niñez",
-    number: "22 731 5418",
+    number: "2 2731 5418",
     description: "Niños, niñas y adolescentes con derechos vulnerados",
     category: "apoyo",
     available: "Lunes a viernes de 8:30 a 14:00 y de 15:00 a 17:00",

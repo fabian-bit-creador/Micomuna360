@@ -30,7 +30,7 @@ export const phones: UsefulPhone[] = [
   {
     id: "lp-tel-dideco",
     name: "Desarrollo Comunitario (DIDECO)",
-    number: "22 389 6821",
+    number: "2 2389 6821",
     description: "Apoyo social, programas y beneficios municipales",
     category: "municipal",
     available: null,
@@ -39,7 +39,7 @@ export const phones: UsefulPhone[] = [
   {
     id: "lp-tel-social",
     name: "Departamento Social",
-    number: "22 389 6600",
+    number: "2 2389 6600",
     description: "Ayudas sociales y Registro Social de Hogares",
     category: "municipal",
     available: null,
@@ -48,7 +48,7 @@ export const phones: UsefulPhone[] = [
   {
     id: "lp-tel-omil",
     name: "OMIL (empleo)",
-    number: "22 389 6853",
+    number: "2 2389 6853",
     description: "Oficina Municipal de Intermediación Laboral",
     category: "municipal",
     available: null,
@@ -57,7 +57,7 @@ export const phones: UsefulPhone[] = [
   {
     id: "lp-tel-organizaciones",
     name: "Organizaciones comunitarias",
-    number: "22 389 6819",
+    number: "2 2389 6819",
     description: "Juntas de vecinos, clubes y organizaciones",
     category: "municipal",
     available: null,
@@ -66,7 +66,7 @@ export const phones: UsefulPhone[] = [
   {
     id: "lp-tel-personas-mayores",
     name: "Personas mayores",
-    number: "22 389 6215",
+    number: "2 2389 6215",
     description: "Programas municipales para personas mayores",
     category: "municipal",
     available: null,
@@ -75,7 +75,7 @@ export const phones: UsefulPhone[] = [
   {
     id: "lp-tel-discapacidad",
     name: "Apoyo a la discapacidad",
-    number: "22 389 6294",
+    number: "2 2389 6294",
     description: "Orientación y apoyo municipal",
     category: "municipal",
     available: null,
@@ -84,7 +84,7 @@ export const phones: UsefulPhone[] = [
   {
     id: "lp-tel-migrantes",
     name: "Programa Migrantes",
-    number: "22 389 6845",
+    number: "2 2389 6845",
     description: "Orientación a personas migrantes",
     category: "municipal",
     available: null,
@@ -93,7 +93,7 @@ export const phones: UsefulPhone[] = [
   {
     id: "lp-tel-juventud",
     name: "Juventud y becas de educación superior",
-    number: "22 389 6820",
+    number: "2 2389 6820",
     description: "Programa de la Juventud y Beca Municipal",
     category: "municipal",
     available: null,
@@ -102,7 +102,7 @@ export const phones: UsefulPhone[] = [
   {
     id: "lp-tel-permisos-circulacion",
     name: "Permisos de circulación",
-    number: "22 389 6388",
+    number: "2 2389 6388",
     description: "Dirección de Tránsito",
     category: "municipal",
     available: null,
@@ -111,7 +111,7 @@ export const phones: UsefulPhone[] = [
   {
     id: "lp-tel-licencias",
     name: "Licencias de conducir",
-    number: "22 389 6393",
+    number: "2 2389 6393",
     description: "Dirección de Tránsito",
     category: "municipal",
     available: null,
@@ -120,7 +120,7 @@ export const phones: UsefulPhone[] = [
   {
     id: "lp-tel-tesoreria",
     name: "Tesorería municipal",
-    number: "22 389 6639",
+    number: "2 2389 6639",
     description: "Pagos municipales",
     category: "municipal",
     available: null,
@@ -129,7 +129,7 @@ export const phones: UsefulPhone[] = [
   {
     id: "lp-tel-rentas",
     name: "Rentas y patentes",
-    number: "22 389 6638",
+    number: "2 2389 6638",
     description: "Patentes comerciales y derechos municipales",
     category: "municipal",
     available: null,
@@ -138,7 +138,7 @@ export const phones: UsefulPhone[] = [
   {
     id: "lp-tel-obras",
     name: "Obras municipales",
-    number: "22 389 6761",
+    number: "2 2389 6761",
     description: "Permisos de edificación y regularizaciones",
     category: "municipal",
     available: null,
@@ -147,7 +147,7 @@ export const phones: UsefulPhone[] = [
   {
     id: "lp-tel-medioambiente",
     name: "Gestión Ambiental",
-    number: "22 389 6511",
+    number: "2 2389 6511",
     description: "Ventanilla única: aseo, áreas verdes y medioambiente",
     category: "municipal",
     available: null,
@@ -156,7 +156,7 @@ export const phones: UsefulPhone[] = [
   {
     id: "lp-tel-veterinaria",
     name: "Clínica veterinaria municipal",
-    number: "22 389 6227",
+    number: "2 2389 6227",
     description: "Atención veterinaria para mascotas",
     category: "municipal",
     available: null,
@@ -165,7 +165,7 @@ export const phones: UsefulPhone[] = [
   {
     id: "lp-tel-partes",
     name: "Oficina de Partes y reclamos",
-    number: "22 389 6735",
+    number: "2 2389 6735",
     description: "Ingreso de documentos y reclamos municipales",
     category: "municipal",
     available: null,
@@ -174,7 +174,7 @@ export const phones: UsefulPhone[] = [
   {
     id: "lp-tel-transparencia",
     name: "Transparencia municipal",
-    number: "22 389 6237",
+    number: "2 2389 6237",
     description: "Solicitudes de acceso a la información",
     category: "municipal",
     available: null,
@@ -186,7 +186,7 @@ export const phones: UsefulPhone[] = [
   {
     id: "lp-tel-depto-salud",
     name: "Departamento de Salud municipal",
-    number: "23 327 4035",
+    number: "2 3327 4035",
     description: "Administración de la salud primaria comunal",
     category: "salud",
     available: null,
@@ -198,7 +198,7 @@ export const phones: UsefulPhone[] = [
   {
     id: "lp-tel-mujer",
     name: "Área de la Mujer",
-    number: "22 389 6815",
+    number: "2 2389 6815",
     description: "Orientación municipal; también es su teléfono de emergencia",
     category: "apoyo",
     available: null,
@@ -207,7 +207,7 @@ export const phones: UsefulPhone[] = [
   {
     id: "lp-tel-victimas",
     name: "Orientación a víctimas de delitos",
-    number: "22 389 6883",
+    number: "2 2389 6883",
     description: "Programa municipal de prevención y apoyo a víctimas",
     category: "apoyo",
     available: null,
@@ -216,7 +216,7 @@ export const phones: UsefulPhone[] = [
   {
     id: "lp-tel-ninez",
     name: "Niñez",
-    number: "22 389 6483",
+    number: "2 2389 6483",
     description: "Oficina municipal de la niñez",
     category: "apoyo",
     available: null,

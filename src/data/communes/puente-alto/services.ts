@@ -39,7 +39,7 @@ export const services: CitizenService[] = [
         "El pago en línea se abre en febrero y sigue disponible hasta el 31 de enero del año siguiente. El plazo de los autos particulares vence el 31 de marzo.",
       placeId: "pa-pl-municipalidad",
       hours: "Lunes a viernes de 8:30 a 13:45 y de 15:00 a 17:00",
-      phone: "22 810 1951",
+      phone: "2 2810 1951",
       documents: [
         "Permiso de circulación del año anterior, pagado completo.",
         "Seguro obligatorio (SOAP) vigente hasta el 31 de marzo del año siguiente.",
@@ -75,7 +75,7 @@ export const services: CitizenService[] = [
       deadline: null,
       placeId: "pa-pl-municipalidad",
       hours: "Lunes a viernes de 8:30 a 14:00 y de 15:00 a 17:00",
-      phone: "22 810 1791",
+      phone: "2 2810 1791",
       documents: [
         "El rol de la propiedad (manzana y predio) o su dirección.",
         "Para la rebaja o exención: cartola del Registro Social de Hogares, colilla de pensión y, si te lo piden, el certificado de avalúo fiscal.",
@@ -109,7 +109,7 @@ export const services: CitizenService[] = [
       deadline: "La patente dura de julio a junio del año siguiente.",
       placeId: "pa-pl-municipalidad",
       hours: "Lunes a viernes de 8:30 a 14:00 y de 15:00 a 17:00",
-      phone: "22 810 1716",
+      phone: "2 2810 1716",
       documents: [
         "Inicio de actividades en Impuestos Internos.",
         "Contrato de arriendo, título de dominio o autorización para usar el local.",
@@ -142,10 +142,10 @@ export const services: CitizenService[] = [
       deadline: null,
       placeId: "pa-pl-juzgados",
       hours: "Lunes a viernes de 8:30 a 13:00",
-      phone: "22 810 1660",
+      phone: "2 2810 1660",
       documents: ["El parte o la citación.", "Tu cédula de identidad."],
       warnings: [
-        "El 2.º Juzgado atiende en el 22 810 1703.",
+        "El 2.º Juzgado atiende en el 2 2810 1703.",
         "Con multas de tránsito impagas no puedes sacar el permiso de circulación.",
       ],
     },
@@ -178,7 +178,7 @@ export const services: CitizenService[] = [
       placeId: "pa-pl-municipalidad",
       hours:
         "Lunes a viernes de 8:30 a 13:45 y de 15:00 a 17:00 · Solo con reserva: martes y miércoles de 18:00 a 21:00 y sábado de 9:00 a 14:00",
-      phone: "22 810 1920",
+      phone: "2 2810 1920",
       documents: [
         "Cédula de identidad vigente.",
         "Para renovar: la licencia anterior, o la constancia si la perdiste.",
@@ -216,7 +216,7 @@ export const services: CitizenService[] = [
       deadline: null,
       placeId: "pa-pl-municipalidad",
       hours: "Lunes a viernes de 8:30 a 14:00 y de 15:00 a 17:18",
-      phone: "22 810 1708",
+      phone: "2 2810 1708",
       documents: ["Dirección de la propiedad.", "Rol de avalúo."],
       warnings: [],
     },
@@ -240,12 +240,12 @@ export const services: CitizenService[] = [
       forWhom: "Cualquier persona que vea una luminaria pública con problemas.",
       cost: "Gratis.",
       where:
-        "Por teléfono, las 24 horas: 800 800 969 (sector de CGE) o 22 595 8756 (sector de la Empresa Eléctrica de Puente Alto).",
+        "Por teléfono, las 24 horas: 800 800 969 (sector de CGE) o 2 2595 8756 (sector de la Empresa Eléctrica de Puente Alto).",
       deadline: "La municipalidad informa un plazo de 48 horas hábiles.",
       placeId: null,
       hours:
         "Oficina municipal de alumbrado: lunes a viernes de 8:30 a 14:00 y de 15:00 a 17:00",
-      phone: "22 810 1942",
+      phone: "2 2810 1942",
       documents: [],
       warnings: [
         "Si no hay luz en tu casa, llama a tu distribuidora: su número está en la boleta.",
@@ -276,7 +276,7 @@ export const services: CitizenService[] = [
         "Hasta 60 días hábiles para un árbol de la vereda y 10 días hábiles para las ramas de tu patio.",
       placeId: "pa-pl-medio-ambiente",
       hours: "Lunes a viernes de 8:30 a 14:00 y de 15:00 a 17:18",
-      phone: "22 731 5384",
+      phone: "2 2731 5384",
       documents: [],
       warnings: [
         "Las ramas deben medir hasta un metro y los trozos pesar hasta 20 kilos, sin clavos, metal ni escombros.",
@@ -307,7 +307,7 @@ export const services: CitizenService[] = [
       placeId: "pa-pl-extension-santa-faustina",
       hours:
         "Puntos limpios: lunes a viernes de 8:30 a 17:20 y sábado de 9:00 a 17:00",
-      phone: "22 731 5454",
+      phone: "2 2731 5454",
       documents: [
         "Para el retiro a domicilio: una foto de lo que vas a entregar, todo separado.",
       ],
@@ -340,7 +340,7 @@ export const services: CitizenService[] = [
       placeId: "pa-pl-veterinaria",
       hours:
         "Para pedir hora: 8:30 a 17:00 · Esterilización: perros a las 8:30 y gatos a las 14:00",
-      phone: "22 810 1600",
+      phone: "2 2810 1600",
       documents: [
         "Tu cédula de identidad.",
         "Para el microchip: el calendario de vacunas al día.",
@@ -371,7 +371,7 @@ export const services: CitizenService[] = [
       deadline: null,
       placeId: "pa-pl-medio-ambiente",
       hours: "Oficina: lunes a viernes de 8:30 a 14:00 y de 15:00 a 17:18",
-      phone: "22 731 5382",
+      phone: "2 2731 5382",
       documents: ["Fotos o videos y la dirección."],
       warnings: [],
     },
@@ -401,7 +401,7 @@ export const services: CitizenService[] = [
       deadline: null,
       placeId: "pa-pl-municipalidad",
       hours: null,
-      phone: "22 810 1669",
+      phone: "2 2810 1669",
       documents: [],
       warnings: [],
     },
@@ -456,7 +456,7 @@ export const services: CitizenService[] = [
       placeId: "pa-pl-social",
       hours:
         "Para pedir hora: lunes a jueves de 8:30 a 14:00 y de 15:00 a 17:00, viernes de 8:30 a 14:00",
-      phone: "22 731 5474",
+      phone: "2 2731 5474",
       documents: [
         "Cédula de identidad de quienes viven en el hogar.",
         "Algo que acredite tu domicilio, si cambias de dirección.",
@@ -491,7 +491,7 @@ export const services: CitizenService[] = [
       placeId: "pa-pl-social",
       hours:
         "Con hora: lunes a viernes de 8:30 a 14:00 · Mesón de consultas: también de 15:00 a 17:00",
-      phone: "22 731 5337",
+      phone: "2 2731 5337",
       documents: [
         "Cédula de identidad y cartola del Registro Social de Hogares.",
         "Agua potable: la última boleta pagada.",
@@ -526,7 +526,7 @@ export const services: CitizenService[] = [
       deadline: null,
       placeId: "pa-pl-extension-bajos-de-mena",
       hours: "Lunes a viernes de 8:30 a 14:00 y de 15:00 a 17:00",
-      phone: "22 731 5316",
+      phone: "2 2731 5316",
       documents: [
         "Cédula de identidad.",
         "Ingresos de quienes viven en el hogar.",
@@ -591,7 +591,7 @@ export const services: CitizenService[] = [
       deadline: null,
       placeId: "pa-pl-dideco",
       hours: "Lunes a viernes de 8:30 a 13:00 y de 15:00 a 17:00",
-      phone: "22 731 5317",
+      phone: "2 2731 5317",
       documents: [
         "Fotocopia de la cédula de identidad de quienes tienen 18 años o más en el hogar.",
         "Fotocopia de la libreta de ahorro para la vivienda, con el mínimo de cada programa.",
@@ -622,7 +622,7 @@ export const services: CitizenService[] = [
       placeId: "pa-pl-casa-adulto-mayor",
       hours:
         "Casa del Adulto Mayor: lunes a viernes de 8:30 a 14:00 y de 15:00 a 17:00 · Asistencia social: lunes a viernes de 8:30 a 13:30",
-      phone: "22 731 5355",
+      phone: "2 2731 5355",
       documents: [
         "Para la asistencia social: cédula de identidad y comprobante de ingresos o de pensión.",
       ],
@@ -651,7 +651,7 @@ export const services: CitizenService[] = [
       deadline: null,
       placeId: null,
       hours: "Lunes a viernes de 8:30 a 17:18",
-      phone: "22 731 5327",
+      phone: "2 2731 5327",
       documents: [
         "Indicación médica actualizada.",
         "Cuenta de luz o agua, o certificado de residencia de la junta de vecinos.",
@@ -686,7 +686,7 @@ export const services: CitizenService[] = [
       deadline: null,
       placeId: "pa-pl-dideco",
       hours: "Lunes a viernes de 9:00 a 14:00 y de 15:00 a 17:00",
-      phone: "22 731 5353",
+      phone: "2 2731 5353",
       documents: [
         "Cédula de identidad.",
         "Comprobante de domicilio, como una boleta de agua o luz.",
@@ -731,7 +731,7 @@ export const services: CitizenService[] = [
       placeId: "pa-pl-pueblito",
       hours:
         "Yoga: martes y jueves a las 10:00, sábado a las 11:00 · Zumba: miércoles, sábado y domingo a las 10:00 · Taichí: martes y sábado a las 11:00 · Acondicionamiento físico: domingo a las 11:00",
-      phone: "22 810 1656",
+      phone: "2 2810 1656",
       documents: [],
       warnings: [
         "El parque también tiene un taller de tiro con arco los viernes, que es pagado y requiere inscripción.",
@@ -766,11 +766,11 @@ export const services: CitizenService[] = [
       forWhom: "Cualquier persona.",
       cost: null,
       where:
-        "En la Biblioteca Central. Los bibliobuses tienen 27 paradas a la semana: pregunta por la de tu barrio al 22 434 4769.",
+        "En la Biblioteca Central. Los bibliobuses tienen 27 paradas a la semana: pregunta por la de tu barrio al 2 2434 4769.",
       deadline: null,
       placeId: "pa-pl-biblioteca",
       hours: "Lunes a viernes de 9:00 a 17:45 · Sábado de 10:00 a 13:45",
-      phone: "22 434 4760",
+      phone: "2 2434 4760",
       documents: [],
       warnings: [
         "De enero a marzo también abre la Bibliopiscina, en el Balneario Municipal: lunes, miércoles, jueves y viernes de 9:00 a 13:00 y de 14:00 a 17:45.",

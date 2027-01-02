@@ -48,7 +48,7 @@ export const sources: DataSource[] = [
     status: "verificado",
     validUntil: "2027-03-19",
     notes:
-      "Dirección del edificio consistorial (Avda. Santa Rosa N°12.975) y horarios (L–J 8:30–14:00 y 15:00–17:00 · V 8:30–14:00 y 15:00–16:00) confirmados navegando directo el sitio oficial el 2026-09-27. Revisada el 2026-12-19: el teléfono del Juzgado de Policía Local (22 389 6361) ya no aparece en la página y se retiró del sitio; el resto, sin cambios.",
+      "Dirección del edificio consistorial (Avda. Santa Rosa N°12.975) y horarios (L–J 8:30–14:00 y 15:00–17:00 · V 8:30–14:00 y 15:00–16:00) confirmados navegando directo el sitio oficial el 2026-09-27. Revisada el 2026-12-19: el teléfono del Juzgado de Policía Local (2 2389 6361) ya no aparece en la página y se retiró del sitio; el resto, sin cambios.",
   },
   {
     id: "lp-muni-tramites",

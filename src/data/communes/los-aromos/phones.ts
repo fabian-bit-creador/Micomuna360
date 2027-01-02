@@ -49,7 +49,7 @@ export const phones: UsefulPhone[] = [
   {
     id: "tel-6",
     name: "Municipalidad — mesa central",
-    number: "(2) 2555 0100",
+    number: "2 2555 0100",
     description: "Consultas generales y derivación a direcciones (demo).",
     category: "municipal",
     available: "L–V 8:30–17:30",
@@ -57,7 +57,7 @@ export const phones: UsefulPhone[] = [
   {
     id: "tel-7",
     name: "Emergencias municipales",
-    number: "(2) 2555 0199",
+    number: "2 2555 0199",
     description:
       "Árboles caídos, anegamientos y emergencias comunales (demo).",
     category: "municipal",
@@ -66,7 +66,7 @@ export const phones: UsefulPhone[] = [
   {
     id: "tel-8",
     name: "CESFAM Los Aromos",
-    number: "(2) 2555 0230",
+    number: "2 2555 0230",
     description: "Horas médicas y consultas del centro de salud (demo).",
     category: "salud",
     available: "L–V 8:00–20:00, S 9:00–13:00",

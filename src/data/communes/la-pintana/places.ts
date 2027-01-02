@@ -47,7 +47,7 @@ export const places: Place[] = [
     sectorId: null,
     schedule:
       "Duplicados y otros trámites: 12:30–13:30 por orden de llegada · Retiro de licencias: 15:00–16:00",
-    phone: "22 389 6386",
+    phone: "2 2389 6386",
     icon: "Car",
     lat: -33.58253,
     lng: -70.6296,
