@@ -1,5 +1,6 @@
 import Link from "next/link";
 
+import { Measurement } from "@/components/layout/measurement";
 import { Logo } from "@/components/layout/logo";
 import { listPublicCommunes, type CommuneConfig } from "@/config/communes";
 import { communeNav } from "@/config/nav";
@@ -96,6 +97,7 @@ export function SiteFooter({ commune }: { commune?: CommuneConfig }) {
             )}
           </div>
         </div>
+        {!commune?.isDemo && <Measurement />}
         <div className="border-t border-brand-ivory/15 py-4">
           <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-2 px-4 text-xs text-brand-ivory/70">
             <span>
