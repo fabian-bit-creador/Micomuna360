@@ -1,6 +1,7 @@
 import type {
   AccountingBalanceRow,
   AdmissionProcess,
+  BipNetwork,
   BusNetwork,
   CommerceProfile,
   CommuneHistory,
@@ -166,9 +167,11 @@ export interface CommuneData {
   nurseries: Nursery[];
   /** Paraderos y recorridos de micros; null si no hay datos. */
   busNetwork: BusNetwork | null;
+  /** Dónde cargar la tarjeta bip!; null si no hay datos. */
+  bipNetwork: BipNetwork | null;
   /** Plazas, parques y otras áreas verdes, de mayor a menor. */
   greenAreas: GreenArea[];
-  /** Comercio y servicios del registro municipal. */
+  /** Supermercados, farmacias, bancos, bencineras y otros locales. */
   shops: Shop[];
   /** Patentes municipales por rubro y sector; null si no hay datos. */
   commerce: CommerceProfile | null;

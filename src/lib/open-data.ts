@@ -1,10 +1,11 @@
 import type { CommuneTerritory } from "@/data/communes";
+import { bipKinds } from "@/lib/bip";
 import { arrivalsHref } from "@/lib/buses";
 import { findArea } from "@/lib/maps";
-import type { BusNetwork, DataSource, GreenArea } from "@/types";
+import type { BipNetwork, BusNetwork, DataSource, GreenArea } from "@/types";
 
 /*
- * Paraderos y áreas verdes en GeoJSON. Es a la vez la descarga de datos
+ * Paraderos, puntos de carga bip! y áreas verdes en GeoJSON. Es a la vez la descarga de datos
  * abiertos y lo que el mapa pide cuando el vecino elige una de estas capas
  * (components/map/map-layers.ts), así que las dos muestran lo mismo.
  */
@@ -24,6 +25,15 @@ export interface StopProperties extends Zone {
     solo_lunes_a_sabado?: true;
   }[];
   cuando_llega: string;
+}
+
+export interface BipProperties extends Zone {
+  id: string;
+  nombre: string;
+  tipo: string;
+  direccion: string;
+  horario: string | null;
+  servicios: string;
 }
 
 export interface GreenProperties extends Zone {
@@ -46,6 +56,10 @@ export interface OpenCollection<P, G> {
 
 export type StopCollection = OpenCollection<
   StopProperties,
+  { type: "Point"; coordinates: [number, number] }
+>;
+export type BipCollection = OpenCollection<
+  BipProperties,
   { type: "Point"; coordinates: [number, number] }
 >;
 export type GreenCollection = OpenCollection<
@@ -98,6 +112,30 @@ export function stopCollection(
         ...zoneOf(stop, territory),
       },
       geometry: { type: "Point", coordinates: [stop.lng, stop.lat] },
+    })),
+  };
+}
+
+export function bipCollection(
+  network: BipNetwork,
+  territory: CommuneTerritory | null,
+  source: DataSource | undefined
+): BipCollection {
+  return {
+    type: "FeatureCollection",
+    ...credit(source),
+    features: network.points.map((point) => ({
+      type: "Feature",
+      properties: {
+        id: point.id,
+        nombre: point.name,
+        tipo: bipKinds[point.kind].one,
+        direccion: point.address,
+        horario: point.hours,
+        servicios: bipKinds[point.kind].services,
+        ...zoneOf(point, territory),
+      },
+      geometry: { type: "Point", coordinates: [point.lng, point.lat] },
     })),
   };
 }

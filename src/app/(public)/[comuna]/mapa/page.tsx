@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { getImageProps } from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { DownloadIcon, MapPinnedIcon } from "lucide-react";
@@ -7,7 +8,7 @@ import { ComingSoon } from "@/components/layout/coming-soon";
 import { SectionHeader } from "@/components/layout/section-header";
 import { CommuneMap } from "@/components/map/commune-map";
 import type { MapLayer } from "@/components/map/map-layers";
-import type { MapPlace } from "@/components/map/map-shared";
+import type { MapPlace, PlacePhoto } from "@/components/map/map-shared";
 import { MarketWeek, type MarketCard } from "@/components/places/market-week";
 import {
   PlaceDirectory,
@@ -31,6 +32,7 @@ import { nurseryDetails } from "@/lib/nurseries";
 import { schoolCost, schoolLevels } from "@/lib/schools";
 import { formatMarketSchedule } from "@/lib/weekdays";
 import {
+  getBipNetwork,
   getBusNetwork,
   getCommerce,
   getCommuneBoundary,
@@ -40,12 +42,26 @@ import {
   getKeyPlaces,
   getMapTopics,
   getNurseries,
+  getPhotos,
   getPlaces,
   getSchools,
   getSectorHealth,
   getStreetMarkets,
 } from "@/lib/repositories";
 import { communeMetadata } from "@/lib/seo";
+import type { Photo } from "@/types";
+
+/** La foto en el tamaño de la ficha del mapa, que la pide recién al abrirse. */
+function placePhoto(photo: Photo): PlacePhoto {
+  const { src, srcSet } = getImageProps({
+    src: photo.src,
+    alt: photo.alt,
+    width: 320,
+    height: 160,
+  }).props;
+  const { alt, author, sourceUrl, license, licenseUrl } = photo;
+  return { src, srcSet, alt, author, sourceUrl, license, licenseUrl };
+}
 
 export async function generateMetadata({
   params,
@@ -93,8 +109,10 @@ export default async function MapaPage({
     nurseries,
     { shops },
     network,
+    bipNetwork,
     greenAreas,
     sectorHealth,
+    photos,
   ] = await Promise.all([
     getPlaces(commune.id),
     getCommuneBoundary(commune.id),
@@ -105,9 +123,12 @@ export default async function MapaPage({
     getNurseries(commune.id),
     getCommerce(commune.id),
     getBusNetwork(commune.id),
+    getBipNetwork(commune.id),
     getGreenAreas(commune.id),
     getSectorHealth(commune.id),
+    getPhotos(commune.id),
   ]);
+  const photoOf = new Map(photos.map((p) => [p.placeId, p]));
   const sourceOf = async (record: { sourceId: string } | null | undefined) =>
     record ? ((await getDataSource(commune.id, record.sourceId)) ?? null) : null;
   const marketsSource = await sourceOf(markets[0]);
@@ -145,6 +166,7 @@ export default async function MapaPage({
     .filter((p) => typeof p.lat === "number" && typeof p.lng === "number")
     .map((p) => {
       const point = { lat: p.lat as number, lng: p.lng as number };
+      const photo = photoOf.get(p.id);
       return {
         id: p.id,
         name: p.name,
@@ -154,6 +176,7 @@ export default async function MapaPage({
         href: `#${placeCardId(p.id)}`,
         phone: p.phone,
         buses: routesNear(point, network),
+        ...(photo && { photo: placePhoto(photo) }),
         ...areasOf(point),
       };
     });
@@ -211,6 +234,7 @@ export default async function MapaPage({
     lat: s.lat,
     lng: s.lng,
     href: null,
+    phone: s.phone,
     details: [shopKinds[s.kind].one, ...(s.note ? [s.note] : [])],
     buses: routesNear(s, network),
     ...areasOf(s),
@@ -225,6 +249,14 @@ export default async function MapaPage({
       hash: "paraderos",
     });
   }
+  if (bipNetwork) {
+    layers.push({
+      category: "bip",
+      count: bipNetwork.points.length,
+      href: `/${commune.id}/descargas/carga-bip.geojson`,
+      hash: "carga-bip",
+    });
+  }
   if (greenAreas.length > 0) {
     layers.push({
       category: "verde",
@@ -233,14 +265,17 @@ export default async function MapaPage({
       hash: "areas-verdes",
     });
   }
-  /* Qué se muestra de cada grupo y de dónde sale. */
+  /* Qué se muestra de cada grupo y de dónde sale. Lo que anotan voluntarios
+     puede estar incompleto, y se dice. */
   const base = `/${commune.id}`;
+  const volunteers = (records: { sourceId: string }[]) =>
+    records.some((r) => r.sourceId.startsWith("osm-"));
   const groups = (
     await Promise.all([
       {
         count: schools.length,
         text: `${schools.length} colegios en funcionamiento, con sus niveles y su mensualidad.`,
-        record: schools[0],
+        records: schools.slice(0, 1),
         link: commune.features.schools
           ? { href: `${base}/colegios`, label: "Ver sus cupos y resultados" }
           : null,
@@ -248,13 +283,15 @@ export default async function MapaPage({
       {
         count: nurseries.length,
         text: `${nurseries.length} jardines infantiles y salas cuna de la red pública, con sus niveles.`,
-        record: nurseries[0],
+        records: nurseries.slice(0, 1),
         link: null,
       },
       {
         count: shops.length,
-        text: `${shops.length} supermercados, farmacias, bancos, bencineras y otros servicios del registro municipal.`,
-        record: shops[0],
+        text: volunteers(shops)
+          ? `${shops.length} supermercados, farmacias, bancos, bencineras y otros servicios. Los de OpenStreetMap los anotan voluntarios: puede faltar un local o haber uno que ya cerró.`
+          : `${shops.length} supermercados, farmacias, bancos, bencineras y otros servicios del registro municipal.`,
+        records: shops,
         link: commune.features.commerce
           ? { href: `${base}/comercio`, label: "Ver el comercio de la comuna" }
           : null,
@@ -262,16 +299,30 @@ export default async function MapaPage({
       {
         count: network?.stops.length ?? 0,
         text: `${network?.stops.length} paraderos, con las micros que paran en cada uno y su destino.`,
-        record: network,
+        records: network ? [network] : [],
+        link: null,
+      },
+      {
+        count: bipNetwork?.points.length ?? 0,
+        text: `${bipNetwork?.points.length} lugares para cargar la tarjeta bip!: negocios de barrio, supermercados y estaciones de Metro.`,
+        records: bipNetwork ? [bipNetwork] : [],
         link: null,
       },
       {
         count: greenAreas.length,
-        text: `${formatNumber(greenAreas.length)} plazas, parques y otras áreas verdes, con su superficie.`,
-        record: greenAreas[0],
+        text: volunteers(greenAreas)
+          ? `${formatNumber(greenAreas.length)} plazas y parques con nombre, con su superficie. Los dibujan voluntarios de OpenStreetMap: no es un catastro municipal y puede faltar alguno.`
+          : `${formatNumber(greenAreas.length)} plazas, parques y otras áreas verdes, con su superficie.`,
+        records: greenAreas.slice(0, 1),
         link: null,
       },
-    ].map(async (group) => ({ ...group, source: await sourceOf(group.record) })))
+    ].map(async (group) => {
+      const ids = [...new Set(group.records.map((r) => r.sourceId))];
+      const sources = await Promise.all(
+        ids.map((sourceId) => sourceOf({ sourceId }))
+      );
+      return { ...group, sources: sources.filter((s) => s !== null) };
+    }))
   ).filter((group) => group.count > 0);
   const downloads = [
     { file: "lugares.csv", label: "Lugares (CSV)", on: true },
@@ -285,6 +336,8 @@ export default async function MapaPage({
     },
     { file: "paraderos.csv", label: "Paraderos (CSV)", on: network !== null },
     { file: "paraderos.geojson", label: "Paraderos (GeoJSON)", on: network !== null },
+    { file: "carga-bip.csv", label: "Carga bip! (CSV)", on: bipNetwork !== null },
+    { file: "carga-bip.geojson", label: "Carga bip! (GeoJSON)", on: bipNetwork !== null },
     { file: "areas-verdes.csv", label: "Áreas verdes (CSV)", on: greenAreas.length > 0 },
     {
       file: "areas-verdes.geojson",
@@ -348,7 +401,7 @@ export default async function MapaPage({
                 De dónde sale cada grupo de lugares
               </h2>
               <ul className="mt-2 grid gap-x-10 md:grid-cols-2">
-                {groups.map(({ text, link, source }) => (
+                {groups.map(({ text, link, sources }) => (
                   <li key={text} className="border-t py-3">
                     <p className="text-sm">
                       {text}
@@ -364,7 +417,13 @@ export default async function MapaPage({
                         </>
                       )}
                     </p>
-                    {source && <SourceBadge source={source} className="mt-1" />}
+                    {sources.map((source) => (
+                      <SourceBadge
+                        key={source.id}
+                        source={source}
+                        className="mt-1"
+                      />
+                    ))}
                   </li>
                 ))}
               </ul>

@@ -10,6 +10,7 @@ import { photos } from "./photos";
 import { keyPlaces, places } from "./places";
 import { benefits } from "./benefits";
 import { boundary } from "./boundary";
+import { bipNetwork } from "./bip-points";
 import { busNetwork } from "./bus-network";
 import { commerce, shops } from "./commerce";
 import { financialReports } from "./financial-reports";
@@ -77,6 +78,7 @@ export const laPintanaData: CommuneData = {
   technicalNotes,
   nurseries,
   busNetwork,
+  bipNetwork,
   greenAreas,
   shops,
   commerce,

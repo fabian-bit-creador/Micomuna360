@@ -32,7 +32,7 @@ export const puenteAlto: CommuneConfig = {
     dataPage: true,
     schools: true,
     balance: true,
-    commerce: false,
+    commerce: true,
     history: false,
     community: false,
     directory: true,

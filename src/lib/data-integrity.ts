@@ -2,7 +2,7 @@ import { z } from "zod";
 
 import type { CommuneData } from "@/data/communes/types";
 import { benefitSituations } from "@/lib/benefits";
-import { findArea, insideRing } from "@/lib/maps";
+import { findArea, insideRing, metersOutside } from "@/lib/maps";
 
 /**
  * Integridad de los datos publicados.
@@ -11,6 +11,12 @@ import { findArea, insideRing } from "@/lib/maps";
  * fecha. Esta validación corre al cargar el dataset (dev, build y despliegue),
  * así que un error de datos rompe el build en vez de llegar al vecino.
  */
+
+/**
+ * Metros que una estación de Metro o tren puede quedar fuera del límite: las
+ * que están en la avenida que separa dos comunas sirven a ambas.
+ */
+const STATION_MARGIN = 60;
 
 /** Fecha YYYY-MM-DD que existe en el calendario (rechaza 2026-02-31). */
 const isoDate = z
@@ -384,7 +390,9 @@ export function validateCommuneData(
       ) {
         fail(`lugar "${place.id}" tiene coordenadas fuera del límite comunal (${lat}, ${lng})`);
       }
-      if (data.boundary && !insideRing(lat, lng, data.boundary.coordinates)) {
+      /* Una estación sobre la avenida que es límite sirve a las dos comunas. */
+      const margin = place.category === "transporte" ? STATION_MARGIN : 0;
+      if (data.boundary && metersOutside(lat, lng, data.boundary.coordinates) > margin) {
         fail(`lugar "${place.id}" cae fuera del límite comunal oficial (${lat}, ${lng})`);
       }
       if (!isDemo && !place.coordsSourceId) {
@@ -779,9 +787,20 @@ export function validateCommuneData(
         sources: [data.busNetwork!.sourceId],
       })),
     ],
+    [
+      "punto bip!",
+      (data.bipNetwork?.points ?? []).map((p) => ({
+        ...p,
+        sources: [data.bipNetwork!.sourceId],
+      })),
+    ],
   ];
+  const inMetro = new Set(
+    data.bipNetwork?.points.filter((p) => p.kind === "metro").map((p) => p.id)
+  );
   for (const [label, points] of mapPoints) {
     for (const point of points) {
+      const margin = inMetro.has(point.id) ? STATION_MARGIN : 0;
       if (mapIds.has(point.id)) fail(`${label} o lugar duplicado "${point.id}"`);
       mapIds.add(point.id);
       for (const id of point.sources) {
@@ -789,9 +808,17 @@ export function validateCommuneData(
           fail(`${label} "${point.id}" referencia la fuente inexistente "${id}"`);
         }
       }
-      if (data.boundary && !insideRing(point.lat, point.lng, data.boundary.coordinates)) {
+      if (
+        data.boundary &&
+        metersOutside(point.lat, point.lng, data.boundary.coordinates) > margin
+      ) {
         fail(`${label} "${point.id}" cae fuera del límite comunal`);
       }
+    }
+  }
+  for (const shop of data.shops) {
+    if (shop.phone && !phoneNumber.safeParse(shop.phone).success) {
+      fail(`local "${shop.id}" con un teléfono mal escrito (${shop.phone})`);
     }
   }
   for (const nursery of data.nurseries) {

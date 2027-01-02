@@ -33,7 +33,12 @@ import { foldText, telHref } from "@/lib/format";
 import { todayInChile } from "@/lib/weekdays";
 import { cn } from "@/lib/utils";
 
-import { categoryHashes, loadLayer, type MapLayer } from "./map-layers";
+import {
+  categoryHashes,
+  layerNames,
+  loadLayer,
+  type MapLayer,
+} from "./map-layers";
 import { glyphs, isSquare, type MapPlace } from "./map-shared";
 import { PlaceSheet } from "./place-sheet";
 
@@ -84,6 +89,7 @@ const categoryColors: Record<string, string> = {
   comercio: "#8a2849",
   transporte: "#17375e",
   paradero: "#17375e",
+  bip: "#17375e",
   verde: "#008300",
   comunitario: "#2a78d6",
   medioambiente: "#008300",
@@ -102,6 +108,7 @@ const categoryLabels: Record<string, string> = {
   comercio: "Comercio",
   transporte: "Metro y tren",
   paradero: "Paraderos",
+  bip: "Carga bip!",
   verde: "Áreas verdes",
 };
 
@@ -145,7 +152,7 @@ interface CommuneMapProps {
   keyPlaces?: KeyPlace[];
   /** Sectores y unidades vecinales oficiales, si la comuna los publica. */
   territory?: CommuneTerritory | null;
-  /** Capas que se descargan al elegirlas (paraderos, áreas verdes). */
+  /** Capas que se descargan al elegirlas (paraderos, carga bip!, plazas). */
   layers?: MapLayer[];
 }
 
@@ -383,8 +390,7 @@ function CommuneMapBase({
   }, [visible, position]);
 
   const filtered = active !== null || zoneId !== null || query.trim() !== "";
-  /* «paraderos», «áreas verdes». */
-  const layerName = layer ? categoryLabels[layer.category].toLowerCase() : null;
+  const layerName = layer ? layerNames[layer.category] : null;
   function clearFilters() {
     setActive(null);
     setZoneId(null);
@@ -442,7 +448,7 @@ function CommuneMapBase({
               ?.scrollIntoView({ behavior: "smooth", block: "center" });
             return;
           }
-          /* #paraderos o #areas-verdes: abre esa capa. */
+          /* #paraderos, #carga-bip o #areas-verdes: abre esa capa. */
           const target = layers.find((l) => l.hash === id);
           if (target) {
             setQuery("");

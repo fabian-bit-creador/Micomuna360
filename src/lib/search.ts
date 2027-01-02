@@ -221,7 +221,9 @@ export function buildSearchIndex(commune: CommuneConfig): SearchEntry[] {
   if (commune.features.commerce && data.shops.length > 0) {
     entries.push({
       title: "Comercio de la comuna: supermercados, farmacias y negocios",
-      description: "Los principales locales y a qué se dedican los negocios de barrio",
+      description: data.commerce
+        ? "Los principales locales y a qué se dedican los negocios de barrio"
+        : "Supermercados, bancos, farmacias y bencineras, con su dirección",
       href: `${base}/comercio`,
       group: "Comercio",
       external: false,
@@ -275,6 +277,15 @@ export function buildSearchIndex(commune: CommuneConfig): SearchEntry[] {
         title: "Paraderos y micros de la comuna",
         description: "Qué micros paran en cada paradero y cuándo llegan",
         href: `${base}/mapa#paraderos`,
+        group: "Mapa",
+        external: false,
+      });
+    }
+    if (data.bipNetwork) {
+      entries.push({
+        title: "Dónde cargar la tarjeta bip!",
+        description: `${data.bipNetwork.points.length} puntos en el mapa: negocios, supermercados y estaciones`,
+        href: `${base}/mapa#carga-bip`,
         group: "Mapa",
         external: false,
       });

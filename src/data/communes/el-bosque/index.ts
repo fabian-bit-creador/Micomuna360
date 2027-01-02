@@ -5,9 +5,12 @@ import { emptyCommuneData } from "../empty";
 import type { CommuneData } from "../types";
 import { balance } from "./balance";
 import { benefits } from "./benefits";
+import { bipNetwork } from "./bip-points";
 import { boundary } from "./boundary";
 import { busNetwork } from "./bus-network";
+import { shops } from "./commerce";
 import { graduateOutcomes } from "./graduate-outcomes";
+import { greenAreas } from "./green-areas";
 import { healthPlaces } from "./health-places";
 import { contextIndicators, enrollment } from "./indicators";
 import { keyPlaces, municipalPlaces } from "./municipal-places";
@@ -42,6 +45,9 @@ export const elBosqueData: CommuneData = {
   boundary,
   territory,
   busNetwork,
+  bipNetwork,
+  greenAreas,
+  shops,
   nurseries,
   schools,
   schoolResults,

@@ -32,6 +32,7 @@ import { communeOutline } from "@/lib/outline";
 import {
   getBusNetwork,
   getCitizenServices,
+  getCommerce,
   getCommuneBalance,
   getCommuneBoundary,
   getCommuneTerritory,
@@ -71,11 +72,12 @@ const phoneTopics: Record<PhoneCategory, string> = {
  */
 async function availableFor(commune: CommuneConfig) {
   const { features } = commune;
-  const [mapTopics, phones, balance, services] = await Promise.all([
+  const [mapTopics, phones, balance, services, commerce] = await Promise.all([
     getMapTopics(commune.id),
     getPhoneCategories(commune.id),
     getCommuneBalance(commune.id),
     getCitizenServices(commune.id),
+    getCommerce(commune.id),
   ]);
   const has = (category: CitizenService["category"]) =>
     services.some((s) => s.category === category);
@@ -153,8 +155,11 @@ async function availableFor(commune: CommuneConfig) {
     {
       title: "Comercio de la comuna",
       art: "comercio" as SectionIconName,
-      description:
-        "Supermercados, farmacias, bancos y bencineras, y a qué se dedican los negocios de barrio.",
+      description: `Supermercados, farmacias, bancos y bencineras${
+        commerce.profile
+          ? ", y a qué se dedican los negocios de barrio"
+          : ", con su dirección y cómo llegar"
+      }.`,
       href: "/comercio",
       enabled: features.commerce,
     },

@@ -4,7 +4,12 @@ import { arrivalsHref } from "@/lib/buses";
 import { shopKinds } from "@/lib/commerce";
 import { findArea } from "@/lib/maps";
 import { nurseryLevels } from "@/lib/nurseries";
-import { greenCollection, stopCollection, zoneOf } from "@/lib/open-data";
+import {
+  bipCollection,
+  greenCollection,
+  stopCollection,
+  zoneOf,
+} from "@/lib/open-data";
 import { communePhones } from "@/lib/phones";
 import {
   categoryLabels,
@@ -23,8 +28,8 @@ import type { DataSource, StreetMap } from "@/types";
  * Datos abiertos para guardar en el teléfono y usar sin internet, cada fila
  * con su fuente. Se generan en el build; la comuna de ejemplo no tiene
  * descargas porque sus datos son ficticios. El sitio usa los mismos archivos:
- * el mapa pide los paraderos y las áreas verdes recién al elegirlos, y la
- * historia, el índice de calles recién al buscar una.
+ * el mapa pide los paraderos, los puntos bip! y las áreas verdes recién al
+ * elegirlos, y la historia, el índice de calles recién al buscar una.
  */
 export const dynamicParams = false;
 
@@ -38,6 +43,8 @@ const files = [
   "comercio.csv",
   "paraderos.csv",
   "paraderos.geojson",
+  "carga-bip.csv",
+  "carga-bip.geojson",
   "areas-verdes.csv",
   "areas-verdes.geojson",
   "calles.csv",
@@ -62,6 +69,9 @@ function enabled(commune: CommuneConfig, archivo: FileName): boolean {
     case "paraderos.csv":
     case "paraderos.geojson":
       return features.realMap && data.busNetwork !== null;
+    case "carga-bip.csv":
+    case "carga-bip.geojson":
+      return features.realMap && data.bipNetwork !== null;
     case "areas-verdes.csv":
     case "areas-verdes.geojson":
       return features.realMap && data.greenAreas.length > 0;
@@ -221,13 +231,14 @@ export async function GET(
   if (archivo === "comercio.csv") {
     return new Response(
       csv([
-        ["nombre", "tipo", "direccion", "nota", "latitud", "longitud", "sector", "unidad_vecinal", ...originColumns],
+        ["nombre", "tipo", "direccion", "telefono", "nota", "latitud", "longitud", "sector", "unidad_vecinal", ...originColumns],
         ...data.shops.map((s) => {
           const zone = zoneOf(s, territory);
           return [
             s.name,
             shopKinds[s.kind].one,
             s.address,
+            s.phone,
             s.note,
             s.lat,
             s.lng,
@@ -268,6 +279,35 @@ export async function GET(
             ...origin(sources.get(network.sourceId)),
           ];
         }),
+      ]),
+      { headers: headers("text/csv; charset=utf-8") }
+    );
+  }
+
+  const bip = data.bipNetwork;
+  const bipPlaces =
+    bip && bipCollection(bip, territory, sources.get(bip.sourceId));
+  if (bipPlaces && archivo === "carga-bip.geojson") {
+    return new Response(JSON.stringify(bipPlaces), {
+      headers: headers("application/geo+json; charset=utf-8"),
+    });
+  }
+  if (bip && bipPlaces && archivo === "carga-bip.csv") {
+    return new Response(
+      csv([
+        ["nombre", "tipo", "direccion", "horario", "servicios", "latitud", "longitud", "sector", "unidad_vecinal", ...originColumns],
+        ...bipPlaces.features.map(({ properties: p, geometry }) => [
+          p.nombre,
+          p.tipo,
+          p.direccion,
+          p.horario,
+          p.servicios,
+          geometry.coordinates[1],
+          geometry.coordinates[0],
+          p.sector,
+          p.unidad_vecinal,
+          ...origin(sources.get(bip.sourceId)),
+        ]),
       ]),
       { headers: headers("text/csv; charset=utf-8") }
     );

@@ -585,6 +585,89 @@ const registry = {
     notes:
       "Datos © colaboradores de OpenStreetMap, licencia ODbL, consulta del 2027-01-02. Cada lugar cita su objeto en el respaldo y se contrastó con la dirección que publica la institución.",
   },
+  "osm-areas-verdes": {
+    institution: "OpenStreetMap",
+    pageName: "Plazas y parques en OpenStreetMap",
+    description:
+      "Plazas y parques con nombre que han dibujado los voluntarios de este mapa abierto.",
+    featured: false,
+    url: "https://www.openstreetmap.org/",
+    publishedAt: null,
+    verifiedAt: "2027-01-02",
+    status: "verificado",
+    validUntil: "2027-07-02",
+    notes:
+      "Datos © colaboradores de OpenStreetMap, licencia ODbL, copia del 2027-01-02. Solo áreas con nombre y de uso público; no es un catastro municipal: puede faltar una plaza o llamarse distinto en el barrio.",
+  },
+  "osm-comercio": {
+    institution: "OpenStreetMap",
+    pageName: "Comercio y servicios en OpenStreetMap",
+    description:
+      "Farmacias, bancos, supermercados y correos que han anotado los voluntarios de este mapa abierto.",
+    featured: false,
+    url: "https://www.openstreetmap.org/",
+    publishedAt: null,
+    verifiedAt: "2027-01-02",
+    status: "verificado",
+    validUntil: "2027-07-02",
+    notes:
+      "Datos © colaboradores de OpenStreetMap, licencia ODbL, copia del 2027-01-02. Se usa solo donde no hay un registro oficial que se pueda consultar. No se publica lo que nadie ha modificado ahí desde antes de 2022. Las direcciones de Jumbo y de Santa Isabel de Plazuela Independencia son las del buscador de locales de cada cadena.",
+  },
+  "cl-metro-bip": {
+    institution: "Metro de Santiago",
+    pageName: "Puntos de carga de la tarjeta bip!",
+    description:
+      "Listas oficiales de dónde se carga la tarjeta bip!: estaciones, Centros bip!, supermercados y negocios de barrio.",
+    featured: false,
+    url: "https://datos.gob.cl/dataset/90791ab0-5a62-4a07-8bb9-251df7b1d858",
+    publishedAt: "2026-12-30",
+    verifiedAt: "2027-01-02",
+    status: "verificado",
+    validUntil: "2027-07-02",
+    notes:
+      "Cinco listas del 2026-12-30 (licencia CC0). La comuna se decide por el punto y no por la columna del archivo, que trae errores. No se publica el nombre de los almacenes, que suele ser el de su dueño. Las direcciones que no calzan con su punto quedan fuera y anotadas en el respaldo.",
+  },
+  "cl-cne-bencinas": {
+    institution: "Comisión Nacional de Energía",
+    pageName: "Bencina en Línea",
+    description:
+      "Lista oficial de las bencineras del país, con los precios que informa cada una.",
+    featured: false,
+    url: "https://www.bencinaenlinea.cl/",
+    publishedAt: null,
+    verifiedAt: "2027-01-02",
+    status: "verificado",
+    validUntil: "2027-07-02",
+    notes:
+      "Se usa solo la lista de estaciones. Los precios cambian todas las semanas: no se copian, se enlaza a la página. La ficha de cada estación trae datos personales de sus representantes y no se consulta.",
+  },
+  "cl-minsal-farmacias": {
+    institution: "Ministerio de Salud",
+    pageName: "Busca tu farmacia",
+    description:
+      "Buscador oficial de farmacias de turno, de urgencia, móviles y municipales de cada comuna.",
+    featured: false,
+    url: "https://seremienlinea.minsal.cl/asdigital/index.php?mfarmacias",
+    publishedAt: null,
+    verifiedAt: "2027-01-02",
+    status: "verificado",
+    validUntil: "2027-07-02",
+    notes:
+      "Solo se enlaza: los turnos cambian todos los días. Las páginas «Farmacias de turno» de minsal.cl y de Salud Responde abren, pero sin la lista.",
+  },
+  "cl-mtt-revision": {
+    institution: "Ministerio de Transportes y Telecomunicaciones",
+    pageName: "Plantas de revisión técnica",
+    description:
+      "Plantas autorizadas para la revisión técnica, con su dirección y teléfono.",
+    featured: false,
+    url: "https://www.prt.cl/",
+    publishedAt: null,
+    verifiedAt: "2027-01-02",
+    status: "verificado",
+    validUntil: "2027-07-02",
+    notes: null,
+  },
   /* Beneficios, empleo y transparencia */
   "cl-chileatiende": {
     institution: "ChileAtiende (Gobierno de Chile)",
@@ -1024,7 +1107,12 @@ export function baseSources(communeCode: string): DataSource[] {
       "cl-ide-limites",
       "cl-mds-unidades-vecinales",
       "dtpm-gtfs",
+      "cl-metro-bip",
       "osm-lugares",
+      "osm-areas-verdes",
+      "osm-comercio",
+      "cl-cne-bencinas",
+      "cl-mtt-revision",
       "cl-minsal-establecimientos",
       "cl-mineduc-directorio",
       "cl-mineduc-matricula",

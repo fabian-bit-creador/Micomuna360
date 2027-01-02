@@ -673,11 +673,33 @@ export interface BusNetwork {
   stops: BusStop[];
 }
 
+/** Dónde se carga la tarjeta bip!. */
+export type BipKind = "metro" | "centro" | "supermercado" | "punto";
+
+export interface BipPoint {
+  id: string;
+  kind: BipKind;
+  /** Nombre del tipo de lugar o de la cadena; nunca el de un almacén, que
+      suele ser el de su dueño. */
+  name: string;
+  address: string;
+  /** Horario, si Metro lo publica. */
+  hours: string | null;
+  lat: number;
+  lng: number;
+}
+
+/** Lugares donde cargar la tarjeta bip!, según Metro de Santiago. */
+export interface BipNetwork {
+  sourceId: string;
+  points: BipPoint[];
+}
+
 /** Plaza, parque u otra área verde. */
 export interface GreenArea {
   id: string;
   name: string;
-  /** Superficie dibujada en la capa oficial, en metros cuadrados. */
+  /** Superficie dibujada en la capa de origen, en metros cuadrados. */
   areaM2: number;
   /** Partes separadas que comparten el nombre. */
   parts: number;
@@ -696,13 +718,14 @@ export type ShopKind =
   | "revision"
   | "servicio";
 
-/** Local comercial o de servicios del registro municipal. */
+/** Local comercial o de servicios, con la fuente que lo registra. */
 export interface Shop {
   id: string;
   kind: ShopKind;
   name: string;
   address: string | null;
   note: string | null;
+  phone?: string;
   lat: number;
   lng: number;
   sourceId: string;

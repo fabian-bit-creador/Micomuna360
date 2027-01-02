@@ -50,6 +50,7 @@ export function emptyCommuneData(): CommuneData {
     technicalNotes: [],
     nurseries: [],
     busNetwork: null,
+    bipNetwork: null,
     greenAreas: [],
     shops: [],
     commerce: null,

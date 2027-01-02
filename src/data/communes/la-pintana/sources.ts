@@ -489,6 +489,7 @@ export const sources: DataSource[] = [
       "Versión que rige desde el 2026-12-26 hasta el 2027-01-31: 391 paraderos dentro de la comuna y 59 recorridos. Los horarios no se publican: cada paradero enlaza a «¿Cuándo llega?» de Red. El archivo no informa accesibilidad de los paraderos. Respaldo en docs/fuentes/la-pintana-paraderos-2026-12.",
   }),
   ...nationalSources(
+    "cl-metro-bip",
     "cl-agencia-simce",
     "cl-mineduc-rendimiento",
     "cl-mineduc-paes",

@@ -120,7 +120,7 @@ export function communeNav(commune: CommuneConfig): NavItem[] {
       title: "Comercio",
       href: `${base}/comercio`,
       icon: "comercio",
-      description: "Supermercados, farmacias, bancos y negocios de barrio",
+      description: "Supermercados, farmacias, bancos y bencineras",
       enabled: commune.features.commerce,
     },
     {

@@ -74,6 +74,27 @@ export function insideRing(
   return inside;
 }
 
+/** Metros que un punto queda fuera de un anillo [lat, lng]; 0 si está dentro. */
+export function metersOutside(
+  lat: number,
+  lng: number,
+  ring: [number, number][]
+): number {
+  if (insideRing(lat, lng, ring)) return 0;
+  /* A escala de una comuna basta medir en un plano. */
+  const kx = 111_320 * Math.cos((lat * Math.PI) / 180);
+  const ky = 110_574;
+  let nearest = Infinity;
+  for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
+    const [ax, ay] = [(ring[j][1] - lng) * kx, (ring[j][0] - lat) * ky];
+    const [dx, dy] = [(ring[i][1] - lng) * kx - ax, (ring[i][0] - lat) * ky - ay];
+    const length = dx * dx + dy * dy;
+    const t = length ? Math.min(1, Math.max(0, -(ax * dx + ay * dy) / length)) : 0;
+    nearest = Math.min(nearest, Math.hypot(ax + t * dx, ay + t * dy));
+  }
+  return nearest;
+}
+
 /** Primera área (sector o unidad vecinal) que contiene el punto, si hay. */
 export function findArea<T extends { ring: [number, number][] }>(
   { lat, lng }: { lat: number; lng: number },

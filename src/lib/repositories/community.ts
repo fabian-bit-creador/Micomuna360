@@ -4,10 +4,13 @@ import {
   type CommuneTerritory,
   type TerritoryArea,
 } from "@/data/communes";
+import { nationalSource } from "@/data/national/sources";
 import type {
+  BipNetwork,
   BusNetwork,
   CommerceProfile,
   CommuneHistory,
+  DataSource,
   GreenArea,
   Nursery,
   Organization,
@@ -75,17 +78,38 @@ export async function getBusNetwork(
   return getCommuneData(communeId).busNetwork;
 }
 
+/** Dónde cargar la tarjeta bip! (null si no hay datos). */
+export async function getBipNetwork(
+  communeId: string
+): Promise<BipNetwork | null> {
+  return getCommuneData(communeId).bipNetwork;
+}
+
 /** Plazas, parques y otras áreas verdes, de mayor a menor. */
 export async function getGreenAreas(communeId: string): Promise<GreenArea[]> {
   return [...getCommuneData(communeId).greenAreas];
 }
 
-/** Locales del registro municipal y patentes por rubro y sector. */
+/** Locales de la comuna y, si se conocen, sus patentes por rubro y sector. */
 export async function getCommerce(
   communeId: string
 ): Promise<{ shops: Shop[]; profile: CommerceProfile | null }> {
   const data = getCommuneData(communeId);
   return { shops: [...data.shops], profile: data.commerce };
+}
+
+/**
+ * Lo que cambia a diario y por eso se enlaza en vez de copiarse: las farmacias
+ * de turno y el precio de la bencina.
+ */
+export async function getCommerceLinks(): Promise<{
+  pharmacies: DataSource;
+  fuel: DataSource;
+}> {
+  return {
+    pharmacies: nationalSource("cl-minsal-farmacias"),
+    fuel: nationalSource("cl-cne-bencinas"),
+  };
 }
 
 /** Hitos, etapas y censos, con el dibujo de sus calles. */
