@@ -66,6 +66,32 @@ export const nationalBenefits: BenefitOrientation[] = [
     icon: "HeartHandshake",
     sourceId: "cl-chileatiende",
   },
+  {
+    id: "ben-contribuciones-mayor",
+    title: "No pagar contribuciones por la casa donde vives",
+    summary:
+      "Desde 2027, las personas de 65 años o más pueden pedir la exención completa de las contribuciones de su vivienda principal, con su estacionamiento y bodega.",
+    institution: "Servicio de Impuestos Internos",
+    triggers: ["adulto_mayor"],
+    scope: "nacional",
+    requirements: [
+      "Tener 65 años o más. Si los cumples durante 2027, cuenta desde enero.",
+      "Estar al día en las contribuciones del año anterior y en el derecho de aseo.",
+      "Ser dueño de al menos la mitad de la propiedad, o de un 25 % si la heredaste de tu cónyuge o conviviente civil.",
+      "Que al menos la mitad de la propiedad se use como vivienda.",
+    ],
+    how: "Con una declaración jurada en el sitio del SII o en una de sus oficinas. Se presenta una sola vez.",
+    notices: [
+      {
+        text: "La declaración se presenta hasta el 30 de junio de 2027",
+        until: "2027-06-30",
+      },
+    ],
+    url: "https://www.chileatiende.gob.cl/fichas/148767-exencion-de-contribuciones-para-la-vivienda-principal-de-personas-de-65-anos-o-mas",
+    searchHint: null,
+    icon: "Home",
+    sourceId: "cl-ca-contribuciones",
+  },
 
   // ── Niños y niñas a cargo ─────────────────────────────────────────────
   {
@@ -386,6 +412,32 @@ export const nationalBenefits: BenefitOrientation[] = [
     searchHint: null,
     icon: "Home",
     sourceId: "cl-minvu-vivienda",
+  },
+  {
+    id: "ben-deudas-municipales",
+    title: "Deudas municipales sin intereses ni multas",
+    summary:
+      "Si debes aseo, patentes o permisos de circulación de 2023, 2024 o 2025, una ley te permite pagar solo la deuda original con su reajuste.",
+    institution: "Tu municipalidad",
+    triggers: ["vivienda_servicios", "emprendimiento"],
+    scope: "nacional",
+    requirements: [
+      "Presentar una solicitud escrita en la municipalidad donde está la deuda, que diga qué quieres regularizar.",
+      "Pagar dentro de 12 meses desde que te la aprueben, o de 36 si es aseo. Puedes pedir cuotas.",
+      "Si no pagas a tiempo, vuelven los intereses y las multas.",
+    ],
+    how: "Pregunta en tu municipalidad cómo ingresar la solicitud y qué papeles piden. Responden en 30 días hábiles.",
+    notices: [
+      {
+        text: "Se puede pedir hasta el 30 de noviembre de 2027",
+        until: "2027-11-30",
+      },
+    ],
+    hideAfter: "2027-11-30",
+    url: "https://www.bcn.cl/leychile/navegar?idNorma=1229250",
+    searchHint: "Está en el artículo décimo transitorio de la ley.",
+    icon: "Scale",
+    sourceId: "bcn-ley-21850",
   },
 
   // ── Salud ─────────────────────────────────────────────────────────────

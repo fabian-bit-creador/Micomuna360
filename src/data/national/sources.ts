@@ -892,6 +892,33 @@ const registry = {
     validUntil: "2027-07-02",
     notes: null,
   },
+  "cl-ca-contribuciones": {
+    institution: "ChileAtiende",
+    pageName: "Exención de contribuciones para la vivienda principal",
+    description:
+      "Requisitos y plazos para las personas de 65 años o más, según el Servicio de Impuestos Internos.",
+    featured: false,
+    url: "https://www.chileatiende.gob.cl/fichas/148767-exencion-de-contribuciones-para-la-vivienda-principal-de-personas-de-65-anos-o-mas",
+    publishedAt: null,
+    verifiedAt: "2027-01-02",
+    status: "verificado",
+    validUntil: "2027-07-02",
+    notes: null,
+  },
+  "bcn-ley-21850": {
+    institution: "Biblioteca del Congreso Nacional",
+    pageName: "Ley 21.850, artículo décimo transitorio",
+    description:
+      "Permite regularizar deudas municipales de 2023 a 2025 sin intereses ni multas.",
+    featured: false,
+    url: "https://www.bcn.cl/leychile/navegar?idNorma=1229250",
+    publishedAt: "2026-10-17",
+    verifiedAt: "2027-01-02",
+    status: "verificado",
+    validUntil: null,
+    notes:
+      "El plazo para pedirlo corre doce meses desde el 1 de diciembre de 2026 (primer día del mes subsiguiente a la publicación).",
+  },
   "cl-minvu-vivienda": {
     institution: "Ministerio de Vivienda y Urbanismo",
     pageName: "Beneficios de vivienda",
@@ -980,6 +1007,8 @@ export function benefitSources(): DataSource[] {
     "cl-ca-pbsi",
     "cl-ca-discapacidad-menores",
     "cl-ca-cuidadora",
+    "cl-ca-contribuciones",
+    "bcn-ley-21850",
     "cl-minvu-vivienda",
   );
 }
