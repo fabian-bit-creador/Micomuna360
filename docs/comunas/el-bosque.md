@@ -34,16 +34,15 @@ transparencia.
 - **Juzgado**: José Domingo Gómez 342 según la municipalidad; OpenStreetMap
   tenía una dirección anterior (Heliotropos 0342).
 - **Beca Municipal**: la ficha es de 2023; se muestra con aviso.
+- **Presupuesto 2026** ($41.925.388.000), usado en el comparador: Fabián lo
+  confirmó en el documento el 2027-01-02. El informe está en
+  `https://www.municipalidadelbosque.cl/wp-content/uploads/2026/07/4ab_Informe-Presupuesto-2026.pdf`
+  (página 6), que no responde desde nuestro entorno; por eso la cifra se había
+  leído en el texto que indexó un buscador. Coincide con la que leyó Diego
+  Quintana el 2026-11-14.
 
 ## Pendiente
 
-- **Presupuesto 2026** ($41.925.388.000), usado en el comparador: el informe
-  está en
-  `https://www.municipalidadelbosque.cl/wp-content/uploads/2026/07/4ab_Informe-Presupuesto-2026.pdf`,
-  que no respondió desde nuestro entorno. La cifra sale del texto de la página
-  6 que indexó un buscador y coincide con la que leyó Diego Quintana el
-  2026-11-14. **Antes de publicar la comuna, abrir el PDF desde Chile y
-  confirmarla.**
 - **Enlaces por abrir desde Chile**: los cinco pagos y formularios de
   `ww14.e-com.cl`, `elbosquedigital.cl` (búsqueda de deudas de aseo) y
   `elbosqueonline.cl` no respondieron desde nuestro entorno. Son los que enlaza
@@ -67,4 +66,4 @@ Lo común a las tres comunas está en `procedencia.md`.
 | Lugares | Los 7, con la misma dirección, y el horario de la municipalidad | 55 lugares. El CESFAM Haydée López atiende en una ubicación temporal y la ficha lo dice | — | 8.ª Compañía de Bomberos, sin dirección publicada |
 | Puntos del mapa | Los siete coinciden (a menos de 25 m) | Los de salud llevan ahora la fuente del Ministerio | — | CECOSF Villa 4 de Septiembre; Seguridad y Convivencia |
 | Fotos | Gran Avenida y Centro Cívico Cultural | La del Centro Cívico aparece en su ficha. Se suman 3 estaciones | — | Fotos de los CESFAM |
-| Finanzas | Presupuesto 2026 y su documento | Se suman las cuentas de 2023 a 2025 | — | Abrir el PDF y confirmar la cifra |
+| Finanzas | Presupuesto 2026 y su documento | Se suman las cuentas de 2023 a 2025 | — | — |

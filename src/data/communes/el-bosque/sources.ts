@@ -290,7 +290,7 @@ export const sources: DataSource[] = [
     status: "verificado",
     validUntil: "2027-04-02",
     notes:
-      "El sitio municipal no deja descargar el archivo desde nuestro entorno. La cifra sale del texto de la página 6 que indexó un buscador: sus seis partes suman exactamente el total, y es la misma que leyó Diego Quintana el 14-11-2026. Falta abrir el PDF y confirmarla a la vista antes de publicar la comuna.",
+      "Cifra confirmada en el documento el 02-01-2027. Nuestro entorno no puede descargar el archivo: primero se leyó en el texto de la página 6 que indexó un buscador, donde sus seis partes suman exactamente el total. Es la misma que leyó Diego Quintana el 14-11-2026.",
   },
   ...sheets.map(
     ([slug, pageName, description]): DataSource => ({
