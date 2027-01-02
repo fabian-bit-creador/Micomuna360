@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 
 import { isDraft, listPublicCommunes } from "@/config/communes";
+import { publicSections } from "@/config/sections";
 import { siteUrl } from "@/config/site";
 import {
   financesIndexable,
@@ -44,30 +45,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 0.9,
     });
 
-    const sections: [boolean, string, number][] = [
-      [features.services, "servicios", 0.9],
-      [features.benefits, "beneficios", 0.9],
-      [features.sports, "deportes", 0.8],
-      [features.directory && !features.realMap, "directorio", 0.8],
-      [features.transparency, "transparencia", 0.8],
-      [features.news, "noticias", 0.8],
-      [features.events, "actividades", 0.8],
-      [features.procedures, "tramites", 0.8],
-      [features.phones, "telefonos", 0.8],
-      [features.dataPage, "datos", 0.6],
-      [features.schools, "colegios", 0.8],
-      [features.schools, "colegios/comparar", 0.7],
-      [features.schools, "colegios/ranking", 0.7],
-      [features.balance, "balance", 0.7],
-      [features.commerce, "comercio", 0.8],
-      [features.history, "historia", 0.8],
-      [features.community, "comunidad", 0.7],
-      [features.community, "comunidad/organizaciones", 0.6],
-      [features.reports, "reportar", 0.6],
-      [features.realMap, "mapa", 0.8],
-    ];
-    for (const [enabled, path, priority] of sections) {
-      if (!enabled) continue;
+    for (const { path, priority } of publicSections(commune)) {
       entries.push({
         url: `${base}/${path}`,
         lastModified,
