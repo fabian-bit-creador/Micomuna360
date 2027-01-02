@@ -11,7 +11,7 @@ export const puenteAlto: CommuneConfig = {
   region: "Región Metropolitana",
   code: "13201",
   status: "activa",
-  editorial: "borrador",
+  editorial: "publicada",
   isDemo: false,
   tagline:
     "Trámites, beneficios, colegios, salud, lugares y cifras de la comuna, con fuente y fecha.",

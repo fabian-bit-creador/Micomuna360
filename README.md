@@ -12,11 +12,11 @@ Sitio: <https://micomuna360.cl>
 El proyecto usa un solo conjunto de páginas para todas las comunas. Cada
 comuna tiene su configuración y su propio conjunto de datos:
 
-- **La Pintana** (`/la-pintana`): comuna publicada, con información pública
-  real y verificada.
-- **Puente Alto, San Ramón y El Bosque**: en borrador. Se revisan en la vista
-  previa y no existen en producción hasta que se aprueben. Qué tiene y qué le
-  falta a cada una: `docs/comunas/`.
+- **La Pintana** (`/la-pintana`) y **Puente Alto** (`/puente-alto`): comunas
+  publicadas, con información pública real y verificada.
+- **San Ramón y El Bosque**: en borrador. Se revisan en la vista previa y no
+  existen en producción hasta que se aprueben. Qué tiene y qué le falta a cada
+  una: `docs/comunas/`.
 - **Los Aromos** (`/los-aromos`): comuna de ejemplo con datos ficticios,
   usada para probar funcionalidades. No aparece en el portal ni en los menús;
   se abre por su URL y cada página indica que sus datos son ficticios.

@@ -17,13 +17,13 @@ indicadores) con la fuente y la fecha de verificación de cada dato. El
 
 ## Estado actual
 
-- **La Pintana** (`/la-pintana`): comuna publicada, con datos públicos
-  reales y verificados. Cada dato referencia una fuente de
-  `src/data/communes/la-pintana/sources.ts`.
-- **Puente Alto, San Ramón y El Bosque**: en borrador
-  (`editorial: "borrador"`). Se ven completas en la vista previa y en producción
-  no existen, ni por su URL. Publicar una es cambiar esa palabra, y lo decide
-  Fabián. Decisiones y pendientes de cada una en `docs/comunas/`.
+- **La Pintana** (`/la-pintana`) y **Puente Alto** (`/puente-alto`, desde el
+  2027-01-02): comunas publicadas, con datos públicos reales y verificados. Cada
+  dato referencia una fuente de `src/data/communes/<comuna>/sources.ts`.
+- **San Ramón y El Bosque**: en borrador (`editorial: "borrador"`). Se ven
+  completas en la vista previa y en producción no existen, ni por su URL.
+  Publicar una es cambiar esa palabra, y lo decide Fabián. Decisiones y
+  pendientes de cada comuna en `docs/comunas/`.
 - **Los Aromos** (`/los-aromos`): comuna de ejemplo con datos ficticios,
   usada como laboratorio de funcionalidades. Sus datos se mantienen separados
   de los reales y queda fuera de la navegación pública (`listPublicCommunes`

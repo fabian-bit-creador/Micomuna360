@@ -7,15 +7,14 @@ El resumen de lo hecho y lo pendiente está en `docs/estado-2026-10.md`.
 
 La Pintana está publicada con servicios, beneficios, deportes, agenda,
 teléfonos, directorio, mapa, transparencia e indicadores, todo con fuente y
-fecha. El sitio no usa
-cuentas ni base de datos: las páginas se generan desde los datasets del
-repositorio y se regeneran cada hora.
+fecha. Puente Alto se sumó el 2027-01-02, y con ella el comparador de finanzas.
+El sitio no usa cuentas ni base de datos: las páginas se generan desde los
+datasets del repositorio y se regeneran cada hora.
 
-**Puente Alto, San Ramón y El Bosque** están listas para revisión en la vista
-previa (2027-01-02), como borradores: no existen en producción hasta que Fabián
-lo apruebe. Con dos comunas publicadas aparece además el comparador de
-finanzas. Qué tiene y qué le falta a cada una está en `docs/comunas/`, y los
-pasos para la siguiente, en `docs/nueva-comuna.md`.
+**San Ramón y El Bosque** están listas para revisión en la vista previa, como
+borradores: no existen en producción hasta que Fabián lo apruebe. Qué tiene y
+qué le falta a cada comuna está en `docs/comunas/`, y los pasos para la
+siguiente, en `docs/nueva-comuna.md`.
 
 Lo que falta para ser una plataforma «con funciones reales» son las cosas en
 que el vecino **aporta** algo (una corrección, un negocio, un reporte) y

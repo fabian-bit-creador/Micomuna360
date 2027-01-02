@@ -1,6 +1,6 @@
 # Puente Alto
 
-Estado editorial: **borrador** (se ve solo en la vista previa). Código 13201.
+Estado editorial: **publicada** el 2027-01-02. Código 13201.
 Fuentes de la comuna en `src/data/communes/puente-alto/sources.ts`; respaldos
 en `docs/fuentes/puente-alto-2027-01/`.
 
