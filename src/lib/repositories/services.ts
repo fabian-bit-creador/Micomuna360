@@ -5,6 +5,7 @@ import {
   type SectionPhotos,
   type SectionSources,
 } from "@/data/communes";
+import { currentBenefits } from "@/lib/benefits";
 import { communePhones } from "@/lib/phones";
 import { todayInChile } from "@/lib/sources";
 import type {
@@ -38,11 +39,12 @@ export async function getCitizenServices(
   return [...getCommuneData(communeId).services];
 }
 
-/** Orientaciones de beneficios para el orientador ciudadano. */
+/** Orientaciones de beneficios vigentes hoy, con su próxima fecha. */
 export async function getBenefitOrientations(
-  communeId: string
+  communeId: string,
+  now: Date = new Date()
 ): Promise<BenefitOrientation[]> {
-  return [...getCommuneData(communeId).benefits];
+  return currentBenefits(getCommuneData(communeId).benefits, now);
 }
 
 /** Escuelas y talleres deportivos de la comuna. */

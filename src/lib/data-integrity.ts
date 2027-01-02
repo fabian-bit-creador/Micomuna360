@@ -1,6 +1,7 @@
 import { z } from "zod";
 
 import type { CommuneData } from "@/data/communes/types";
+import { benefitSituations } from "@/lib/benefits";
 import { findArea, insideRing } from "@/lib/maps";
 
 /**
@@ -243,7 +244,16 @@ const benefitSchema = z.object({
   title: z.string().min(1),
   summary: z.string().min(1),
   institution: z.string().min(1),
-  triggers: z.array(z.string()),
+  triggers: z.array(z.enum(benefitSituations.map((s) => s.id))),
+  scope: z.enum(["municipal", "nacional"]),
+  requirements: z.array(z.string().min(1)).optional(),
+  how: z.string().min(1).nullish(),
+  notices: z
+    .array(z.object({ text: z.string().min(1), until: isoDate }))
+    .optional(),
+  hideAfter: isoDate.nullish(),
+  phone: z.string().min(1).nullish(),
+  placeId: z.string().min(1).nullish(),
   url: httpsUrl,
   icon: z.string().min(1),
   sourceId: z.string().min(1),
@@ -446,6 +456,19 @@ export function validateCommuneData(
     }
   }
 
+  const placeIds = new Set(data.places.map((p) => p.id));
+  for (const dup of duplicates(data.benefits.map((b) => b.id))) {
+    fail(`beneficio con id repetido: ${dup}`);
+  }
+  for (const benefit of data.benefits) {
+    if (!benefit.always && benefit.triggers.length === 0) {
+      fail(`beneficio "${benefit.id}" no se mostraría nunca: no tiene situaciones`);
+    }
+    if (benefit.placeId && !placeIds.has(benefit.placeId)) {
+      fail(`beneficio "${benefit.id}" referencia el lugar inexistente "${benefit.placeId}"`);
+    }
+  }
+
   for (const indicator of data.contextIndicators) {
     const result = contextIndicatorSchema.safeParse(indicator);
     if (!result.success) {
@@ -527,7 +550,6 @@ export function validateCommuneData(
     }
   }
 
-  const placeIds = new Set(data.places.map((p) => p.id));
   for (const dup of duplicates(data.sportsPrograms.map((p) => p.id))) {
     fail(`programa deportivo con id repetido: ${dup}`);
   }
@@ -1075,6 +1097,8 @@ export function validateCommuneData(
 /**
  * Las comunas comparten páginas, no datos: un mismo id en dos comunas es casi
  * siempre una fila copiada de la otra, y se mezclarían al cambiar de comuna.
+ * Los trámites quedan fuera: su id nombra el trámite («svc-omil») y es el mismo
+ * en todas; una fila copiada se delata por su fuente, que no existiría aquí.
  */
 export function validateSeparation(communes: Record<string, CommuneData>): void {
   const owner = new Map<string, string>();
@@ -1088,7 +1112,6 @@ export function validateSeparation(communes: Record<string, CommuneData>): void 
       data.streetMarkets,
       data.greenAreas,
       data.phones,
-      data.services,
       data.events,
       data.photos,
     ].flat();

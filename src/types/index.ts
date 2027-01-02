@@ -310,6 +310,17 @@ export interface ServiceGuide {
   warnings: string[];
 }
 
+/** Situación del hogar que el vecino marca en el orientador. */
+export type BenefitSituation =
+  | "adulto_mayor"
+  | "ninos"
+  | "estudiantes"
+  | "empleo"
+  | "emprendimiento"
+  | "vivienda_servicios"
+  | "salud"
+  | "discapacidad";
+
 /**
  * Orientación sobre un beneficio o programa al que una persona podría
  * postular según su situación.
@@ -324,10 +335,30 @@ export interface BenefitOrientation {
   /** Qué es, en lenguaje ciudadano. */
   summary: string;
   institution: string;
-  /** Situaciones que hacen relevante esta orientación. */
-  triggers: string[];
+  /** Situaciones que hacen relevante esta orientación (`benefitSituations`). */
+  triggers: BenefitSituation[];
   /** true: se muestra siempre, sin importar las respuestas. */
   always?: boolean;
+  /**
+   * «municipal»: lo entrega la municipalidad de la comuna. Los del Estado
+   * («nacional») son iguales en todo el país y se escriben una sola vez, en
+   * `src/data/national/benefits.ts`.
+   */
+  scope: "municipal" | "nacional";
+  /** Condiciones principales, como las publica la ficha oficial. */
+  requirements?: string[];
+  /** Dónde y cómo se pide. */
+  how?: string | null;
+  /**
+   * Fechas útiles para el vecino, en orden. Se muestra la primera que no ha
+   * pasado; `until` es el último día en que sirve (AAAA-MM-DD).
+   */
+  notices?: { text: string; until: string }[];
+  /** Último día en que la tarjeta tiene sentido; después se oculta sola. */
+  hideAfter?: string | null;
+  /** Solo en los municipales: a quién llamar y dónde queda. */
+  phone?: string | null;
+  placeId?: string | null;
   url: string;
   /** Qué buscar cuando el enlace lleva a un catálogo y no a la ficha. */
   searchHint?: string | null;

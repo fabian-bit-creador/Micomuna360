@@ -647,6 +647,264 @@ const registry = {
     validUntil: "2027-03-20",
     notes: null,
   },
+  /* Fichas de beneficios del Estado (src/data/national/benefits.ts) */
+  "cl-ca-pgu": {
+    institution: "ChileAtiende",
+    pageName: "Pensión Garantizada Universal (PGU)",
+    description:
+      "Requisitos y forma de pedir la pensión que se entrega desde los 65 años.",
+    featured: false,
+    url:
+      "https://www.chileatiende.gob.cl/fichas/102077-pension-garantizada-universal-pgu",
+    publishedAt: "2026-09-24",
+    verifiedAt: "2027-01-02",
+    status: "verificado",
+    validUntil: "2027-07-02",
+    notes:
+      "El tope de la pensión base y el monto se reajustan en febrero: no se copian, se enlaza a la ficha.",
+  },
+  "cl-ca-suf": {
+    institution: "ChileAtiende",
+    pageName: "Subsidio Familiar (SUF)",
+    description:
+      "Requisitos y documentos del subsidio mensual por niñas, niños y adolescentes a cargo.",
+    featured: false,
+    url: "https://www.chileatiende.gob.cl/fichas/33112-subsidio-familiar-suf",
+    publishedAt: "2026-10-19",
+    verifiedAt: "2027-01-02",
+    status: "verificado",
+    validUntil: "2027-07-02",
+    notes: null,
+  },
+  "cl-ca-bono-ninez": {
+    institution: "ChileAtiende",
+    pageName: "Bono Extraordinario de Apoyo a la Niñez",
+    description: "Quiénes reciben el bono por una vez y desde cuándo se paga.",
+    featured: false,
+    url:
+      "https://www.chileatiende.gob.cl/fichas/149907-bono-extraordinario-de-apoyo-a-la-ninez",
+    publishedAt: "2026-12-29",
+    verifiedAt: "2027-01-02",
+    status: "verificado",
+    validUntil: "2027-03-31",
+    notes:
+      "Pago único, desde el 13 de enero de 2027. También por quienes nazcan hasta el 15 de septiembre de 2027: por eso la tarjeta se oculta recién después.",
+  },
+  "cl-ca-aporte-familiar": {
+    institution: "ChileAtiende",
+    pageName: "Aporte Familiar Permanente (ex Bono Marzo)",
+    description: "Quiénes reciben el aporte anual y cómo consultarlo.",
+    featured: false,
+    url:
+      "https://www.chileatiende.gob.cl/fichas/38913-aporte-familiar-permanente-ex-bono-marzo",
+    publishedAt: "2026-02-16",
+    verifiedAt: "2027-01-02",
+    status: "verificado",
+    validUntil: "2027-02-28",
+    notes:
+      "La ficha aún describe el pago de 2026. Revisar en febrero, cuando publiquen el de 2027.",
+  },
+  "cl-ca-tne": {
+    institution: "ChileAtiende",
+    pageName: "Tarjeta Nacional Estudiantil (TNE)",
+    description: "Quiénes pueden pedir la tarjeta y cómo se obtiene.",
+    featured: false,
+    url:
+      "https://www.chileatiende.gob.cl/fichas/10314-tarjeta-nacional-estudiantil-tne",
+    publishedAt: "2026-12-07",
+    verifiedAt: "2027-01-02",
+    status: "verificado",
+    validUntil: "2027-07-02",
+    notes: null,
+  },
+  "cl-ca-beca-presidente": {
+    institution: "ChileAtiende",
+    pageName: "Beca Presidente de la República (BPR)",
+    description:
+      "Requisitos y plazos de la beca para estudiantes de enseñanza media.",
+    featured: false,
+    url:
+      "https://www.chileatiende.gob.cl/fichas/2086-beca-presidente-de-la-republica-bpr",
+    publishedAt: "2026-11-30",
+    verifiedAt: "2027-01-02",
+    status: "verificado",
+    validUntil: "2027-01-29",
+    notes:
+      "Postulación y renovación 2027: del 1 de diciembre de 2026 al 29 de enero de 2027, 12:00.",
+  },
+  "cl-ca-seguro-cesantia": {
+    institution: "ChileAtiende",
+    pageName: "Seguro de Cesantía",
+    description: "Quiénes están cubiertos y cómo se cobra el seguro.",
+    featured: false,
+    url: "https://www.chileatiende.gob.cl/fichas/62932-seguro-de-cesantia",
+    publishedAt: "2026-06-22",
+    verifiedAt: "2027-01-02",
+    status: "verificado",
+    validUntil: "2027-07-02",
+    notes: null,
+  },
+  "cl-ca-sue": {
+    institution: "ChileAtiende",
+    pageName: "Subsidio Unificado al Empleo (SUE)",
+    description:
+      "Requisitos del subsidio que reemplaza al Bono al Trabajo de la Mujer y al Subsidio al Empleo Joven.",
+    featured: false,
+    url:
+      "https://www.chileatiende.gob.cl/fichas/147323-subsidio-unificado-al-empleo-sue",
+    publishedAt: "2026-10-05",
+    verifiedAt: "2027-01-02",
+    status: "verificado",
+    validUntil: "2027-07-02",
+    notes: "Ley 21.808. Rige desde el 1 de octubre de 2026.",
+  },
+  "cl-ca-fosis": {
+    institution: "ChileAtiende",
+    pageName: "Programa Emprendamos Semilla",
+    description:
+      "Requisitos y plazos del programa de FOSIS para negocios pequeños.",
+    featured: false,
+    url:
+      "https://www.chileatiende.gob.cl/fichas/9341-programa-emprendamos-semilla",
+    publishedAt: "2026-07-30",
+    verifiedAt: "2027-01-02",
+    status: "verificado",
+    validUntil: "2027-07-02",
+    notes:
+      "Revisar cuando abra la convocatoria 2027 (la de 2026 cerró el 30 de abril).",
+  },
+  "cl-ca-agua": {
+    institution: "ChileAtiende",
+    pageName: "Subsidio al pago del agua potable y alcantarillado",
+    description:
+      "Requisitos y cobertura del subsidio que se pide en la municipalidad.",
+    featured: false,
+    url:
+      "https://www.chileatiende.gob.cl/fichas/51314-subsidio-al-pago-del-consumo-de-agua-potable-y-servicio-de-alcantarillado",
+    publishedAt: "2026-01-06",
+    verifiedAt: "2027-01-02",
+    status: "verificado",
+    validUntil: "2027-07-02",
+    notes: null,
+  },
+  "cl-ca-luz": {
+    institution: "ChileAtiende",
+    pageName: "Subsidio Eléctrico",
+    description: "Requisitos y fechas del descuento en la cuenta de la luz.",
+    featured: false,
+    url: "https://www.chileatiende.gob.cl/fichas/124375-subsidio-electrico",
+    publishedAt: "2026-12-23",
+    verifiedAt: "2027-01-02",
+    status: "verificado",
+    validUntil: "2027-03-01",
+    notes:
+      "Sexta convocatoria: cerró el 23 de diciembre de 2026; resultados el 1 de marzo de 2027.",
+  },
+  "cl-ca-arriendo": {
+    institution: "ChileAtiende",
+    pageName: "Subsidio de arriendo de vivienda",
+    description:
+      "Requisitos del aporte mensual para arrendar y fechas de sus llamados.",
+    featured: false,
+    url:
+      "https://www.chileatiende.gob.cl/fichas/29888-subsidio-de-arriendo-de-vivienda",
+    publishedAt: "2026-12-03",
+    verifiedAt: "2027-01-02",
+    status: "verificado",
+    validUntil: "2027-07-02",
+    notes:
+      "Las fechas y condiciones del llamado para personas mayores o con discapacidad salen de la ficha 53223, del 9 de octubre de 2026.",
+  },
+  "cl-ca-copago-cero": {
+    institution: "ChileAtiende",
+    pageName: "Copago Cero de Fonasa",
+    description: "Qué atenciones son gratuitas en la red pública de salud.",
+    featured: false,
+    url: "https://www.chileatiende.gob.cl/fichas/9793-copago-cero-de-fonasa",
+    publishedAt: "2026-07-13",
+    verifiedAt: "2027-01-02",
+    status: "verificado",
+    validUntil: "2027-07-02",
+    notes: null,
+  },
+  "cl-ca-discapacidad": {
+    institution: "ChileAtiende",
+    pageName: "Registro Nacional de la Discapacidad (RND)",
+    description: "Cómo inscribirse y a qué beneficios da acceso.",
+    featured: false,
+    url:
+      "https://www.chileatiende.gob.cl/fichas/3349-registro-nacional-de-la-discapacidad-rnd",
+    publishedAt: "2026-05-07",
+    verifiedAt: "2027-01-02",
+    status: "verificado",
+    validUntil: "2027-07-02",
+    notes: null,
+  },
+  "cl-ca-ayudas-tecnicas": {
+    institution: "ChileAtiende",
+    pageName: "Programa de Ayudas Técnicas Regular",
+    description: "Requisitos y plazos del financiamiento de SENADIS.",
+    featured: false,
+    url:
+      "https://www.chileatiende.gob.cl/fichas/140696-programa-de-ayudas-tecnicas-regular",
+    publishedAt: "2026-12-09",
+    verifiedAt: "2027-01-02",
+    status: "verificado",
+    validUntil: "2027-02-09",
+    notes: "Convocatoria 2027: del 5 de enero al 9 de febrero.",
+  },
+  "cl-ca-pbsi": {
+    institution: "ChileAtiende",
+    pageName: "Pensión Básica Solidaria de Invalidez (PBSI)",
+    description: "Requisitos y forma de pedir la pensión de invalidez.",
+    featured: false,
+    url:
+      "https://www.chileatiende.gob.cl/fichas/5178-pension-basica-solidaria-de-invalidez-pbsi",
+    publishedAt: "2026-07-21",
+    verifiedAt: "2027-01-02",
+    status: "verificado",
+    validUntil: "2027-07-02",
+    notes: null,
+  },
+  "cl-ca-discapacidad-menores": {
+    institution: "ChileAtiende",
+    pageName: "Subsidio de Discapacidad para menores de 18 años",
+    description:
+      "Requisitos del pago mensual para niñas, niños y adolescentes con discapacidad severa.",
+    featured: false,
+    url:
+      "https://www.chileatiende.gob.cl/fichas/43187-subsidio-de-discapacidad-para-menores-de-18-anos",
+    publishedAt: "2026-03-18",
+    verifiedAt: "2027-01-02",
+    status: "verificado",
+    validUntil: "2027-07-02",
+    notes: null,
+  },
+  "cl-ca-cuidadora": {
+    institution: "ChileAtiende",
+    pageName: "Persona cuidadora",
+    description: "Cómo obtener la credencial y en qué instituciones sirve.",
+    featured: false,
+    url: "https://www.chileatiende.gob.cl/fichas/112779-persona-cuidadora",
+    publishedAt: "2026-01-15",
+    verifiedAt: "2027-01-02",
+    status: "verificado",
+    validUntil: "2027-07-02",
+    notes: null,
+  },
+  "cl-minvu-vivienda": {
+    institution: "Ministerio de Vivienda y Urbanismo",
+    pageName: "Beneficios de vivienda",
+    description:
+      "Programas para comprar, construir, arrendar o mejorar una vivienda.",
+    featured: false,
+    url: "https://www.minvu.gob.cl/beneficio/vivienda/",
+    publishedAt: null,
+    verifiedAt: "2027-01-02",
+    status: "verificado",
+    validUntil: "2027-07-02",
+    notes: null,
+  },
   "cl-portal-transparencia": {
     institution: "Consejo para la Transparencia",
     pageName: "Portal de Transparencia del Estado",
@@ -699,6 +957,31 @@ export function nationalSource(
   local: Partial<Pick<DataSource, "url" | "notes">> = {},
 ): DataSource {
   return { id, ...registry[id], ...local };
+}
+
+/** Las fuentes que citan los beneficios del Estado (`nationalBenefits`). */
+export function benefitSources(): DataSource[] {
+  return nationalSources(
+    "cl-ca-pgu",
+    "cl-ca-suf",
+    "cl-ca-bono-ninez",
+    "cl-ca-aporte-familiar",
+    "cl-ca-tne",
+    "cl-ca-beca-presidente",
+    "cl-ca-seguro-cesantia",
+    "cl-ca-sue",
+    "cl-ca-fosis",
+    "cl-ca-agua",
+    "cl-ca-luz",
+    "cl-ca-arriendo",
+    "cl-ca-copago-cero",
+    "cl-ca-discapacidad",
+    "cl-ca-ayudas-tecnicas",
+    "cl-ca-pbsi",
+    "cl-ca-discapacidad-menores",
+    "cl-ca-cuidadora",
+    "cl-minvu-vivienda",
+  );
 }
 
 /**
@@ -758,6 +1041,7 @@ export function baseSources(communeCode: string): DataSource[] {
       "cl-sence",
       "cl-sercotec",
     ),
+    ...benefitSources(),
   ];
 }
 

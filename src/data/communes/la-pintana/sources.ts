@@ -1,4 +1,5 @@
 import {
+  benefitSources,
   communeReportSource,
   nationalSource,
   nationalSources,
@@ -743,6 +744,7 @@ export const sources: DataSource[] = [
     "cl-sercotec",
     "cl-consejo-transparencia",
   ),
+  ...benefitSources(),
   {
     id: "lp-transparencia-directa",
     institution: "Municipalidad de La Pintana",
