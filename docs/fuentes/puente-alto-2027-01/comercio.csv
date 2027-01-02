@@ -1,0 +1,158 @@
+codigo,rubro,nombre,direccion,telefono,nota,lat,lng,editado
+osm-n2158118972,supermercado,Tottus,Mall Plaza Tobalaba,,,-33.570420,-70.556305,2023-04-28
+osm-n2410387944,supermercado,Jumbo,Avenida Concha y Toro N° 3854,,,-33.571199,-70.584835,2024-07-13
+osm-n312090416,supermercado,Mall Chino,,,,-33.614788,-70.591619,2019-05-10
+osm-n312090484,supermercado,Santa Isabel,,,,-33.601922,-70.579100,2024-12-12
+osm-n312300679,supermercado,Jumbo,Plaza Puente,,,-33.611643,-70.576616,2024-12-12
+osm-n3362741578,supermercado,Almacen Ancud,Pasaje Quellón N° 4106,,,-33.628488,-70.626503,2024-06-18
+osm-n355352149,supermercado,Unimarc,,,,-33.580701,-70.581043,2022-07-31
+osm-n4472218091,supermercado,Zona de Quesos,,,,-33.582135,-70.601614,2026-09-30
+osm-n4613283971,supermercado,Catalina,Avenida Las Nieves Oriente,,,-33.593348,-70.571214,2017-01-31
+osm-w1217642810,supermercado,Espacio Urbano Puente Alto,,,Centro comercial,-33.600666,-70.576314,
+osm-w1301022449,supermercado,Unimarc,Centro Comercial Las Vizcachas,,,-33.598833,-70.518079,2024-07-13
+osm-w1303985790,supermercado,Centro Comercial Las Vizcachas,Caletera Camino a San José de Maipo N° 6195,,Centro comercial,-33.598745,-70.518067,
+osm-w1303985805,supermercado,Arauco Express El Peñon,,,Centro comercial,-33.597271,-70.509943,
+osm-w131014311,supermercado,Mayorista 10,Avenida Concha y Toro N° 4115,,,-33.568313,-70.582939,2024-10-26
+osm-w1311577630,supermercado,Patio Ciudad del Este,Avenida Diego Portales N° 6303,,Centro comercial,-33.559846,-70.551592,
+osm-w1313426710,supermercado,Alto México,,,Centro comercial,-33.586757,-70.562903,
+osm-w1382327328,supermercado,Vivo Outlet Parque Los Toros,,,Centro comercial,-33.570038,-70.581035,
+osm-w169473991,supermercado,Vega Mercado,,,,-33.549143,-70.566171,2012-06-29
+osm-w274716994,supermercado,Unimarc,,,,-33.590250,-70.555944,2024-09-10
+osm-w28119410,supermercado,Plaza Puente,,,Centro comercial,-33.611833,-70.576293,
+osm-w281398829,supermercado,Supermercado Mayorista 10,Avenida Gabriela Oriente N° 0651,,,-33.577666,-70.573650,2022-08-21
+osm-w30359872,supermercado,Mall Plaza Tobalaba,Avenida Camilo Henríquez N° 3296,,Centro comercial,-33.569179,-70.557552,
+osm-w306739287,supermercado,Mayorista 10,Avenida México N° 1915,,,-33.592897,-70.559174,2025-01-07
+osm-w330405536,supermercado,Tottus,"Open Plaza Puente Alto, Avenida Concha y Toro N° 1477",,,-33.596701,-70.576715,2020-06-22
+osm-w446365692,supermercado,Supermercado Alvi,Avenida Concha y Toro,,,-33.581594,-70.582589,2025-02-02
+osm-w447273081,supermercado,Paseo Concha y Toro,,,Centro comercial,-33.611207,-70.575368,
+osm-w500268914,supermercado,Santa Isabel,Arauco Express El Peñon,,,-33.597227,-70.509571,2024-07-13
+osm-w638079450,supermercado,Tu Hogar,,,,-33.617830,-70.615613,2023-06-10
+osm-w818502525,supermercado,Open Plaza Puente Alto,Avenida Concha y Toro,,Centro comercial,-33.597033,-70.577161,
+osm-w835875015,supermercado,Alvi,Avenida Eyzaguirre N° 2909,,,-33.616000,-70.609614,2022-01-29
+walmart-203,supermercado,LIDER HIPER PUENTE ALTO,Avenida Concha y Toro N° 1149,,,-33.599686,-70.576012,
+walmart-210,supermercado,LIDER EXPRESS NONATO COO,Nonato Coo N° 3108,,,-33.580685,-70.569611,
+walmart-214,supermercado,LIDER EXPRESS PUENTE ALTO,Avenida México N° 1598,,,-33.594540,-70.559158,
+walmart-222,supermercado,LIDER HIPER CORDILLERA,Avenida Los Toros N° 5441,,,-33.567219,-70.557426,
+walmart-247,supermercado,LIDER EXPRESS CIUDAD DEL ESTE,Avenida Diego Portales N° 6303,,,-33.560165,-70.548363,
+walmart-294,supermercado,ACUENTA EYZAGUIRRE ORIENTE,Avenida Eyzaguirre N° 1951,,,-33.609257,-70.539711,
+walmart-300,supermercado,ACUENTA GABRIELA,Avenida Gabriela Poniente N° 03960,,,-33.581970,-70.605972,
+walmart-324,supermercado,LIDER EXPRESS JOSÉ LUIS COO,José Luis Coo N° 0158,,,-33.608650,-70.574112,
+walmart-371,supermercado,LIDER EXPRESS JUAN DE DIOS MALEBRÁN,Alcalde Juan de Dios Malebrán N° 1750,,,-33.595387,-70.590363,
+walmart-406,supermercado,LIDER EXPRESS CAMILO HENRIQUEZ,Avenida Camilo Henríquez N° 1045-A,,,-33.589924,-70.541412,
+osm-n1240942551,banco,BCI,"Mall Plaza Tobalaba, Avenida Camilo Henríquez N° 3296",,,-33.569925,-70.557857,2026-07-18
+osm-n1240942552,banco,Banco Estado,,,,-33.569992,-70.554328,2025-02-26
+osm-n1240960901,banco,Banco Estado Express,,,,-33.601504,-70.578944,2025-08-28
+osm-n14023378137,banco,Itaú,Mall Plaza Tobalaba,,,-33.567999,-70.557151,2026-07-18
+osm-n14023378138,banco,Banco de Chile,Mall Plaza Tobalaba,,,-33.568110,-70.557058,2026-07-18
+osm-n14023378139,banco,Banco Estado,Mall Plaza Tobalaba,,,-33.568020,-70.557562,2026-07-18
+osm-n14023378154,banco,Banco Santander,Mall Plaza Tobalaba,,,-33.569964,-70.558218,2026-07-18
+osm-n1514240768,banco,Banco Estado,"Espacio Urbano Puente Alto, Avenida Concha y Toro N° 1149",,,-33.599235,-70.576577,2024-11-06
+osm-n2939346831,banco,Banco Falabella,,,,-33.568714,-70.557082,2023-04-28
+osm-n312298688,banco,BCI,,,,-33.607501,-70.573720,2023-12-11
+osm-n3765729634,banco,Banco Estado Express,Avenida Eyzaguirre N° 3965,,,-33.618339,-70.625779,2023-08-10
+osm-n4441359239,banco,Detacoop,,,,-33.605564,-70.576219,2025-08-28
+osm-n4444114920,banco,Banco Falabella,Manuel Rodríguez,,,-33.609884,-70.575080,2021-08-03
+osm-n4444303330,banco,Banco Estado Express,,,,-33.608762,-70.575892,2025-08-28
+osm-n495576278,banco,Banco Estado Express,Manuel Rodríguez,,,-33.609938,-70.575349,2025-08-28
+osm-n725314222,banco,Itaú,"Espacio Urbano Puente Alto, Avenida Concha y Toro N° 1149",,,-33.599447,-70.576526,2025-08-28
+osm-n725314223,banco,Banco Santander,,,,-33.601228,-70.578055,2025-08-28
+osm-w447090509,banco,Scotiabank,José Manuel Balmaceda N° 323,,,-33.608823,-70.574968,2021-09-21
+osm-w447101151,banco,Banco Santander,,,,-33.608304,-70.576510,2024-12-12
+osm-w447101156,banco,Banco de Chile,,,,-33.609956,-70.576070,2021-09-21
+osm-w447104182,banco,Banco Estado,,,,-33.611195,-70.575832,2021-09-21
+osm-n12050426462,servicio,Starken,,,,-33.574458,-70.555822,2024-07-13
+osm-n12290670209,servicio,Starken,Avenida Los Toros,,,-33.569004,-70.582937,2024-10-26
+osm-n1240942508,servicio,Correos de Chile,"Mall Plaza Tobalaba, Avenida Camilo Henríquez N° 3296",,,-33.570210,-70.557426,2026-07-18
+osm-n13104565987,servicio,Starken,Espacio Urbano Puente Alto,,,-33.599550,-70.575352,2025-08-28
+osm-n318383701,servicio,Correos de Chile,,,,-33.609448,-70.576709,2025-08-28
+osm-n3893997433,servicio,Chilexpress,"Mall Plaza Tobalaba, Avenida Camilo Henríquez N° 3692",,,-33.570293,-70.557338,2026-07-18
+osm-n4022536788,servicio,Chilexpress,"Espacio Urbano Puente Alto, Avenida Concha y Toro N° 1149",,,-33.599523,-70.576153,2025-08-28
+osm-n4558537792,servicio,Correos de Chile,,,,-33.607670,-70.573347,2021-09-21
+osm-w447273085,servicio,Chilexpress,,,,-33.611518,-70.575239,2025-08-28
+osm-n1019362106,farmacia,SalcoBrand,Avenida Concha y Toro N° 3854,,,-33.571482,-70.584996,2024-08-04
+osm-n1019362551,farmacia,Cruz Verde,Avenida Concha y Toro N° 3854,,,-33.571423,-70.584537,2024-08-04
+osm-n12290670208,farmacia,Cruz Verde,,,,-33.569015,-70.583147,2024-10-26
+osm-n1246245854,farmacia,Farmacia San Lázaro,Avenida Sargento Menadier N° 848,,,-33.617732,-70.583887,2024-06-18
+osm-n12714128999,farmacia,Cruz Verde,Centro Comercial Las Vizcachas,,,-33.598616,-70.518035,2025-03-30
+osm-n12723568844,farmacia,Cruz Verde,,,,-33.580363,-70.569254,2025-04-02
+osm-n12978968445,farmacia,Shalom,,,,-33.577884,-70.608010,2026-02-19
+osm-n13104593111,farmacia,SalcoBrand,,,,-33.610237,-70.575658,2025-08-28
+osm-n13396060296,farmacia,Farmacias Ahumada,Vivo Outlet Parque Los Toros,,,-33.570396,-70.582748,2025-12-22
+osm-n13396105301,farmacia,Cruz Verde,Vivo Outlet Parque Los Toros,,,-33.570356,-70.582431,2025-12-22
+osm-n13396105302,farmacia,SalcoBrand,Vivo Outlet Parque Los Toros,,,-33.570436,-70.583112,2025-12-22
+osm-n13396105305,farmacia,Farmacias del Dr. Simi,Vivo Outlet Parque Los Toros,,,-33.570712,-70.582052,2025-12-22
+osm-n14023378135,farmacia,Farmacias Ahumada,Mall Plaza Tobalaba,,,-33.570137,-70.556025,2026-07-18
+osm-n14023378136,farmacia,Cruz Verde,Mall Plaza Tobalaba,,,-33.570552,-70.556491,2026-07-18
+osm-n14023378145,farmacia,Farmacias del Dr. Simi,Mall Plaza Tobalaba,,,-33.568463,-70.557874,2026-07-18
+osm-n14023378148,farmacia,SalcoBrand,Mall Plaza Tobalaba,,,-33.568618,-70.557930,2026-07-18
+osm-n14023378157,farmacia,Cruz Verde,Mall Plaza Tobalaba,,,-33.570002,-70.557592,2026-07-18
+osm-n14023378158,farmacia,Farmacias del Dr. Simi,Mall Plaza Tobalaba,,,-33.570115,-70.557514,2026-07-18
+osm-n14023397806,farmacia,Cruz Verde,,,,-33.567268,-70.557728,2026-07-18
+osm-n14023397807,farmacia,Farmacias Ahumada,,,,-33.567463,-70.557740,2026-07-18
+osm-n1806326775,farmacia,Cruz Verde,"Patio Ciudad del Este, Avenida Diego Portales N° 6303",,,-33.559840,-70.551548,2024-08-27
+osm-n1814315304,farmacia,SalcoBrand,,,,-33.557709,-70.559153,2019-11-06
+osm-n2056430758,farmacia,Farmacia Olímpica,Avenida Concha y Toro,,,-33.599556,-70.578483,2025-08-28
+osm-n2394681394,farmacia,Farmacia Los Paltos,,,,-33.582172,-70.600941,2024-12-12
+osm-n2831437605,farmacia,Doctor Simi,,,,-33.578997,-70.582266,2024-10-26
+osm-n2834026801,farmacia,Salud Farma,Avenida Concha y Toro,,,-33.580914,-70.581024,2025-02-02
+osm-n318271242,farmacia,Farmacia Roubillard,,,,-33.609141,-70.576177,2021-09-21
+osm-n3702280527,farmacia,Cruz Verde,Arauco Express El Peñon,,,-33.597264,-70.509864,2024-07-13
+osm-n388029201,farmacia,Farmacia Estrella,,,,-33.610228,-70.575964,2024-07-26
+osm-n4432991314,farmacia,Farmacias Habana,Avenida Luis Matte Larraín,,,-33.585642,-70.567967,2021-03-04
+osm-n4436664827,farmacia,Farmacias Ahumada,"Espacio Urbano Puente Alto, Avenida Concha y Toro N° 1149",,,-33.599523,-70.576667,2024-11-06
+osm-n4441016129,farmacia,Santa Marta,Avenida Juanita,,,-33.629402,-70.612239,2022-02-18
+osm-n4441062015,farmacia,Santa Marta,Avenida Juanita,,,-33.620540,-70.612958,2022-02-27
+osm-n4441173938,farmacia,Central de Homeopatía Hahnemann,,,,-33.609181,-70.574709,2021-09-21
+osm-n4441173939,farmacia,Farmacias del Dr. Simi,,,,-33.609159,-70.574552,2021-09-21
+osm-n4441337996,farmacia,Farmacias Vita,,,,-33.605517,-70.576363,2025-08-28
+osm-n4441413608,farmacia,SalcoBrand,,,,-33.609114,-70.575712,2025-08-28
+osm-n4442627528,farmacia,Farmacia Fullfarma,Coquimbo,,,-33.589982,-70.585548,2024-12-12
+osm-n4442753450,farmacia,Farmacia Netfarma,Avenida Luis Matte Larraín,,,-33.588085,-70.599067,2024-12-12
+osm-n4442862890,farmacia,Farmacia Solidaria,,,,-33.609704,-70.574781,2021-09-21
+osm-n4442862892,farmacia,Farmacia Roubillard,,,,-33.609358,-70.574863,2025-08-28
+osm-n4442862900,farmacia,Farmacias del Dr. Simi,,,,-33.608135,-70.575168,2021-09-21
+osm-n4442924656,farmacia,Farmacias Ahumada,,,,-33.607283,-70.576492,2021-09-21
+osm-n4442967444,farmacia,Cruz Verde,,,,-33.610059,-70.575973,2021-09-21
+osm-n4442994024,farmacia,Farmacias Knop,,,,-33.611365,-70.575677,2021-09-21
+osm-n4442994029,farmacia,Farmacias del Dr. Ahorro,,,,-33.611511,-70.575653,2021-09-21
+osm-n4442994037,farmacia,Farmacias Ahumada,Plaza Puente,,,-33.612033,-70.575561,2025-08-28
+osm-n4444409293,farmacia,Farmacia Galenica,,,,-33.610420,-70.575635,2021-09-21
+osm-n4444409304,farmacia,Farmacias Unidas,,,,-33.610711,-70.575515,2025-08-28
+osm-n4444409356,farmacia,Farmacias del Dr. Simi,,,,-33.611931,-70.575311,2021-09-21
+osm-n4444604133,farmacia,Farmacias Netfarma,Avenida Ejército Libertador,,,-33.627887,-70.590157,2024-12-12
+osm-n4477795686,farmacia,Farmacias del Dr. Simi,Avenida Concha y Toro,,,-33.569867,-70.584115,2024-07-13
+osm-n565540653,farmacia,Cruz Verde,,,,-33.601223,-70.579075,2022-10-29
+osm-n867951721,farmacia,SalcoBrand,Avenida Concha y Toro N° 3779,,,-33.572550,-70.582642,2024-10-26
+osm-n867952951,farmacia,SalcoBrand,"Mall Plaza Tobalaba, Avenida Camilo Henríquez N° 3296",,,-33.570171,-70.557253,2026-07-18
+osm-n896707294,farmacia,SalcoBrand,,,,-33.595231,-70.590410,2019-11-15
+osm-n9972938845,farmacia,Cruz Verde,,,,-33.591047,-70.541527,2022-08-23
+osm-w446422077,farmacia,Farmacia Fenix Puente Alto,San Pedro N° 848,,,-33.623427,-70.584544,2025-08-21
+osm-w447101153,farmacia,Cruz Verde,,,,-33.608825,-70.576252,2021-09-21
+cne-1975,bencinera,ABASTIBLE,avenida eyzaguirre 2816,,Solo gas vehicular,-33.616258,-70.608010,
+cne-1976,bencinera,Gasco Autogas,eyzaguirre 1064,,Solo gas vehicular,-33.614195,-70.587126,
+cne-1978,bencinera,COPEC,Concha y Toro 0316,,,-33.616877,-70.574220,
+cne-1979,bencinera,COPEC,Avenida Concha y Toro 865,,,-33.602449,-70.576762,
+cne-1980,bencinera,COPEC,Avenida Concha y Toro 05,,,-33.612502,-70.575466,
+cne-1981,bencinera,COPEC,Santa Rosa 25,,,-33.618354,-70.626184,
+cne-1982,bencinera,COPEC,Avenida México 3193,,,-33.580156,-70.563249,
+cne-1983,bencinera,COPEC,Gabriela 1482,,,-33.581845,-70.598826,
+cne-1984,bencinera,COPEC,Camilo Henriquez 4583,,,-33.557936,-70.559118,
+cne-1985,bencinera,COPEC,Avenida Concha y Toro 3919,,,-33.569603,-70.583258,
+cne-1989,bencinera,COPEC,EYZAGUIRRE 2436,,,-33.615855,-70.602911,
+cne-1990,bencinera,COPEC,Avenida Gabriela 3950,,,-33.582319,-70.606518,
+cne-1991,bencinera,Sin Bandera,Avda Nonato Coo 3161,,,-33.580394,-70.568545,
+cne-1992,bencinera,ARAMCO,Camilo Henriquez 3674,,,-33.567297,-70.555294,
+cne-1993,bencinera,ARAMCO,Concha Y Toro 555,,,-33.606243,-70.576065,
+cne-1994,bencinera,ARAMCO,Avenida Troncal San Francisco 3050,,,-33.582153,-70.568367,
+cne-1995,bencinera,SHELL,Diego Portales 6303,,,-33.560073,-70.549149,
+cne-1996,bencinera,SHELL,Avenida Gabriela Mistral 3881,,,-33.583047,-70.607436,
+cne-1997,bencinera,SHELL,Avenida Concha y Toro 696,,,-33.605059,-70.577084,
+cne-1998,bencinera,SHELL,Av. Eyzaguirre 02509,,,-33.611138,-70.545668,
+cne-1999,bencinera,SHELL,Camilo Henriquez 3160,,,-33.571132,-70.555551,
+cne-2000,bencinera,SHELL,Camilo Henriquez 4443,,,-33.561931,-70.555551,
+cne-2001,bencinera,SHELL,Eyzaguirre 1310,,,-33.614655,-70.591342,
+cne-2002,bencinera,APM,Santa Rosa 801,,,-33.611193,-70.626324,
+cne-2228,bencinera,Petroprix,Avenida Camino a San José del Maipo 61952,,,-33.598369,-70.520361,
+cne-2236,bencinera,COPEC,Av. San Carlos Sur 02125,,,-33.595492,-70.547464,
+prt-b-1332,revision,REV. TÉCNICAS SAN DÁMASO S.A.,Av. Eyzaguirre N°3649,2 2882 1832,,-33.618082,-70.621000,
+prt-b-1333,revision,REV. TÉCNICAS SAN DÁMASO S.A.,"Avda. Santa Rosa N° 659-685, Lotes L1 y L2, Las Azaleas, Sector 3",2 2882 1824,,-33.611799,-70.625914,

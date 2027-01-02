@@ -1,8 +1,8 @@
 import type { Place } from "@/types";
 
 /**
- * Estaciones de Metro y tren dentro de Puente Alto, según el programa
- * oficial de DTPM (GTFS del 2026-12-26). El programa no trae direcciones.
+ * Estaciones de Metro y tren de Puente Alto, según el programa oficial de
+ * DTPM (GTFS del 2026-12-26). El programa no trae direcciones.
  * Archivo generado por docs/fuentes/generadores/paraderos.py: no se edita a
  * mano.
  */
@@ -11,7 +11,7 @@ export const stations: Place[] = [
     id: "pa-estacion-eco",
     name: "Metro Elisa Correa",
     category: "transporte",
-    description: "Estación de la Línea 4 del Metro, con acceso para silla de ruedas.",
+    description: "Estación de la Línea 4 del Metro, con acceso para silla de ruedas. Entradas: centro comercial y Avenida Elisa Correa Sanfuentes.",
     address: null,
     sectorId: null,
     schedule: null,
@@ -26,7 +26,7 @@ export const stations: Place[] = [
     id: "pa-estacion-hsr",
     name: "Metro Hospital Sótero del Río",
     category: "transporte",
-    description: "Estación de la Línea 4 del Metro, con acceso para silla de ruedas.",
+    description: "Estación de la Línea 4 del Metro, con acceso para silla de ruedas. Entradas: Avenida Concha y Toro (oriente y poniente).",
     address: null,
     sectorId: null,
     schedule: null,
@@ -41,7 +41,7 @@ export const stations: Place[] = [
     id: "pa-estacion-lme",
     name: "Metro Las Mercedes",
     category: "transporte",
-    description: "Estación de la Línea 4 del Metro, con acceso para silla de ruedas.",
+    description: "Estación de la Línea 4 del Metro, con acceso para silla de ruedas. Entradas: Avenida Concha y Toro (oriente y poniente).",
     address: null,
     sectorId: null,
     schedule: null,
@@ -56,7 +56,7 @@ export const stations: Place[] = [
     id: "pa-estacion-ppa",
     name: "Metro Plaza de Puente Alto",
     category: "transporte",
-    description: "Estación de la Línea 4 del Metro, con acceso para silla de ruedas.",
+    description: "Estación de la Línea 4 del Metro, con acceso para silla de ruedas. Entradas: Avenida Concha y Toro, Balmaceda, José Luis Coo y Manuel Rodríguez.",
     address: null,
     sectorId: null,
     schedule: null,
@@ -71,7 +71,7 @@ export const stations: Place[] = [
     id: "pa-estacion-pin",
     name: "Metro Protectora de la Infancia",
     category: "transporte",
-    description: "Estación de la Línea 4 del Metro, con acceso para silla de ruedas.",
+    description: "Estación de la Línea 4 del Metro, con acceso para silla de ruedas. Entradas: Avenida Concha y Toro y Ángel Pimentel Oriente.",
     address: null,
     sectorId: null,
     schedule: null,

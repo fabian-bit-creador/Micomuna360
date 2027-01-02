@@ -1,8 +1,8 @@
 import type { Place } from "@/types";
 
 /**
- * Estaciones de Metro y tren dentro de El Bosque, según el programa
- * oficial de DTPM (GTFS del 2026-12-26). El programa no trae direcciones.
+ * Estaciones de Metro y tren de El Bosque, según el programa oficial de
+ * DTPM (GTFS del 2026-12-26). El programa no trae direcciones.
  * Archivo generado por docs/fuentes/generadores/paraderos.py: no se edita a
  * mano.
  */
@@ -11,7 +11,7 @@ export const stations: Place[] = [
     id: "eb-estacion-cm",
     name: "Metro Copa Lo Martínez",
     category: "transporte",
-    description: "Estación de la Línea 2 del Metro, con acceso para silla de ruedas.",
+    description: "Estación de la Línea 2 del Metro, con acceso para silla de ruedas. Entrada: Avenida Lo Martínez.",
     address: null,
     sectorId: null,
     schedule: null,
@@ -26,7 +26,7 @@ export const stations: Place[] = [
     id: "eb-estacion-eb",
     name: "Metro El Bosque",
     category: "transporte",
-    description: "Estación de la Línea 2 del Metro, con acceso para silla de ruedas.",
+    description: "Estación de la Línea 2 del Metro, con acceso para silla de ruedas. Entrada: Ernesto Riquelme.",
     address: null,
     sectorId: null,
     schedule: null,
@@ -53,10 +53,25 @@ export const stations: Place[] = [
     sourceId: "dtpm-gtfs",
   },
   {
+    id: "eb-estacion-pi",
+    name: "Metro Hospital El Pino",
+    category: "transporte",
+    description: "Estación de la Línea 2 del Metro, en el límite de la comuna, con acceso para silla de ruedas. Entradas: Avenida Lo Blanco y Avenida Padre Hurtado.",
+    address: null,
+    sectorId: null,
+    schedule: null,
+    phone: null,
+    icon: "TrainFront",
+    lat: -33.582685,
+    lng: -70.67676,
+    coordsSourceId: "dtpm-gtfs",
+    sourceId: "dtpm-gtfs",
+  },
+  {
     id: "eb-estacion-ob",
     name: "Metro Observatorio",
     category: "transporte",
-    description: "Estación de la Línea 2 del Metro, con acceso para silla de ruedas.",
+    description: "Estación de la Línea 2 del Metro, con acceso para silla de ruedas. Entrada: Avenida Observatorio.",
     address: null,
     sectorId: null,
     schedule: null,

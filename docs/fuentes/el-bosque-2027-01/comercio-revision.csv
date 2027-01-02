@@ -1,0 +1,54 @@
+codigo,rubro,nombre,direccion,nota,lat,lng,revisado,motivo
+osm-n2313310841,supermercado,Alvi,Montoya,,,,no,"Parece el mismo local que osm-w1054331636, a 115 m"
+osm-n4515636055,supermercado,Distribuidora de Harina El Bosque,Avenida Padre Hurtado,,,,no,No es un supermercado
+osm-w1054331636,supermercado,Alvi,Gran Avenida José Miguel Carrera,,,,si,
+osm-w1228036219,supermercado,Mayorista Naranjo,Avenida Observatorio,,,,si,Calle más cercana: OpenStreetMap no trae la dirección
+osm-w1308693444,supermercado,Santa Isabel,Gran Avenida José Miguel Carrera N° 9863,,,,si,
+osm-w168523162,supermercado,Arauco El Bosque,,Centro comercial,,,no,Es el mismo centro comercial que osm-w438636807
+osm-w168523166,supermercado,Tottus,"Arauco El Bosque, Gran Avenida José Miguel Carrera N° 10375",,,,si,
+osm-w438636807,supermercado,Arauco El Bosque,Gran Avenida José Miguel Carrera N° 10375,Centro comercial,,,si,Dirección de sus locales en OpenStreetMap
+osm-w601901771,supermercado,Unimarc,Gran Avenida José Miguel Carrera N° 13125,,,,si,
+walmart-215,supermercado,Híper Líder,Ernesto Riquelme N° 69,,,,si,
+walmart-301,supermercado,SuperBodega aCuenta,Avenida Lo Martínez N° 919 (ex 645),,,,si,
+osm-n6538845578,banco,Banco Falabella,"Arauco El Bosque, Gran Avenida José Miguel Carrera N° 10375",,,,si,
+osm-w1223093508,banco,Banco Bci,Avenida Comodoro Arturo Merino Benítez,,,,si,
+osm-w455128808,banco,BancoEstado,Gran Avenida José Miguel Carrera,,,,si,Calle más cercana: OpenStreetMap no trae la dirección
+osm-w455401378,banco,Capual (cooperativa de ahorro),Gran Avenida José Miguel Carrera N° 10456,,,,si,
+osm-n10767444576,servicio,Correos de Chile,Gran Avenida José Miguel Carrera N° 10226,,,,si,
+osm-n6538845580,servicio,Chilexpress,"Arauco El Bosque, Gran Avenida José Miguel Carrera N° 10375",,,,si,
+osm-n9784310525,servicio,Starken,Gran Avenida José Miguel Carrera N° 10750,,,,si,
+osm-n9784310526,servicio,Pullman Go,Gran Avenida José Miguel Carrera N° 10782,,,,no,"Venta de pasajes, no atención de público"
+osm-n10767444577,farmacia,Farmacia Vida Farma,Gran Avenida José Miguel Carrera,,,,si,
+osm-n12381319273,farmacia,Farmacia Dra. Inés,Gran Avenida José Miguel Carrera N° 12292,,,,si,
+osm-n13311313519,farmacia,Farmacias del Dr. Simi,Avenida Padre Hurtado,,,,si,
+osm-n13892687679,farmacia,Farmacia Rincón Salud,Gran Avenida José Miguel Carrera N° 13102,,,,si,
+osm-n13892687680,farmacia,Farmacias Nueva,Gran Avenida José Miguel Carrera N° 13040,,,,si,
+osm-n13892687681,farmacia,Farmacias del Dr. Simi,"Gran Avenida José Miguel Carrera, cerca de Volcán Osorno",,,,si,"Calle más cercana y su cruce, según el punto de OpenStreetMap"
+osm-n13892687698,farmacia,Farmacia Segal,Avenida Lo Martínez,,,,si,
+osm-n13996724609,farmacia,Farmacias Cruz Verde,Gran Avenida José Miguel Carrera,,,,si,
+osm-n2528365736,farmacia,Farmacias Cruz Verde,Gran Avenida José Miguel Carrera N° 9863,,,,si,
+osm-n3896578214,farmacia,Farmacias Belén,Avenida Padre Hurtado N° 12147,,,,si,
+osm-n3896669759,farmacia,Farmacia Mar Azul,Avenida Lo Martínez N° 748,,,,si,
+osm-n4440997927,farmacia,Farmacia Los Maquis,Avenida Padre Hurtado,,,,si,
+osm-n4515699662,farmacia,Farmacias del Dr. Simi,"Gran Avenida José Miguel Carrera, cerca de Capitán Ávalos",,,,si,"Calle más cercana y su cruce, según el punto de OpenStreetMap"
+osm-n4515699664,farmacia,Farmacia Santo Remedio,Gran Avenida José Miguel Carrera,,,,si,Calle más cercana: OpenStreetMap no trae la dirección
+osm-n4515825792,farmacia,Farmacia Ahorro Farma,"Gran Avenida José Miguel Carrera, cerca de Pasaje San Ramón",,,,si,"Calle más cercana y su cruce, según el punto de OpenStreetMap"
+osm-n6538845577,farmacia,Farmacias Cruz Verde,"Arauco El Bosque, Gran Avenida José Miguel Carrera N° 10375",,,,si,
+osm-n8319734163,farmacia,Farmacias Ahumada,Ernesto Riquelme,,,,no,Sin cambios en OpenStreetMap desde 2021
+osm-n8319734211,farmacia,Farmacia Mazel Tov,Vecinal Norte,,,,si,
+osm-n867952558,farmacia,Farmacia La Bótica,Gran Avenida José Miguel Carrera N° 9501,,,,si,
+osm-n9057780087,farmacia,Farmacias Ahumada,"Arauco El Bosque, Gran Avenida José Miguel Carrera N° 10375",,,,si,
+osm-n9057780090,farmacia,Farmacias del Dr. Simi,"Arauco El Bosque, Gran Avenida José Miguel Carrera N° 10375",,,,si,
+osm-n9689186853,farmacia,Farmacias Belén,"Avenida Padre Hurtado, cerca de Avenida Lo Blanco",,,,si,"Calle más cercana y su cruce, según el punto de OpenStreetMap"
+osm-n9784310522,farmacia,Farmacia Mival,Gran Avenida José Miguel Carrera,,,,si,Calle más cercana: OpenStreetMap no trae la dirección
+osm-w452926285,farmacia,Farmacia Más,Avenida Padre Hurtado,,,,si,
+osm-w452927916,farmacia,Farmacia Doctor Jorge Pérez Rifo,General Manuel Tovarias,,,,no,Lleva el nombre de una persona y no se pudo confirmar
+osm-w584290298,farmacia,Farmacia Municipal El Bosque,Luis Barros Borgoño N° 188,,,,no,Ya está en el directorio como Farmacia Municipal
+cne-1604,bencinera,Abastible,Avenida Lo Espejo N° 0450,Solo gas vehicular,,,no,Mismo lugar que cne-1609
+cne-1606,bencinera,Copec,Gran Avenida José Miguel Carrera N° 13040,,,,si,
+cne-1607,bencinera,Bencinera sin marca,Gran Avenida José Miguel Carrera N° 10694,,-33.558300,-70.677920,si,"Punto según OpenStreetMap: el de la CNE queda a 1,3 km"
+cne-1608,bencinera,Power SPT,Avenida Lo Martínez N° 1483,,,,si,
+cne-1609,bencinera,Delpa,Avenida Lo Espejo N° 0450,También gas vehicular,,,si,En el mismo lugar la CNE registra gas vehicular Abastible (cne-1604)
+cne-1610,bencinera,Aramco,Gran Avenida José Miguel Carrera N° 10078,,,,si,
+cne-1611,bencinera,Aramco,Gran Avenida José Miguel Carrera N° 9549,,,,si,
+cne-1613,bencinera,Shell,Gran Avenida José Miguel Carrera N° 10190,,,,si,

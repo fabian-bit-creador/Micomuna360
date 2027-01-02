@@ -1,6 +1,6 @@
-codigo,nombre,tipo,lineas,acceso_universal,lat,lng
-ECO,Elisa Correa,metro,L4,si,-33.568978,-70.583827
-HSR,Hospital Sótero del Río,metro,L4,si,-33.576746,-70.582317
-LME,Las Mercedes,metro,L4,si,-33.601407,-70.577489
-PPA,Plaza de Puente Alto,metro,L4,si,-33.609420,-70.575633
-PIN,Protectora de la Infancia,metro,L4,si,-33.589281,-70.579677
+codigo,nombre,tipo,lineas,acceso_universal,lat,lng,entradas
+ECO,Elisa Correa,metro,L4,si,-33.568978,-70.583827,Acceso desde centro Comercial (B)|Av. Elisa Correa Sanfuentes (A)
+HSR,Hospital Sótero del Río,metro,L4,si,-33.576746,-70.582317,Av. Concha Y Toro Oriente (B)|Av. Concha Y Toro Poniente (A)
+LME,Las Mercedes,metro,L4,si,-33.601407,-70.577489,Av. Concha Y Toro Oriente (B)|Av. Concha Y Toro Poniente (A)
+PPA,Plaza de Puente Alto,metro,L4,si,-33.609420,-70.575633,Av. Concha Y Toro (A)|Balmaceda (B)|José Luis Coo (D)|Manuel Rodríguez (C)
+PIN,Protectora de la Infancia,metro,L4,si,-33.589281,-70.579677,Av. Concha Y Toro (A)|Ángel Pimentel Oriente (B)

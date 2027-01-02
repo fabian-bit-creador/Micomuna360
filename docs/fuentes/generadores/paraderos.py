@@ -14,29 +14,33 @@ import json
 import re
 import sys
 
-from comun import FUENTES, argumentos, dentro, encabezado, escribir, filas, leer, limite
+from comun import FUENTES, argumentos, dentro, encabezado, escribir, filas, fuera_por, leer, limite
 
 DESTINOS = FUENTES / "generadores/destinos.csv"
 # route_type del GTFS.
 METRO, MICRO = "1", "3"
+# Una estación puede quedar justo en la avenida que divide dos comunas.
+BORDE_METROS = 60
 
 
 def extraer(c, originales) -> None:
-    """Deja solo lo que cae dentro del límite comunal. El original pesa 13 MB
-    y no se guarda."""
+    """Deja solo lo que cae dentro del límite comunal (las estaciones, hasta
+    60 m más allá). El original pesa 13 MB y no se guarda."""
     gtfs = originales / "gtfs"
     anillo = limite(c)
-    paradas, estaciones, andenes = {}, {}, {}
-    for r in filas(gtfs / "stops.txt", ","):
-        if not r["stop_lat"].strip():
-            continue
-        if not dentro(float(r["stop_lat"]), float(r["stop_lon"]), anillo):
-            continue
-        if r["location_type"] == "1":
+    paradas, estaciones, andenes, entradas = {}, {}, {}, {}
+    sitios = [r for r in filas(gtfs / "stops.txt", ",") if r["stop_lat"].strip()]
+    punto = lambda r: (float(r["stop_lat"]), float(r["stop_lon"]))
+    for r in sitios:
+        if r["location_type"] == "1" and fuera_por(*punto(r), anillo) <= BORDE_METROS:
             estaciones[r["stop_id"]] = r
-        elif r["parent_station"]:
-            andenes[r["stop_id"]] = r["parent_station"]
-        else:
+    for r in sitios:
+        if r["parent_station"] in estaciones:
+            if r["location_type"] == "2":
+                entradas.setdefault(r["parent_station"], []).append(r["stop_name"])
+            else:
+                andenes[r["stop_id"]] = r["parent_station"]
+        elif r["location_type"] != "1" and not r["parent_station"] and dentro(*punto(r), anillo):
             paradas[r["stop_id"]] = r
     rutas = {r["route_id"]: r for r in filas(gtfs / "routes.txt", ",")}
     viajes = {r["trip_id"]: (r["route_id"], r["trip_headsign"], r["service_id"])
@@ -66,18 +70,33 @@ def extraer(c, originales) -> None:
               for k, r in sorted(paradas.items())])
     escribir(c.respaldo("recorridos.csv"), ["paradero", "recorrido", "letrero", "dias"],
              [[*k, "".join(d for d in "LSD" if d in v)] for k, v in sorted(micros.items())])
-    escribir(c.respaldo("estaciones.csv"), ["codigo", "nombre", "tipo", "lineas", "acceso_universal", "lat", "lng"],
+    escribir(c.respaldo("estaciones.csv"), ["codigo", "nombre", "tipo", "lineas", "acceso_universal", "lat", "lng", "entradas"],
              [[cod, nombre, tipo, "|".join(sorted(lineas)), "si" if r["wheelchair_boarding"] == "1" else "",
-               f"{float(r['stop_lat']):.6f}", f"{float(r['stop_lon']):.6f}"]
+               f"{float(r['stop_lat']):.6f}", f"{float(r['stop_lon']):.6f}", "|".join(sorted(entradas.get(cod, [])))]
               for nombre, (cod, _, tipo, lineas, r) in sorted(trenes.items())])
+
+
+def entradas(crudas: str) -> str:
+    """«Av. Concha Y Toro Poniente (A)|Av. Concha Y Toro Oriente (B)» →
+    «Avenida Concha y Toro (poniente y oriente)»."""
+    lados: dict[str, list[str]] = {}
+    for e in crudas.split("|"):
+        e = re.sub(r"^Av\.\s*", "Avenida ", re.sub(r"\s*\([A-Z]\)$", "", e)).replace(" Y ", " y ")
+        e = e.replace("Acceso desde centro Comercial", "centro comercial")
+        m = re.match(r"(.*) (Norte|Sur|Oriente|Poniente)$", e)
+        lados.setdefault(m[1] if m else e, []).append(m[2].lower() if m else "")
+    calles = [f"{calle} ({' y '.join(ls)})" if len(ls) > 1 else f"{calle} {ls[0].capitalize()}".strip()
+              for calle, ls in lados.items()]
+    return " y ".join(filter(None, (", ".join(calles[:-1]), calles[-1])))
 
 
 def estaciones_ts(c, estaciones, nombres) -> None:
     """Las estaciones van en el mapa y el directorio como un lugar más."""
+    anillo = limite(c)
     j = lambda v: json.dumps(v, ensure_ascii=False)
     lineas = encabezado("Place", [
-        f"Estaciones de Metro y tren dentro de {c.nombre}, según el programa",
-        "oficial de DTPM (GTFS del 2026-12-26). El programa no trae direcciones.",
+        f"Estaciones de Metro y tren de {c.nombre}, según el programa oficial de",
+        "DTPM (GTFS del 2026-12-26). El programa no trae direcciones.",
     ], "paraderos.py")
     lineas.append("export const stations: Place[] = [")
     for e in estaciones:
@@ -86,8 +105,12 @@ def estaciones_ts(c, estaciones, nombres) -> None:
             que = "Estación de la " + " y la ".join(f"Línea {x.removeprefix('L')}" for x in e["lineas"].split("|")) + " del Metro"
         else:
             nombre, que = e["nombre"], "Parada del Tren Nos - Estación Central"
+        if fuera_por(float(e["lat"]), float(e["lng"]), anillo):
+            que += ", en el límite de la comuna"
         if e["acceso_universal"]:
             que += ", con acceso para silla de ruedas"
+        if e["entradas"]:
+            que += f". {'Entradas' if '|' in e['entradas'] else 'Entrada'}: {entradas(e['entradas'])}"
         lineas += ["  {", f"    id: {j(c.id('estacion', e['codigo'].lower()))},", f"    name: {j(nombre)},",
                    '    category: "transporte",', f"    description: {j(que + '.')},", "    address: null,",
                    "    sectorId: null,", "    schedule: null,", "    phone: null,", '    icon: "TrainFront",',

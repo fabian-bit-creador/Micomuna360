@@ -105,17 +105,19 @@ def rotulo(puntos) -> tuple[float, float]:
     """Punto interior más alejado de los bordes, para que el rótulo no caiga
     fuera de un polígono con entrantes."""
     lats, lngs = [p[0] for p in puntos], [p[1] for p in puntos]
-    mejor, mejor_d = None, -1.0
-    pasos = 40
-    for a in range(1, pasos):
-        for b in range(1, pasos):
-            lat = min(lats) + (max(lats) - min(lats)) * a / pasos
-            lng = min(lngs) + (max(lngs) - min(lngs)) * b / pasos
-            if dentro(lat, lng, puntos):
-                d = borde(lat, lng, puntos)
-                if d > mejor_d:
-                    mejor, mejor_d = (lat, lng), d
-    return round(mejor[0], 5), round(mejor[1], 5)
+    for pasos in (40, 160):  # Una franja angosta necesita una malla más fina.
+        mejor, mejor_d = None, -1.0
+        for a in range(1, pasos):
+            for b in range(1, pasos):
+                lat = min(lats) + (max(lats) - min(lats)) * a / pasos
+                lng = min(lngs) + (max(lngs) - min(lngs)) * b / pasos
+                if dentro(lat, lng, puntos):
+                    d = borde(lat, lng, puntos)
+                    if d > mejor_d:
+                        mejor, mejor_d = (lat, lng), d
+        if mejor:
+            return round(mejor[0], 5), round(mejor[1], 5)
+    sys.exit("No se encontró un punto interior para el rótulo")
 
 
 def superficie(puntos) -> float:
