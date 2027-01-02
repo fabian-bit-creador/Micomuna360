@@ -331,10 +331,11 @@ test.describe("Cambiar de comuna", () => {
     await page.getByRole("menuitem", { name: second.name }).click();
     await expect(page).toHaveURL(new RegExp(`/${second.id}$`));
     await expect(page.getByRole("heading", { level: 1 })).toHaveText(second.name);
-    // Sin recargar: se llega al mapa por la navegación del sitio.
+    // Sin recargar: se llega al mapa por la navegación del sitio. En el celular
+    // el contorno de la portada, que también enlaza al mapa, no se muestra.
     await page
       .getByRole("main")
-      .locator(`a[href="/${second.id}/mapa"]`)
+      .locator(`a[href="/${second.id}/mapa"]:visible`)
       .first()
       .click();
     await expect(page.getByRole("heading", { level: 1 })).toHaveText(
@@ -352,7 +353,7 @@ test.describe("Cambiar de comuna", () => {
     await expect(page).toHaveURL(new RegExp(`/${second.id}$`));
     await page
       .getByRole("main")
-      .locator(`a[href="/${second.id}/beneficios"]`)
+      .locator(`a[href="/${second.id}/beneficios"]:visible`)
       .first()
       .click();
     await expect(page).toHaveURL(new RegExp(`/${second.id}/beneficios$`));
