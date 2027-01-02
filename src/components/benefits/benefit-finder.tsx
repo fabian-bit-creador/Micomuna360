@@ -272,7 +272,12 @@ function BenefitCard({
             </Button>
           )}
           {place && (
-            <Button asChild size="sm" variant="outline">
+            <Button
+              asChild
+              size="sm"
+              variant="outline"
+              className="h-auto min-h-8 py-1.5 whitespace-normal"
+            >
               <a href={place.href}>
                 <MapPinIcon />
                 {place.address}

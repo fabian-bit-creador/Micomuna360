@@ -39,6 +39,7 @@ import {
   loadLayer,
   type MapLayer,
 } from "./map-layers";
+import { MapBoundary } from "./map-boundary";
 import { glyphs, isSquare, type MapPlace } from "./map-shared";
 import { PlaceSheet } from "./place-sheet";
 
@@ -857,18 +858,20 @@ function CommuneMapBase({
           {/* Se superpone al mapa, arriba a la izquierda, plano o en 3D. */}
           {showMap && (
             <div className={cn("relative", expanded && "h-full")}>
-              {mode === "3d" ? (
-                <MapView3D
-                  {...mapProps}
-                  start={start}
-                  onUnavailable={() => {
-                    setMode("2d");
-                    setNo3d(true);
-                  }}
-                />
-              ) : (
-                <MapView {...mapProps} />
-              )}
+              <MapBoundary key={mode}>
+                {mode === "3d" ? (
+                  <MapView3D
+                    {...mapProps}
+                    start={start}
+                    onUnavailable={() => {
+                      setMode("2d");
+                      setNo3d(true);
+                    }}
+                  />
+                ) : (
+                  <MapView {...mapProps} />
+                )}
+              </MapBoundary>
               <div
                 role="group"
                 aria-label="Tipo de mapa"

@@ -313,6 +313,52 @@ test.describe("Mapa", () => {
     await expect(opened).toHaveCount(0);
   });
 
+  test("cambiar de filtro mientras el mapa se acerca a un lugar no bota la página", async ({
+    page,
+  }) => {
+    await page.goto("/la-pintana/mapa");
+    await expect(page.locator(".leaflet-marker-icon").first()).toBeVisible();
+    const filter = page.getByRole("button", { name: /^Ferias \(\d+\)$/ });
+    /* Los dos toques van desde la página: el segundo llega antes de que termine
+       el acercamiento, como en un teléfono lento. */
+    await page
+      .getByRole("region", { name: "Ficha de cada lugar" })
+      .getByRole("link", { name: "Ver en el mapa" })
+      .nth(3)
+      .evaluate(async (link: HTMLElement) => {
+        link.click();
+        await new Promise((next) => setTimeout(next, 300));
+        [...document.querySelectorAll("button")]
+          .find((b) => /^Ferias \(\d+\)$/.test(b.textContent ?? ""))
+          ?.click();
+      });
+    await expect(filter).toHaveAttribute("aria-pressed", "true");
+    await page.waitForTimeout(600);
+    await expect(page.locator(".leaflet-container")).toBeVisible();
+  });
+
+  test("si el mapa no se puede descargar, la lista y las fichas siguen ahí", async ({
+    page,
+    consoleErrors,
+  }) => {
+    await page.route("**/_next/static/chunks/*.js", async (route) => {
+      const response = await route.fetch();
+      const body = await response.text();
+      await (body.includes("leaflet-marker-icon")
+        ? route.abort()
+        : route.fulfill({ response, body }));
+    });
+    await page.goto("/la-pintana/mapa");
+    await expect(page.getByText("No pudimos mostrar el mapa")).toBeVisible();
+    const filter = page.getByRole("button", { name: /^Salud \(\d+\)$/ });
+    await filter.click();
+    await expect(filter).toHaveAttribute("aria-pressed", "true");
+    await expect(
+      page.getByRole("region", { name: "Ficha de cada lugar" })
+    ).toBeVisible();
+    consoleErrors.length = 0; // El navegador anota la descarga que se cortó.
+  });
+
   test("«Ficha» en la lista lleva a la ficha completa del lugar", async ({
     page,
   }) => {

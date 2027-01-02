@@ -217,7 +217,9 @@ indicadores) con la fuente y la fecha de verificación de cada dato. El
   (`map-view-3d.tsx`, MapLibre sobre OpenFreeMap, sin clave) se descarga
   solo al presionar «3D», recibe las mismas propiedades que el plano
   (`map-shared.ts`) y, si no carga, vuelve al plano con un aviso. Sus
-  servidores están en la política de seguridad de `next.config.ts`.
+  servidores están en la política de seguridad de `next.config.ts`. Si falla el
+  plano, `MapBoundary` deja un aviso en su lugar: los filtros, la lista y las
+  fichas siguen funcionando.
 
 ## Despliegue
 

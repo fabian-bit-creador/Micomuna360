@@ -274,7 +274,12 @@ export default async function TransparenciaPage({
                       Ejercicio {report.year} · documento del{" "}
                       {formatDate(report.reportDate)}
                     </p>
-                    <Button asChild size="sm" variant="outline" className="mt-3">
+                    <Button
+                      asChild
+                      size="sm"
+                      variant="outline"
+                      className="mt-3 h-auto min-h-8 py-1.5 whitespace-normal"
+                    >
                       <a
                         href={report.url}
                         target="_blank"

@@ -32,7 +32,8 @@ export const test = base.extend<{ consoleErrors: string[] }>({
 /**
  * Nada se sale por el costado. En el celular se mira también a 320 px, el
  * ancho de los teléfonos más chicos y de una pantalla ampliada al 400 %
- * (WCAG 1.4.10).
+ * (WCAG 1.4.10), con la letra un 2 % más abierta: no mide lo mismo en todos los
+ * teléfonos.
  */
 export async function expectNoOverflow(
   page: Page,
@@ -42,6 +43,11 @@ export async function expectNoOverflow(
   const { width, height } = page.viewportSize()!;
   for (const w of isMobile ? [width, 320] : [width]) {
     await page.setViewportSize({ width: w, height });
+    if (w === 320) {
+      await page.addStyleTag({
+        content: "* { letter-spacing: 0.02em !important }",
+      });
+    }
     /* Con la página más ancha que la pantalla, el celular se aleja para
        mostrarla entera: se compara con el ancho pedido, no con innerWidth. */
     const total = await page.evaluate(
