@@ -4,10 +4,17 @@ import { LockIcon } from "lucide-react";
 
 import { BenefitFinder } from "@/components/benefits/benefit-finder";
 import { FeatureUnavailable } from "@/components/layout/feature-unavailable";
+import { RelatedSections } from "@/components/layout/related-sections";
 import { SectionHeader } from "@/components/layout/section-header";
+import { BreadcrumbJsonLd } from "@/components/shared/json-ld";
 import { getCommune } from "@/config/communes";
 import { siteConfig } from "@/config/site";
-import { getBenefitOrientations, getDataSource } from "@/lib/repositories";
+import { placeHref } from "@/lib/maps";
+import {
+  getBenefitOrientations,
+  getDataSource,
+  getPlaces,
+} from "@/lib/repositories";
 import type { DataSource } from "@/types";
 import { communeMetadata } from "@/lib/seo";
 
@@ -17,9 +24,9 @@ export async function generateMetadata({
   const { comuna } = await params;
   return communeMetadata(comuna, {
     path: "/beneficios",
-    title: "¿A qué puedo postular?",
-    description:
-      "Marca tu situación y te mostramos qué beneficios conviene revisar y en qué sitio oficial se postula. Sin RUT, sin clave y sin guardar nada.",
+    title: "Beneficios y subsidios",
+    description: (name) =>
+      `¿A qué puedes postular en ${name}? Marca tu situación y revisa beneficios, becas y apoyos, con el sitio oficial de cada uno. Sin RUT ni clave.`,
     feature: "benefits",
   });
 }
@@ -43,9 +50,21 @@ export default async function BeneficiosPage({
     const source = await getDataSource(commune.id, id);
     if (source) sources[id] = source;
   }
+  /* Dónde se atienden los municipales, con su enlace al mapa. */
+  const used = new Set(benefits.map((b) => b.placeId).filter(Boolean));
+  const places: Record<string, { address: string; href: string }> = {};
+  for (const place of await getPlaces(commune.id)) {
+    if (used.has(place.id) && place.address) {
+      places[place.id] = {
+        address: place.address,
+        href: placeHref(commune, place),
+      };
+    }
+  }
 
   return (
     <div className="mx-auto max-w-4xl px-4 py-12">
+      <BreadcrumbJsonLd commune={commune} path="/beneficios" />
       <SectionHeader
         level="h1"
         icon="beneficios"
@@ -54,7 +73,7 @@ export default async function BeneficiosPage({
         description="Muchos beneficios se pierden simplemente porque nadie supo que existían. Marca lo que pasa en tu hogar y te mostramos qué conviene revisar y dónde se hace."
       />
 
-      <BenefitFinder items={benefits} sources={sources} />
+      <BenefitFinder items={benefits} sources={sources} places={places} />
 
       <div className="mt-10 space-y-3 rounded-lg bg-muted px-4 py-4 text-sm text-muted-foreground">
         <p className="flex items-start gap-2 font-semibold text-foreground">
@@ -73,6 +92,7 @@ export default async function BeneficiosPage({
           municipio: ahí revisan tu caso en concreto.
         </p>
       </div>
+      <RelatedSections commune={commune} paths={["servicios", "telefonos"]} />
     </div>
   );
 }

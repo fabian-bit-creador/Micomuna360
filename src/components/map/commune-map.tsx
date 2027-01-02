@@ -33,8 +33,14 @@ import { foldText, telHref } from "@/lib/format";
 import { todayInChile } from "@/lib/weekdays";
 import { cn } from "@/lib/utils";
 
-import { loadLayer, type MapLayer } from "./map-layers";
-import { glyphs, type MapPlace } from "./map-shared";
+import {
+  categoryHashes,
+  layerNames,
+  loadLayer,
+  type MapLayer,
+} from "./map-layers";
+import { MapBoundary } from "./map-boundary";
+import { glyphs, isSquare, type MapPlace } from "./map-shared";
 import { PlaceSheet } from "./place-sheet";
 
 /* Leaflet necesita el DOM: se carga solo en el navegador. */
@@ -65,10 +71,13 @@ const MapView3D = dynamic(() => import("./map-view-3d"), {
  * seguridad, ferias, educación y comercio pasan el validador de dataviz
  * (peor par para daltonismo: deporte–salud, ΔE 9,2). Más colores ya no se
  * distinguirían entre sí, por eso los jardines llevan el de los colegios con
- * otra figura. Paraderos y áreas verdes se ven solos, nunca junto a otra
- * categoría. Comunitario y medioambiente aún no aparecen en ningún mapa
- * real; al sumarlas hay que volver a validar. El color nunca es la única
- * pista: cada marcador, filtro y fila de la lista lleva su figura.
+ * otra figura y los espacios de cultura y comunidad, el de las oficinas
+ * municipales. El Metro tampoco tiene un color libre: lleva el azul marino de
+ * los paraderos en un marcador cuadrado. Las capas a pedido (paraderos, carga
+ * de la tarjeta bip!, áreas verdes) se ven solas, nunca junto a otra
+ * categoría. Medioambiente aún no aparece en ningún mapa real; al sumarla hay
+ * que volver a validar. El color nunca es la única pista: cada marcador,
+ * filtro y fila de la lista lleva su figura.
  */
 const categoryColors: Record<string, string> = {
   municipal: "#2a78d6",
@@ -79,9 +88,11 @@ const categoryColors: Record<string, string> = {
   educacion: "#7a5a00",
   jardin: "#7a5a00",
   comercio: "#8a2849",
+  transporte: "#17375e",
   paradero: "#17375e",
+  bip: "#17375e",
   verde: "#008300",
-  comunitario: "#e87ba4",
+  comunitario: "#2a78d6",
   medioambiente: "#008300",
 };
 
@@ -91,12 +102,14 @@ const categoryLabels: Record<string, string> = {
   educacion: "Colegios",
   jardin: "Jardines infantiles",
   deporte: "Deporte",
-  comunitario: "Comunitario",
+  comunitario: "Cultura y comunidad",
   medioambiente: "Medioambiente",
   seguridad: "Seguridad",
   feria: "Ferias",
   comercio: "Comercio",
+  transporte: "Metro y tren",
   paradero: "Paraderos",
+  bip: "Carga bip!",
   verde: "Áreas verdes",
 };
 
@@ -112,7 +125,8 @@ function CategoryDot({
     <span
       aria-hidden="true"
       className={cn(
-        "flex shrink-0 items-center justify-center rounded-full",
+        "flex shrink-0 items-center justify-center",
+        isSquare(category) ? "rounded-[27%]" : "rounded-full",
         className
       )}
       style={{ background: categoryColors[category] ?? "#17375e" }}
@@ -139,7 +153,7 @@ interface CommuneMapProps {
   keyPlaces?: KeyPlace[];
   /** Sectores y unidades vecinales oficiales, si la comuna los publica. */
   territory?: CommuneTerritory | null;
-  /** Capas que se descargan al elegirlas (paraderos, áreas verdes). */
+  /** Capas que se descargan al elegirlas (paraderos, carga bip!, plazas). */
   layers?: MapLayer[];
 }
 
@@ -190,6 +204,28 @@ const divisionLabels: Record<Division, string> = {
   none: "Ninguna",
 };
 
+/*
+ * La división con que se filtran los lugares: los sectores que publica la
+ * municipalidad o, si no los publica, las unidades vecinales.
+ */
+const zoneCopy = {
+  sector: {
+    filter: "Lugares del sector",
+    all: "Todos los sectores",
+    of: (name: string) => `el sector ${name}`,
+    outside: "Tu ubicación queda fuera de los sectores de la comuna.",
+    onlyMine: "Ver solo los lugares de mi sector",
+  },
+  unit: {
+    filter: "Lugares de la unidad vecinal",
+    all: "Todas las unidades",
+    of: (name: string) => `la ${name.charAt(0).toLowerCase()}${name.slice(1)}`,
+    outside:
+      "Tu ubicación queda fuera de las unidades vecinales de la comuna.",
+    onlyMine: "Ver solo los lugares de mi unidad vecinal",
+  },
+};
+
 const chipClass = (active: boolean) =>
   cn(
     "min-h-9 shrink-0 rounded-full border px-4 py-1.5 text-sm font-semibold whitespace-nowrap transition-colors",
@@ -206,10 +242,10 @@ type Locate =
 
 /**
  * Mapa con filtros por categoría, lista sincronizada (elegir un lugar en la
- * lista lo abre en el mapa y al revés), «cerca de mí» y, si la comuna los
- * publica, sectores y unidades vecinales. La ubicación del vecino se pide
- * solo al tocar el botón, se usa en su navegador para ordenar la lista y
- * decirle en qué sector está, y no se guarda ni se envía.
+ * lista lo abre en el mapa y al revés), «cerca de mí» y la división oficial
+ * de la comuna: sectores y unidades vecinales, o solo estas últimas. La
+ * ubicación del vecino se pide solo al tocar el botón, se usa en su navegador
+ * para ordenar la lista y decirle dónde está, y no se guarda ni se envía.
  */
 function CommuneMapBase({
   places,
@@ -254,10 +290,18 @@ function CommuneMapBase({
   }, []);
   const [locate, setLocate] = useState<Locate>({ state: "idle" });
   const position = locate.state === "ready" ? locate.position : null;
+  const sectors = useMemo(() => territory?.sectors ?? [], [territory]);
+  const units = useMemo(() => territory?.neighborhoodUnits ?? [], [territory]);
+  const bySector = sectors.length > 0;
+  const zones = bySector ? sectors : units;
+  const copy = bySector ? zoneCopy.sector : zoneCopy.unit;
+  const divisions: Division[] = bySector
+    ? ["sectors", "units", "none"]
+    : ["units", "none"];
   const [division, setDivision] = useState<Division>(
-    territory ? "sectors" : "none"
+    bySector ? "sectors" : "none"
   );
-  const [sectorId, setSectorId] = useState<string | null>(null);
+  const [zoneId, setZoneId] = useState<string | null>(null);
   const isDesktop = useIsDesktop();
   const lowData = useLowData();
   /* En el celular se elige mapa o lista; con datos limitados parte en lista
@@ -287,12 +331,14 @@ function CommuneMapBase({
     };
   }, [expanded]);
 
-  const sectors = useMemo(() => territory?.sectors ?? [], [territory]);
-  const sector = sectors.find((s) => s.id === sectorId) ?? null;
+  const zone = zones.find((z) => z.id === zoneId) ?? null;
   /* Sector y unidad vecinal del vecino: se calculan en su navegador. */
-  const mySector = position ? findArea(position, sectors) : null;
-  const myUnit =
-    position && territory ? findArea(position, territory.neighborhoodUnits) : null;
+  const myZone = position ? findArea(position, zones) : null;
+  const myUnit = position && bySector ? findArea(position, units) : null;
+  /* El centro de salud del sector elegido o, si no eligió, del suyo. */
+  const healthZone = zone ?? myZone;
+  const zoneHealth =
+    places.find((p) => p.id === healthZone?.healthPlaceId) ?? null;
 
   /* El día se lee en el navegador: la página se genera cada hora en el
      servidor y no puede saber qué día es para el vecino. */
@@ -312,7 +358,7 @@ function CommuneMapBase({
         [
           p.name,
           p.address,
-          p.sector,
+          p.sector ?? p.unit,
           p.schedule,
           categoryLabels[p.category],
           ...(p.details ?? []),
@@ -324,19 +370,18 @@ function CommuneMapBase({
       return words.every((w) => text.includes(w));
     });
   }, [source, active, today, query]);
+  const inZone = useCallback(
+    (place: MapPlace, name: string) =>
+      (bySector ? place.sector : place.unit) === name,
+    [bySector]
+  );
   const visible = useMemo(
-    () =>
-      sector ? inCategory.filter((p) => p.sector === sector.name) : inCategory,
-    [inCategory, sector]
+    () => (zone ? inCategory.filter((p) => inZone(p, zone.name)) : inCategory),
+    [inCategory, zone, inZone]
   );
   const areas = useMemo(
-    () =>
-      division === "sectors"
-        ? sectors
-        : division === "units"
-          ? (territory?.neighborhoodUnits ?? [])
-          : [],
-    [division, sectors, territory]
+    () => (division === "sectors" ? sectors : division === "units" ? units : []),
+    [division, sectors, units]
   );
   const listed = useMemo(() => {
     if (!position) return visible.map((p) => ({ place: p, distance: null }));
@@ -345,12 +390,11 @@ function CommuneMapBase({
       .sort((a, b) => a.distance - b.distance);
   }, [visible, position]);
 
-  const filtered = active !== null || sectorId !== null || query.trim() !== "";
-  /* «paraderos», «áreas verdes». */
-  const layerName = layer ? categoryLabels[layer.category].toLowerCase() : null;
+  const filtered = active !== null || zoneId !== null || query.trim() !== "";
+  const layerName = layer ? layerNames[layer.category] : null;
   function clearFilters() {
     setActive(null);
-    setSectorId(null);
+    setZoneId(null);
     setQuery("");
   }
   /* La vista 3D parte en el edificio municipal: ahí hay volúmenes que ver. */
@@ -367,7 +411,7 @@ function CommuneMapBase({
   const compactList = !isDesktop && showMap;
   /* Con cientos de filas la página se pone lenta: van las primeras y el
      resto a pedido. Al cambiar de filtro vuelve a la lista corta. */
-  const listKey = `${active}|${sectorId}|${query}`;
+  const listKey = `${active}|${zoneId}|${query}`;
   const [fullList, setFullList] = useState<string | null>(null);
   const shownList = compactList
     ? listed.slice(0, COMPACT)
@@ -392,25 +436,37 @@ function CommuneMapBase({
     () =>
       onHashNavigation(
         (id) => {
-          /* El # de un sector (el contorno de la portada): los lugares de
-             ese sector, con el mapa encuadrado en él. */
-          if (sectors.some((s) => s.id === id)) {
+          /* El # de un sector (el contorno de la portada) o de una unidad
+             vecinal: sus lugares, con el mapa encuadrado ahí. */
+          if (zones.some((z) => z.id === id)) {
             setActive(null);
             setQuery("");
             setSelectedId(null);
-            setSectorId(id);
+            setZoneId(id);
             setViewChoice("map");
             document
               .getElementById("mapa-comunal")
               ?.scrollIntoView({ behavior: "smooth", block: "center" });
             return;
           }
-          /* #paraderos o #areas-verdes: abre esa capa. */
+          /* #paraderos, #carga-bip o #areas-verdes: abre esa capa. */
           const target = layers.find((l) => l.hash === id);
           if (target) {
             setQuery("");
-            setSectorId(null);
+            setZoneId(null);
             openLayer(target);
+            document
+              .getElementById("mapa-comunal")
+              ?.scrollIntoView({ behavior: "smooth", block: "center" });
+            return;
+          }
+          /* #salud, #colegios: solo esa categoría. */
+          const category = categoryHashes[id];
+          if (category && categories.includes(category)) {
+            setActive(category);
+            setQuery("");
+            setZoneId(null);
+            setSelectedId(null);
             document
               .getElementById("mapa-comunal")
               ?.scrollIntoView({ behavior: "smooth", block: "center" });
@@ -419,7 +475,7 @@ function CommuneMapBase({
           if (!places.some((p) => p.id === id)) return;
           setActive(null);
           setQuery("");
-          setSectorId(null);
+          setZoneId(null);
           setViewChoice("map");
           setSelectedId(id);
           document
@@ -428,7 +484,7 @@ function CommuneMapBase({
         },
         { initial: true }
       ),
-    [places, sectors, layers, openLayer]
+    [places, zones, layers, openLayer, categories]
   );
 
   function findMe() {
@@ -491,8 +547,8 @@ function CommuneMapBase({
     boundary,
     areas,
     labelMinZoom: division === "units" ? 13 : 12,
-    highlight: sector ?? mySector,
-    frame: sector?.ring ?? null,
+    highlight: zone ?? myZone,
+    frame: zone?.ring ?? null,
     selectedId,
     onSelect: setSelectedId,
     userPosition: position,
@@ -667,21 +723,22 @@ function CommuneMapBase({
       </div>
 
       <div className="lg:mb-3 lg:flex lg:items-center lg:justify-between">
-        {territory && (
-          /* Dos listas desplegables en una sola fila: el sector filtra los
+        {zones.length > 0 && (
+          /* Dos listas desplegables en una sola fila: la primera filtra los
              lugares; «Divisiones» solo cambia lo que se dibuja en el mapa. */
           <div className="mb-3 grid grid-cols-2 gap-3 sm:flex sm:flex-wrap sm:items-center sm:gap-x-5 lg:mb-0">
             <label className="grid min-w-0 gap-1 text-xs font-semibold text-muted-foreground sm:flex sm:items-center sm:gap-2 sm:text-sm">
-              Lugares del sector
+              {copy.filter}
               <select
-                value={sectorId ?? ""}
-                onChange={(e) => setSectorId(e.target.value || null)}
+                value={zoneId ?? ""}
+                onChange={(e) => setZoneId(e.target.value || null)}
                 className="h-11 min-w-0 rounded-lg border bg-card px-2 text-sm font-semibold text-foreground sm:h-9"
               >
-                <option value="">Todos los sectores</option>
-                {sectors.map((s) => (
-                  <option key={s.id} value={s.id}>
-                    {s.name} ({inCategory.filter((p) => p.sector === s.name).length})
+                <option value="">{copy.all}</option>
+                {zones.map((z) => (
+                  <option key={z.id} value={z.id}>
+                    {bySector ? (z.shortName ?? z.name) : z.name} (
+                    {inCategory.filter((p) => inZone(p, z.name)).length})
                   </option>
                 ))}
               </select>
@@ -693,7 +750,7 @@ function CommuneMapBase({
                 onChange={(e) => setDivision(e.target.value as Division)}
                 className="h-11 min-w-0 rounded-lg border bg-card px-2 text-sm font-semibold text-foreground sm:h-9"
               >
-                {(["sectors", "units", "none"] as const).map((value) => (
+                {divisions.map((value) => (
                   <option key={value} value={value}>
                     {divisionLabels[value]}
                   </option>
@@ -741,21 +798,35 @@ function CommuneMapBase({
             </button>
           )}
         </p>
+        {zoneHealth && healthZone && (
+          <p className="mb-1 flex min-h-9 flex-wrap items-center gap-x-1.5 text-foreground">
+            {zone
+              ? `Al sector ${zone.name} le corresponde:`
+              : "Por tu sector te corresponde:"}
+            <button
+              type="button"
+              onClick={() => goTo(zoneHealth.id)}
+              className="inline-flex min-h-9 items-center font-semibold text-brand-teal-ink underline underline-offset-4"
+            >
+              {zoneHealth.name}
+            </button>
+          </p>
+        )}
         {locate.state === "error" && <p>{locate.message}</p>}
         {position && (
           <>
-            {territory && (
+            {zones.length > 0 && (
               <p className="mb-1 font-semibold text-foreground">
-                {mySector
-                  ? `Estás en el sector ${mySector.name}${myUnit ? `, ${myUnit.name.toLowerCase()}` : ""}.`
-                  : "Tu ubicación queda fuera de los sectores de la comuna."}
-                {mySector && mySector.id !== sectorId && (
+                {myZone
+                  ? `Estás en ${copy.of(myZone.name)}${myUnit ? `, ${myUnit.name.toLowerCase()}` : ""}.`
+                  : copy.outside}
+                {myZone && myZone.id !== zoneId && (
                   <button
                     type="button"
-                    onClick={() => setSectorId(mySector.id)}
+                    onClick={() => setZoneId(myZone.id)}
                     className="ml-2 inline-flex min-h-8 items-center font-semibold text-brand-teal-ink underline-offset-2 hover:underline"
                   >
-                    Ver solo los lugares de mi sector
+                    {copy.onlyMine}
                   </button>
                 )}
               </p>
@@ -787,18 +858,20 @@ function CommuneMapBase({
           {/* Se superpone al mapa, arriba a la izquierda, plano o en 3D. */}
           {showMap && (
             <div className={cn("relative", expanded && "h-full")}>
-              {mode === "3d" ? (
-                <MapView3D
-                  {...mapProps}
-                  start={start}
-                  onUnavailable={() => {
-                    setMode("2d");
-                    setNo3d(true);
-                  }}
-                />
-              ) : (
-                <MapView {...mapProps} />
-              )}
+              <MapBoundary key={mode}>
+                {mode === "3d" ? (
+                  <MapView3D
+                    {...mapProps}
+                    start={start}
+                    onUnavailable={() => {
+                      setMode("2d");
+                      setNo3d(true);
+                    }}
+                  />
+                ) : (
+                  <MapView {...mapProps} />
+                )}
+              </MapBoundary>
               <div
                 role="group"
                 aria-label="Tipo de mapa"
@@ -856,7 +929,7 @@ function CommuneMapBase({
             <p className="rounded-lg border bg-card px-3 py-3 text-sm text-muted-foreground">
               No hay lugares{active ? " de esta categoría" : ""}
               {query.trim() && ` que calcen con «${query.trim()}»`}
-              {sector && ` en el sector ${sector.name}`}.
+              {zone && ` en ${copy.of(zone.name)}`}.
             </p>
           )}
           <ul
@@ -894,7 +967,11 @@ function CommuneMapBase({
                     <span className="mt-0.5 block text-xs text-muted-foreground">
                       {[
                         place.address,
-                        place.sector && !sector ? `Sector ${place.sector}` : null,
+                        zone
+                          ? null
+                          : place.sector
+                            ? `Sector ${place.sector}`
+                            : place.unit,
                       ]
                         .filter(Boolean)
                         .join(" · ")}

@@ -1,0 +1,162 @@
+import type { TechnicalLinks } from "@/types";
+
+/**
+ * Prácticas, cursos duales y convenios de los colegios técnicos.
+ * Archivo generado por docs/fuentes/generadores/tecnicos.py: no se edita a
+ * mano.
+ */
+export const technicalLinks: TechnicalLinks = {
+  titledYears: [2024, 2025],
+  dualYear: 2026,
+  agreementsYear: 2027,
+  commune: {
+    titled: 581,
+    organizations: 202,
+    ownSchool: 21,
+    top: [
+      { name: "Municipalidad de San Ramón (centros de salud)", students: 79 },
+      { name: "Imperial", students: 34 },
+      { name: "Paris", students: 31 },
+      { name: "Walmart", students: 18 },
+      { name: "DGC Montajes Eléctricos", students: 14 },
+      { name: "Audicont", students: 11 },
+    ],
+  },
+  schools: [
+    {
+      schoolId: "sr-col-9584",
+      titled: 143,
+      organizations: 66,
+      ownSchool: 8,
+      top: [
+        { name: "Walmart", students: 18 },
+        { name: "MetLife", students: 6 },
+        { name: "Municipalidad de San Ramón (centros de salud)", students: 6 },
+        { name: "Celmedia Fidelización", students: 5 },
+        { name: "INACAP", students: 5 },
+        { name: "Salcobrand", students: 5 },
+        { name: "Banco de Chile", students: 4 },
+        { name: "Forus", students: 4 },
+        { name: "Hites", students: 4 },
+        { name: "Homepymes", students: 4 },
+        { name: "OTIC Proforma", students: 4 },
+        { name: "Denver", students: 3 },
+        { name: "Mutual de Seguridad", students: 3 },
+        { name: "Trabajando.com", students: 3 },
+      ],
+      dual: [],
+      agreements: [
+        { institution: "INACAP", specialties: ["Administración", "Contabilidad", "Programación"], sourceId: "cl-inacap-articulacion" },
+        { institution: "Duoc UC", specialties: ["Administración"], sourceId: "cl-duoc-articulacion" },
+      ],
+    },
+    {
+      schoolId: "sr-col-9599",
+      titled: 42,
+      organizations: 5,
+      ownSchool: 0,
+      top: [
+        { name: "Municipalidad de San Ramón (centros de salud)", students: 29 },
+        { name: "Paris", students: 9 },
+      ],
+      dual: [],
+      agreements: [],
+    },
+    {
+      schoolId: "sr-col-9601",
+      titled: 72,
+      organizations: 14,
+      ownSchool: 0,
+      top: [
+        { name: "Municipalidad de San Ramón (centros de salud)", students: 41 },
+        { name: "CESFAM La Bandera", students: 4 },
+        { name: "Inproco", students: 4 },
+        { name: "Motion Group", students: 4 },
+        { name: "JKM Ascensores", students: 3 },
+      ],
+      dual: [],
+      agreements: [],
+    },
+    {
+      schoolId: "sr-col-9608",
+      titled: 41,
+      organizations: 18,
+      ownSchool: 0,
+      top: [
+        { name: "Hotel Icon", students: 5 },
+        { name: "Club de la Unión", students: 4 },
+        { name: "Smart Solutions Ingeniería", students: 4 },
+        { name: "Teno MP Ingeniería", students: 4 },
+        { name: "Espacio Riesco", students: 3 },
+        { name: "Hotel Regal Pacific", students: 3 },
+      ],
+      dual: [],
+      agreements: [],
+    },
+    {
+      schoolId: "sr-col-9646",
+      titled: 132,
+      organizations: 42,
+      ownSchool: 0,
+      top: [
+        { name: "Imperial", students: 34 },
+        { name: "Paris", students: 22 },
+        { name: "Audicont", students: 11 },
+        { name: "Transagro", students: 4 },
+        { name: "Comercial Afer", students: 3 },
+        { name: "Comercial IEG", students: 3 },
+        { name: "Igma Comercial", students: 3 },
+        { name: "Universidad de Chile", students: 3 },
+      ],
+      dual: [],
+      agreements: [
+        { institution: "INACAP", specialties: ["Contabilidad"], sourceId: "cl-inacap-articulacion" },
+      ],
+    },
+    {
+      schoolId: "sr-col-9660",
+      titled: 113,
+      organizations: 48,
+      ownSchool: 10,
+      top: [
+        { name: "DGC Montajes Eléctricos", students: 14 },
+        { name: "A&G Servicios de Ingeniería", students: 5 },
+        { name: "INSSA Ingeniería y Control", students: 5 },
+        { name: "Ingelsam", students: 5 },
+        { name: "AAM Electricidad", students: 4 },
+        { name: "Chile Equipamiento Total", students: 4 },
+        { name: "Proycel", students: 4 },
+        { name: "A Tiempo", students: 3 },
+        { name: "Casa Musa", students: 3 },
+        { name: "Mas Contabilidad", students: 3 },
+        { name: "Municipalidad de San Ramón (centros de salud)", students: 3 },
+        { name: "REM Ingeniería", students: 3 },
+      ],
+      dual: [],
+      agreements: [
+        { institution: "INACAP", specialties: ["Contabilidad", "Electricidad"], sourceId: "cl-inacap-articulacion" },
+        { institution: "Duoc UC", specialties: ["Electricidad"], sourceId: "cl-duoc-articulacion" },
+      ],
+    },
+    {
+      schoolId: "sr-col-9673",
+      titled: 38,
+      organizations: 17,
+      ownSchool: 3,
+      top: [
+        { name: "BancoEstado", students: 5 },
+        { name: "Aptus Chile", students: 4 },
+        { name: "Municipalidad de Lo Barnechea", students: 4 },
+        { name: "Molymetnos", students: 3 },
+      ],
+      dual: [],
+      agreements: [
+        { institution: "INACAP", specialties: ["Programación"], sourceId: "cl-inacap-articulacion" },
+      ],
+    },
+  ],
+  sourceIds: {
+    practices: "cl-mineduc-titulados-tp",
+    dual: "cl-mineduc-matricula-cursos",
+  },
+};

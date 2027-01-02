@@ -2,7 +2,12 @@ import type { CommuneConfig } from "@/config/communes";
 import { getCommuneData } from "@/data/communes";
 import { shopKinds } from "@/lib/commerce";
 import { foldText } from "@/lib/format";
+import { collectsLess } from "@/lib/balance";
+import { currentBenefits } from "@/lib/benefits";
+import { budgetWords } from "@/lib/budget";
 import { nurseryLevels } from "@/lib/nurseries";
+import { communePhones, isDirectoryPhone } from "@/lib/phones";
+import { financesAvailable } from "@/lib/repositories/finances";
 import { schoolCost, schoolLevels } from "@/lib/schools";
 import { todayInChile } from "@/lib/sources";
 import { formatMarketSchedule } from "@/lib/weekdays";
@@ -47,7 +52,7 @@ export function buildSearchIndex(commune: CommuneConfig): SearchEntry[] {
       group: "Beneficios",
       external: false,
     });
-    for (const b of data.benefits) {
+    for (const b of currentBenefits(data.benefits)) {
       /* Llega con su situación ya marcada. Va en el fragmento (#s=), que el
          navegador no envía al servidor. */
       const query = b.triggers.length > 0 ? `#s=${b.triggers[0]}` : "";
@@ -67,7 +72,7 @@ export function buildSearchIndex(commune: CommuneConfig): SearchEntry[] {
     }
     entries.push({
       title: "Escuelas y talleres deportivos",
-      description: `${data.sportsPrograms.length} escuelas y talleres de la Corporación Municipal de Deportes, con días, horario y lugar.`,
+      description: `${data.sportsPrograms.length} escuelas y talleres, con días, horario y lugar.`,
       href: `${base}/deportes`,
       group: "Deportes",
       external: false,
@@ -91,11 +96,16 @@ export function buildSearchIndex(commune: CommuneConfig): SearchEntry[] {
       group: "Transparencia",
       external: false,
     });
-    if (data.budget.length > 0) {
+    if (data.budget.length > 0 && data.budgetReading) {
+      const { done } = budgetWords(data.budgetReading.basis);
+      const health = data.budget.some((l) => l.area === "salud");
       entries.push({
         title: "Presupuesto municipal: en qué se usa y de dónde viene",
-        description:
-          "Cuánto se ha comprometido y pagado, el Fondo Común Municipal y el presupuesto de salud.",
+        description: `Cuánto se ha ${done} y pagado, el Fondo Común Municipal y ${
+          health
+            ? "el presupuesto de salud"
+            : "lo que cuestan el aseo, las plazas y la luz"
+        }.`,
         href: `${base}/transparencia#presupuesto`,
         group: "Transparencia",
         external: false,
@@ -205,18 +215,31 @@ export function buildSearchIndex(commune: CommuneConfig): SearchEntry[] {
         external: false,
       },
       {
-        title: "¿Por qué el municipio recauda poco por habitante?",
+        title: collectsLess(data.communeBalance)
+          ? "¿Por qué el municipio recauda poco por habitante?"
+          : "¿Cuánto recauda el municipio por habitante?",
         description: "Contribuciones, patentes, trabajo en otras comunas e informalidad",
         href: `${base}/balance#recaudacion`,
         group: "Datos",
         external: false,
       }
     );
+    if (financesAvailable()) {
+      entries.push({
+        title: "Comparar la plata del municipio con la de otras comunas",
+        description: "Ingresos, gastos y presupuesto, en total y por habitante",
+        href: "/finanzas",
+        group: "Datos",
+        external: false,
+      });
+    }
   }
   if (commune.features.commerce && data.shops.length > 0) {
     entries.push({
       title: "Comercio de la comuna: supermercados, farmacias y negocios",
-      description: "Los principales locales y a qué se dedican los negocios de barrio",
+      description: data.commerce
+        ? "Los principales locales y a qué se dedican los negocios de barrio"
+        : "Supermercados, bancos, farmacias y bencineras, con su dirección",
       href: `${base}/comercio`,
       group: "Comercio",
       external: false,
@@ -245,7 +268,9 @@ export function buildSearchIndex(commune: CommuneConfig): SearchEntry[] {
       const href = placeHref(commune, p);
       entries.push({
         title: p.name,
-        description: `${p.address} · ${p.description}`,
+        description: [p.address, p.phone, p.description]
+          .filter(Boolean)
+          .join(" · "),
         href,
         group: "Lugares",
         external: false,
@@ -268,6 +293,15 @@ export function buildSearchIndex(commune: CommuneConfig): SearchEntry[] {
         title: "Paraderos y micros de la comuna",
         description: "Qué micros paran en cada paradero y cuándo llegan",
         href: `${base}/mapa#paraderos`,
+        group: "Mapa",
+        external: false,
+      });
+    }
+    if (data.bipNetwork) {
+      entries.push({
+        title: "Dónde cargar la tarjeta bip!",
+        description: `${data.bipNetwork.points.length} puntos en el mapa: negocios, supermercados y estaciones`,
+        href: `${base}/mapa#carga-bip`,
         group: "Mapa",
         external: false,
       });
@@ -321,7 +355,11 @@ export function buildSearchIndex(commune: CommuneConfig): SearchEntry[] {
     }
   }
   if (commune.features.phones) {
-    for (const t of data.phones) {
+    /* Los centros de salud ya salen en «Lugares», con su teléfono. */
+    const listed = communePhones(data).filter(
+      (p) => !commune.features.directory || !isDirectoryPhone(p)
+    );
+    for (const t of listed) {
       entries.push({
         title: `${t.name} (${t.number})`,
         description: t.description,
@@ -404,11 +442,19 @@ const frequentSearches = [
   "CESFAM",
   "Feria libre",
   "Fútbol",
+  "Farmacia",
 ];
 
+/** Las que caben en la portada sin empujar lo demás. */
+const MAX_SUGGESTIONS = 6;
+
 export function searchSuggestions(entries: SearchEntry[]): string[] {
-  return frequentSearches.filter((term) => {
-    const q = foldText(term);
-    return entries.some((e) => foldText(`${e.title} ${e.description}`).includes(q));
-  });
+  return frequentSearches
+    .filter((term) => {
+      const q = foldText(term);
+      return entries.some((e) =>
+        foldText(`${e.title} ${e.description}`).includes(q)
+      );
+    })
+    .slice(0, MAX_SUGGESTIONS);
 }

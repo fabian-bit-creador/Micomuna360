@@ -181,7 +181,7 @@ function ResultBody({ entry }: { entry: SearchEntry }) {
           {entry.group}
         </span>
         {entry.external && (
-          <span className="inline-flex items-center gap-1 text-[11px] text-muted-foreground">
+          <span className="inline-flex items-center gap-1 text-xs text-muted-foreground">
             <ExternalLinkIcon className="size-3" />
             sitio oficial externo
           </span>

@@ -71,7 +71,7 @@ export const services: CitizenService[] = [
       placeId: "lp-pl-transito",
       hours:
         "Renovación: con hora reservada · Duplicados y otros trámites: 12:30 a 13:30, por orden de llegada · Retiro de licencias: 15:00 a 16:00",
-      phone: "22 389 6386",
+      phone: "2 2389 6386",
       documents: [
         "Cédula de identidad vigente.",
         "Algo que acredite que vives en la comuna: una cuenta impresa a tu nombre con dirección en La Pintana o la cartola del Registro Social de Hogares impresa, entre otras opciones de la página oficial.",

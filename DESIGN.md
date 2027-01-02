@@ -135,9 +135,11 @@ distinguirse sobre OpenStreetMap: municipal `#2A78D6`, salud `#1BAF7A`,
 deporte `#EB6834`, seguridad `#4A3AA7`, ferias `#C2398A`, colegios `#7A5A00` y
 comercio `#8A2849`, siempre con un glifo blanco. Ya no caben más colores
 distinguibles: los jardines infantiles comparten el de los colegios con otro
-glifo. Los paraderos (`#17375E`) y las áreas verdes (`#008300`) se muestran
-solos, nunca junto a otra categoría. El mismo punto con su glifo acompaña al
-filtro y a la fila de la lista (`CategoryDot`).
+glifo, y «Cultura y comunidad» (bibliotecas, centros culturales y
+comunitarios) el azul de lo municipal. «Metro y tren» usa el azul marino con
+la figura de un tren. Los paraderos y la carga bip! (`#17375E`) y las áreas
+verdes (`#008300`) se muestran solos, nunca junto a otra categoría. El mismo
+punto con su glifo acompaña al filtro y a la fila de la lista (`CategoryDot`).
 
 ## Tipografía
 
@@ -192,7 +194,9 @@ quedan para rótulos chicos de tablas y de institución.
   Nosotros) va el isotipo en relieve con su entrada animada (`BrandIntro`):
   es la única pieza en relieve del sitio. Detalle en `docs/marca.md`.
 - **Fotos**: solo reales, con licencia libre o permiso, con crédito visible
-  (`PhotoFigure`). La IA solo para temas generales y rotulada
+  (`PhotoFigure`). La foto de un lugar aparece en su ficha del mapa y del
+  directorio, con el autor y la licencia debajo; sin foto propia, la ficha
+  queda sin foto. La IA solo para temas generales y rotulada
   (`docs/imagenes.md`).
 
 ## Componentes
@@ -212,6 +216,9 @@ quedan para rótulos chicos de tablas y de institución.
 | Tarjeta | `ui/card.tsx` | Fondo `card`, borde, `rounded-lg`, sin sombra |
 | Botón | `ui/button.tsx` | `default` (navy), `secondary` (teal oscuro), `outline`, `ghost`, `link` |
 | Filtro | chips `rounded-full` con `aria-pressed` | Activo: `bg-primary text-primary-foreground` |
+| Opciones a la vista | `shared/choices.tsx` | Pocas alternativas de una misma pregunta, todas visibles, de 44 px. Una sola elegida (`value`) o varias con una marca (`values`) |
+| Comparador de finanzas | `finances/finance-comparison.tsx` | Una fila por comuna, en orden alfabético. El color dice de dónde vino la plata, nunca qué comuna es ni si está «bien» o «mal»; una marca vertical señala la referencia. En el celular la barra va bajo el nombre y la cifra. Debajo, la tabla con los montos exactos, su documento y su fecha |
+| Comuna en borrador | selector de comuna y portal | Solo en la vista previa: «borrador en revisión» junto al nombre, para no confundirla con una publicada |
 | Procedencia | `shared/source-badge.tsx` | Estado (verificado, vencido, pendiente) + institución + fecha |
 | Aviso de independencia | portada de comuna | Texto bajo el buscador, dentro de la placa, con enlace a «Cómo trabajamos» |
 | Buscador | `search/search-box.tsx` | `h-12` (`h-14` sobre la placa, con `onPlate`), «Lo más buscado» (solo términos con resultados), «X de N resultados» y «ver todos» |

@@ -20,11 +20,17 @@ import { PerformanceSection } from "@/components/schools/performance-section";
 import { SchoolExplorer } from "@/components/schools/school-explorer";
 import { SchoolSources } from "@/components/schools/school-sources";
 import { TechnicalSection } from "@/components/schools/technical-section";
+import { BreadcrumbJsonLd } from "@/components/shared/json-ld";
 import { getCommune } from "@/config/communes";
 import { formatNumber, formatPercent, listInSpanish } from "@/lib/format";
 import { getAdmission, getEnrollmentGuide } from "@/lib/repositories";
 import { getSchoolCards } from "@/lib/school-cards";
-import { compareWithSimilar, gradeLabels } from "@/lib/schools";
+import {
+  compareWithSimilar,
+  gradeLabels,
+  regionGap,
+  tens,
+} from "@/lib/schools";
 import { communeMetadata } from "@/lib/seo";
 
 export async function generateMetadata({
@@ -33,9 +39,9 @@ export async function generateMetadata({
   const { comuna } = await params;
   return communeMetadata(comuna, {
     path: "/colegios",
-    title: "Colegios: cupos, resultados y especialidades",
-    description:
-      "Cupos, categoría de la Agencia de Calidad, Simce, PAES, especialidades y qué pasa después de 4° medio en cada colegio, con lo que significa cada dato.",
+    title: "Colegios: cupos y resultados",
+    description: (name) =>
+      `Colegios de ${name}: cupos, Simce, PAES, categoría de la Agencia de Calidad y especialidades técnicas, con lo que significa cada dato.`,
     feature: "schools",
   });
 }
@@ -91,13 +97,16 @@ export default async function ColegiosPage({
 
   const { cards, results, reference, outcomes, performance, profiles } = data;
   const schools = cards.map((c) => c.school);
+  const bySector = cards.some((c) => c.sector);
   const base = `/${commune.id}`;
   const actions = [
     {
       href: "#buscar",
       icon: SearchIcon,
       title: "Busca tu colegio",
-      detail: "Por nombre, curso, sector o taller",
+      detail: bySector
+        ? "Por nombre, curso, sector o taller"
+        : "Por nombre, calle, curso o taller",
     },
     {
       href: `${base}/colegios/comparar`,
@@ -129,6 +138,14 @@ export default async function ColegiosPage({
   const similar = compareWithSimilar(results);
   const measured = similar.mayor + similar.similar + similar.menor;
   const gaps = reference.simce.map((s) => s.region - s.commune);
+  const scale = tens(
+    reference.simce.flatMap((s) => [s.commune, s.region]),
+    200,
+    300
+  );
+  /* La comuna va bajo la región, pero no frente a familias parecidas. */
+  const changes =
+    gaps.every((g) => g > 0) && similar.mayor + similar.similar > similar.menor;
   const technical = schools.filter((s) => s.specialties.length > 0);
   const specialties = [...new Set(technical.flatMap((s) => s.specialties))].sort(
     (a, b) => a.localeCompare(b, "es")
@@ -136,6 +153,7 @@ export default async function ColegiosPage({
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-12">
+      <BreadcrumbJsonLd commune={commune} path="/colegios" />
       <SectionHeader
         level="h1"
         icon="colegios"
@@ -208,9 +226,7 @@ export default async function ColegiosPage({
               ¿Cómo le va a la comuna en el Simce?
             </h3>
             <p className="mt-2 text-sm text-muted-foreground">
-              En {reference.simceYear} quedó entre {Math.min(...gaps)} y{" "}
-              {Math.max(...gaps)} puntos bajo el promedio de la{" "}
-              {commune.region}, en todos los cursos y pruebas.
+              En {reference.simceYear} {regionGap(gaps, commune.region)}.
             </p>
             <CompareDots
               className="mt-3"
@@ -219,8 +235,8 @@ export default async function ColegiosPage({
               regionLabel="Región"
               caption={`Puntaje Simce ${reference.simceYear} de ${commune.name} y de la ${commune.region}.`}
               format={(v) => String(v)}
-              min={200}
-              max={300}
+              min={scale.min}
+              max={scale.max}
               rows={reference.simce.map((s) => ({
                 id: `${s.grade}-${s.subject}`,
                 label: `${s.subject === "reading" ? "Lectura" : "Matemática"} ${gradeLabels[s.grade]}`,
@@ -229,7 +245,7 @@ export default async function ColegiosPage({
               }))}
             />
             <p className="mt-2 text-xs text-muted-foreground">
-              La escala del dibujo va de 200 a 300 puntos.
+              La escala del dibujo va de {scale.min} a {scale.max} puntos.
             </p>
           </div>
 
@@ -239,8 +255,9 @@ export default async function ColegiosPage({
                 ¿Y frente a colegios con familias parecidas?
               </h3>
               <p className="mt-2 text-sm text-muted-foreground">
-                Aquí la foto cambia. Hay colegios que logran más que otros en la
-                misma situación, y otros que necesitan apoyo.
+                {changes && "Aquí la foto cambia. "}
+                Hay colegios que logran más que otros en la misma situación, y
+                otros que necesitan apoyo.
               </p>
               <WholeBar
                 className="mt-4"
@@ -320,6 +337,17 @@ export default async function ColegiosPage({
 
       <section id="buscar" className="mt-14 scroll-mt-24">
         <h2 className="mb-4 text-2xl font-bold md:text-3xl">Busca tu colegio</h2>
+        {commune.features.realMap && (
+          <p className="-mt-2 mb-4 text-muted-foreground">
+            ¿Prefieres uno cerca de tu casa?{" "}
+            <Link
+              href={`${base}/mapa#colegios`}
+              className="inline-flex min-h-9 items-center font-semibold text-brand-teal-ink underline underline-offset-4"
+            >
+              Mira los colegios en el mapa
+            </Link>
+          </p>
+        )}
         <SchoolExplorer
           cards={cards}
           years={data.years}

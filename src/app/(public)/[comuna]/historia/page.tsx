@@ -8,6 +8,7 @@ import { FeatureUnavailable } from "@/components/layout/feature-unavailable";
 import { PageIndex } from "@/components/layout/page-index";
 import { SectionHeader } from "@/components/layout/section-header";
 import { SourceBadge } from "@/components/shared/source-badge";
+import { BreadcrumbJsonLd } from "@/components/shared/json-ld";
 import { getCommune } from "@/config/communes";
 import { formatNumber } from "@/lib/format";
 import {
@@ -25,9 +26,9 @@ export async function generateMetadata({
   const { comuna } = await params;
   return communeMetadata(comuna, {
     path: "/historia",
-    title: "Historia",
-    description:
-      "La comuna dibujada con sus calles: cómo creció barrio a barrio, de qué hablan los nombres de sus calles y los hitos de su historia, con sus fuentes.",
+    title: "Historia y calles",
+    description: (name) =>
+      `Historia de ${name}: cómo creció barrio a barrio, de qué hablan los nombres de sus calles y los hitos de la comuna, con sus fuentes.`,
     feature: "history",
   });
 }
@@ -75,6 +76,7 @@ export default async function HistoriaPage({
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-12">
+      <BreadcrumbJsonLd commune={commune} path="/historia" />
       <SectionHeader
         level="h1"
         icon="historia"

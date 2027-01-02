@@ -5,15 +5,22 @@ import { Logo } from "@/components/layout/logo";
 import { listPublicCommunes, type CommuneConfig } from "@/config/communes";
 import { communeNav } from "@/config/nav";
 import { contactChannels, siteConfig } from "@/config/site";
+import { financesAvailable } from "@/lib/repositories";
 
 /**
  * Footer público. Con `commune` muestra la navegación de esa comuna y su
  * aviso; sin comuna (portal, nosotros) muestra las comunas publicadas.
  */
 export function SiteFooter({ commune }: { commune?: CommuneConfig }) {
-  const links = commune
-    ? communeNav(commune)
-    : listPublicCommunes().map((c) => ({ title: c.name, href: `/${c.id}` }));
+  const links = [
+    ...(commune
+      ? communeNav(commune)
+      : listPublicCommunes().map((c) => ({ title: c.name, href: `/${c.id}` }))),
+    ...(financesAvailable() && !commune?.isDemo
+      ? [{ title: "Comparar finanzas", href: "/finanzas" }]
+      : []),
+    { title: "Nosotros", href: "/nosotros" },
+  ];
 
   return (
     <footer className="mt-16 border-t-4 border-brand-amber">
@@ -58,14 +65,6 @@ export function SiteFooter({ commune }: { commune?: CommuneConfig }) {
                   </Link>
                 </li>
               ))}
-              <li>
-                <Link
-                  href="/nosotros"
-                  className="inline-flex min-h-8 items-center text-brand-ivory/85 underline-offset-4 hover:text-white hover:underline"
-                >
-                  Nosotros
-                </Link>
-              </li>
             </ul>
           </nav>
           <div className="space-y-2 text-sm">

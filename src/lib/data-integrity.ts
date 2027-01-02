@@ -1,7 +1,8 @@
 import { z } from "zod";
 
 import type { CommuneData } from "@/data/communes/types";
-import { findArea, insideRing } from "@/lib/maps";
+import { benefitSituations } from "@/lib/benefits";
+import { findArea, insideRing, metersOutside } from "@/lib/maps";
 
 /**
  * Integridad de los datos publicados.
@@ -10,6 +11,12 @@ import { findArea, insideRing } from "@/lib/maps";
  * fecha. Esta validación corre al cargar el dataset (dev, build y despliegue),
  * así que un error de datos rompe el build en vez de llegar al vecino.
  */
+
+/**
+ * Metros que una estación de Metro o tren puede quedar fuera del límite: las
+ * que están en la avenida que separa dos comunas sirven a ambas.
+ */
+const STATION_MARGIN = 60;
 
 /** Fecha YYYY-MM-DD que existe en el calendario (rechaza 2026-02-31). */
 const isoDate = z
@@ -89,14 +96,20 @@ const eventSchema = z
     "termina antes de empezar"
   );
 
+/* Un solo formato en todo el sitio, para que el mismo número se lea igual en
+   la página, el buscador y las descargas: 133 o *4141, 600 360 7777,
+   2 2810 1600 (Santiago), 32 225 1234 (otras regiones) y +56 9 1234 5678. */
+const phoneNumber = z
+  .string()
+  .regex(
+    /^(\d{3,4}|\*\d{4}|[68]00 \d{3} \d{3,4}|2 [23]\d{3} \d{4}|[3-7]\d \d{3} \d{4}|\+56 9 \d{4} \d{4})$/,
+    "no sigue el formato de teléfonos (133, 600 360 7777, 2 2810 1600, +56 9 1234 5678)"
+  );
+
 const phoneSchema = z.object({
   id: z.string().min(1),
   name: z.string().min(1),
-  /* Dígitos con espacios o paréntesis, con * o + opcional al inicio
-     (*4141, 600 360 7777, (2) 2555 0100). */
-  number: z
-    .string()
-    .regex(/^[*+]?[\d(][\d ()]{1,16}\d$/, "no parece un teléfono"),
+  number: phoneNumber,
   description: z.string().min(1),
   available: z.string().min(1).nullable(),
 });
@@ -144,7 +157,7 @@ const serviceSchema = z.object({
       deadline: z.string().min(1).nullable(),
       placeId: z.string().min(1).nullable(),
       hours: z.string().min(1).nullable(),
-      phone: z.string().min(1).nullable(),
+      phone: phoneNumber.nullable(),
       documents: z.array(z.string().min(1)),
       warnings: z.array(z.string().min(1)),
     })
@@ -154,9 +167,9 @@ const serviceSchema = z.object({
 const placeSchema = z.object({
   id: z.string().min(1),
   name: z.string().min(1),
-  address: z.string().min(1),
+  address: z.string().min(1).nullable(),
   schedule: z.string().nullable(),
-  phone: z.string().nullable(),
+  phone: phoneNumber.nullable(),
   sourceId: z.string().nullable().optional(),
   lat: z.number().min(-90).max(90).nullable().optional(),
   lng: z.number().min(-180).max(180).nullable().optional(),
@@ -183,7 +196,25 @@ const budgetSchema = z.object({
   paidK: z.number().int().min(0),
   balanceK: z.number().int(),
   note: z.string().min(1).nullable(),
+  highlight: z.enum(["calle", "aportes"]).optional(),
   documentId: z.string().min(1),
+  sourceId: z.string().min(1),
+});
+
+const budgetReadingSchema = z.object({
+  basis: z.enum(["comprometido", "devengado"]),
+  checks: z.array(z.string().min(1)).min(1),
+  outside: z
+    .object({ text: z.string().min(1), linkLabel: z.string().min(1), url: httpsUrl })
+    .nullable(),
+});
+
+const approvedBudgetSchema = z.object({
+  year: z.number().int().min(2000).max(2100),
+  totalK: z.number().int().positive(),
+  documentName: z.string().min(1),
+  documentUrl: httpsUrl,
+  documentDate: isoDate.nullable(),
   sourceId: z.string().min(1),
 });
 
@@ -203,7 +234,7 @@ const budgetIndexSchema = z.object({
   year: z.number().int().min(2000).max(2100),
   monthNumber: z.number().int().min(1).max(12),
   flowType: z.enum(["ingresos", "gastos"]),
-  publicationDate: isoDate,
+  publicationDate: isoDate.nullable(),
   reportEndDate: isoDate,
   url: httpsUrl,
   sourceId: z.string().min(1),
@@ -243,7 +274,16 @@ const benefitSchema = z.object({
   title: z.string().min(1),
   summary: z.string().min(1),
   institution: z.string().min(1),
-  triggers: z.array(z.string()),
+  triggers: z.array(z.enum(benefitSituations.map((s) => s.id))),
+  scope: z.enum(["municipal", "nacional"]),
+  requirements: z.array(z.string().min(1)).optional(),
+  how: z.string().min(1).nullish(),
+  notices: z
+    .array(z.object({ text: z.string().min(1), until: isoDate }))
+    .optional(),
+  hideAfter: isoDate.nullish(),
+  phone: phoneNumber.nullish(),
+  placeId: z.string().min(1).nullish(),
   url: httpsUrl,
   icon: z.string().min(1),
   sourceId: z.string().min(1),
@@ -280,6 +320,10 @@ const enrollmentSchema = z.object({
   sourceId: z.string().min(1),
 });
 
+/** Los problemas de una fila, en una línea. */
+const describeIssues = (error: z.ZodError) =>
+  error.issues.map((i) => `${i.path.join(".")} ${i.message}`).join("; ");
+
 function duplicates(ids: string[]): string[] {
   const seen = new Set<string>();
   return ids.filter((id) => (seen.has(id) ? true : (seen.add(id), false)));
@@ -302,9 +346,7 @@ export function validateCommuneData(
     const result = sourceSchema.safeParse(source);
     if (!result.success) {
       fail(
-        `fuente "${source.id}": ${result.error.issues
-          .map((i) => `${i.path.join(".")} ${i.message}`)
-          .join("; ")}`
+        `fuente "${source.id}": ${describeIssues(result.error)}`
       );
     }
   }
@@ -319,9 +361,7 @@ export function validateCommuneData(
     const result = serviceSchema.safeParse(service);
     if (!result.success) {
       fail(
-        `servicio "${service.id}": ${result.error.issues
-          .map((i) => `${i.path.join(".")} ${i.message}`)
-          .join("; ")}`
+        `servicio "${service.id}": ${describeIssues(result.error)}`
       );
     }
     if (!sourceIds.has(service.sourceId)) {
@@ -339,9 +379,7 @@ export function validateCommuneData(
     const result = placeSchema.safeParse(place);
     if (!result.success) {
       fail(
-        `lugar "${place.id}": ${result.error.issues
-          .map((i) => `${i.path.join(".")} ${i.message}`)
-          .join("; ")}`
+        `lugar "${place.id}": ${describeIssues(result.error)}`
       );
     }
     if (place.sourceId && !sourceIds.has(place.sourceId)) {
@@ -368,7 +406,9 @@ export function validateCommuneData(
       ) {
         fail(`lugar "${place.id}" tiene coordenadas fuera del límite comunal (${lat}, ${lng})`);
       }
-      if (data.boundary && !insideRing(lat, lng, data.boundary.coordinates)) {
+      /* Una estación sobre la avenida que es límite sirve a las dos comunas. */
+      const margin = place.category === "transporte" ? STATION_MARGIN : 0;
+      if (data.boundary && metersOutside(lat, lng, data.boundary.coordinates) > margin) {
         fail(`lugar "${place.id}" cae fuera del límite comunal oficial (${lat}, ${lng})`);
       }
       if (!isDemo && !place.coordsSourceId) {
@@ -387,9 +427,7 @@ export function validateCommuneData(
     const result = budgetSchema.safeParse(line);
     if (!result.success) {
       fail(
-        `presupuesto "${line.id}": ${result.error.issues
-          .map((i) => `${i.path.join(".")} ${i.message}`)
-          .join("; ")}`
+        `presupuesto "${line.id}": ${describeIssues(result.error)}`
       );
     }
     if (!sourceIds.has(line.sourceId)) {
@@ -404,13 +442,40 @@ export function validateCommuneData(
     }
   }
 
+  // Las palabras de la página dependen de lo que mide el informe de la comuna.
+  if (data.budget.length > 0 && !data.budgetReading) {
+    fail("el presupuesto no dice cómo se lee (falta budgetReading)");
+  }
+  if (data.budgetReading) {
+    const result = budgetReadingSchema.safeParse(data.budgetReading);
+    if (!result.success) fail(`lectura del presupuesto: ${describeIssues(result.error)}`);
+  }
+
+  // Presupuesto inicial: uno por año e igual al del informe de ejecución.
+  for (const dup of duplicates(data.approvedBudgets.map((b) => String(b.year)))) {
+    fail(`hay dos presupuestos aprobados para ${dup}`);
+  }
+  for (const approved of data.approvedBudgets) {
+    const result = approvedBudgetSchema.safeParse(approved);
+    if (!result.success) {
+      fail(`presupuesto aprobado ${approved.year}: ${describeIssues(result.error)}`);
+    }
+    if (!sourceIds.has(approved.sourceId)) {
+      fail(`presupuesto aprobado ${approved.year}: no existe la fuente "${approved.sourceId}"`);
+    }
+    const total = data.budget.find(
+      (l) => l.area === "municipal" && l.year === approved.year && l.code === "215"
+    );
+    if (total && total.initialK !== approved.totalK) {
+      fail(`presupuesto aprobado ${approved.year}: dice ${approved.totalK} y el informe de ejecución ${total.initialK}`);
+    }
+  }
+
   for (const report of data.financialReports) {
     const result = financialReportSchema.safeParse(report);
     if (!result.success) {
       fail(
-        `documento financiero "${report.id}": ${result.error.issues
-          .map((i) => `${i.path.join(".")} ${i.message}`)
-          .join("; ")}`
+        `documento financiero "${report.id}": ${describeIssues(result.error)}`
       );
     }
     if (!sourceIds.has(report.sourceId)) {
@@ -433,9 +498,7 @@ export function validateCommuneData(
       const result = schema.safeParse(row);
       if (!result.success) {
         fail(
-          `${label} "${row.id}": ${result.error.issues
-            .map((i) => `${i.path.join(".")} ${i.message}`)
-            .join("; ")}`
+          `${label} "${row.id}": ${describeIssues(result.error)}`
         );
       }
       if (!sourceIds.has(row.sourceId)) {
@@ -446,13 +509,24 @@ export function validateCommuneData(
     }
   }
 
+  const placeIds = new Set(data.places.map((p) => p.id));
+  for (const dup of duplicates(data.benefits.map((b) => b.id))) {
+    fail(`beneficio con id repetido: ${dup}`);
+  }
+  for (const benefit of data.benefits) {
+    if (!benefit.always && benefit.triggers.length === 0) {
+      fail(`beneficio "${benefit.id}" no se mostraría nunca: no tiene situaciones`);
+    }
+    if (benefit.placeId && !placeIds.has(benefit.placeId)) {
+      fail(`beneficio "${benefit.id}" referencia el lugar inexistente "${benefit.placeId}"`);
+    }
+  }
+
   for (const indicator of data.contextIndicators) {
     const result = contextIndicatorSchema.safeParse(indicator);
     if (!result.success) {
       fail(
-        `indicador "${indicator.id}": ${result.error.issues
-          .map((i) => `${i.path.join(".")} ${i.message}`)
-          .join("; ")}`
+        `indicador "${indicator.id}": ${describeIssues(result.error)}`
       );
     }
     if (!sourceIds.has(indicator.sourceId)) {
@@ -477,9 +551,7 @@ export function validateCommuneData(
     const result = enrollmentSchema.safeParse(row);
     if (!result.success) {
       fail(
-        `matrícula ${row.year}: ${result.error.issues
-          .map((i) => `${i.path.join(".")} ${i.message}`)
-          .join("; ")}`
+        `matrícula ${row.year}: ${describeIssues(result.error)}`
       );
     }
     if (!sourceIds.has(row.sourceId)) {
@@ -500,9 +572,7 @@ export function validateCommuneData(
       const result = schema.safeParse(row);
       if (!result.success) {
         fail(
-          `${label} "${row.id}": ${result.error.issues
-            .map((i) => `${i.path.join(".")} ${i.message}`)
-            .join("; ")}`
+          `${label} "${row.id}": ${describeIssues(result.error)}`
         );
       }
       if (!isDemo && !row.sourceId) {
@@ -527,7 +597,6 @@ export function validateCommuneData(
     }
   }
 
-  const placeIds = new Set(data.places.map((p) => p.id));
   for (const dup of duplicates(data.sportsPrograms.map((p) => p.id))) {
     fail(`programa deportivo con id repetido: ${dup}`);
   }
@@ -542,9 +611,7 @@ export function validateCommuneData(
     const result = photoSchema.safeParse(photo);
     if (!result.success) {
       fail(
-        `foto "${photo.id}": ${result.error.issues
-          .map((i) => `${i.path.join(".")} ${i.message}`)
-          .join("; ")}`
+        `foto "${photo.id}": ${describeIssues(result.error)}`
       );
     }
     if (!photo.src.startsWith(`/images/${communeId}/`)) {
@@ -574,8 +641,18 @@ export function validateCommuneData(
 
   if (data.territory) {
     const territory = data.territory;
-    if (!sourceIds.has(territory.sourceId)) {
-      fail(`el territorio referencia la fuente inexistente "${territory.sourceId}"`);
+    for (const id of [territory.sourceId, territory.sectorsSourceId]) {
+      if (id && !sourceIds.has(id)) {
+        fail(`el territorio referencia la fuente inexistente "${id}"`);
+      }
+    }
+    const healthCentres = new Set(
+      data.places.filter((p) => p.category === "salud").map((p) => p.id)
+    );
+    for (const sector of territory.sectors) {
+      if (sector.healthPlaceId && !healthCentres.has(sector.healthPlaceId)) {
+        fail(`el sector "${sector.id}" apunta al centro de salud inexistente "${sector.healthPlaceId}"`);
+      }
     }
     const areaIds = new Set<string>();
     for (const area of [...territory.sectors, ...territory.neighborhoodUnits]) {
@@ -595,16 +672,44 @@ export function validateCommuneData(
         fail(`el rótulo del área "${area.id}" cae fuera de su polígono`);
       }
     }
-    // Cada lugar del mapa debe caer en un sector y en una unidad vecinal:
-    // si no, las capas no calzan con las coordenadas publicadas.
-    for (const place of data.places) {
-      if (typeof place.lat !== "number" || typeof place.lng !== "number") continue;
-      const point = { lat: place.lat, lng: place.lng };
-      if (!findArea(point, territory.sectors)) {
-        fail(`lugar "${place.id}" no cae en ningún sector`);
+    // Cada punto del mapa debe calzar con las divisiones publicadas: si no,
+    // las capas no corresponden a las coordenadas.
+    const places = data.places.flatMap((p) =>
+      typeof p.lat === "number" && typeof p.lng === "number"
+        ? [{ id: p.id, lat: p.lat, lng: p.lng }]
+        : []
+    );
+    if (territory.sectors.length > 0 && !territory.gaps) {
+      // Capas municipales: cubren toda la comuna, sin excepciones.
+      for (const point of [...places, ...data.schools]) {
+        if (!findArea(point, territory.sectors)) {
+          fail(`"${point.id}" no cae en ningún sector`);
+        }
       }
-      if (!findArea(point, territory.neighborhoodUnits)) {
-        fail(`lugar "${place.id}" no cae en ninguna unidad vecinal`);
+      for (const point of places) {
+        if (!findArea(point, territory.neighborhoodUnits)) {
+          fail(`lugar "${point.id}" no cae en ninguna unidad vecinal`);
+        }
+      }
+    } else {
+      // Capas que dejan zonas sin cubrir (un cerro, un parque, una base
+      // aérea, una avenida ancha). Se exige que calce la gran mayoría.
+      const points = [...places, ...data.schools, ...data.nurseries];
+      const layers = [
+        { name: "ningún sector", areas: territory.sectors },
+        { name: "ninguna unidad vecinal", areas: territory.neighborhoodUnits },
+      ];
+      for (const { name, areas } of layers) {
+        if (areas.length === 0) continue;
+        const outside = points.filter((p) => !findArea(p, areas));
+        if (outside.length > points.length * 0.05) {
+          fail(
+            `${outside.length} de ${points.length} puntos no caen en ${name}: ${outside
+              .slice(0, 8)
+              .map((p) => p.id)
+              .join(", ")}`
+          );
+        }
       }
     }
   }
@@ -664,7 +769,11 @@ export function validateCommuneData(
     if (!insideRing(lat, lng, market.ring)) {
       fail(`el marcador de la feria "${market.id}" cae fuera de su tramo`);
     }
-    if (data.territory && !findArea({ lat, lng }, data.territory.sectors)) {
+    if (
+      data.territory?.sectors.length &&
+      !data.territory.gaps &&
+      !findArea({ lat, lng }, data.territory.sectors)
+    ) {
       fail(`feria "${market.id}" no cae en ningún sector`);
     }
   }
@@ -681,9 +790,6 @@ export function validateCommuneData(
     if (school.levels.length === 0) fail(`colegio "${school.id}" no tiene niveles`);
     if (data.boundary && !insideRing(school.lat, school.lng, data.boundary.coordinates)) {
       fail(`colegio "${school.id}" cae fuera del límite comunal`);
-    }
-    if (data.territory && !findArea(school, data.territory.sectors)) {
-      fail(`colegio "${school.id}" no cae en ningún sector`);
     }
   }
 
@@ -712,9 +818,20 @@ export function validateCommuneData(
         sources: [data.busNetwork!.sourceId],
       })),
     ],
+    [
+      "punto bip!",
+      (data.bipNetwork?.points ?? []).map((p) => ({
+        ...p,
+        sources: [data.bipNetwork!.sourceId],
+      })),
+    ],
   ];
+  const inMetro = new Set(
+    data.bipNetwork?.points.filter((p) => p.kind === "metro").map((p) => p.id)
+  );
   for (const [label, points] of mapPoints) {
     for (const point of points) {
+      const margin = inMetro.has(point.id) ? STATION_MARGIN : 0;
       if (mapIds.has(point.id)) fail(`${label} o lugar duplicado "${point.id}"`);
       mapIds.add(point.id);
       for (const id of point.sources) {
@@ -722,9 +839,17 @@ export function validateCommuneData(
           fail(`${label} "${point.id}" referencia la fuente inexistente "${id}"`);
         }
       }
-      if (data.boundary && !insideRing(point.lat, point.lng, data.boundary.coordinates)) {
+      if (
+        data.boundary &&
+        metersOutside(point.lat, point.lng, data.boundary.coordinates) > margin
+      ) {
         fail(`${label} "${point.id}" cae fuera del límite comunal`);
       }
+    }
+  }
+  for (const shop of data.shops) {
+    if (shop.phone && !phoneNumber.safeParse(shop.phone).success) {
+      fail(`local "${shop.id}" con un teléfono mal escrito (${shop.phone})`);
     }
   }
   for (const nursery of data.nurseries) {
@@ -1026,6 +1151,14 @@ export function validateCommuneData(
         s.value >= s.highCut ? "alto" : s.value < s.lowCut ? "bajo" : "medio";
       if (level !== s.level) fail(`señal "${s.id}": dice ${s.level} y sus cortes dan ${level}`);
     }
+    // El comparador divide por estas poblaciones y muestra las partes del ingreso.
+    for (const a of balance.accounts) {
+      if (!(a.population > 0)) fail(`balance ${a.year}: falta la población`);
+      if (a.ownIncomeK + a.commonFundK > a.incomeK) {
+        fail(`balance ${a.year}: los ingresos propios y el Fondo Común suman más que el total`);
+      }
+    }
+    if (!(balance.census.population > 0)) fail("balance: falta la población del censo");
     const parts = balance.ownIncome.parts.reduce((sum, p) => sum + p.commune, 0);
     if (Math.abs(parts - balance.ownIncome.commune) > 5) {
       fail("balance: las partes del ingreso propio no suman el total");
@@ -1043,9 +1176,45 @@ export function validateCommuneData(
     }
   }
 
+  if (data.officeHours && !sourceIds.has(data.officeHours.sourceId)) {
+    fail(`horario municipal: no existe la fuente "${data.officeHours.sourceId}"`);
+  }
+
   if (problems.length > 0) {
     throw new Error(
       `Datos inválidos en la comuna "${communeId}":\n  - ${problems.join("\n  - ")}`
     );
+  }
+}
+
+/**
+ * Las comunas comparten páginas, no datos: un mismo id en dos comunas es casi
+ * siempre una fila copiada de la otra, y se mezclarían al cambiar de comuna.
+ * Los trámites quedan fuera: su id nombra el trámite («svc-omil») y es el mismo
+ * en todas; una fila copiada se delata por su fuente, que no existiría aquí.
+ */
+export function validateSeparation(communes: Record<string, CommuneData>): void {
+  const owner = new Map<string, string>();
+  const repeated: string[] = [];
+  for (const [communeId, data] of Object.entries(communes)) {
+    const rows = [
+      data.places,
+      data.schools,
+      data.nurseries,
+      data.shops,
+      data.streetMarkets,
+      data.greenAreas,
+      data.phones,
+      data.events,
+      data.photos,
+    ].flat();
+    for (const { id } of rows) {
+      const other = owner.get(id);
+      if (other && other !== communeId) repeated.push(`${id} (${other} y ${communeId})`);
+      owner.set(id, communeId);
+    }
+  }
+  if (repeated.length > 0) {
+    throw new Error(`Datos repetidos entre comunas:\n  - ${repeated.join("\n  - ")}`);
   }
 }

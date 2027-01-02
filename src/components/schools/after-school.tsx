@@ -3,10 +3,13 @@ import { ShareBars } from "@/components/data/share-bars";
 import { AdmissionDates } from "@/components/schools/admission-dates";
 import { Comparison } from "@/components/schools/comparison";
 import { formatNumber, formatPercent } from "@/lib/format";
-import { programLabels } from "@/lib/schools";
+import { programLabels, tens } from "@/lib/schools";
 import type { AdmissionProcess, GraduateOutcomes, School } from "@/types";
 
 const parts: [string, string] = ["Universidad", "Instituto o CFT"];
+/* Con más colegios que esto, la lista se corta y el resto queda a un toque. */
+const LONG_LIST = 18;
+const SHOWN = 12;
 const cardClass = "rounded-lg border bg-card p-5 sm:p-6";
 
 /** % de egresados que entró, separado en universidad e instituto o CFT. */
@@ -42,6 +45,11 @@ export function AfterSchool({
   const first = trend[0];
   const last = trend[trend.length - 1];
   const names = new Map(schools.map((s) => [s.id, s.name]));
+  const scale = tens(
+    trend.flatMap((t) => [t.commune, t.region]),
+    40,
+    70
+  );
   const top = areas
     .slice(0, 3)
     .map((a) => `${a.name} (${formatPercent(a.commune)})`);
@@ -104,8 +112,8 @@ export function AfterSchool({
               regionLabel="Región"
               caption="Jóvenes que entraron a la educación superior al año siguiente, según el año en que egresaron."
               format={formatPercent}
-              min={40}
-              max={70}
+              min={scale.min}
+              max={scale.max}
               rows={trend.map((t) => ({
                 id: String(t.cohort),
                 label: `Egresaron en ${t.cohort}`,
@@ -114,7 +122,7 @@ export function AfterSchool({
               }))}
             />
             <p className="mt-2 text-xs text-muted-foreground">
-              La escala del dibujo va de 40 % a 70 %.
+              La escala del dibujo va de {scale.min} % a {scale.max} %.
             </p>
           </div>
         </div>
@@ -195,39 +203,52 @@ export function AfterSchool({
         la prueba o entrar más tarde también son caminos.
       </p>
       <div className="mt-4 grid grid-cols-1 items-start gap-6 lg:grid-cols-2">
-        {(["media", "media_tp"] as const).map((program) => (
-          <div key={program} className={cardClass}>
-            <h4 className="mb-3 text-lg font-bold text-primary">
-              Enseñanza {programLabels[program]}
-            </h4>
-            <ShareBars
-              parts={parts}
-              rest="No entró ese año"
-              referenceLabel="Colegios similares"
-              caption={`Egresados de enseñanza ${programLabels[program]} que entraron a la educación superior al año siguiente, por colegio y en orden alfabético.`}
-              rows={outcomes.schools
-                .filter((o) => o.program === program)
-                .map((o) => ({
-                  id: o.schoolId,
-                  label: names.get(o.schoolId) ?? "",
-                  href: `#${o.schoolId}`,
-                  values: [
-                    o.universityPct,
-                    o.enteredPct - o.universityPct,
-                  ] as [number, number],
-                  reference: o.similarPct,
-                  detail: (
-                    <span className="flex flex-wrap items-center gap-x-3">
-                      <Comparison value={o.vsSimilar} />
-                      <span>similares: {formatPercent(o.similarPct)}</span>
-                      <span>{o.graduates} egresados</span>
-                    </span>
-                  ),
-                }))
-                .sort((a, b) => a.label.localeCompare(b.label, "es"))}
-            />
-          </div>
-        ))}
+        {(["media", "media_tp"] as const).map((program) => {
+          const rows = outcomes.schools
+            .filter((o) => o.program === program)
+            .map((o) => ({
+              id: o.schoolId,
+              label: names.get(o.schoolId) ?? "",
+              href: `#${o.schoolId}`,
+              values: [o.universityPct, o.enteredPct - o.universityPct] as [
+                number,
+                number,
+              ],
+              reference: o.similarPct,
+              detail: (
+                <span className="flex flex-wrap items-center gap-x-3">
+                  <Comparison value={o.vsSimilar} />
+                  <span>similares: {formatPercent(o.similarPct)}</span>
+                  <span>{o.graduates} egresados</span>
+                </span>
+              ),
+            }))
+            .sort((a, b) => a.label.localeCompare(b.label, "es"));
+          if (rows.length === 0) return null;
+          const shown = rows.length > LONG_LIST ? SHOWN : rows.length;
+          const bars = {
+            parts,
+            rest: "No entró ese año",
+            referenceLabel: "Colegios similares",
+            caption: `Egresados de enseñanza ${programLabels[program]} que entraron a la educación superior al año siguiente, por colegio y en orden alfabético.`,
+          };
+          return (
+            <div key={program} className={cardClass}>
+              <h4 className="mb-3 text-lg font-bold text-primary">
+                Enseñanza {programLabels[program]}
+              </h4>
+              <ShareBars {...bars} rows={rows.slice(0, shown)} />
+              {shown < rows.length && (
+                <details className="group/mas mt-1">
+                  <summary className="inline-flex min-h-11 cursor-pointer items-center text-sm font-semibold text-brand-teal-ink underline underline-offset-4">
+                    Ver los otros {rows.length - shown} colegios
+                  </summary>
+                  <ShareBars {...bars} rows={rows.slice(shown)} />
+                </details>
+              )}
+            </div>
+          );
+        })}
       </div>
     </section>
   );

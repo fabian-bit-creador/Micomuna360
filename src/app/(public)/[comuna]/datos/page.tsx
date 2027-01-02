@@ -6,6 +6,7 @@ import { notFound } from "next/navigation";
 
 import { FeatureUnavailable } from "@/components/layout/feature-unavailable";
 import { SectionHeader } from "@/components/layout/section-header";
+import { BreadcrumbJsonLd } from "@/components/shared/json-ld";
 import { getCommune } from "@/config/communes";
 import { Card, CardContent } from "@/components/ui/card";
 import { ContextDataView } from "@/components/indicators/context-data-view";
@@ -22,9 +23,9 @@ export async function generateMetadata({
   const { comuna } = await params;
   return communeMetadata(comuna, {
     path: "/datos",
-    title: "Datos comunales",
-    description:
-      "Indicadores de tu comuna en contexto: salud, educación y finanzas municipales, comparados con su historia y con la región.",
+    title: "Datos y estadísticas",
+    description: (name) =>
+      `Cifras de ${name} en contexto: salud, educación y finanzas municipales, comparadas con su propia historia y con la región.`,
     feature: "dataPage",
   });
 }
@@ -68,11 +69,14 @@ export default async function DatosPage({
   /* Comunas con datos reales: indicadores con contexto y fuente. */
   if (contextIndicators.length > 0 || enrollment.length > 0) {
     return (
-      <ContextDataView
-        commune={commune}
-        indicators={contextIndicators}
-        enrollment={enrollment}
-      />
+      <>
+        <BreadcrumbJsonLd commune={commune} path="/datos" />
+        <ContextDataView
+          commune={commune}
+          indicators={contextIndicators}
+          enrollment={enrollment}
+        />
+      </>
     );
   }
 

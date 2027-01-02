@@ -11,7 +11,7 @@ export const places: Place[] = [
     address: "Av. Los Aromos 1200",
     sectorId: "loc-1",
     schedule: "L–V 8:30–14:00",
-    phone: "(2) 2555 0100",
+    phone: "2 2555 0100",
     icon: "Building2",
   },
   {
@@ -23,7 +23,7 @@ export const places: Place[] = [
     address: "Calle El Consultorio 45",
     sectorId: "loc-1",
     schedule: "L–V 8:00–20:00, S 9:00–13:00",
-    phone: "(2) 2555 0230",
+    phone: "2 2555 0230",
     icon: "Cross",
   },
   {
@@ -35,7 +35,7 @@ export const places: Place[] = [
     address: "Plaza Central s/n",
     sectorId: "loc-1",
     schedule: "L–V 9:00–19:00, S 10:00–14:00",
-    phone: "(2) 2555 0245",
+    phone: "2 2555 0245",
     icon: "BookOpen",
   },
   {
@@ -83,7 +83,7 @@ export const places: Place[] = [
     address: "Av. Los Aromos 1240",
     sectorId: "loc-1",
     schedule: "L–V 8:30–14:00",
-    phone: "(2) 2555 0160",
+    phone: "2 2555 0160",
     icon: "FileText",
   },
   {
@@ -95,7 +95,7 @@ export const places: Place[] = [
     address: "Calle El Consultorio 52",
     sectorId: "loc-1",
     schedule: "L–V 9:00–18:00",
-    phone: "(2) 2555 0238",
+    phone: "2 2555 0238",
     icon: "Cross",
   },
   {

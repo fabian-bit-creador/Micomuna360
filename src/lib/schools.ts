@@ -140,6 +140,42 @@ export function compareWithSimilar(
   return count;
 }
 
+/**
+ * Cómo quedó la comuna frente a la región en el Simce, en palabras. Recibe
+ * cuántos puntos le faltan en cada prueba (negativo si la supera).
+ */
+export function regionGap(gaps: number[], region: string): string {
+  const range = (values: number[]) => {
+    const [min, max] = [Math.min(...values), Math.max(...values)];
+    return min === max ? `${max}` : `entre ${min} y ${max}`;
+  };
+  const below = gaps.filter((g) => g > 0);
+  const above = gaps.filter((g) => g < 0).map((g) => -g);
+  const points = (values: number[]) =>
+    `${range(values)} ${Math.max(...values) === 1 ? "punto" : "puntos"}`;
+  if (below.length === gaps.length) {
+    return `quedó ${points(below)} bajo el promedio de la ${region}, en todos los cursos y pruebas`;
+  }
+  if (above.length === gaps.length) {
+    return `quedó ${points(above)} sobre el promedio de la ${region}, en todos los cursos y pruebas`;
+  }
+  const same = gaps.length - below.length - above.length;
+  const parts = [
+    below.length > 0 && `bajo en ${below.length} (${points(below)})`,
+    same > 0 && `igual en ${same}`,
+    above.length > 0 && `sobre en ${above.length} (${points(above)})`,
+  ].filter((p) => p !== false);
+  return `de ${gaps.length} mediciones, quedó ${listInSpanish(parts)} del promedio de la ${region}`;
+}
+
+/** Escala de decenas redondas que contiene todos los valores. */
+export function tens(values: number[], min: number, max: number) {
+  return {
+    min: Math.min(min, Math.floor(Math.min(...values) / 10) * 10),
+    max: Math.max(max, Math.ceil(Math.max(...values) / 10) * 10),
+  };
+}
+
 /** «Prekínder», «Kínder», «3° básico» o «1° medio». */
 export function courseName(grade: number): string {
   if (grade < 1) return grade < 0 ? "Prekínder" : "Kínder";

@@ -5,6 +5,7 @@ import Link from "next/link";
 import { Share2Icon } from "lucide-react";
 
 import { Comparison } from "@/components/schools/comparison";
+import { Choices } from "@/components/shared/choices";
 import { Button } from "@/components/ui/button";
 import { formatPercent } from "@/lib/format";
 import { shareSelection, useHashParams } from "@/lib/hash-params";
@@ -43,42 +44,6 @@ const unitText: Record<Ranking["unit"], string> = {
 
 const titleOf = ({ topicLabel, variant }: Ranking) =>
   variant ? `${topicLabel}, ${variant.label.toLowerCase()}` : topicLabel;
-
-function Choices({
-  label,
-  options,
-  value,
-  onChange,
-}: {
-  label: string;
-  options: { id: string; label: string }[];
-  value: string;
-  onChange: (id: string) => void;
-}) {
-  return (
-    <fieldset>
-      <legend className="mb-1.5 text-sm font-semibold text-primary">{label}</legend>
-      <div className="flex flex-wrap gap-1.5">
-        {options.map((option) => (
-          <button
-            key={option.id}
-            type="button"
-            aria-pressed={option.id === value}
-            onClick={() => onChange(option.id)}
-            className={cn(
-              "min-h-11 cursor-pointer rounded-lg border px-3 text-sm font-semibold transition-colors",
-              option.id === value
-                ? "border-primary bg-primary text-primary-foreground"
-                : "bg-background hover:bg-accent"
-            )}
-          >
-            {option.label}
-          </button>
-        ))}
-      </div>
-    </fieldset>
-  );
-}
 
 /**
  * Dónde cae el valor en la escala. Los porcentajes y los índices parten en

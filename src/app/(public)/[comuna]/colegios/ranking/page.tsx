@@ -6,6 +6,7 @@ import { FeatureUnavailable } from "@/components/layout/feature-unavailable";
 import { SectionHeader } from "@/components/layout/section-header";
 import { SchoolRanking } from "@/components/schools/school-ranking";
 import { SchoolSources } from "@/components/schools/school-sources";
+import { BreadcrumbJsonLd } from "@/components/shared/json-ld";
 import { getCommune } from "@/config/communes";
 import { getDataSource } from "@/lib/repositories";
 import { getSchoolCards } from "@/lib/school-cards";
@@ -19,8 +20,8 @@ export async function generateMetadata({
   return communeMetadata(comuna, {
     path: "/colegios/ranking",
     title: "Ranking de colegios por dato",
-    description:
-      "Elige un dato y mira el orden de los colegios: Simce, PAES, convivencia, cuántos siguen estudiando y título técnico, con datos oficiales.",
+    description: (name) =>
+      `Elige un dato y mira el orden de los colegios de ${name}: Simce, PAES, convivencia, cuántos siguen estudiando y título técnico, con datos oficiales.`,
     feature: "schools",
   });
 }
@@ -76,6 +77,7 @@ export default async function RankingColegiosPage({
   const base = `/${commune.id}`;
   return (
     <div className="mx-auto max-w-6xl px-4 py-12">
+      <BreadcrumbJsonLd commune={commune} path="/colegios/ranking" />
       <SectionHeader
         level="h1"
         icon="colegios"

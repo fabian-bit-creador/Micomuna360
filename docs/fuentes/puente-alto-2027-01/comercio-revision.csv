@@ -1,0 +1,158 @@
+codigo,rubro,nombre,direccion,nota,lat,lng,revisado,motivo
+osm-n2158118972,supermercado,Tottus,Mall Plaza Tobalaba,,,,si,
+osm-n2410387944,supermercado,Jumbo,Avenida Concha y Toro N° 3854,,,,si,
+osm-n312090416,supermercado,Mall Chino,Santiago Wanderers,,,,no,Sin cambios en OpenStreetMap desde 2019
+osm-n312090484,supermercado,Santa Isabel,"Plazuela Independencia, Avenida Concha y Toro N° 1036",,,,si,"Dirección del buscador de locales de la cadena, 2027-01-02"
+osm-n312300679,supermercado,Jumbo,"Plaza Puente, Santo Domingo N° 67",,,,si,"Dirección del buscador de locales de la cadena, 2027-01-02"
+osm-n3362741578,supermercado,Almacen Ancud,Pasaje Quellón N° 4106,,,,no,Almacén de barrio: no se publica uno solo
+osm-n355352149,supermercado,Unimarc,"Avenida Concha y Toro, cerca de El Peñón Chico",,,,si,"Calle más cercana y su cruce, según el punto de OpenStreetMap"
+osm-n4472218091,supermercado,Zona de Quesos,Avenida Gabriela Poniente,,,,no,No es un supermercado
+osm-n4613283971,supermercado,Catalina,Avenida Las Nieves Oriente,,,,no,Sin cambios en OpenStreetMap desde 2017
+osm-w1217642810,supermercado,Espacio Urbano Puente Alto,Avenida Concha y Toro N° 1149,Centro comercial,,,si,Dirección de sus locales en OpenStreetMap
+osm-w1301022449,supermercado,Unimarc,Centro Comercial Las Vizcachas,,,,si,
+osm-w1303985790,supermercado,Centro Comercial Las Vizcachas,Camino a San José de Maipo N° 6195,Centro comercial,,,si,Dirección del centro comercial en OpenStreetMap
+osm-w1303985805,supermercado,Arauco Express El Peñón,"Avenida La Hacienda, junto al Camino a San José de Maipo",Centro comercial,,,si,"Calle más cercana y su cruce, según el punto de OpenStreetMap"
+osm-w131014311,supermercado,Mayorista 10,Avenida Concha y Toro N° 4115,,,,si,
+osm-w1311577630,supermercado,Patio Ciudad del Este,Avenida Diego Portales N° 6303,Centro comercial,,,si,
+osm-w1313426710,supermercado,Alto México,Avenida México,Centro comercial,,,si,Calle más cercana: OpenStreetMap no trae la dirección
+osm-w1382327328,supermercado,Vivo Outlet Parque Los Toros,Avenida Los Toros,Centro comercial,,,si,"Calle más cercana y su cruce, según el punto de OpenStreetMap"
+osm-w169473991,supermercado,Vega Mercado,Rio Grey,,,,no,Sin cambios en OpenStreetMap desde 2012
+osm-w274716994,supermercado,Unimarc,Avenida Las Nieves Oriente,,,,si,Calle más cercana: OpenStreetMap no trae la dirección
+osm-w28119410,supermercado,Plaza Puente,Avenida Concha y Toro con Avenida Eyzaguirre,Centro comercial,,,si,"Calle más cercana y su cruce, según el punto de OpenStreetMap"
+osm-w281398829,supermercado,Mayorista 10,Avenida Gabriela Oriente N° 0651,,,,si,
+osm-w30359872,supermercado,Mall Plaza Tobalaba,Avenida Camilo Henríquez N° 3296,Centro comercial,,,si,
+osm-w306739287,supermercado,Mayorista 10,Avenida México N° 1915,,,,si,
+osm-w330405536,supermercado,Tottus,"Open Plaza Puente Alto, Avenida Concha y Toro N° 1477",,,,no,Sin cambios en OpenStreetMap desde 2020
+osm-w446365692,supermercado,Alvi,Avenida Concha y Toro,,,,si,
+osm-w447273081,supermercado,Paseo Concha y Toro,Avenida Concha y Toro,Centro comercial,,,si,Calle más cercana: OpenStreetMap no trae la dirección
+osm-w500268914,supermercado,Santa Isabel,Arauco Express El Peñón,,,,si,
+osm-w638079450,supermercado,Tu Hogar,,,,,no,No es un supermercado
+osm-w818502525,supermercado,Open Plaza Puente Alto,Avenida Concha y Toro N° 1477,Centro comercial,,,si,Dirección de sus locales en OpenStreetMap
+osm-w835875015,supermercado,Alvi,Avenida Eyzaguirre N° 2909,,,,si,
+walmart-203,supermercado,Híper Líder,Avenida Concha y Toro N° 1149,,,,si,
+walmart-210,supermercado,Líder Express,Nonato Coo N° 3108,,,,si,
+walmart-214,supermercado,Líder Express,Avenida México N° 1598,,,,si,
+walmart-222,supermercado,Híper Líder,Avenida Los Toros N° 5441,,,,si,
+walmart-247,supermercado,Líder Express,Avenida Diego Portales N° 6303,,,,si,
+walmart-294,supermercado,SuperBodega aCuenta,Avenida Eyzaguirre N° 1951,,,,si,
+walmart-300,supermercado,SuperBodega aCuenta,Avenida Gabriela Poniente N° 03960,,,,si,
+walmart-324,supermercado,Líder Express,José Luis Coo N° 0158,,,,si,
+walmart-371,supermercado,Líder Express,Alcalde Juan de Dios Malebrán N° 1750,,,,si,
+walmart-406,supermercado,Líder Express,Avenida Camilo Henríquez N° 1045-A,,,,si,
+osm-n1240942551,banco,Banco Bci,"Mall Plaza Tobalaba, Avenida Camilo Henríquez N° 3296",,,,si,
+osm-n1240942552,banco,BancoEstado,Avenida Camilo Henríquez,,,,si,"Calle más cercana y su cruce, según el punto de OpenStreetMap"
+osm-n1240960901,banco,BancoEstado Express,Plazuela Independencia,,,,si,"Está en la plazuela, a 49 m del Santa Isabel"
+osm-n14023378137,banco,Banco Itaú,Mall Plaza Tobalaba,,,,si,
+osm-n14023378138,banco,Banco de Chile,Mall Plaza Tobalaba,,,,si,
+osm-n14023378139,banco,BancoEstado,Mall Plaza Tobalaba,,,,si,
+osm-n14023378154,banco,Banco Santander,Mall Plaza Tobalaba,,,,si,
+osm-n1514240768,banco,BancoEstado,"Espacio Urbano Puente Alto, Avenida Concha y Toro N° 1149",,,,si,
+osm-n2939346831,banco,Banco Falabella,Mall Plaza Tobalaba,,,,si,"Está en la tienda Falabella, pegada al centro comercial"
+osm-n312298688,banco,Banco Bci,José Manuel Irarrázaval,,,,si,Calle más cercana: OpenStreetMap no trae la dirección
+osm-n3765729634,banco,BancoEstado Express,Avenida Eyzaguirre N° 3965,,,,si,
+osm-n4441359239,banco,Detacoop (cooperativa de ahorro),Avenida Doctor Eduardo Cordero,,,,si,Calle más cercana: OpenStreetMap no trae la dirección
+osm-n4444114920,banco,Banco Falabella,Manuel Rodríguez,,,,no,Sin cambios en OpenStreetMap desde 2021
+osm-n4444303330,banco,BancoEstado Express,Avenida Concha y Toro,,,,si,Calle más cercana: OpenStreetMap no trae la dirección
+osm-n495576278,banco,BancoEstado Express,Manuel Rodríguez,,,,si,
+osm-n725314222,banco,Banco Itaú,"Espacio Urbano Puente Alto, Avenida Concha y Toro N° 1149",,,,si,
+osm-n725314223,banco,Banco Santander,"Avenida Concha y Toro, cerca de Independencia",,,,si,"Calle más cercana y su cruce, según el punto de OpenStreetMap"
+osm-w447090509,banco,Scotiabank,José Manuel Balmaceda N° 323,,,,no,Sin cambios en OpenStreetMap desde 2021
+osm-w447101151,banco,Banco Santander,"Avenida Concha y Toro, cerca de Tocornal",,,,si,"Calle más cercana y su cruce, según el punto de OpenStreetMap"
+osm-w447101156,banco,Banco de Chile,Manuel Rodríguez,,,,no,Sin cambios en OpenStreetMap desde 2021
+osm-w447104182,banco,BancoEstado,Avenida Concha y Toro,,,,no,Sin cambios en OpenStreetMap desde 2021
+osm-n12050426462,servicio,Starken,Avenida Gabriela Oriente,,,,si,Calle más cercana: OpenStreetMap no trae la dirección
+osm-n12290670209,servicio,Starken,Avenida Los Toros,,,,si,
+osm-n1240942508,servicio,Correos de Chile,"Mall Plaza Tobalaba, Avenida Camilo Henríquez N° 3296",,,,si,
+osm-n13104565987,servicio,Starken,Espacio Urbano Puente Alto,,,,si,
+osm-n318383701,servicio,Correos de Chile,Sergio Roubillard González,,,,si,Calle más cercana: OpenStreetMap no trae la dirección
+osm-n3893997433,servicio,Chilexpress,"Mall Plaza Tobalaba, Avenida Camilo Henríquez N° 3296",,,,si,Dirección del centro comercial: OpenStreetMap trae el número 3692
+osm-n4022536788,servicio,Chilexpress,"Espacio Urbano Puente Alto, Avenida Concha y Toro N° 1149",,,,si,
+osm-n4558537792,servicio,Correos de Chile,Santa Elena,,,,no,Sin cambios en OpenStreetMap desde 2021
+osm-w447273085,servicio,Chilexpress,Avenida Concha y Toro,,,,si,Calle más cercana: OpenStreetMap no trae la dirección
+osm-n1019362106,farmacia,Farmacias Salcobrand,Avenida Concha y Toro N° 3854,,,,si,
+osm-n1019362551,farmacia,Farmacias Cruz Verde,Avenida Concha y Toro N° 3854,,,,si,
+osm-n12290670208,farmacia,Farmacias Cruz Verde,"Avenida Los Toros, cerca de Avenida Concha y Toro",,,,si,"Calle más cercana y su cruce, según el punto de OpenStreetMap"
+osm-n1246245854,farmacia,Farmacia San Lázaro,Avenida Sargento Menadier N° 848,,,,si,
+osm-n12714128999,farmacia,Farmacias Cruz Verde,Centro Comercial Las Vizcachas,,,,si,
+osm-n12723568844,farmacia,Farmacias Cruz Verde,Avenida El Peñón,,,,si,Calle más cercana: OpenStreetMap no trae la dirección
+osm-n12978968445,farmacia,Farmacia Shalom,Pasaje Agua Helada,,,,si,"Calle más cercana y su cruce, según el punto de OpenStreetMap"
+osm-n13104593111,farmacia,Farmacias Salcobrand,Avenida Concha y Toro,,,,si,Calle más cercana: OpenStreetMap no trae la dirección
+osm-n13396060296,farmacia,Farmacias Ahumada,Vivo Outlet Parque Los Toros,,,,si,
+osm-n13396105301,farmacia,Farmacias Cruz Verde,Vivo Outlet Parque Los Toros,,,,si,
+osm-n13396105302,farmacia,Farmacias Salcobrand,Vivo Outlet Parque Los Toros,,,,si,
+osm-n13396105305,farmacia,Farmacias del Dr. Simi,Vivo Outlet Parque Los Toros,,,,si,
+osm-n14023378135,farmacia,Farmacias Ahumada,Mall Plaza Tobalaba,,,,si,
+osm-n14023378136,farmacia,Farmacias Cruz Verde,Mall Plaza Tobalaba,,,,si,
+osm-n14023378145,farmacia,Farmacias del Dr. Simi,Mall Plaza Tobalaba,,,,si,
+osm-n14023378148,farmacia,Farmacias Salcobrand,Mall Plaza Tobalaba,,,,si,
+osm-n14023378157,farmacia,Farmacias Cruz Verde,Mall Plaza Tobalaba,,,,no,Otro local de la misma cadena en el mismo centro comercial
+osm-n14023378158,farmacia,Farmacias del Dr. Simi,Mall Plaza Tobalaba,,,,no,Otro local de la misma cadena en el mismo centro comercial
+osm-n14023397806,farmacia,Farmacias Cruz Verde,"Avenida Los Toros, junto al Híper Líder",,,,si,Está a 56 m del Híper Líder de Avenida Los Toros N° 5441
+osm-n14023397807,farmacia,Farmacias Ahumada,"Avenida Los Toros, junto al Híper Líder",,,,si,Está a 59 m del Híper Líder de Avenida Los Toros N° 5441
+osm-n1806326775,farmacia,Farmacias Cruz Verde,"Patio Ciudad del Este, Avenida Diego Portales N° 6303",,,,si,
+osm-n1814315304,farmacia,Farmacias Salcobrand,Pasaje Amancai,,,,no,Sin cambios en OpenStreetMap desde 2019
+osm-n2056430758,farmacia,Farmacia Olímpica,Avenida Concha y Toro,,,,si,
+osm-n2394681394,farmacia,Farmacia Los Paltos,Pasaje La Pieta,,,,si,Calle más cercana: OpenStreetMap no trae la dirección
+osm-n2831437605,farmacia,Farmacias del Dr. Simi,"Avenida Concha y Toro, cerca de Avenida Gabriela",,,,si,"Calle más cercana y su cruce, según el punto de OpenStreetMap"
+osm-n2834026801,farmacia,Farmacia Salud Farma,Avenida Concha y Toro,,,,si,
+osm-n318271242,farmacia,Farmacia Roubillard,Sergio Roubillard González,,,,no,Sin cambios en OpenStreetMap desde 2021
+osm-n3702280527,farmacia,Farmacias Cruz Verde,Arauco Express El Peñón,,,,si,
+osm-n388029201,farmacia,Farmacia Estrella,Avenida Concha y Toro,,,,si,Calle más cercana: OpenStreetMap no trae la dirección
+osm-n4432991314,farmacia,Farmacias Habana,Avenida Luis Matte Larraín,,,,no,Sin cambios en OpenStreetMap desde 2021
+osm-n4436664827,farmacia,Farmacias Ahumada,"Espacio Urbano Puente Alto, Avenida Concha y Toro N° 1149",,,,si,
+osm-n4441016129,farmacia,Farmacia Santa Marta,"Avenida Juanita, cerca de Río Catiao",,,,si,"Calle más cercana y su cruce, según el punto de OpenStreetMap"
+osm-n4441062015,farmacia,Farmacia Santa Marta,"Avenida Juanita, cerca de Pasaje Estación Trapi",,,,si,"Calle más cercana y su cruce, según el punto de OpenStreetMap"
+osm-n4441173938,farmacia,Farmacia Central de Homeopatía Hahnemann,José Luis Coo,,,,no,Sin cambios en OpenStreetMap desde 2021
+osm-n4441173939,farmacia,Farmacias del Dr. Simi,José Luis Coo,,,,no,Sin cambios en OpenStreetMap desde 2021
+osm-n4441337996,farmacia,Farmacias Vita,Avenida Concha y Toro,,,,si,Calle más cercana: OpenStreetMap no trae la dirección
+osm-n4441413608,farmacia,Farmacias Salcobrand,José Luis Coo,,,,si,Calle más cercana: OpenStreetMap no trae la dirección
+osm-n4442627528,farmacia,Farmacia Fullfarma,Coquimbo,,,,si,
+osm-n4442753450,farmacia,Farmacias Netfarma,Avenida Luis Matte Larraín,,,,si,
+osm-n4442862890,farmacia,Farmacia Solidaria,Manuel Rodríguez,,,,no,Sin cambios en OpenStreetMap desde 2021
+osm-n4442862892,farmacia,Farmacia Roubillard,José Manuel Balmaceda,,,,si,"Calle más cercana y su cruce, según el punto de OpenStreetMap"
+osm-n4442862900,farmacia,Farmacias del Dr. Simi,José Manuel Balmaceda,,,,no,Sin cambios en OpenStreetMap desde 2021
+osm-n4442924656,farmacia,Farmacias Ahumada,Avenida Concha y Toro,,,,no,Sin cambios en OpenStreetMap desde 2021
+osm-n4442967444,farmacia,Farmacias Cruz Verde,Avenida Concha y Toro,,,,no,Sin cambios en OpenStreetMap desde 2021
+osm-n4442994024,farmacia,Farmacias Knop,Avenida Concha y Toro,,,,no,Sin cambios en OpenStreetMap desde 2021
+osm-n4442994029,farmacia,Farmacias del Dr. Ahorro,Avenida Concha y Toro,,,,no,Sin cambios en OpenStreetMap desde 2021
+osm-n4442994037,farmacia,Farmacias Ahumada,Plaza Puente,,,,si,
+osm-n4444409293,farmacia,Farmacia Galenica,Avenida Concha y Toro,,,,no,Sin cambios en OpenStreetMap desde 2021
+osm-n4444409304,farmacia,Farmacias Unidas,Avenida Concha y Toro,,,,si,Calle más cercana: OpenStreetMap no trae la dirección
+osm-n4444409356,farmacia,Farmacias del Dr. Simi,Avenida Concha y Toro,,,,no,Sin cambios en OpenStreetMap desde 2021
+osm-n4444604133,farmacia,Farmacias Netfarma,Avenida Ejército Libertador,,,,si,
+osm-n4477795686,farmacia,Farmacias del Dr. Simi,"Avenida Concha y Toro, cerca de Pedro Lira",,,,si,"Calle más cercana y su cruce, según el punto de OpenStreetMap"
+osm-n565540653,farmacia,Farmacias Cruz Verde,Plazuela Independencia,,,,si,"Está en la plazuela, a 36 m de sus estacionamientos"
+osm-n867951721,farmacia,Farmacias Salcobrand,Avenida Concha y Toro N° 3779,,,,si,
+osm-n867952951,farmacia,Farmacias Salcobrand,"Mall Plaza Tobalaba, Avenida Camilo Henríquez N° 3296",,,,no,Otro local de la misma cadena en el mismo centro comercial
+osm-n896707294,farmacia,Farmacias Salcobrand,Alcalde Juan de Dios Malebrán,,,,no,Sin cambios en OpenStreetMap desde 2019
+osm-n9972938845,farmacia,Farmacias Cruz Verde,Avenida San Carlos,,,,si,Calle más cercana: OpenStreetMap no trae la dirección
+osm-w446422077,farmacia,Farmacia Fénix,San Pedro N° 848,,,,si,
+osm-w447101153,farmacia,Farmacias Cruz Verde,Tocornal,,,,no,Sin cambios en OpenStreetMap desde 2021
+cne-1975,bencinera,Abastible,Avenida Eyzaguirre N° 2816,Solo gas vehicular,,,si,
+cne-1976,bencinera,Gasco Autogas,Avenida Eyzaguirre N° 1064,Solo gas vehicular,,,si,
+cne-1978,bencinera,Copec,Avenida Concha y Toro N° 0316,,,,si,
+cne-1979,bencinera,Copec,Avenida Concha y Toro N° 865,,,,si,
+cne-1980,bencinera,Copec,Avenida Concha y Toro N° 05,,,,si,
+cne-1981,bencinera,Copec,Avenida Santa Rosa N° 25,,,,si,
+cne-1982,bencinera,Copec,Avenida México N° 3193,,,,si,
+cne-1983,bencinera,Copec,Avenida Gabriela Poniente N° 1482,,,,si,Calle corregida según el punto oficial
+cne-1984,bencinera,Copec,Avenida Camilo Henríquez N° 4583,,,,si,
+cne-1985,bencinera,Copec,Avenida Concha y Toro N° 3919,,,,si,
+cne-1989,bencinera,Copec,Avenida Eyzaguirre N° 2436,,,,si,
+cne-1990,bencinera,Copec,Avenida Gabriela Poniente N° 3950,,,,si,Calle corregida según el punto oficial
+cne-1991,bencinera,Bencinera sin marca,Avenida Nonato Coo N° 3161,,,,si,
+cne-1992,bencinera,Aramco,Avenida Camilo Henríquez N° 3674,,,,si,
+cne-1993,bencinera,Aramco,Avenida Concha y Toro N° 555,,,,si,
+cne-1994,bencinera,Aramco,Avenida Canal Troncal San Francisco N° 3050,,,,si,Calle corregida según el punto oficial
+cne-1995,bencinera,Shell,Avenida Diego Portales N° 6303,,-33.559560,-70.552180,si,Punto según OpenStreetMap: el de la CNE queda a 280 m
+cne-1996,bencinera,Shell,Avenida Gabriela Poniente N° 3881,,,,si,Calle corregida según el punto oficial
+cne-1997,bencinera,Shell,Avenida Concha y Toro N° 696,,,,si,
+cne-1998,bencinera,Shell,Avenida Eyzaguirre N° 02509,,,,si,
+cne-1999,bencinera,Shell,Avenida Camilo Henríquez N° 3160,,,,si,
+cne-2000,bencinera,Shell,Avenida Camilo Henríquez N° 4443,,,,si,
+cne-2001,bencinera,Shell,Avenida Eyzaguirre N° 1310,,,,si,
+cne-2002,bencinera,APM,Avenida Santa Rosa N° 801,,,,si,
+cne-2228,bencinera,Petroprix,Camino a San José de Maipo N° 61952,,-33.598530,-70.519290,si,Punto según OpenStreetMap: el de la CNE queda en la otra calzada
+cne-2236,bencinera,Copec,Avenida San Carlos Sur N° 02125,,,,si,Dirección de la CNE; OpenStreetMap llama a la calle Avenida San Carlos
+prt-b-1332,revision,Revisión técnica San Dámaso,Avenida Eyzaguirre N° 3649,,,,si,
+prt-b-1333,revision,Revisión técnica San Dámaso,Avenida Santa Rosa N° 659-685,,,,si,

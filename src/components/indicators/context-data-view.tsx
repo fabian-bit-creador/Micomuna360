@@ -60,6 +60,8 @@ export async function ContextDataView({
     )
   );
   const regionLabel = commune.region;
+  const hasArea = (area: ContextIndicator["area"]) =>
+    indicators.some((i) => i.area === area);
 
   const renderArea = (area: ContextIndicator["area"]) => {
     const items = indicators.filter((i) => i.area === area);
@@ -90,9 +92,14 @@ export async function ContextDataView({
 
       <PageIndex
         items={[
-          ...sections.slice(0, 2).map((x) => ({ href: `#${x.area}`, label: x.title })),
+          ...sections
+            .slice(0, 2)
+            .filter((x) => hasArea(x.area))
+            .map((x) => ({ href: `#${x.area}`, label: x.title })),
           ...(enrollment.length ? [{ href: "#educacion", label: "Educación" }] : []),
-          { href: "#finanzas", label: sections[2].title },
+          ...(hasArea("finanzas")
+            ? [{ href: "#finanzas", label: sections[2].title }]
+            : []),
         ]}
       />
 
@@ -109,7 +116,7 @@ export async function ContextDataView({
 
       <div className="space-y-12">
         {sections.slice(0, 2).map((section) =>
-          indicators.some((i) => i.area === section.area) ? (
+          hasArea(section.area) ? (
             <section key={section.area} id={section.area} className="scroll-mt-24">
               <h2 className="text-2xl font-bold md:text-3xl">{section.title}</h2>
               <p className="mt-1 mb-4 text-sm text-muted-foreground">
@@ -145,7 +152,7 @@ export async function ContextDataView({
           </section>
         )}
 
-        {indicators.some((i) => i.area === "finanzas") && (
+        {hasArea("finanzas") && (
           <section id="finanzas" className="scroll-mt-24">
             <h2 className="text-2xl font-bold md:text-3xl">{sections[2].title}</h2>
             <p className="mt-1 mb-4 text-sm text-muted-foreground">
@@ -157,7 +164,7 @@ export async function ContextDataView({
                 href={`/${commune.id}/balance`}
                 className="mt-4 mr-6 inline-flex items-center gap-1.5 text-sm font-semibold text-brand-teal-ink hover:text-primary"
               >
-                Balance: riesgos y por qué se recauda poco por habitante
+                Balance: cómo está la plata de la comuna y sus riesgos
                 <ArrowRightIcon className="size-4" />
               </Link>
             )}

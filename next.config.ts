@@ -1,8 +1,10 @@
 import type { NextConfig } from "next";
 
 /**
- * Rutas públicas previas a la arquitectura multicomuna. Redirigen de forma
- * permanente a la comuna demo Los Aromos para no romper enlaces compartidos.
+ * Rutas públicas previas a la arquitectura multicomuna, sin nombre de comuna.
+ * Llevan a la portada, donde el vecino elige la suya: antes iban a la comuna
+ * de ejemplo, que tiene datos ficticios. No son permanentes, para que el
+ * navegador no las recuerde si una de ellas vuelve a usarse.
  */
 const legacyPublicPaths = [
   "noticias",
@@ -84,11 +86,22 @@ const nextConfig: NextConfig = {
     ];
   },
   async redirects() {
-    return legacyPublicPaths.map((path) => ({
-      source: `/${path}/:rest*`,
-      destination: `/los-aromos/${path}/:rest*`,
-      permanent: true,
-    }));
+    return [
+      /* La dirección antigua lleva a la oficial, para que los buscadores no
+         vean dos copias del sitio. Es exacta: las vistas previas de Vercel
+         usan otras direcciones y siguen abriendo. */
+      {
+        source: "/:path*",
+        has: [{ type: "host" as const, value: "micomuna360.vercel.app" }],
+        destination: "https://micomuna360.cl/:path*",
+        permanent: true,
+      },
+      ...legacyPublicPaths.map((path) => ({
+        source: `/${path}/:rest*`,
+        destination: "/",
+        permanent: false,
+      })),
+    ];
   },
 };
 

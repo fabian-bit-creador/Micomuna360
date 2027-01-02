@@ -1,0 +1,19 @@
+codigo,rubro,nombre,direccion,nota,lat,lng,revisado,motivo
+osm-n11484157879,supermercado,wowi,Guatemala N° 1839,,,,no,No es un supermercado
+osm-w450896759,supermercado,Alvi,Avenida Santa Rosa N° 9267,,,,si,
+walmart-256,supermercado,Híper Líder,Avenida Santa Rosa N° 9233,,,,si,
+osm-n4463572503,banco,BancoEstado,Avenida Santa Rosa,,,,si,
+osm-n4463538583,farmacia,Farmacias Manríquez,"Doñihue, cerca de Avenida Santa Rosa",,,,si,"Calle más cercana y su cruce, según el punto de OpenStreetMap"
+osm-n4463562791,farmacia,Farmacias del Dr. Simi,Avenida Santa Rosa,,,,si,
+osm-n4483075945,farmacia,Farmacia Centro,Avenida Santa Rosa N° 8049,,,,si,
+osm-n4483088397,farmacia,Farmacias Cruz Verde,"Avenida Santa Rosa, cerca de Los Franciscanos",,,,si,"Calle más cercana y su cruce, según el punto de OpenStreetMap"
+osm-n4487228539,farmacia,Farmacia Farmavital,Uruguay,,,,si,
+osm-w451475552,farmacia,Farmacias Salud,"Avenida Santa Rosa, cerca de Los Estigmas",,,,si,"Calle más cercana y su cruce, según el punto de OpenStreetMap"
+osm-w452772440,farmacia,Farmacias 24,Vicuña Mackenna,,,,si,
+osm-w550471075,farmacia,Farmacias Sozafar,Avenida La Bandera,,,,si,
+osm-w550681863,farmacia,Farmacia Farmatodo,Almirante Latorre N° 9440,,,,si,
+cne-1954,bencinera,Copec,Avenida Américo Vespucio N° 1316,,,,si,
+cne-1956,bencinera,Aramco,Avenida Santa Rosa N° 8751,,,,si,
+cne-1957,bencinera,Shell,Avenida Américo Vespucio N° 2005,,,,si,
+cne-1958,bencinera,Oil Box,Avenida Santa Rosa N° 9291,,,,si,
+prt-b-1336,revision,Revisión técnica Applus,Avenida Américo Vespucio N° 1460,,,,si,

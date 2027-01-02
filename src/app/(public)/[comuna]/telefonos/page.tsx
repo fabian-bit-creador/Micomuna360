@@ -10,23 +10,31 @@ import {
 import { notFound } from "next/navigation";
 
 import { FeatureUnavailable } from "@/components/layout/feature-unavailable";
+import { RelatedSections } from "@/components/layout/related-sections";
 import { SectionHeader } from "@/components/layout/section-header";
+import { BreadcrumbJsonLd } from "@/components/shared/json-ld";
 import { getCommune } from "@/config/communes";
 import { SourceBadge } from "@/components/shared/source-badge";
-import { getDataSource, getPlaces, getUsefulPhones } from "@/lib/repositories";
+import {
+  getDataSource,
+  getOfficeHours,
+  getPhoneCategories,
+  getUsefulPhones,
+} from "@/lib/repositories";
 import type { DataSource, PhoneCategory, UsefulPhone } from "@/types";
-import { telHref } from "@/lib/format";
+import { listInSpanish, sentence, telHref } from "@/lib/format";
 import { communeMetadata } from "@/lib/seo";
 
 export async function generateMetadata({
   params,
 }: PageProps<"/[comuna]/telefonos">): Promise<Metadata> {
   const { comuna } = await params;
+  const covered = await getPhoneCategories(comuna);
   return communeMetadata(comuna, {
     path: "/telefonos",
-    title: "Teléfonos útiles",
-    description:
-      "Emergencias, servicios municipales, salud y líneas de apoyo, listos para llamar con un toque.",
+    title: "Teléfonos útiles y de emergencia",
+    description: (name) =>
+      `Teléfonos de ${name}: ${listInSpanish(covered.map((c) => topics[c].long))}, listos para llamar con un toque.`,
     feature: "phones",
   });
 }
@@ -42,23 +50,29 @@ const groups: {
   { category: "apoyo", title: "Líneas de apoyo", icon: HandHeartIcon },
 ];
 
+/** Cómo se nombra cada grupo en la bajada y en los buscadores. */
+const topics: Record<PhoneCategory, { short: string; long: string }> = {
+  emergencia: { short: "emergencias", long: "emergencias" },
+  municipal: { short: "oficinas municipales", long: "servicios municipales" },
+  salud: { short: "salud", long: "centros de salud" },
+  apoyo: { short: "líneas de apoyo", long: "líneas de apoyo" },
+};
+
 function PhoneRow({ phone }: { phone: UsefulPhone }) {
   return (
     <a
       href={telHref(phone.number)}
-      className="group flex min-h-14 min-w-0 items-center justify-between gap-3 rounded-lg border bg-card px-4 py-3 transition-colors hover:border-brand-teal/50 hover:bg-accent"
+      className="group grid min-h-14 min-w-0 grid-cols-[minmax(0,1fr)_auto] content-center items-center gap-x-3 gap-y-1.5 rounded-lg border bg-card px-4 py-3 transition-colors hover:border-brand-teal/50 hover:bg-accent"
     >
-      <div className="min-w-0">
-        <p className="font-semibold">{phone.name}</p>
-        <p className="line-clamp-2 text-sm text-muted-foreground">
-          {phone.description}
-          {phone.available && ` · ${phone.available}`}
-        </p>
-      </div>
+      <p className="font-semibold">{phone.name}</p>
       <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-brand-teal/10 px-3 py-1.5 font-display text-base font-bold whitespace-nowrap sm:gap-2 sm:px-3.5 sm:text-lg text-brand-teal-ink transition-colors group-hover:bg-brand-teal-ink group-hover:text-background">
         <PhoneCallIcon className="size-4" />
         {phone.number}
       </span>
+      <div className="col-span-2 text-sm text-muted-foreground">
+        <p>{phone.description}</p>
+        {phone.available && <p>{phone.available}</p>}
+      </div>
     </a>
   );
 }
@@ -73,41 +87,31 @@ export default async function TelefonosPage({
     return <FeatureUnavailable commune={commune} title="Teléfonos útiles" />;
   }
 
-  /* Los teléfonos de salud del directorio se suman aquí con su fuente, sin
-     copiarlos a otro dataset. */
-  const [listed, places] = await Promise.all([
+  const [phones, officeHours] = await Promise.all([
     getUsefulPhones(commune.id),
-    getPlaces(commune.id),
+    getOfficeHours(commune.id),
   ]);
-  const fromDirectory: UsefulPhone[] = places
-    .filter((p) => p.category === "salud" && p.phone)
-    .map((p) => ({
-      id: `dir-${p.id}`,
-      name: p.name,
-      number: p.phone!,
-      description: p.address,
-      category: "salud",
-      available: p.schedule,
-      sourceId: p.sourceId ?? null,
-    }));
-  const phones = [...listed, ...fromDirectory];
   const sourceOf = new Map<string, DataSource>();
   for (const id of new Set(phones.map((p) => p.sourceId).filter(Boolean))) {
     const source = await getDataSource(commune.id, id as string);
     if (source) sourceOf.set(source.id, source);
   }
+  const covered = groups
+    .filter((g) => phones.some((p) => p.category === g.category))
+    .map((g) => topics[g.category].short);
 
   return (
     <div className="mx-auto max-w-4xl px-4 py-12">
+      <BreadcrumbJsonLd commune={commune} path="/telefonos" />
       <SectionHeader
         level="h1"
         icon="telefonos"
         eyebrow="A un toque"
-        title="Teléfonos útiles"
+        title={`Teléfonos útiles de ${commune.name}`}
         description={
           commune.isDemo
             ? "Toca cualquier número para llamar. Los números nacionales de emergencia son oficiales; los municipales son ficticios."
-            : `Toca cualquier número para llamar. Emergencias, oficinas municipales, salud y líneas de apoyo de ${commune.name}, cada uno con su fuente.`
+            : `Toca cualquier número para llamar. ${sentence(listInSpanish(covered))} de ${commune.name}, cada uno con su fuente.`
         }
       />
       <div className="space-y-10">
@@ -122,10 +126,9 @@ export default async function TelefonosPage({
                 <group.icon className="size-5 text-brand-terracotta-ink" />
                 {group.title}
               </h2>
-              {group.category === "municipal" && !commune.isDemo && (
+              {group.category === "municipal" && officeHours && (
                 <p className="-mt-2 mb-3 text-sm text-muted-foreground">
-                  Atención municipal: lunes a jueves de 8:30 a 14:00 y de
-                  15:00 a 17:00; viernes de 8:30 a 14:00 y de 15:00 a 16:00.
+                  Atención municipal: {officeHours.text}.
                 </p>
               )}
               <div className="grid gap-2.5 sm:grid-cols-2">
@@ -145,6 +148,7 @@ export default async function TelefonosPage({
           );
         })}
       </div>
+      <RelatedSections commune={commune} paths={["mapa", "servicios"]} />
     </div>
   );
 }

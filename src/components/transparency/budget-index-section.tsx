@@ -2,6 +2,7 @@ import { ArrowDownToLineIcon, ArrowUpFromLineIcon } from "lucide-react";
 
 import { SourceBadge } from "@/components/shared/source-badge";
 import { Card, CardContent } from "@/components/ui/card";
+import { cn } from "@/lib/utils";
 import type { BudgetDocumentIndexRow, DataSource } from "@/types";
 
 const areaLabels: Record<string, string> = {
@@ -26,6 +27,7 @@ export function BudgetIndexSection({ rows, source }: BudgetIndexSectionProps) {
   );
   const areas = [...new Set(rows.map((r) => r.area))];
   const year = rows[0].year;
+  const separate = areas.length > 1;
   const find = (month: number, area: string, flow: string) =>
     rows.find(
       (r) =>
@@ -39,19 +41,27 @@ export function BudgetIndexSection({ rows, source }: BudgetIndexSectionProps) {
       </h2>
       <p className="mt-2 max-w-3xl text-sm text-muted-foreground">
         Cada mes el municipio publica cuánto dinero entró (ingresos) y cuánto
-        salió (gastos), por separado para el área municipal y el área de salud.
+        salió (gastos)
+        {separate && ", por separado para el área municipal y el área de salud"}.
         Aquí están los {rows.length} informes de {year} disponibles hasta ahora,
         con enlace directo al documento oficial.
       </p>
 
-      <div className="mt-4 grid gap-4 sm:grid-cols-2">
+      <div className={cn("mt-4 grid gap-4", separate && "sm:grid-cols-2")}>
         {areas.map((area) => (
           <Card key={area} className="gap-0 py-5">
             <CardContent className="px-5">
-              <h3 className="font-bold text-primary">
+              <h3 className="mb-3 font-bold text-primary">
                 Área {areaLabels[area] ?? area}
               </h3>
-              <ul className="mt-3 divide-y">
+              {/* Con una sola área, los meses se reparten a lo ancho. */}
+              <ul
+                className={cn(
+                  separate
+                    ? "divide-y"
+                    : "grid gap-x-10 sm:grid-cols-2 lg:grid-cols-3 [&>li]:border-t"
+                )}
+              >
                 {months.map((month) => {
                   const ingresos = find(month, area, "ingresos");
                   const gastos = find(month, area, "gastos");

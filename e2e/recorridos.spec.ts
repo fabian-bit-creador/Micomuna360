@@ -337,6 +337,28 @@ test.describe("Mapa", () => {
     await expect(page.locator(".leaflet-container")).toBeVisible();
   });
 
+  test("si el mapa no se puede descargar, la lista y las fichas siguen ahí", async ({
+    page,
+    consoleErrors,
+  }) => {
+    await page.route("**/_next/static/chunks/*.js", async (route) => {
+      const response = await route.fetch();
+      const body = await response.text();
+      await (body.includes("leaflet-marker-icon")
+        ? route.abort()
+        : route.fulfill({ response, body }));
+    });
+    await page.goto("/la-pintana/mapa");
+    await expect(page.getByText("No pudimos mostrar el mapa")).toBeVisible();
+    const filter = page.getByRole("button", { name: /^Salud \(\d+\)$/ });
+    await filter.click();
+    await expect(filter).toHaveAttribute("aria-pressed", "true");
+    await expect(
+      page.getByRole("region", { name: "Ficha de cada lugar" })
+    ).toBeVisible();
+    consoleErrors.length = 0; // El navegador anota la descarga que se cortó.
+  });
+
   test("«Ficha» en la lista lleva a la ficha completa del lugar", async ({
     page,
   }) => {
@@ -1293,5 +1315,66 @@ test.describe("Dominio y canales oficiales", () => {
     expect(sitemap).not.toContain("vercel.app");
     const robots = await (await request.get("/robots.txt")).text();
     expect(robots).toContain(`Sitemap: ${site}/sitemap.xml`);
+  });
+
+  test("cada página tiene título y descripción propios para los buscadores", async ({
+    request,
+  }) => {
+    const sitemap = await (await request.get("/sitemap.xml")).text();
+    const paths = [...sitemap.matchAll(/<loc>https:\/\/[^/<]+([^<]*)<\/loc>/g)].map(
+      (m) => m[1] || "/"
+    );
+    expect(paths.length).toBeGreaterThan(10);
+    expect(paths).not.toContain("/la-pintana/buscar");
+    const titles = new Set<string>();
+    const descriptions = new Set<string>();
+    for (const path of paths) {
+      const html = await (await request.get(path)).text();
+      titles.add(html.match(/<title>([^<]+)/)?.[1] ?? "");
+      const description =
+        html.match(/<meta name="description" content="([^"]+)/)?.[1] ?? "";
+      expect(description.length, path).toBeGreaterThan(70);
+      expect(description.length, path).toBeLessThanOrEqual(165);
+      descriptions.add(description);
+      expect(html, path).not.toContain('content="noindex');
+    }
+    expect(titles.size).toBe(paths.length);
+    expect(descriptions.size).toBe(paths.length);
+    const search = await (await request.get("/la-pintana/buscar")).text();
+    expect(search).toContain('content="noindex');
+  });
+
+  test("los datos estructurados describen el sitio y la ruta de cada sección", async ({
+    page,
+  }) => {
+    const read = async () =>
+      JSON.parse(
+        (await page
+          .locator('script[type="application/ld+json"]')
+          .textContent()) ?? "{}"
+      );
+    await page.goto("/");
+    const types = (await read())["@graph"].map(
+      (node: { "@type": string }) => node["@type"]
+    );
+    expect(types).toEqual(["WebSite", "Organization"]);
+    await page.goto("/la-pintana/colegios/comparar");
+    const steps = (await read()).itemListElement.map(
+      (step: { name: string }) => step.name
+    );
+    expect(steps).toEqual(["MiComuna360", "La Pintana", "Colegios", "Comparar"]);
+  });
+
+  test("la dirección antigua de Vercel lleva a la oficial", async ({
+    request,
+  }) => {
+    const response = await request.get("/la-pintana/mapa", {
+      headers: { host: "micomuna360.vercel.app" },
+      maxRedirects: 0,
+    });
+    expect(response.status()).toBe(308);
+    expect(response.headers()["location"]).toBe(
+      "https://micomuna360.cl/la-pintana/mapa"
+    );
   });
 });

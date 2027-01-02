@@ -14,19 +14,29 @@ import { FeatureUnavailable } from "@/components/layout/feature-unavailable";
 import { PageIndex } from "@/components/layout/page-index";
 import { SectionHeader } from "@/components/layout/section-header";
 import { SourceBadge } from "@/components/shared/source-badge";
+import { BreadcrumbJsonLd } from "@/components/shared/json-ld";
 import { getCommune } from "@/config/communes";
 import {
   accumulatedK,
-  joinPhrases,
+  collectsLess,
   overallLabels,
   overallSummary,
   percent,
-  sentence,
   signalAdvice,
   signalCopy,
 } from "@/lib/balance";
-import { formatClp, formatClpCompact, formatNumber } from "@/lib/format";
-import { getCommuneBalance, getDataSource } from "@/lib/repositories";
+import {
+  formatClp,
+  formatClpCompact,
+  formatNumber,
+  listInSpanish,
+  sentence,
+} from "@/lib/format";
+import {
+  financesAvailable,
+  getCommuneBalance,
+  getDataSource,
+} from "@/lib/repositories";
 import { communeMetadata } from "@/lib/seo";
 import type { CommuneBalance } from "@/types";
 
@@ -34,14 +44,22 @@ export async function generateMetadata({
   params,
 }: PageProps<"/[comuna]/balance">): Promise<Metadata> {
   const { comuna } = await params;
+  const balance = await getCommuneBalance(comuna);
   return communeMetadata(comuna, {
     path: "/balance",
-    title: "Balance de la comuna",
-    description:
-      "Cómo está la plata del municipio, seis señales de riesgo, por qué se recauda poco por habitante y qué se puede hacer.",
+    title: "Finanzas municipales y balance",
+    description: (name) =>
+      `Cómo están las finanzas del municipio de ${name}: seis señales de riesgo, ${collectionTopic(balance)} y qué se puede hacer.`,
     feature: "balance",
   });
 }
+
+/* Hay comunas que recaudan más que la del medio: en ellas no corresponde
+   preguntar por qué se recauda poco. */
+const collectionTopic = (balance: CommuneBalance | null) =>
+  balance && !collectsLess(balance)
+    ? "cuánto se recauda por habitante"
+    : "por qué se recauda poco por habitante";
 
 const partLabels: Record<
   CommuneBalance["ownIncome"]["parts"][number]["id"],
@@ -88,45 +106,53 @@ export default async function BalancePage({
   const healthGap =
     balance.communes -
     (balance.signals.find((s) => s.id === "salud")?.communes ?? balance.communes);
-  const years = `${balance.accounts[0].year} y ${balance.year}`;
+  const accumulated = `si se suman los años entre ${balance.accounts[0].year} y ${balance.year}, entraron ${formatClpCompact(Math.abs(saved))} ${saved >= 0 ? "más" : "menos"} de lo que se gastó.`;
+  const less = collectsLess(balance);
+  const below = (id: CommuneBalance["ownIncome"]["parts"][number]["id"]) =>
+    part.get(id)!.commune < part.get(id)!.region;
 
+  /* Solo las razones que se cumplen en esta comuna. */
   const reasons = [
-    {
+    below("contribuciones") && {
       title: "La mayoría de las casas no paga contribuciones",
       body: `En el país, el ${balance.exemptHomesPct} % de las viviendas está exento porque su avalúo es bajo. Es una protección para las familias, pero deja menos ingresos en las comunas con viviendas de menor valor: aquí son ${formatClp(part.get("contribuciones")!.commune)} por habitante al año y el promedio regional es ${formatClp(part.get("contribuciones")!.region)}.`,
     },
-    {
+    economy.companiesPer1000.commune < economy.companiesPer1000.median && {
       title: "Hay pocas empresas y son chicas",
       body: `La comuna tiene ${percent(economy.companiesPer1000.commune).replace(" %", "")} empresas por cada mil habitantes; la comuna del medio de la región, ${percent(economy.companiesPer1000.median).replace(" %", "")}. La patente depende del capital de cada negocio: una comuna de almacenes y talleres recauda menos que una de oficinas y grandes tiendas.`,
     },
-    {
+    now.outsidePct >= 50 && {
       title: "Se trabaja en otra parte",
-      body: `De ${formatNumber(now.workers)} personas con trabajo, el ${percent(now.outsidePct)} trabaja en otra comuna, sobre todo en ${joinPhrases(balance.destinations.map((d) => d.name))}. Lo que producen deja patentes y contribuciones allá, no aquí.`,
+      body: `De ${formatNumber(now.workers)} personas con trabajo, el ${percent(now.outsidePct)} trabaja en otra comuna, sobre todo en ${listInSpanish(balance.destinations.map((d) => d.name))}. Lo que producen deja patentes y contribuciones allá, no aquí.`,
     },
     {
       title: "Parte del trabajo es informal",
       body: `En la región, el ${percent(balance.informality.region)} de las personas ocupadas trabaja sin cotizaciones o en negocios sin registro (${balance.informality.period}). No hay cifra oficial por comuna. Un negocio que no puede formalizarse tampoco paga patente, y su dueño queda sin protección.`,
     },
-    {
+    below("permisos") && {
       title: "Los permisos de circulación rinden menos",
       body: `El permiso se calcula según el valor del vehículo y se puede pagar en cualquier comuna. Aquí deja ${formatClp(part.get("permisos")!.commune)} por habitante y en el promedio regional ${formatClp(part.get("permisos")!.region)}.`,
     },
-  ];
+  ].filter((r) => r !== false);
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-12">
+      <BreadcrumbJsonLd commune={commune} path="/balance" />
       <SectionHeader
         level="h1"
         icon="balance"
         eyebrow="Análisis"
         title={`Balance de ${commune.name}`}
-        description="Cómo está la plata del municipio, qué la pone en riesgo, por qué se recauda poco por habitante y qué se puede hacer."
+        description={`Cómo está la plata del municipio, qué la pone en riesgo, ${collectionTopic(balance)} y qué se puede hacer.`}
       />
       <PageIndex
         items={[
           { href: "#senales", label: "Señales de riesgo" },
           { href: "#cuentas", label: "Entró y se gastó" },
-          { href: "#recaudacion", label: "Por qué se recauda poco" },
+          {
+            href: "#recaudacion",
+            label: less ? "Por qué se recauda poco" : "Cuánto se recauda",
+          },
           { href: "#consejos", label: "Qué se aconseja" },
           { href: "#metodo", label: "Cómo se calculó" },
         ]}
@@ -152,23 +178,28 @@ export default async function BalancePage({
         <div className="space-y-4 text-base">
           <p>
             <strong className="text-white">Lo que preocupa.</strong>{" "}
-            {high.length} de {balance.signals.length} señales están en el cuarto
-            más expuesto de la región
+            {high.length === 0
+              ? `Ninguna de las ${balance.signals.length} señales está`
+              : `${high.length} de ${balance.signals.length} señales ${high.length === 1 ? "está" : "están"}`}{" "}
+            en el cuarto más expuesto de la región
             {high.length > 0 &&
-              `: ${joinPhrases(high.map((s) => signalCopy[s.id].worry))}`}
-            .
+              `: ${listInSpanish(high.map((s) => signalCopy[s.id].worry))}`}
+            .{saved < 0 && ` Además, ${accumulated}`}
           </p>
-          <p>
-            <strong className="text-white">Lo que ayuda.</strong>{" "}
-            {low.length > 0 &&
-              `${sentence(joinPhrases(low.map((s) => signalCopy[s.id].help)))}. `}
-            Además, si se suman los años entre {years}, entraron{" "}
-            {formatClpCompact(Math.abs(saved))} {saved >= 0 ? "más" : "menos"}{" "}
-            de lo que se gastó.
-          </p>
+          {(low.length > 0 || saved >= 0) && (
+            <p>
+              <strong className="text-white">Lo que ayuda.</strong>{" "}
+              {low.length > 0 &&
+                `${sentence(listInSpanish(low.map((s) => signalCopy[s.id].help)))}.`}
+              {saved >= 0 &&
+                (low.length > 0
+                  ? ` Además, ${accumulated}`
+                  : sentence(accumulated))}
+            </p>
+          )}
           <p>
             <strong className="text-white">En una frase.</strong>{" "}
-            {overallSummary[balance.overall]}
+            {overallSummary(balance)}
           </p>
         </div>
       </section>
@@ -220,20 +251,33 @@ export default async function BalancePage({
           diferencia no es lo mismo que la deuda.
         </p>
         <AccountsChart accounts={balance.accounts} />
-        {commune.features.transparency && (
-          <Link
-            href={`/${commune.id}/transparencia#presupuesto`}
-            className="mt-3 inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-brand-teal-ink underline-offset-4 hover:underline"
-          >
-            Ver en qué se usa el presupuesto de este año
-            <ArrowRightIcon aria-hidden="true" className="size-4" />
-          </Link>
-        )}
+        <div className="mt-3 flex flex-wrap gap-x-8">
+          {commune.features.transparency && (
+            <Link
+              href={`/${commune.id}/transparencia#presupuesto`}
+              className="inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-brand-teal-ink underline-offset-4 hover:underline"
+            >
+              Ver en qué se usa el presupuesto de este año
+              <ArrowRightIcon aria-hidden="true" className="size-4" />
+            </Link>
+          )}
+          {financesAvailable() && !commune.isDemo && (
+            <Link
+              href="/finanzas"
+              className="inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-brand-teal-ink underline-offset-4 hover:underline"
+            >
+              Comparar con otras comunas
+              <ArrowRightIcon aria-hidden="true" className="size-4" />
+            </Link>
+          )}
+        </div>
       </section>
 
       <section id="recaudacion" className="mt-14 scroll-mt-24">
         <h2 className="text-2xl font-bold md:text-3xl">
-          ¿Por qué se recauda tan poco por habitante?
+          {less
+            ? "¿Por qué se recauda tan poco por habitante?"
+            : "¿Cuánto se recauda por habitante?"}
         </h2>
         <p className="mt-2 max-w-3xl">
           En {balance.year} el municipio recaudó por su cuenta{" "}
@@ -284,17 +328,22 @@ export default async function BalancePage({
           </ol>
         </div>
         <div className="mt-6 grid gap-4 md:grid-cols-2">
-          <div className="border-l-4 border-brand-amber pl-4">
-            <h3 className="font-bold text-primary">Lo que compensa, en parte</h3>
-            <p className="mt-1 text-sm text-muted-foreground">
-              El Fondo Común Municipal entrega aquí{" "}
-              {formatClp(commonFund.commune)} por habitante, más que el promedio
-              regional ({formatClp(commonFund.region)}). Aun así, sumando todo,
-              el municipio cuenta con {formatClp(totalIncome.commune)} por
-              habitante: el {share} % del promedio.
-            </p>
-          </div>
-          {now.jobs > before.jobs && (
+          {less && commonFund.commune > commonFund.region && (
+            <div className="border-l-4 border-brand-amber pl-4">
+              <h3 className="font-bold text-primary">
+                Lo que compensa, en parte
+              </h3>
+              <p className="mt-1 text-sm text-muted-foreground">
+                El Fondo Común Municipal entrega aquí{" "}
+                {formatClp(commonFund.commune)} por habitante, más que el
+                promedio regional ({formatClp(commonFund.region)}). Aun así,
+                sumando todo, el municipio cuenta con{" "}
+                {formatClp(totalIncome.commune)} por habitante: el {share} %
+                del promedio.
+              </p>
+            </div>
+          )}
+          {now.jobs > before.jobs && now.outsidePct < before.outsidePct && (
             <div className="border-l-4 border-brand-amber pl-4">
               <h3 className="font-bold text-primary">Una buena señal</h3>
               <p className="mt-1 text-sm text-muted-foreground">

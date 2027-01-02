@@ -15,7 +15,7 @@ interface ServiceGuideProps {
   guide: Guide;
   steps: string[];
   /** Lugar donde se atiende en persona, con su enlace al mapa. */
-  place: { name: string; address: string; href: string } | null;
+  place: { name: string; address: string | null; href: string } | null;
 }
 
 /**
@@ -52,7 +52,7 @@ export function ServiceGuide({ guide, steps, place }: ServiceGuideProps) {
                   className="mt-1 flex min-h-9 items-center gap-1.5 font-semibold text-brand-teal-ink hover:underline"
                 >
                   <MapIcon aria-hidden="true" className="size-4 shrink-0" />
-                  {place.address}
+                  {place.address ?? place.name}
                 </a>
               )}
             </dd>

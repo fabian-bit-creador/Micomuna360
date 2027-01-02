@@ -310,6 +310,17 @@ export interface ServiceGuide {
   warnings: string[];
 }
 
+/** Situación del hogar que el vecino marca en el orientador. */
+export type BenefitSituation =
+  | "adulto_mayor"
+  | "ninos"
+  | "estudiantes"
+  | "empleo"
+  | "emprendimiento"
+  | "vivienda_servicios"
+  | "salud"
+  | "discapacidad";
+
 /**
  * Orientación sobre un beneficio o programa al que una persona podría
  * postular según su situación.
@@ -324,10 +335,30 @@ export interface BenefitOrientation {
   /** Qué es, en lenguaje ciudadano. */
   summary: string;
   institution: string;
-  /** Situaciones que hacen relevante esta orientación. */
-  triggers: string[];
+  /** Situaciones que hacen relevante esta orientación (`benefitSituations`). */
+  triggers: BenefitSituation[];
   /** true: se muestra siempre, sin importar las respuestas. */
   always?: boolean;
+  /**
+   * «municipal»: lo entrega la municipalidad de la comuna. Los del Estado
+   * («nacional») son iguales en todo el país y se escriben una sola vez, en
+   * `src/data/national/benefits.ts`.
+   */
+  scope: "municipal" | "nacional";
+  /** Condiciones principales, como las publica la ficha oficial. */
+  requirements?: string[];
+  /** Dónde y cómo se pide. */
+  how?: string | null;
+  /**
+   * Fechas útiles para el vecino, en orden. Se muestra la primera que no ha
+   * pasado; `until` es el último día en que sirve (AAAA-MM-DD).
+   */
+  notices?: { text: string; until: string }[];
+  /** Último día en que la tarjeta tiene sentido; después se oculta sola. */
+  hideAfter?: string | null;
+  /** Solo en los municipales: a quién llamar y dónde queda. */
+  phone?: string | null;
+  placeId?: string | null;
   url: string;
   /** Qué buscar cuando el enlace lleva a un catálogo y no a la ficha. */
   searchHint?: string | null;
@@ -368,8 +399,8 @@ export interface BudgetDocumentIndexRow {
   monthName: string;
   /** "ingresos" o "gastos". */
   flowType: string;
-  /** Fecha en que el portal publicó el documento (YYYY-MM-DD). */
-  publicationDate: string;
+  /** Fecha en que el portal publicó el documento; null si no la informa. */
+  publicationDate: string | null;
   /** Fecha de corte declarada en el informe (YYYY-MM-DD). */
   reportEndDate: string;
   description: string;
@@ -444,7 +475,8 @@ export interface BudgetLine {
   /** Presupuesto vigente (con modificaciones), en miles de pesos. */
   currentK: number;
   /**
-   * Gastos: obligado acumulado (lo comprometido).
+   * Gastos: lo que mide el informe de la comuna (`BudgetReading.basis`):
+   * obligado acumulado o devengado acumulado.
    * Ingresos: devengado acumulado (lo que se tiene derecho a cobrar).
    */
   committedK: number;
@@ -454,8 +486,45 @@ export interface BudgetLine {
   balanceK: number;
   /** Aclaración ciudadana cuando la fila se presta a confusión. */
   note: string | null;
+  /**
+   * Ítem de gasto que se muestra aparte, en palabras de todos los días: lo que
+   * el vecino ve en la calle, o los aportes y ayudas a personas e instituciones.
+   */
+  highlight?: "calle" | "aportes";
   /** Informe del inventario (`BudgetDocumentIndexRow.id`) de donde sale. */
   documentId: string;
+  sourceId: string;
+}
+
+/**
+ * Cómo se lee el presupuesto de una comuna. Cada municipio publica un informe
+ * distinto, y las palabras de la página dependen de lo que ese informe mide.
+ */
+export interface BudgetReading {
+  /**
+   * Qué trae el informe en los gastos: lo «comprometido» (obligado: contratos y
+   * compras en curso) o lo «devengado» (lo que ya se recibió y hay que pagar).
+   */
+  basis: "comprometido" | "devengado";
+  /** Cómo se obtuvieron y se comprobaron las cifras, un párrafo por elemento. */
+  checks: string[];
+  /** Cuentas municipales que no están en este presupuesto, y dónde verlas. */
+  outside: { text: string; linkLabel: string; url: string } | null;
+}
+
+/**
+ * Presupuesto inicial de un año, aprobado por el Concejo Municipal (área
+ * municipal: no suma las cuentas aparte de salud, educación o cementerio).
+ */
+export interface ApprovedBudget {
+  year: number;
+  /** Total aprobado de ingresos y gastos, en miles de pesos. */
+  totalK: number;
+  /** Documento oficial que trae la cifra. */
+  documentName: string;
+  documentUrl: string;
+  /** Fecha del documento (YYYY-MM-DD); null si no la informa. */
+  documentDate: string | null;
   sourceId: string;
 }
 
@@ -466,7 +535,8 @@ export type PlaceCategory =
   | "deporte"
   | "comunitario"
   | "medioambiente"
-  | "seguridad";
+  | "seguridad"
+  | "transporte";
 
 /** Lugar o servicio útil del directorio comunal. */
 export interface Place {
@@ -474,7 +544,8 @@ export interface Place {
   name: string;
   category: PlaceCategory;
   description: string;
-  address: string;
+  /** Dirección; null si ninguna fuente la publica (la ficha lo dice). */
+  address: string | null;
   /** Sector; null cuando la comuna aún no define unidades territoriales. */
   sectorId: string | null;
   /** Horario de atención; null si no está verificado (nunca inventar). */
@@ -619,6 +690,8 @@ export interface BusLine {
   to: string;
   /** Pasa solo de lunes a viernes. */
   weekdaysOnly?: true;
+  /** Pasa de lunes a sábado. */
+  notSundays?: true;
 }
 
 export interface BusStop {
@@ -638,11 +711,33 @@ export interface BusNetwork {
   stops: BusStop[];
 }
 
+/** Dónde se carga la tarjeta bip!. */
+export type BipKind = "metro" | "centro" | "supermercado" | "punto";
+
+export interface BipPoint {
+  id: string;
+  kind: BipKind;
+  /** Nombre del tipo de lugar o de la cadena; nunca el de un almacén, que
+      suele ser el de su dueño. */
+  name: string;
+  address: string;
+  /** Horario, si Metro lo publica. */
+  hours: string | null;
+  lat: number;
+  lng: number;
+}
+
+/** Lugares donde cargar la tarjeta bip!, según Metro de Santiago. */
+export interface BipNetwork {
+  sourceId: string;
+  points: BipPoint[];
+}
+
 /** Plaza, parque u otra área verde. */
 export interface GreenArea {
   id: string;
   name: string;
-  /** Superficie dibujada en la capa oficial, en metros cuadrados. */
+  /** Superficie dibujada en la capa de origen, en metros cuadrados. */
   areaM2: number;
   /** Partes separadas que comparten el nombre. */
   parts: number;
@@ -661,13 +756,14 @@ export type ShopKind =
   | "revision"
   | "servicio";
 
-/** Local comercial o de servicios del registro municipal. */
+/** Local comercial o de servicios, con la fuente que lo registra. */
 export interface Shop {
   id: string;
   kind: ShopKind;
   name: string;
   address: string | null;
   note: string | null;
+  phone?: string;
   lat: number;
   lng: number;
   sourceId: string;
@@ -1134,9 +1230,16 @@ export interface CommuneBalance {
     year: number;
     incomeK: number;
     spendingK: number;
+    /** Lo que el municipio recauda por su cuenta, sin el Fondo Común. */
     ownIncomeK: number;
+    /** Lo que recibió del Fondo Común Municipal. */
+    commonFundK: number;
     healthK: number;
+    /** Población estimada de ese año (proyección del INE que usa SINIM). */
+    population: number;
   }[];
+  /** Personas que contó el último censo. */
+  census: { year: number; population: number };
   communesInDeficit: number;
   communes: number;
   /** Pesos por habitante: comuna, promedio simple y mediana de comunas. */
@@ -1169,6 +1272,17 @@ export interface CommuneBalance {
     informality: string;
     property: string;
   };
+}
+
+/**
+ * Referencia regional del comparador de finanzas: ingresos municipales por
+ * habitante de la comuna del medio de la región, en pesos de cada año.
+ */
+export interface RegionalFinances {
+  region: string;
+  communes: number;
+  /** Con la proyección del INE de ese año y con las personas del censo. */
+  incomePerPerson: { year: number; projection: number; census: number }[];
 }
 
 /** Acceso directo del mapa a un lugar muy buscado, con una palabra corta. */

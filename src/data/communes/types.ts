@@ -1,6 +1,7 @@
 import type {
   AccountingBalanceRow,
   AdmissionProcess,
+  BipNetwork,
   BusNetwork,
   CommerceProfile,
   CommuneHistory,
@@ -9,9 +10,11 @@ import type {
   Nursery,
   Shop,
   StreetMap,
+  ApprovedBudget,
   BudgetDocumentIndexRow,
   BenefitOrientation,
   BudgetLine,
+  BudgetReading,
   Category,
   ContextIndicator,
   EnrollmentByDependency,
@@ -57,6 +60,8 @@ export interface TerritoryArea {
   name: string;
   /** Rótulo corto en el mapa (unidades vecinales: «UV 7»). */
   shortName?: string;
+  /** Centro de salud que le corresponde, cuando la red local atiende así. */
+  healthPlaceId?: string;
   /** Punto interior donde va el rótulo [lat, lng]. */
   label: [number, number];
   /** Anillo exterior [lat, lng]. */
@@ -66,7 +71,13 @@ export interface TerritoryArea {
 /** Divisiones territoriales oficiales, para ubicarse en el mapa. */
 export interface CommuneTerritory {
   sourceId: string;
+  /** Vacío cuando la municipalidad no publica sectores. */
   sectors: TerritoryArea[];
+  /** Fuente de los sectores, si es distinta de la de las unidades vecinales. */
+  sectorsSourceId?: string;
+  /** Los sectores dejan zonas sin cubrir (una base aérea, un parque). */
+  gaps?: boolean;
+  /** No siempre cubren toda la comuna: puede haber zonas sin unidad. */
   neighborhoodUnits: TerritoryArea[];
 }
 
@@ -82,6 +93,13 @@ export interface AddressSector {
   sourceId: string;
 }
 
+/** Horario general de atención de la municipalidad, con su fuente. */
+export interface OfficeHours {
+  /** «lunes a jueves de 8:30 a 14:00…», sin punto final. */
+  text: string;
+  sourceId: string;
+}
+
 /** Dataset completo de una comuna. Los repositorios leen de aquí. */
 export interface CommuneData {
   categories: Category[];
@@ -93,14 +111,20 @@ export interface CommuneData {
   indicators: Indicator[];
   procedures: Procedure[];
   phones: UsefulPhone[];
+  /** Horario general de la municipalidad; null si ninguna fuente lo publica. */
+  officeHours: OfficeHours | null;
   places: Place[];
   organizations: Organization[];
   /** Servicios ciudadanos con enlace oficial (pilotos). */
   services: CitizenService[];
   /** Registro de fuentes de la comuna (pilotos). */
   sources: DataSource[];
-  /** Presupuesto municipal publicado (pilotos). */
+  /** Ejecución del presupuesto municipal, cuenta por cuenta. */
   budget: BudgetLine[];
+  /** Cómo se lee ese presupuesto; null si la comuna no lo publica aquí. */
+  budgetReading: BudgetReading | null;
+  /** Presupuesto inicial de cada año, para compararlo entre comunas. */
+  approvedBudgets: ApprovedBudget[];
   /** Estados financieros publicados en Transparencia Activa (pilotos). */
   financialReports: FinancialReport[];
   /** Inventario de informes de ejecución presupuestaria (enlaces, no cifras). */
@@ -149,9 +173,11 @@ export interface CommuneData {
   nurseries: Nursery[];
   /** Paraderos y recorridos de micros; null si no hay datos. */
   busNetwork: BusNetwork | null;
+  /** Dónde cargar la tarjeta bip!; null si no hay datos. */
+  bipNetwork: BipNetwork | null;
   /** Plazas, parques y otras áreas verdes, de mayor a menor. */
   greenAreas: GreenArea[];
-  /** Comercio y servicios del registro municipal. */
+  /** Supermercados, farmacias, bancos, bencineras y otros locales. */
   shops: Shop[];
   /** Patentes municipales por rubro y sector; null si no hay datos. */
   commerce: CommerceProfile | null;

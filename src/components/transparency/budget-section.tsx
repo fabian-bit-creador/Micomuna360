@@ -1,5 +1,6 @@
-import { ExternalLinkIcon, HeartPulseIcon, ScaleIcon } from "lucide-react";
+import { ExternalLinkIcon, HeartPulseIcon } from "lucide-react";
 
+import { BarList } from "@/components/data/bar-list";
 import { BudgetProgress } from "@/components/data/budget-progress";
 import {
   ExecutionLegend,
@@ -8,14 +9,26 @@ import {
 import { WholeBar } from "@/components/data/whole-bar";
 import { SourceBadge } from "@/components/shared/source-badge";
 import { PerScale, perScale } from "@/components/transparency/per-scale";
-import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
-import { formatClp, formatClpCompact, formatDate } from "@/lib/format";
-import type { BudgetDocumentIndexRow, BudgetLine, DataSource } from "@/types";
+import { budgetWords, highlighted } from "@/lib/budget";
+import {
+  formatClp,
+  formatClpCompact,
+  formatDate,
+  formatPercent,
+} from "@/lib/format";
+import type {
+  BudgetDocumentIndexRow,
+  BudgetLine,
+  BudgetReading,
+  DataSource,
+} from "@/types";
 
 interface BudgetSectionProps {
   lines: BudgetLine[];
   documents: BudgetDocumentIndexRow[];
+  /** Qué mide el informe de esta comuna y cómo se comprobó. */
+  reading: BudgetReading | null;
   source: DataSource | null;
 }
 
@@ -30,41 +43,19 @@ function elapsedYear(iso: string): number {
   return (date.getTime() - start + 12 * 3_600_000) / (end - start);
 }
 
-function EmptyBudget() {
-  return (
-    <section id="presupuesto" className="scroll-mt-24">
-      <h2 className="text-2xl font-bold md:text-3xl">El presupuesto, en simple</h2>
-      <Card className="mt-4 border-brand-sky/40 bg-brand-sky/5 py-6">
-        <CardContent className="flex items-start gap-4 px-6">
-          <span className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-brand-sky/20 text-brand-navy">
-            <ScaleIcon className="size-6" />
-          </span>
-          <div>
-            <Badge variant="secondary" className="mb-2">
-              En preparación
-            </Badge>
-            <p className="text-sm text-muted-foreground">
-              <strong className="text-foreground">
-                Todavía no podemos decir qué parte del presupuesto se ha usado
-              </strong>
-              : esa cifra sale de leer y conciliar los informes mensuales de
-              ingresos y gastos. No la vamos a estimar.
-            </p>
-          </div>
-        </CardContent>
-      </Card>
-    </section>
-  );
-}
-
 /**
- * El presupuesto explicado: cuánto había, cuánto se comprometió y cuánto se
- * pagó, de dónde viene la plata y cómo va la salud municipal. Todo sale del
- * informe más reciente con cifras verificadas; sin él, declara que no publica
- * cifras en vez de estimarlas.
+ * El presupuesto explicado: cuánto había, cuánto se comprometió o gastó y
+ * cuánto se pagó, de dónde viene la plata y cómo va la salud municipal. Todo
+ * sale del informe más reciente con cifras verificadas; sin él, no se muestra.
  */
-export function BudgetSection({ lines, documents, source }: BudgetSectionProps) {
-  if (lines.length === 0) return <EmptyBudget />;
+export function BudgetSection({
+  lines,
+  documents,
+  reading,
+  source,
+}: BudgetSectionProps) {
+  if (lines.length === 0 || !reading) return null;
+  const words = budgetWords(reading.basis);
 
   const cutoff = lines.map((l) => l.cutoffDate).sort().at(-1)!;
   const ofCutoff = lines.filter((l) => l.cutoffDate === cutoff);
@@ -81,10 +72,11 @@ export function BudgetSection({ lines, documents, source }: BudgetSectionProps) 
 
   const spending = find("municipal", "gastos", "215");
   const income = find("municipal", "ingresos", "115");
-  if (!spending || !income) return <EmptyBudget />;
+  if (!spending || !income) return null;
 
   const elapsed = elapsedYear(cutoff);
   const cutoffText = formatDate(cutoff);
+  const monthText = cutoffText.replace(/^\d+ de /, "");
 
   /* Crecimiento del presupuesto y cuánto de él es caja del año anterior. */
   const openingCash = find("municipal", "ingresos", "115-15");
@@ -104,6 +96,16 @@ export function BudgetSection({ lines, documents, source }: BudgetSectionProps) 
       paid: pesos(l.paidK),
       note: l.note,
     }));
+
+  /* Lo que se reconoce en la calle y los aportes, en una misma escala. */
+  const everyday = [
+    { title: "Lo que ves en la calle", rows: highlighted(ofCutoff, "calle") },
+    { title: "Aportes y ayudas", rows: highlighted(ofCutoff, "aportes") },
+  ].filter((g) => g.rows.length > 0);
+  const everydayMax = Math.max(
+    ...everyday.flatMap((g) => g.rows.map((l) => l.committedK)),
+    1
+  );
 
   /* De dónde viene: presupuesto aprobado, agrupado en lenguaje simple. */
   const fcm = find("municipal", "ingresos", "115-08-03");
@@ -169,10 +171,11 @@ export function BudgetSection({ lines, documents, source }: BudgetSectionProps) 
         Así iba la plata del municipio al {cutoffText}, cuando había pasado{" "}
         {Math.round(elapsed * 100) === 50
           ? "la mitad"
-          : `el ${Math.round(elapsed * 100)}%`}{" "}
+          : `el ${formatPercent(elapsed * 100)}`}{" "}
         del año. De cada $100.000 disponibles,{" "}
         <strong className="text-foreground">
-          ya se habían comprometido {perScale(spending.committedK, spending.currentK)}
+          ya se habían {words.done}{" "}
+          {perScale(spending.committedK, spending.currentK)}
         </strong>{" "}
         y{" "}
         <strong className="text-foreground">
@@ -204,6 +207,7 @@ export function BudgetSection({ lines, documents, source }: BudgetSectionProps) 
             paid={pesos(spending.paidK)}
             elapsed={elapsed}
             cutoffText={cutoffText}
+            words={words}
           />
           {growthK > 0 && (
             <p className="mt-5 border-t pt-4 text-sm text-muted-foreground">
@@ -245,8 +249,8 @@ export function BudgetSection({ lines, documents, source }: BudgetSectionProps) 
             <ul className="mt-2 space-y-1.5 text-muted-foreground">
               <li>
                 <strong className="text-foreground">Mira el período.</strong>{" "}
-                Son pagos de enero a {cutoffText.replace(/^\d+ de /, "")}, no
-                del año completo: compara con el mismo período de otro año.
+                Son pagos de enero a {monthText}, no del año completo: compara
+                con el mismo período de otro año.
               </li>
               <li>
                 <strong className="text-foreground">
@@ -281,16 +285,52 @@ export function BudgetSection({ lines, documents, source }: BudgetSectionProps) 
             Cada barra es el presupuesto disponible para ese tipo de gasto.
           </p>
           <div className="mt-3">
-            <ExecutionLegend showElapsed />
+            <ExecutionLegend showElapsed words={words} />
           </div>
           <ExecutionMeter
             className="mt-3"
             elapsed={elapsed}
-            caption={`Presupuesto municipal comprometido y pagado por tipo de gasto al ${cutoffText}.`}
+            words={words}
+            caption={`Presupuesto municipal ${words.done} y pagado por tipo de gasto al ${cutoffText}.`}
             items={spendingItems}
           />
         </CardContent>
       </Card>
+
+      {/* Gastos que el vecino reconoce */}
+      {everyday.length > 0 && (
+        <Card className="mt-4 py-6">
+          <CardContent className="px-6">
+            <h3 className="text-xl font-bold text-primary">
+              ¿Cuánto cuesta lo que ves todos los días?
+            </h3>
+            <p className="mt-1 max-w-3xl text-sm text-muted-foreground">
+              Lo {words.done} entre enero y {monthText}. Bajo cada nombre,
+              cuánto es de cada $100.000 que lleva {words.done} el municipio.
+            </p>
+            <div className="mt-5 grid items-start gap-x-10 gap-y-8 lg:grid-cols-2">
+              {everyday.map((group) => (
+                <div key={group.title}>
+                  <h4 className="mb-2 font-bold text-foreground">
+                    {group.title}
+                  </h4>
+                  <BarList
+                    caption={`${group.title}: lo ${words.done} entre enero y ${monthText}.`}
+                    max={everydayMax}
+                    items={group.rows.map((l) => ({
+                      id: l.id,
+                      label: l.label,
+                      value: l.committedK,
+                      amount: formatClpCompact(pesos(l.committedK)),
+                      detail: `${perScale(l.committedK, spending.committedK)} de cada $100.000`,
+                    }))}
+                  />
+                </div>
+              ))}
+            </div>
+          </CardContent>
+        </Card>
+      )}
 
       {/* De dónde viene */}
       <Card className="mt-4 py-6">
@@ -338,8 +378,8 @@ export function BudgetSection({ lines, documents, source }: BudgetSectionProps) 
                   <strong className="text-foreground">
                     {formatClpCompact(pesos(health.currentK))}
                   </strong>{" "}
-                  disponibles en el año, de los que al {cutoffText} se había
-                  comprometido {perScale(health.committedK, health.currentK)} y
+                  disponibles en el año, de los que al {cutoffText} se había{" "}
+                  {words.done} {perScale(health.committedK, health.currentK)} y
                   pagado {perScale(health.paidK, health.currentK)} de cada $100.000.
                 </p>
                 {fromHealthService && fromMunicipality && (
@@ -360,16 +400,37 @@ export function BudgetSection({ lines, documents, source }: BudgetSectionProps) 
               <summary className="cursor-pointer text-sm font-semibold text-brand-teal-ink">
                 Ver en qué se usa el presupuesto de salud
               </summary>
-              <ExecutionLegend showElapsed />
+              <ExecutionLegend showElapsed words={words} />
               <ExecutionMeter
                 className="mt-4"
                 elapsed={elapsed}
-                caption={`Presupuesto de salud municipal comprometido y pagado por tipo de gasto al ${cutoffText}.`}
+                words={words}
+                caption={`Presupuesto de salud municipal ${words.done} y pagado por tipo de gasto al ${cutoffText}.`}
                 items={healthItems}
               />
             </details>
           </CardContent>
         </Card>
+      )}
+
+      {reading.outside && (
+        <div className="mt-4 rounded-lg border-l-4 border-brand-amber bg-card px-5 py-4 text-sm">
+          <h3 className="font-bold text-primary">
+            Lo que no está en este presupuesto
+          </h3>
+          <p className="mt-1 max-w-3xl text-muted-foreground">
+            {reading.outside.text}
+          </p>
+          <a
+            href={reading.outside.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-1 inline-flex min-h-11 items-center gap-1.5 font-semibold text-brand-teal-ink underline-offset-4 hover:underline"
+          >
+            {reading.outside.linkLabel}
+            <ExternalLinkIcon aria-hidden="true" className="size-3.5" />
+          </a>
+        </div>
       )}
 
       {/* Cómo leer y cómo verificamos */}
@@ -382,30 +443,17 @@ export function BudgetSection({ lines, documents, source }: BudgetSectionProps) 
         </summary>
         <div className="mt-3 space-y-3 text-sm text-muted-foreground">
           <p>
-            <strong className="text-foreground">Comprometido</strong> es lo que
-            el municipio ya se obligó a pagar (un contrato firmado, una compra
-            aceptada). <strong className="text-foreground">Pagado</strong> es
-            lo que efectivamente salió de la caja. La marca vertical indica
+            <strong className="text-foreground">{words.doneTitle}</strong>{" "}
+            {words.meaning} <strong className="text-foreground">Pagado</strong>{" "}
+            es lo que efectivamente salió de la caja. La marca vertical indica
             cuánto del año había pasado: sirve de referencia, no es una meta.
-            Que una partida vaya baja a mitad de año no significa por sí solo
-            un problema: las obras se pagan por avance y muchas compras se
-            concentran en el segundo semestre.
+            Que una partida vaya más atrás no significa por sí solo un problema:
+            las obras se pagan por avance y muchas compras se concentran hacia
+            el final del año.
           </p>
-          <p>
-            Los informes de enero a junio se publican como imagen escaneada.
-            Copiamos a mano los totales y subtítulos, en miles de pesos, y cada
-            cifra se comprueba contra el mismo informe antes de publicarse:
-            el saldo impreso de cada fila, la suma de los subtítulos contra el
-            total, la continuidad entre mayo y junio, y que lo que el
-            municipio pagó a salud sea lo que salud dice haber recibido. Si
-            algo no cuadra, el sitio no se publica.
-          </p>
-          <p>
-            No usamos la columna «devengado» de gastos porque no calza entre
-            informes consecutivos, y todavía no usamos julio: ese informe viene
-            en un formato nuevo que solo muestra los movimientos del mes, no el
-            acumulado del año.
-          </p>
+          {reading.checks.map((text) => (
+            <p key={text}>{text}</p>
+          ))}
 
           <div className="overflow-x-auto">
             <table className="w-full min-w-[36rem] text-left text-xs">
@@ -425,7 +473,7 @@ export function BudgetSection({ lines, documents, source }: BudgetSectionProps) 
                     Disponible
                   </th>
                   <th scope="col" className="py-2 pr-3 text-right font-semibold">
-                    Comprometido
+                    {words.doneTitle}
                   </th>
                   <th scope="col" className="py-2 text-right font-semibold">
                     Pagado

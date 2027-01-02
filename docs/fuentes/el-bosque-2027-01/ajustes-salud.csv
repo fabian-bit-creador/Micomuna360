@@ -1,0 +1,15 @@
+codigo,omitir,une_con,nombre,direccion,telefono,horario,lat,lng,fuente_punto,fuente,detalle,nota
+113323,,,CESFAM Dr. Mario Salcedo Sepúlveda,,225688561,L–J 8:00–17:00 · V 8:00–16:00,,,,eb-muni-salud,Atiende el sector de salud 1.,
+113324,,,,Los Raulíes N° 11530 (ubicación temporal),225761451,L–J 8:00–17:00 · V 8:00–16:00,,,,eb-muni-salud,Atiende el sector de salud 2.,"MINSAL mantiene la dirección anterior (Lo Martínez 862), pero su punto ya es el de Los Raulíes"
+113312,,,,,226187080,L–J 8:00–17:00 · V 8:00–16:00,,,,eb-muni-salud,Atiende el sector de salud 3.,La página de oficinas municipales anota otro horario: L–J hasta las 20:00 y V de 9:00 a 13:00
+113314,,,,,226187094,L–J 8:00–17:00 · V 8:00–16:00,,,,eb-muni-salud,Atiende el sector de salud 4.,
+113317,,,,Indio Jerónimo N° 10460,226187085,L–J 8:00–17:00 · V 8:00–16:00,,,,eb-muni-salud,Atiende el sector de salud 5.,
+113329,,,,,226187090,L–J 8:00–17:00 · V 8:00–16:00,,,,eb-muni-salud,Atiende el sector de salud 6.,La página de oficinas municipales anota otro teléfono (2 2618 7088) y horario: L–V hasta las 20:00 y sábado de 9:00 a 13:00
+200962,,,,,226187095,L–J 8:00–17:00 · V 8:00–16:00,,,,eb-muni-salud,,
+113717,,,CECOSF Villa 4 de Septiembre,Picton N° 871,954119613,L–J 8:00–17:00 · V 8:00–16:00,-,,,eb-muni-salud,,"Se cambió de recinto: MINSAL y el mapa municipal lo ubican todavía en Picton 1050, junto al SAPU; va sin punto hasta confirmarlo. El número es un WhatsApp institucional"
+113337,,,,Avenida Padre Hurtado N° 11480,226187071,L–J 8:00–17:30 · V 8:00–16:30,,,,eb-muni-salud,Se entra con derivación de un centro de salud.,
+202042,,,Centro de Especialidades Médicas y Odontológicas (CEMO),General Körner N° 315,-,L–J 8:00–20:00 · V 8:00–19:00 · Sáb 9:00–14:00,-33.549798,-70.677814,eb-muni-mapa-salud,eb-muni-salud,Se entra con derivación de un CESFAM.,"El punto de MINSAL queda a 110 m, frente a la numeración 200. La página municipal no publica teléfono"
+113812,,,SAPU Dr. Carlos Lorca Tobar,Alfalfal N° 634,-,"L–V 17:00–0:00 · Sáb, dom y festivos 8:00–0:00",,,,eb-muni-salud,,"MINSAL anota El Pajar 10675, el recinto vecino, y el teléfono antiguo del CESFAM"
+113814,,,,Avenida José Miguel Carrera N° 9902 (Gran Avenida),-,"L–V 17:00–8:00 · Sáb, dom y festivos, las 24 horas",,,,eb-muni-salud,,"Funciona en otro recinto que el CESFAM Cóndores de Chile. El sitio municipal no publica el teléfono de las urgencias: no se copia el de MINSAL, que está desactualizado en los demás centros"
+200010,,,,Picton N° 1050,-,"L–V 17:00–0:00 · Sáb, dom y festivos 8:00–0:00",,,,eb-muni-salud,,Igual que el SAPU Cóndores de Chile
+113823,,,SAR Dra. Haydée López Cassou,,-,"L–J 17:00–8:00 · V 16:00–8:00 · Sáb, dom y festivos, las 24 horas",,,,eb-muni-salud,,"El teléfono de MINSAL es el de la Dirección de Salud, que atiende solo en la mañana"

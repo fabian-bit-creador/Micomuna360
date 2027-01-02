@@ -1,0 +1,54 @@
+codigo,rubro,nombre,direccion,telefono,nota,lat,lng,editado
+osm-n2313310841,supermercado,Alvi,,,,-33.574304,-70.692149,2026-05-28
+osm-n4515636055,supermercado,Distribuidora de Harina El Bosque,Avenida Padre Hurtado,,,-33.555589,-70.669404,2024-08-21
+osm-w1054331636,supermercado,Alvi Mayorista,Gran Avenida José Miguel Carrera,,,-33.573520,-70.691336,2026-05-28
+osm-w1228036219,supermercado,Mayorista Naranjo,,,,-33.559621,-70.675442,2023-12-01
+osm-w1308693444,supermercado,Santa Isabel,Gran Avenida José Miguel Carrera N° 9863,,,-33.549895,-70.672331,2024-08-21
+osm-w168523162,supermercado,Arauco El Bosque,,,Centro comercial,-33.553460,-70.676841,
+osm-w168523166,supermercado,Tottus,"Arauco El Bosque, Gran Avenida José Miguel Carrera N° 10375",,,-33.553524,-70.675618,2024-08-21
+osm-w438636807,supermercado,Arauco El Bosque,,,Centro comercial,-33.553291,-70.676815,
+osm-w601901771,supermercado,Unimarc,Gran Avenida José Miguel Carrera N° 13125,,,-33.574578,-70.691726,2023-11-29
+walmart-215,supermercado,LIDER HIPER LOS MORROS,Ernesto Riquelme N° 69,,,-33.546383,-70.667671,
+walmart-301,supermercado,ACUENTA EL BOSQUE,Avenida Lo Martínez N° 919 (ex 645),,,-33.573238,-70.665649,
+osm-n6538845578,banco,Banco Falabella,"Arauco El Bosque, Gran Avenida José Miguel Carrera N° 10375",,,-33.553892,-70.675277,2024-08-21
+osm-w1223093508,banco,BCI,Avenida Comodoro Arturo Merino Benítez,,,-33.558749,-70.679133,2023-12-11
+osm-w455128808,banco,Banco Estado,,,,-33.548051,-70.669656,2022-04-24
+osm-w455401378,banco,Cooperativa de Ahorro y Crédito CAPUAL,Gran Avenida José Miguel Carrera N° 10456,,,-33.555934,-70.675966,2022-05-31
+osm-n10767444576,servicio,Correos de Chile,Gran Avenida José Miguel Carrera N° 10226,,,-33.554186,-70.674811,2024-08-21
+osm-n6538845580,servicio,Chilexpress,"Arauco El Bosque, Gran Avenida José Miguel Carrera N° 10375",,,-33.553342,-70.676763,2024-08-21
+osm-n9784310525,servicio,Starken,Gran Avenida José Miguel Carrera N° 10750,,,-33.558801,-70.678390,2024-08-21
+osm-n9784310526,servicio,Pullman Go,Gran Avenida José Miguel Carrera N° 10782,,,-33.558896,-70.678459,2024-08-21
+osm-n10767444577,farmacia,Vida Farma,Gran Avenida José Miguel Carrera,,,-33.564189,-70.682615,2024-08-21
+osm-n12381319273,farmacia,Farmacia Dra. Inés,Gran Avenida José Miguel Carrera N° 12292,,,-33.567388,-70.685262,2024-11-28
+osm-n13311313519,farmacia,Farmacias del Dr. Simi,Avenida Padre Hurtado,,,-33.546906,-70.667025,2025-11-17
+osm-n13892687679,farmacia,Farmacia Rincón Salud,Gran Avenida José Miguel Carrera N° 13102,,,-33.574733,-70.690750,2026-05-28
+osm-n13892687680,farmacia,Farmacias Nueva,Gran Avenida José Miguel Carrera N° 13040,,,-33.574332,-70.690454,2026-05-28
+osm-n13892687681,farmacia,Farmacias del Dr. Simi,,,,-33.573350,-70.690292,2026-05-28
+osm-n13892687698,farmacia,Farmacia Segal,Avenida Lo Martínez,,,-33.573110,-70.665538,2026-05-28
+osm-n13996724609,farmacia,Cruz Verde,Gran Avenida José Miguel Carrera,,,-33.574595,-70.691395,2026-07-08
+osm-n2528365736,farmacia,Cruz Verde,Gran Avenida José Miguel Carrera N° 9863,,,-33.549772,-70.672207,2024-08-21
+osm-n3896578214,farmacia,Belen Farmacias,Avenida Padre Hurtado N° 12147,,,-33.569493,-70.673188,2024-08-21
+osm-n3896669759,farmacia,Mar Azul,Avenida Lo Martínez N° 748,,,-33.572193,-70.668233,2024-08-13
+osm-n4440997927,farmacia,Farmacia Los Maquis,Avenida Padre Hurtado,,,-33.561243,-70.670692,2024-08-21
+osm-n4515699662,farmacia,Farmacias del Dr. Simi,,,,-33.550451,-70.671817,2025-06-23
+osm-n4515699664,farmacia,Santo Remedio,,,,-33.550290,-70.671726,2025-06-23
+osm-n4515825792,farmacia,Ahorro Farma,,,,-33.552924,-70.674346,2022-05-31
+osm-n6538845577,farmacia,Cruz Verde,"Arauco El Bosque, Gran Avenida José Miguel Carrera N° 10375",,,-33.553878,-70.675437,2024-08-21
+osm-n8319734163,farmacia,Farmacias Ahumada,,,,-33.546082,-70.667666,2021-01-13
+osm-n8319734211,farmacia,Farmacia Mazel Tov,Vecinal Norte,,,-33.578252,-70.675164,2024-08-21
+osm-n867952558,farmacia,La Bótica,Gran Avenida José Miguel Carrera N° 9501,,,-33.545483,-70.668477,2024-08-21
+osm-n9057780087,farmacia,Farmacias Ahumada,"Arauco El Bosque, Gran Avenida José Miguel Carrera N° 10375",,,-33.553452,-70.676838,2025-03-17
+osm-n9057780090,farmacia,Farmacias del Dr. Simi,"Arauco El Bosque, Gran Avenida José Miguel Carrera N° 10375",,,-33.553320,-70.676589,2026-09-06
+osm-n9689186853,farmacia,Farmacias Belén,,,,-33.582203,-70.676892,2024-08-22
+osm-n9784310522,farmacia,Mival,,,,-33.558143,-70.677917,2022-05-31
+osm-w452926285,farmacia,Farmacia Más,Avenida Padre Hurtado,,,-33.560693,-70.670851,2022-04-24
+osm-w452927916,farmacia,Farmacia Doctor Jorge Pérez Rifo,General Manuel Tovarias,,,-33.555522,-70.675323,2022-04-24
+osm-w584290298,farmacia,Farmacia Municipal El Bosque,Luis Barros Borgoño N° 188,,,-33.552208,-70.675835,2025-07-10
+cne-1604,bencinera,ABASTIBLE,avenida lo espejo 0450,,Solo gas vehicular,-33.542571,-70.676220,
+cne-1606,bencinera,COPEC,Gran Avenida 13040,,,-33.573313,-70.689694,
+cne-1607,bencinera,Sin Bandera,GRAN AVDA. JOSE MIGUEL CARRERA 10694,,,-33.548664,-70.670274,
+cne-1608,bencinera,POWER SPT,LO MARTINEZ 1483,,,-33.573957,-70.660667,
+cne-1609,bencinera,DELPA,Lo Espejo 0450,,,-33.542548,-70.676218,
+cne-1610,bencinera,ARAMCO,Gran Avenida 10078,,,-33.552621,-70.673499,
+cne-1611,bencinera,ARAMCO,Gran Avenida 9549,,,-33.546094,-70.669068,
+cne-1613,bencinera,SHELL,Gran Avenida 10190,,,-33.553216,-70.673976,

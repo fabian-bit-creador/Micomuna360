@@ -1,3 +1,4 @@
+import type { BudgetWords } from "@/lib/budget";
 import { formatClp, formatClpCompact } from "@/lib/format";
 import { cn } from "@/lib/utils";
 
@@ -7,7 +8,7 @@ export interface ExecutionItem {
   label: string;
   /** Presupuesto vigente, en pesos: el riel completo. */
   budgeted: number;
-  /** Comprometido a la fecha, en pesos. */
+  /** Comprometido o gastado a la fecha, en pesos. */
   committed: number;
   /** Pagado a la fecha, en pesos. */
   paid: number;
@@ -18,6 +19,8 @@ export interface ExecutionItem {
 interface ExecutionMeterProps {
   items: ExecutionItem[];
   caption: string;
+  /** Lo que mide el informe: comprometido o gastado. */
+  words: BudgetWords;
   /**
    * Parte del año transcurrida a la fecha del informe (0–1). Se marca en el
    * riel como referencia de tiempo, no como meta.
@@ -37,7 +40,13 @@ function fillWidth(percent: number): number {
 }
 
 /** Leyenda compartida por todos los medidores de una figura. */
-export function ExecutionLegend({ showElapsed }: { showElapsed: boolean }) {
+export function ExecutionLegend({
+  showElapsed,
+  words,
+}: {
+  showElapsed: boolean;
+  words: BudgetWords;
+}) {
   return (
     <ul className="flex flex-wrap gap-x-5 gap-y-1 text-xs text-muted-foreground">
       <li className="flex items-center gap-1.5">
@@ -46,7 +55,7 @@ export function ExecutionLegend({ showElapsed }: { showElapsed: boolean }) {
       </li>
       <li className="flex items-center gap-1.5">
         <span className="size-3 rounded-sm bg-[color-mix(in_oklab,var(--chart-2)_50%,white)]" />
-        Comprometido por pagar
+        {words.toPay.label}
       </li>
       {showElapsed && (
         <li className="flex items-center gap-1.5">
@@ -59,17 +68,18 @@ export function ExecutionLegend({ showElapsed }: { showElapsed: boolean }) {
 }
 
 /**
- * Cuánto se ha comprometido y pagado de lo presupuestado, partida por
- * partida.
+ * Cuánto se ha comprometido (o gastado) y pagado de lo presupuestado, partida
+ * por partida.
  *
  * Un medidor por fila sobre el mismo riel, con tres pasos de un solo tono:
- * el riel claro es el presupuesto vigente, el relleno medio lo comprometido y
- * el relleno fuerte lo pagado. Los porcentajes van escritos, así que el color
+ * el riel claro es el presupuesto vigente, el relleno medio lo comprometido o
+ * gastado y el relleno fuerte lo pagado. Los porcentajes van escritos, así que el color
  * nunca es la única pista. Se dibuja con HTML y CSS y se lee como lista.
  */
 export function ExecutionMeter({
   items,
   caption,
+  words,
   elapsed,
   className,
 }: ExecutionMeterProps) {
@@ -84,7 +94,7 @@ export function ExecutionMeter({
         {items.map((item) => {
           const committed = percentOf(item.committed, item.budgeted);
           const paid = percentOf(item.paid, item.budgeted);
-          const summary = `${item.label}: pagado ${formatClp(item.paid)} (${Math.round(paid)}%) y comprometido ${formatClp(item.committed)} (${Math.round(committed)}%) de ${formatClp(item.budgeted)} vigentes.`;
+          const summary = `${item.label}: pagado ${formatClp(item.paid)} (${Math.round(paid)}%) y ${words.done} ${formatClp(item.committed)} (${Math.round(committed)}%) de ${formatClp(item.budgeted)} vigentes.`;
           return (
             <li
               key={item.id}

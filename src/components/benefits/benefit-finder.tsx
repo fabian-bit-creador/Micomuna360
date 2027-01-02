@@ -1,47 +1,23 @@
 "use client";
 
 import { useMemo, useState, useSyncExternalStore } from "react";
-import { ExternalLinkIcon, SearchCheckIcon } from "lucide-react";
+import {
+  CalendarClockIcon,
+  CheckIcon,
+  ExternalLinkIcon,
+  MapPinIcon,
+  PhoneIcon,
+  SearchCheckIcon,
+} from "lucide-react";
 
 import { CivicIconChip } from "@/components/shared/civic-icon";
 import { SourceBadge } from "@/components/shared/source-badge";
-import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
+import { benefitSituations } from "@/lib/benefits";
+import { telHref } from "@/lib/format";
 import { cn } from "@/lib/utils";
 import type { BenefitOrientation, DataSource } from "@/types";
-
-/** Situaciones del hogar. Ninguna identifica a la persona. */
-const situations = [
-  {
-    id: "adulto_mayor",
-    label: "Hay personas de 65 años o más",
-  },
-  {
-    id: "estudiantes",
-    label: "Hay niños, niñas o jóvenes estudiando",
-  },
-  {
-    id: "empleo",
-    label: "Alguien busca trabajo o quiere capacitarse",
-  },
-  {
-    id: "emprendimiento",
-    label: "Tienes o quieres iniciar un emprendimiento",
-  },
-  {
-    id: "vivienda_servicios",
-    label: "Cuesta pagar los servicios básicos o el arriendo",
-  },
-  {
-    id: "salud",
-    label: "Necesitas atención de salud o medicamentos",
-  },
-  {
-    id: "discapacidad",
-    label: "Hay una persona con discapacidad o que necesita cuidados",
-  },
-];
 
 /*
  * El buscador ciudadano enlaza aquí con #s=<situación> para que el vecino
@@ -66,17 +42,28 @@ const readServerHash = () => "";
 export function BenefitFinder({
   items,
   sources,
+  places,
 }: {
   items: BenefitOrientation[];
   sources: Record<string, DataSource>;
+  /** Dónde se atienden los beneficios municipales, por id de lugar. */
+  places: Record<string, { address: string; href: string }>;
 }) {
   const query = useSyncExternalStore(subscribeHash, readHash, readServerHash);
+  /* Solo se ofrecen situaciones para las que hay algo que mostrar. */
+  const situations = useMemo(
+    () =>
+      benefitSituations.filter((s) =>
+        items.some((b) => b.triggers.includes(s.id))
+      ),
+    [items]
+  );
   const fromUrl = useMemo(
     () =>
       new URLSearchParams(query)
         .getAll("s")
         .filter((s) => situations.some((it) => it.id === s)),
-    [query]
+    [query, situations]
   );
 
   /* null = el vecino todavía no toca nada, así manda lo que traía la URL. */
@@ -91,22 +78,35 @@ export function BenefitFinder({
         : [...current, id];
     });
 
-  const results = useMemo(() => {
+  /* Lo municipal va aparte: se resuelve cerca, y con otros requisitos. */
+  const groups = useMemo(() => {
     const always = items.filter((b) => b.always);
-    if (selected.length === 0) return always;
     const matched = items.filter(
       (b) => !b.always && b.triggers.some((t) => selected.includes(t))
     );
-    return [...matched, ...always];
+    return [
+      {
+        title: "En tu municipalidad",
+        benefits: matched.filter((b) => b.scope === "municipal"),
+      },
+      {
+        title: "Del Estado",
+        benefits: matched.filter((b) => b.scope === "nacional"),
+      },
+      { title: "Sirven a cualquiera", benefits: always },
+    ].filter((g) => g.benefits.length > 0);
   }, [items, selected]);
+  const total = groups.reduce((sum, g) => sum + g.benefits.length, 0);
 
   return (
     <div>
       <fieldset className="rounded-xl border bg-card p-5">
-        <legend className="px-2 text-sm font-bold text-primary">
+        {/* Flotado, el título queda dentro del recuadro: sobre el borde, en un
+            teléfono angosto se partía en dos líneas y lo cruzaba. */}
+        <legend className="float-left w-full text-base font-bold text-primary">
           ¿Cuál de estas situaciones se parece a la tuya?
         </legend>
-        <p className="mb-4 text-sm text-muted-foreground">
+        <p className="clear-both mb-4 pt-1 text-sm text-muted-foreground">
           Marca todas las que correspondan. Puedes marcar varias o ninguna.
         </p>
         <div className="grid gap-2 sm:grid-cols-2">
@@ -126,7 +126,7 @@ export function BenefitFinder({
                   type="checkbox"
                   checked={isOn}
                   onChange={() => toggle(situation.id)}
-                  className="size-4 accent-[var(--brand-teal)]"
+                  className="size-4 shrink-0 accent-[var(--brand-teal)]"
                 />
                 {situation.label}
               </label>
@@ -150,63 +150,143 @@ export function BenefitFinder({
           <SearchCheckIcon className="size-5 text-brand-teal-ink" />
           {selected.length === 0
             ? "Por dónde partir"
-            : `Qué revisar en tu caso (${results.length})`}
+            : `Qué revisar en tu caso (${total})`}
         </h2>
         <p className="mt-1 text-sm text-muted-foreground">
           {selected.length === 0
-            ? "Estos dos sirven a cualquiera. Marca tu situación arriba para ver más."
-            : "Cada tarjeta te lleva al sitio oficial donde se revisan los requisitos y se postula."}
+            ? "Esto sirve a cualquiera. Marca tu situación arriba para ver más."
+            : "Las condiciones son las que publica cada institución. En el sitio oficial se revisan completas y se postula."}
         </p>
 
-        <div className="mt-4 grid gap-4 md:grid-cols-2">
-          {results.map((benefit) => (
-            <Card key={benefit.id} className="gap-0 py-5">
-              <CardContent className="px-5">
-                <div className="flex items-start gap-4">
-                  <CivicIconChip name={benefit.icon} color="teal" />
-                  <div className="min-w-0">
-                    <p className="text-xs font-semibold tracking-wide text-muted-foreground uppercase">
-                      {benefit.institution}
-                    </p>
-                    <h3 className="mt-0.5 font-bold text-primary">
-                      {benefit.title}
-                    </h3>
-                    <p className="mt-1 text-sm text-muted-foreground">
-                      {benefit.summary}
-                    </p>
-                    {benefit.searchHint && (
-                      <p className="mt-2 rounded-md bg-muted px-3 py-2 text-xs text-muted-foreground">
-                        {benefit.searchHint}
-                      </p>
-                    )}
-                  </div>
-                </div>
-                <div className="mt-4 flex flex-wrap items-center gap-3">
-                  <Button asChild size="sm">
-                    <a
-                      href={benefit.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    >
-                      Ir al sitio oficial
-                      <ExternalLinkIcon />
-                    </a>
-                  </Button>
-                  <Badge variant="outline" className="text-brand-teal-ink">
-                    Sitio oficial externo
-                  </Badge>
-                </div>
-                {sources[benefit.sourceId] && (
-                  <SourceBadge
-                    source={sources[benefit.sourceId]}
-                    className="mt-3"
-                  />
-                )}
-              </CardContent>
-            </Card>
-          ))}
-        </div>
+        {groups.map((group) => (
+          <section key={group.title}>
+            {selected.length > 0 && (
+              <h3 className="mt-6 text-base font-bold text-primary">
+                {group.title}
+              </h3>
+            )}
+            <div
+              className={cn(
+                "grid items-start gap-4 md:grid-cols-2",
+                selected.length > 0 ? "mt-3" : "mt-4"
+              )}
+            >
+              {group.benefits.map((benefit) => (
+                <BenefitCard
+                  key={benefit.id}
+                  benefit={benefit}
+                  source={sources[benefit.sourceId]}
+                  place={benefit.placeId ? places[benefit.placeId] : undefined}
+                  heading={selected.length > 0 ? "h4" : "h3"}
+                />
+              ))}
+            </div>
+          </section>
+        ))}
       </div>
     </div>
+  );
+}
+
+function BenefitCard({
+  benefit,
+  source,
+  place,
+  heading: Heading,
+}: {
+  benefit: BenefitOrientation;
+  source: DataSource | undefined;
+  place: { address: string; href: string } | undefined;
+  heading: "h3" | "h4";
+}) {
+  const notice = benefit.notices?.[0];
+  return (
+    <Card className="gap-0 py-5">
+      <CardContent className="px-5">
+        <div className="flex items-start gap-4">
+          <CivicIconChip name={benefit.icon} color="teal" />
+          <div className="min-w-0">
+            <p className="text-xs font-semibold text-muted-foreground">
+              {benefit.institution}
+            </p>
+            <Heading className="mt-0.5 font-bold text-primary">
+              {benefit.title}
+            </Heading>
+            <p className="mt-1 text-sm text-muted-foreground">
+              {benefit.summary}
+            </p>
+          </div>
+        </div>
+
+        {notice && (
+          <p className="mt-3 flex items-start gap-2 rounded-md bg-brand-amber/20 px-3 py-2 text-sm font-semibold text-brand-amber-ink">
+            <CalendarClockIcon
+              className="mt-0.5 size-4 shrink-0"
+              aria-hidden="true"
+            />
+            {notice.text}
+          </p>
+        )}
+
+        {benefit.requirements && benefit.requirements.length > 0 && (
+          <div className="mt-3 text-sm">
+            <p className="font-semibold text-foreground">Qué piden</p>
+            <ul className="mt-1 space-y-1 text-muted-foreground">
+              {benefit.requirements.map((text) => (
+                <li key={text} className="flex items-start gap-2">
+                  <CheckIcon
+                    className="mt-0.5 size-4 shrink-0 text-brand-teal-ink"
+                    aria-hidden="true"
+                  />
+                  <span>{text}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
+        {benefit.how && (
+          <p className="mt-3 text-sm text-muted-foreground">
+            <span className="font-semibold text-foreground">Cómo se pide:</span>{" "}
+            {benefit.how}
+          </p>
+        )}
+        {benefit.searchHint && (
+          <p className="mt-3 rounded-md bg-muted px-3 py-2 text-xs text-muted-foreground">
+            {benefit.searchHint}
+          </p>
+        )}
+
+        <div className="mt-4 flex flex-wrap items-center gap-2">
+          <Button asChild size="sm">
+            <a href={benefit.url} target="_blank" rel="noopener noreferrer">
+              Ir al sitio oficial
+              <ExternalLinkIcon />
+            </a>
+          </Button>
+          {benefit.phone && (
+            <Button asChild size="sm" variant="outline">
+              <a href={telHref(benefit.phone)}>
+                <PhoneIcon />
+                {benefit.phone}
+              </a>
+            </Button>
+          )}
+          {place && (
+            <Button
+              asChild
+              size="sm"
+              variant="outline"
+              className="h-auto min-h-8 py-1.5 whitespace-normal"
+            >
+              <a href={place.href}>
+                <MapPinIcon />
+                {place.address}
+              </a>
+            </Button>
+          )}
+        </div>
+        {source && <SourceBadge source={source} className="mt-3" />}
+      </CardContent>
+    </Card>
   );
 }

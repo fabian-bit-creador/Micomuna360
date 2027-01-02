@@ -3,7 +3,9 @@ import { notFound } from "next/navigation";
 
 import { EventCard } from "@/components/events/event-card";
 import { FeatureUnavailable } from "@/components/layout/feature-unavailable";
+import { RelatedSections } from "@/components/layout/related-sections";
 import { SectionHeader } from "@/components/layout/section-header";
+import { BreadcrumbJsonLd } from "@/components/shared/json-ld";
 import { getCommune } from "@/config/communes";
 import { SourceBadge } from "@/components/shared/source-badge";
 import { getDataSource, getUpcomingEvents } from "@/lib/repositories";
@@ -16,9 +18,9 @@ export async function generateMetadata({
   const { comuna } = await params;
   return communeMetadata(comuna, {
     path: "/actividades",
-    title: "Actividades",
-    description:
-      "Agenda comunal: teatro, deporte y actividades para la familia, con fecha, lugar y cómo entrar.",
+    title: "Actividades y panoramas",
+    description: (name) =>
+      `Agenda de actividades en ${name}: teatro, deporte y panoramas para la familia, con fecha, lugar y cómo entrar.`,
     feature: "events",
   });
 }
@@ -44,11 +46,12 @@ export default async function ActividadesPage({
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-12">
+      <BreadcrumbJsonLd commune={commune} path="/actividades" />
       <SectionHeader
         level="h1"
         icon="agenda"
         eyebrow="Agenda comunal"
-        title="Actividades para participar"
+        title={`Actividades en ${commune.name}`}
         description={
           commune.isDemo
             ? "Talleres, deportes, ferias y encuentros vecinales del mes. Todas las actividades son gratuitas salvo que se indique lo contrario."
@@ -56,11 +59,14 @@ export default async function ActividadesPage({
         }
       />
       {events.length > 0 ? (
-        <div className="grid gap-4 md:grid-cols-2">
-          {events.map((event) => (
-            <EventCard key={event.id} event={event} communeId={commune.id} />
-          ))}
-        </div>
+        <>
+          <h2 className="sr-only">Próximas actividades</h2>
+          <div className="grid gap-4 md:grid-cols-2">
+            {events.map((event) => (
+              <EventCard key={event.id} event={event} communeId={commune.id} />
+            ))}
+          </div>
+        </>
       ) : (
         <p className="rounded-xl border bg-muted px-4 py-6 text-center text-sm text-muted-foreground">
           No hay actividades publicadas para los próximos días. Revisa la
@@ -81,6 +87,7 @@ export default async function ActividadesPage({
           comuna real, la agenda sale de los canales oficiales del municipio.
         </p>
       )}
+      <RelatedSections commune={commune} paths={["deportes", "mapa"]} />
     </div>
   );
 }

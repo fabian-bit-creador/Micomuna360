@@ -1,0 +1,36 @@
+# Informe semanal de las fuentes: cuáles vencen, qué páginas oficiales cambiaron,
+# qué teléfonos y enlaces ya no están y qué bases nacionales tienen otro archivo.
+# Queda en el resumen de cada corrida, en la pestaña Actions. Solo lee: no toca
+# datos, no abre avisos y no publica nada. Cómo usarlo: docs/automatizacion.md.
+name: Salud de las fuentes
+
+on:
+  schedule:
+    - cron: "0 12 * * 1" # lunes a las 9:00 de Chile (8:00 en invierno)
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  informe:
+    name: Vencimientos, cambios, teléfonos y enlaces
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - name: Instalar dependencias
+        run: npm ci
+
+      - name: Fuentes de las comunas
+        run: node --no-warnings scripts/salud-fuentes.mjs --en-linea >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Bases nacionales
+        if: ${{ !cancelled() }}
+        run: python3 docs/fuentes/generadores/descargar.py --revisar >> "$GITHUB_STEP_SUMMARY"

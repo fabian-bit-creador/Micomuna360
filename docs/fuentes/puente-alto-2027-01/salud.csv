@@ -1,0 +1,27 @@
+codigo,tipo,nombre,via,numero,telefono,urgencia,administra,lat,lng
+113170,Hospital,"Hospital Psiquiátrico El Peral (Santiago, Puente Alto)",Camilo Henríquez,2451,225766500,no,Servicio de Salud,-33.579233,-70.551417
+114101,Hospital,"Complejo Hospitalario Dr. Sótero del Río (Santiago, Puente Alto)",Concha y Toro,3459,223536000,si,Servicio de Salud,-33.577251,-70.581781
+114204,Hospital,Centro de Enfermedades Respiratorias Infantiles Josefina Martínez (D),Camilo Henríquez,3691,227209000,no,Delegado,-33.569382,-70.554425
+114301,Centro de Salud Familiar (CESFAM),Centro de Salud Familiar Dr. Alejandro del Río,Gandarillas,105,222454101,no,Municipal,-33.60716,-70.57845
+114312,Centro de Salud Familiar (CESFAM),Centro de Salud Familiar San Gerónimo,San Pedro,1203,224854351,no,Municipal,-33.62353,-70.58839
+114313,Centro de Salud Familiar (CESFAM),Centro de Salud Familiar Vista Hermosa,Los Pinos,275,224344485,no,Municipal,-33.6103601,-70.5245497
+114320,Centro de Salud Familiar (CESFAM),Centro de Salud Familiar Bernardo Leighton,Miguel Ángel,1929,224854250,no,Municipal,-33.58428,-70.60438
+114321,Centro de Salud Familiar (CESFAM),Centro de Salud Familiar Cardenal Silva Henríquez,San Pedro,3345,224854202,no,Municipal,-33.62792,-70.61646
+114322,Centro de Salud Familiar (CESFAM),Centro de Salud Familiar Padre Manuel Villaseca,Luis Matte Larraín,2312,224854301,no,Municipal,-33.58396,-70.55633
+114323,Centro de Salud Familiar (CESFAM),Centro de Salud Familiar Madre Teresa de Calcuta Red de Salud UC CHRISTUS,Circunvalación,1815,228515215,no,Delegado,-33.61433,-70.55268
+114326,Centro de Salud Familiar (CESFAM),Centro de Salud Familiar Karol Wojtyla,Curaco de Vélez,4110,224854500,no,Municipal,-33.62597,-70.62576
+114329,Centro de Salud Familiar (CESFAM),Centro de Salud Familiar San Alberto Hurtado Red de Salud UC CHRISTUS,San Carlos,1693,225879310,no,Delegado,-33.59663,-70.55654
+114332,Centro de Salud Familiar (CESFAM),Centro de Salud Familiar Laurita Vicuña,Ejército Libertador,2433,224854600,no,Municipal,-33.59115,-70.59528
+114611,Centro Comunitario de Salud Mental (COSAM),COSAM Puente Alto,Tocornal,152,,no,Municipal,-33.613765,-70.576098
+114613,Centro Comunitario de Salud Mental (COSAM),COSAM CEIF Centro,Tocornal,70,224344482,no,Municipal,-33.616061,-70.575382
+114801,Servicio de Atención Primaria de Urgencia (SAPU),SAPU Dr. Alejandro del Río,Gandarillas,105,222454101,si,Municipal,-33.607158,-70.578452
+114812,Servicio de Atención Primaria de Urgencia (SAPU),SAPU San Gerónimo,San Pedro,1203,224854351,si,Municipal,-33.623509,-70.588615
+114820,Servicio de Atención Primaria de Urgencia (SAPU),SAPU Bernardo Leighton,Miguel Ángel,1929,224854250,si,Municipal,-33.584117,-70.604067
+114821,Servicio de Atención Primaria de Urgencia (SAPU),SAPU Cardenal Silva Henríquez de Puente Alto,Estación El Canelo,3345,224854201,si,Municipal,-33.627857,-70.616197
+114822,Servicio de Atención Primaria de Urgencia de Alta Resolutividad (SAR),SAR Padre Manuel Villaseca,Luis Matte Larraín,2312,224854301,si,Municipal,-33.584146,-70.556186
+114826,Servicio de Atención Primaria de Urgencia (SAPU),SAPU Karol Wojtyla,Curaco de Vélez,4110,224854501,si,Municipal,-33.626314,-70.625363
+200282,Centro de Especialidades,Centro de Referencia de Salud Hospital Provincia Cordillera,Eyzaguirre,2061,226123200,no,Servicio de Salud,-33.614166,-70.598737
+200375,Centro de Especialidades,Centro Especialidades Primarias San Lazaro,Sargento Menadier,1092,224854401,no,Municipal,-33.618848,-70.587406
+200468,Centro Comunitario de Salud Mental (COSAM),COSAM CEIF Puente Alto Norte,Concha y Toro,2531,227975496,no,Municipal,-33.58881,-70.5796
+202404,Servicio de Atención Primaria de Urgencia (SAPU),SAPU Vista Hermosa,El Volcan 04549- Casas Viejas,4549,,si,Municipal,-33.6103601,-70.5245497
+202406,Servicio de Atención Primaria de Urgencia (SAPU),SAPU Laurita Vicuña,Ejercito Libertador,2433,,si,Municipal,-33.59115,-70.59528

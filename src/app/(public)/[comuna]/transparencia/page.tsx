@@ -11,6 +11,7 @@ import {
 
 import { FeatureUnavailable } from "@/components/layout/feature-unavailable";
 import { PageIndex } from "@/components/layout/page-index";
+import { RelatedSections } from "@/components/layout/related-sections";
 import { SectionHeader } from "@/components/layout/section-header";
 import { SourceBadge } from "@/components/shared/source-badge";
 import { BalanceSection } from "@/components/transparency/balance-section";
@@ -20,6 +21,7 @@ import { LiabilitiesPreview } from "@/components/transparency/liabilities-previe
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
+import { BreadcrumbJsonLd } from "@/components/shared/json-ld";
 import { getCommune } from "@/config/communes";
 import { siteConfig } from "@/config/site";
 import { formatDate } from "@/lib/format";
@@ -27,6 +29,7 @@ import {
   getAccountingBalance,
   getBudget,
   getBudgetDocumentIndex,
+  getBudgetReading,
   getDataSource,
   getSectionSource,
   getFinancialReports,
@@ -40,9 +43,9 @@ export async function generateMetadata({
   const { comuna } = await params;
   return communeMetadata(comuna, {
     path: "/transparencia",
-    title: "Transparencia",
-    description:
-      "En qué se usa el presupuesto municipal, de dónde viene la plata y qué información puedes pedir a tu municipio, explicado en simple.",
+    title: "Presupuesto municipal y transparencia",
+    description: (name) =>
+      `En qué se usa el presupuesto municipal de ${name}, de dónde viene la plata y qué información puedes pedir, explicado en simple.`,
     feature: "transparency",
   });
 }
@@ -83,6 +86,7 @@ export default async function TransparenciaPage({
 
   const [
     budget,
+    reading,
     reports,
     budgetIndex,
     liabilities,
@@ -91,6 +95,7 @@ export default async function TransparenciaPage({
     portalSource,
   ] = await Promise.all([
     getBudget(commune.id),
+    getBudgetReading(commune.id),
     getFinancialReports(commune.id),
     getBudgetDocumentIndex(commune.id),
     getReportedLiabilities(commune.id),
@@ -115,6 +120,7 @@ export default async function TransparenciaPage({
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-12">
+      <BreadcrumbJsonLd commune={commune} path="/transparencia" />
       <SectionHeader
         level="h1"
         icon="transparencia"
@@ -125,7 +131,9 @@ export default async function TransparenciaPage({
 
       <PageIndex
         items={[
-          { href: "#presupuesto", label: "El presupuesto" },
+          ...(budget.length > 0
+            ? [{ href: "#presupuesto", label: "El presupuesto" }]
+            : []),
           { href: "#pedir-informacion", label: "Pedir información" },
           { href: "#documentos", label: "Informes y documentos" },
         ]}
@@ -134,6 +142,7 @@ export default async function TransparenciaPage({
       <BudgetSection
         lines={budget}
         documents={budgetIndex}
+        reading={reading}
         source={budgetSource}
       />
 
@@ -163,7 +172,11 @@ export default async function TransparenciaPage({
             </p>
             {portalSource && (
               <>
-                <Button asChild size="sm" className="mt-4">
+                <Button
+                  asChild
+                  size="sm"
+                  className="mt-4 h-auto min-h-8 max-w-full py-1.5 whitespace-normal"
+                >
                   <a
                     href={portalSource.url}
                     target="_blank"
@@ -235,17 +248,15 @@ export default async function TransparenciaPage({
 
       <BudgetIndexSection rows={budgetIndex} source={indexSource} />
 
-      {/* Estados financieros publicados */}
+      {/* Estados financieros y otros documentos de las cuentas */}
       {reports.length > 0 && (
         <section className="mt-12">
           <h2 className="text-xl font-bold">
             Las cuentas del municipio, documento por documento
           </h2>
           <p className="mt-2 max-w-3xl text-sm text-muted-foreground">
-            Estos son los estados financieros del ejercicio{" "}
-            {reports[0].year} que la municipalidad publica en su Transparencia
-            Activa. Te explicamos qué muestra cada uno y te llevamos al
-            documento oficial.
+            La municipalidad publica estos documentos en su Transparencia
+            Activa. Te explicamos qué muestra cada uno y te llevamos al original.
           </p>
           <div className="mt-4 grid gap-4 md:grid-cols-2">
             {reports.map((report) => (
@@ -260,10 +271,15 @@ export default async function TransparenciaPage({
                       {report.summary}
                     </p>
                     <p className="mt-2 text-xs text-muted-foreground">
-                      Ejercicio {report.year} · informe del{" "}
+                      Ejercicio {report.year} · documento del{" "}
                       {formatDate(report.reportDate)}
                     </p>
-                    <Button asChild size="sm" variant="outline" className="mt-3">
+                    <Button
+                      asChild
+                      size="sm"
+                      variant="outline"
+                      className="mt-3 h-auto min-h-8 py-1.5 whitespace-normal"
+                    >
                       <a
                         href={report.url}
                         target="_blank"
@@ -294,6 +310,7 @@ export default async function TransparenciaPage({
         la información pública tal como la publican las instituciones
         responsables.
       </p>
+      <RelatedSections commune={commune} paths={["balance", "datos"]} />
     </div>
   );
 }

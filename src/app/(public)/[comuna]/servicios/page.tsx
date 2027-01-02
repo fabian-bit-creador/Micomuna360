@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { ExternalLinkIcon } from "lucide-react";
 
 import { FeatureUnavailable } from "@/components/layout/feature-unavailable";
+import { RelatedSections } from "@/components/layout/related-sections";
 import { SectionHeader } from "@/components/layout/section-header";
 import { GuideDisclosure } from "@/components/services/guide-disclosure";
 import { ServiceGuide } from "@/components/services/service-guide";
@@ -11,13 +12,16 @@ import { SourceBadge } from "@/components/shared/source-badge";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
+import { BreadcrumbJsonLd } from "@/components/shared/json-ld";
 import { getCommune } from "@/config/communes";
 import { siteConfig } from "@/config/site";
 import {
   getCitizenServices,
   getDataSource,
+  getFrequentServices,
   getPlaces,
 } from "@/lib/repositories";
+import { listInSpanish, sentence } from "@/lib/format";
 import { placeHref } from "@/lib/maps";
 import { cn } from "@/lib/utils";
 import type { CitizenService } from "@/types";
@@ -27,11 +31,14 @@ export async function generateMetadata({
   params,
 }: PageProps<"/[comuna]/servicios">): Promise<Metadata> {
   const { comuna } = await params;
+  const frequent = await getFrequentServices(comuna);
   return communeMetadata(comuna, {
     path: "/servicios",
-    title: "Servicios",
-    description:
-      "Trámites y servicios ciudadanos con enlace directo al sitio oficial de cada institución.",
+    title: "Trámites y servicios",
+    description: (name) =>
+      frequent.length > 0
+        ? `${sentence(listInSpanish([...frequent, `otros trámites en ${name}`]))}: qué necesitas y el enlace al sitio oficial.`
+        : `Trámites y apoyos en ${name}: qué necesitas para cada uno y el enlace al sitio oficial donde se hace.`,
     feature: "services",
   });
 }
@@ -80,11 +87,12 @@ export default async function ServiciosPage({
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-12">
+      <BreadcrumbJsonLd commune={commune} path="/servicios" />
       <SectionHeader
         level="h1"
         icon="servicios"
         eyebrow="Sin vueltas"
-        title="Servicios y trámites, con su sitio oficial"
+        title={`Trámites y servicios en ${commune.name}, con su sitio oficial`}
         description={`Qué puedes hacer y dónde se hace de verdad. ${siteConfig.name} no administra ningún trámite: cada tarjeta te lleva al sitio oficial de la institución responsable.`}
       />
 
@@ -175,6 +183,7 @@ export default async function ServiciosPage({
         institución. Si un enlace deja de funcionar, lo marcamos como
         pendiente de revisión.
       </p>
+      <RelatedSections commune={commune} paths={["beneficios", "telefonos"]} />
     </div>
   );
 }

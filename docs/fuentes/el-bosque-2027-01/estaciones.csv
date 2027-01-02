@@ -1,0 +1,6 @@
+codigo,nombre,tipo,lineas,acceso_universal,lat,lng,entradas
+CM,Copa Lo Martinez,metro,L2,si,-33.570880,-70.673660,Av. Lo Martínez (A)
+EB,El Bosque,metro,L2,si,-33.546420,-70.666990,Ernesto Riquelme (A)
+PT0205,Estación Lo Blanco,tren,MTN,si,-33.572800,-70.698290,
+PI,Hospital El Pino,metro,L2,si,-33.582685,-70.676760,Av. Lo Blanco (A)|Av. Padre Hurtado (B)
+OB,Observatorio,metro,L2,si,-33.560390,-70.670300,Av. Observatorio (A)

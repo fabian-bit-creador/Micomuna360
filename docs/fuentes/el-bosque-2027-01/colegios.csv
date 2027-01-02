@@ -1,0 +1,90 @@
+id,name,address,levels,dependency,monthlyFee,specialties,integration,pace,lat,lng,coordsSourceId,sourceId
+eb-col-10632,Centro Educacional Denver Colorado School,Lo Moreno N° 59,basica|media|media_tp,particular_subvencionado,gratuito,Administración,True,False,-33.57488,-70.68884,cl-mineduc-directorio,cl-mineduc-directorio
+eb-col-10573,Centro Educacional Matías Cousiño,Luis Barros Borgoño N° 263,media|media_tp,slep,gratuito,Electrónica|Telecomunicaciones,True,True,-33.55055,-70.67636,cl-mineduc-directorio,cl-mineduc-directorio
+eb-col-12251,Colegio Batalla de la Concepción,Vecinal Sur N° 1380,parvularia|basica,slep,gratuito,,True,False,-33.58035,-70.66967,cl-mineduc-directorio,cl-mineduc-directorio
+eb-col-24657,Colegio Cristiano Bethel II,Pasaje Pacífico N° 11469,parvularia|basica,particular_subvencionado,gratuito,,True,False,-33.56872,-70.6711,cl-mineduc-directorio,cl-mineduc-directorio
+eb-col-25504,Colegio de Adultos José Abelardo Núñez El Bosque,Los Avellanos N° 10721,adultos,particular_subvencionado,gratuito,,False,False,-33.5609,-70.66451,cl-mineduc-directorio,cl-mineduc-directorio
+eb-col-9844,Colegio El Almendro,General Silva N° 12100,parvularia|basica|media,particular_subvencionado,gratuito,,False,False,-33.57619,-70.66334,cl-mineduc-directorio,cl-mineduc-directorio
+eb-col-10626,Colegio Juan Bautista Durán,Lo Moreno N° 070,parvularia|basica|media,particular_subvencionado,gratuito,,False,False,-33.57376,-70.69162,cl-mineduc-directorio,cl-mineduc-directorio
+eb-col-25645,Colegio Particular Nuestra Señora María Inmaculada del Bosque,Luis Barros Borgoño N° 092,media|media_tp,particular_subvencionado,gratuito,Administración,False,False,-33.55223,-70.67477,cl-mineduc-directorio,cl-mineduc-directorio
+eb-col-25249,Colegio Particular Tantauco El Bosque,General Manuel Tovarias N° 385,parvularia|basica|media,particular_pagado,$50.001 a $100.000,,False,False,-33.55671,-70.6714,cl-mineduc-directorio,cl-mineduc-directorio
+eb-col-25304,Colegio Paul Harris School,Lo Moreno N° 215,basica|media|media_tp,particular_subvencionado,gratuito,Administración|Electrónica|Mecánica de Mantención de Aeronaves,False,False,-33.57515,-70.68814,cl-mineduc-directorio,cl-mineduc-directorio
+eb-col-9834,Colegio Politécnico María Griselda Valle S.,Lo Martínez N° 923,parvularia|basica|media|media_tp,particular_subvencionado,gratuito,Administración|Contabilidad|Gastronomía|Mecánica Automotriz,True,False,-33.57307,-70.66467,cl-mineduc-directorio,cl-mineduc-directorio
+eb-col-25464,Colegio Polivalente Agustiniano de El Bosque,Avenida Central N° 555,basica|media,particular_subvencionado,$50.001 a $100.000,,False,False,-33.57041,-70.68022,cl-mineduc-directorio,cl-mineduc-directorio
+eb-col-25655,Colegio San Patricio Misionero de El Bosque,Gran Avenida José Miguel Carrera N° 13231,parvularia|basica|media,particular_subvencionado,más de $100.000,,True,False,-33.57584,-70.692,cl-mineduc-directorio,cl-mineduc-directorio
+eb-col-26025,Colegio Santa Bárbara College,General Silva N° 12041,parvularia|basica|adultos,particular_subvencionado,gratuito,,True,False,-33.57502,-70.66321,cl-mineduc-directorio,cl-mineduc-directorio
+eb-col-9780,Colegio Teniente Dagoberto Godoy,Las Araucarias N° 10511,parvularia|basica|media,particular_subvencionado,gratuito,,True,False,-33.55975,-70.65811,cl-mineduc-directorio,cl-mineduc-directorio
+eb-col-10604,Colegio Villa Santa María,Gran Avenida José Miguel Carrera N° 10291,basica|media|adultos,particular_subvencionado,gratuito,,True,False,-33.55313,-70.6744,cl-mineduc-directorio,cl-mineduc-directorio
+eb-col-9713,Complejo Educacional Felipe Herrera Lane,Los Cuervos N° 866,parvularia|basica|adultos,slep,gratuito,,True,False,-33.56033,-70.6663,cl-mineduc-directorio,cl-mineduc-directorio
+eb-col-11818,Complejo Educacional Particular de Las Acacias,Las Esmeraldas N° 11475,parvularia|basica|media|media_tp,particular_subvencionado,gratuito,Contabilidad|Electrónica,True,False,-33.56879,-70.66997,cl-mineduc-directorio,cl-mineduc-directorio
+eb-col-9824,Complejo Educacional Stella Maris,Primera Transversal N° 10516,parvularia|basica|media,particular_subvencionado,gratuito,,False,False,-33.55694,-70.6745,cl-mineduc-directorio,cl-mineduc-directorio
+eb-col-9698,Escuela Básica Aviadores,Baquedano N° 9820,parvularia|basica,slep,gratuito,,True,False,-33.55009,-70.66441,cl-mineduc-directorio,cl-mineduc-directorio
+eb-col-10555,Escuela Básica Base El Bosque,Mariano Latorre N° 11600,parvularia|basica,slep,gratuito,,True,False,-33.56213,-70.67534,cl-mineduc-directorio,cl-mineduc-directorio
+eb-col-9714,Escuela Básica José Martí,18 de Septiembre N° 01080,parvularia|basica,slep,gratuito,,True,False,-33.54193,-70.68394,cl-mineduc-directorio,cl-mineduc-directorio
+eb-col-9702,Escuela Básica Mario Arce Gatica,Los Avellanos N° 10958,parvularia|basica,slep,gratuito,,True,False,-33.5625,-70.66464,cl-mineduc-directorio,cl-mineduc-directorio
+eb-col-24972,Escuela Básica Nuestra Señora María Inmaculada,Gran Avenida José Miguel Carrera N° 10519,parvularia|basica,particular_subvencionado,gratuito,,False,False,-33.55478,-70.6757,cl-mineduc-directorio,cl-mineduc-directorio
+eb-col-26341,Escuela Básica Nueva Esperanza de El Bosque,Vecinal Sur N° 719,parvularia|basica,particular_subvencionado,gratuito,,False,False,-33.57986,-70.67392,cl-mineduc-directorio,cl-mineduc-directorio
+eb-col-25280,Escuela Básica Particular Bremen,Las Margaritas N° 10385,basica,particular_subvencionado,gratuito,,True,False,-33.55891,-70.65738,cl-mineduc-directorio,cl-mineduc-directorio
+eb-col-8685,Escuela Básica Particular Club Hípico,Rodrigo Ordóñez N° 13150,parvularia|basica,particular_subvencionado,gratuito,,True,False,-33.58052,-70.6772,cl-mineduc-directorio,cl-mineduc-directorio
+eb-col-9718,Escuela Básica Paul Harris,Santa Águeda N° 1382,parvularia|basica,slep,gratuito,,True,False,-33.56639,-70.65996,cl-mineduc-directorio,cl-mineduc-directorio
+eb-col-24822,Escuela Básica Presidente Salvador Allende Gossens,Nueva Imperial N° 939,parvularia|basica,slep,gratuito,,True,False,-33.57698,-70.66592,cl-mineduc-directorio,cl-mineduc-directorio
+eb-col-26494,Escuela Básica San Javier del Bosque,Balmaceda N° 073,parvularia|basica,particular_subvencionado,gratuito,,True,False,-33.54597,-70.66984,cl-mineduc-directorio,cl-mineduc-directorio
+eb-col-25256,Escuela Básica The Forest College,Alejandro Guzmán N° 55,parvularia|basica|media,particular_subvencionado,$50.001 a $100.000,,False,False,-33.55428,-70.67198,cl-mineduc-directorio,cl-mineduc-directorio
+eb-col-9715,Escuela Básica Villa Santa Elena,Pasaje Los Platinos N° 11169,parvularia|basica,slep,gratuito,,True,False,-33.56491,-70.66691,cl-mineduc-directorio,cl-mineduc-directorio
+eb-col-10559,Escuela Bernardo Leighton,Pedro Sancho de la Hoz N° 12630,parvularia|basica,slep,gratuito,,True,False,-33.57447,-70.6796,cl-mineduc-directorio,cl-mineduc-directorio
+eb-col-9717,Escuela Ciudad de Lyon,Almirante Riveros N° 10122,parvularia|basica,slep,gratuito,,True,False,-33.55604,-70.65697,cl-mineduc-directorio,cl-mineduc-directorio
+eb-col-10561,Escuela Claudio Arrau León,Los Carolinos N° 530,parvularia|basica,slep,gratuito,,True,False,-33.57175,-70.68081,cl-mineduc-directorio,cl-mineduc-directorio
+eb-col-31075,Escuela de Lenguaje Ecológica Andalen,Sargento Aldea N° 495,especial,particular_subvencionado,gratuito,,False,False,-33.54846,-70.66188,cl-mineduc-directorio,cl-mineduc-directorio
+eb-col-31334,Escuela de Lenguaje Hablando sin Parar,Capitán Ávalos N° 11433,especial,particular_subvencionado,gratuito,,False,False,-33.5607,-70.67822,cl-mineduc-directorio,cl-mineduc-directorio
+eb-col-26393,Escuela de Párvulos El Canelo de El Bosque,Eleuterio Ramírez N° 10179,especial,particular_subvencionado,gratuito,,False,False,-33.55597,-70.66377,cl-mineduc-directorio,cl-mineduc-directorio
+eb-col-24937,Escuela de Párvulos Particular Ejército de Salvación,Las Vizcachas N° 858,parvularia,particular_subvencionado,gratuito,,True,False,-33.56855,-70.66665,cl-mineduc-directorio,cl-mineduc-directorio
+eb-col-25743,Escuela de Párvulos Particular La Farola,Gran Avenida José Miguel Carrera N° 11576,especial,particular_subvencionado,gratuito,,False,False,-33.56237,-70.68098,cl-mineduc-directorio,cl-mineduc-directorio
+eb-col-25158,Escuela de Párvulos Pulgarcito,Avenida Padre Hurtado N° 10077,parvularia|especial,particular_subvencionado,gratuito,,False,False,-33.55279,-70.668,cl-mineduc-directorio,cl-mineduc-directorio
+eb-col-26239,Escuela de Párvulos y Especial Amanecer de El Bosque,Avenida Lo Martínez N° 1361,parvularia|basica|especial,particular_subvencionado,gratuito,,True,False,-33.57352,-70.66273,cl-mineduc-directorio,cl-mineduc-directorio
+eb-col-26344,Escuela de Párvulos y Especial Crisol de El Bosque,Baquedano N° 9543,especial,particular_subvencionado,gratuito,,False,False,-33.54722,-70.66423,cl-mineduc-directorio,cl-mineduc-directorio
+eb-col-25413,Escuela de Párvulos y Especial Enanitos,Los Espinos N° 12320,parvularia|especial,particular_subvencionado,$1.000 a $10.000,,True,False,-33.57106,-70.67705,cl-mineduc-directorio,cl-mineduc-directorio
+eb-col-10623,Escuela Diferencial Juan Sandoval,Gran Avenida José Miguel Carrera N° 11928,especial,particular_subvencionado,gratuito,,False,False,-33.56414,-70.68249,cl-mineduc-directorio,cl-mineduc-directorio
+eb-col-9728,Escuela Diferencial para Niños Sordos,Avenida Padre Hurtado N° 9839,especial,slep,gratuito,,False,False,-33.54979,-70.66715,cl-mineduc-directorio,cl-mineduc-directorio
+eb-col-25305,Escuela Especial Arcoíris de El Bosque,Víctor Plaza Mayorga N° 368,especial,particular_subvencionado,gratuito,,False,False,-33.54821,-70.67426,cl-mineduc-directorio,cl-mineduc-directorio
+eb-col-25358,Escuela Especial Capullito,El Corregidor N° 329,especial,particular_subvencionado,gratuito,,False,False,-33.57502,-70.68466,cl-mineduc-directorio,cl-mineduc-directorio
+eb-col-26148,Escuela Especial Centro de Recursos Suyay,Gran Avenida José Miguel Carrera N° 12748,especial,particular_subvencionado,gratuito,,False,False,-33.57188,-70.68867,cl-mineduc-directorio,cl-mineduc-directorio
+eb-col-26255,Escuela Especial Clemente de Jesús,Rengo N° 10190,especial,particular_subvencionado,gratuito,,False,False,-33.55097,-70.68467,cl-mineduc-directorio,cl-mineduc-directorio
+eb-col-26544,Escuela Especial Cosas de Niños,Capitán Ávalos N° 126,especial,particular_subvencionado,gratuito,,False,False,-33.55074,-70.67013,cl-mineduc-directorio,cl-mineduc-directorio
+eb-col-25263,Escuela Especial El Principito de El Bosque,Las Parcelas N° 648,especial,particular_subvencionado,gratuito,,False,False,-33.58076,-70.6752,cl-mineduc-directorio,cl-mineduc-directorio
+eb-col-26016,Escuela Especial Esperanza de El Bosque,Vecinal Oriente N° 13231,especial,particular_subvencionado,gratuito,,False,False,-33.58017,-70.67429,cl-mineduc-directorio,cl-mineduc-directorio
+eb-col-25529,Escuela Especial Georgina de las Nieves,Los Alicantos N° 12965,especial,particular_subvencionado,gratuito,,False,False,-33.57255,-70.69447,cl-mineduc-directorio,cl-mineduc-directorio
+eb-col-25354,Escuela Especial Jesús del Bosque,Aníbal Pinto N° 9528,especial,particular_subvencionado,gratuito,,False,False,-33.54935,-70.65445,cl-mineduc-directorio,cl-mineduc-directorio
+eb-col-26481,Escuela Especial La Morenita,Avenida Portales N° 1096,especial,particular_subvencionado,gratuito,,False,False,-33.56236,-70.66313,cl-mineduc-directorio,cl-mineduc-directorio
+eb-col-25260,Escuela Especial Los Copihues del Bosque,Avenida Padre Hurtado N° 11487,especial,particular_subvencionado,gratuito,,False,False,-33.56229,-70.67055,cl-mineduc-directorio,cl-mineduc-directorio
+eb-col-25551,Escuela Especial Manantial del Bosque,Diego Dublé Urrutia N° 386,especial,particular_subvencionado,gratuito,,False,False,-33.56319,-70.67754,cl-mineduc-directorio,cl-mineduc-directorio
+eb-col-25384,Escuela Especial N° 1768 Renacer,Vecinal Norte N° 1489,especial,particular_subvencionado,gratuito,,False,False,-33.58048,-70.66873,cl-mineduc-directorio,cl-mineduc-directorio
+eb-col-25710,Escuela Especial Particular Dame la Mano,Los Raulíes N° 11470,especial,particular_subvencionado,gratuito,,False,False,-33.56861,-70.6666,cl-mineduc-directorio,cl-mineduc-directorio
+eb-col-25298,Escuela Especial Particular Ludilen,Jorge Luco N° 705,especial,particular_subvencionado,gratuito,,False,False,-33.5583,-70.66522,cl-mineduc-directorio,cl-mineduc-directorio
+eb-col-25517,Escuela Especial Particular Madre María Mazzarello,Aníbal Pinto N° 9674,especial,particular_subvencionado,gratuito,,False,False,-33.5493,-70.65482,cl-mineduc-directorio,cl-mineduc-directorio
+eb-col-25883,Escuela Especial Particular San Mateo del Bosque,Aviadores N° 684,especial,particular_subvencionado,gratuito,,False,False,-33.55264,-70.66487,cl-mineduc-directorio,cl-mineduc-directorio
+eb-col-26409,Escuela Especial Peque Sol,Avenida Ochagavía N° 1512,especial,particular_subvencionado,gratuito,,False,False,-33.57108,-70.69968,cl-mineduc-directorio,cl-mineduc-directorio
+eb-col-31051,Escuela Especial San Luis del Bosque,Colo-Colo N° 9915,especial,particular_subvencionado,gratuito,,False,False,-33.54796,-70.68579,cl-mineduc-directorio,cl-mineduc-directorio
+eb-col-26222,Escuela Especial Santa María de El Bosque,Gran Avenida José Miguel Carrera N° 12920,especial,particular_subvencionado,gratuito,,False,False,-33.57278,-70.68932,cl-mineduc-directorio,cl-mineduc-directorio
+eb-col-26240,Escuela Especial Semillitas de El Bosque,Capitán Ávalos N° 11643,especial,particular_subvencionado,gratuito,,False,False,-33.56288,-70.68,cl-mineduc-directorio,cl-mineduc-directorio
+eb-col-26138,Escuela Especial Tragaluz del Bosque,Las Parcelas N° 796,especial,particular_subvencionado,gratuito,,False,False,-33.58161,-70.673,cl-mineduc-directorio,cl-mineduc-directorio
+eb-col-25610,Escuela Especial Trem Tremo,Luis Barros Borgoño N° 467,especial,particular_subvencionado,gratuito,,False,False,-33.55096,-70.67861,cl-mineduc-directorio,cl-mineduc-directorio
+eb-col-25554,Escuela Especial y de Párvulos Particular El Nidito,Los Peumos N° 10943,parvularia|especial,particular_subvencionado,gratuito,,False,False,-33.56324,-70.65962,cl-mineduc-directorio,cl-mineduc-directorio
+eb-col-10557,Escuela General Alberto Bachelet Martínez,Albéniz N° 12021,parvularia|basica,slep,gratuito,,True,False,-33.56626,-70.68113,cl-mineduc-directorio,cl-mineduc-directorio
+eb-col-9778,Escuela José Abelardo Núñez N° 1,Los Avellanos N° 10721,parvularia|basica,particular_subvencionado,gratuito,,True,False,-33.5609,-70.66451,cl-mineduc-directorio,cl-mineduc-directorio
+eb-col-10553,Escuela Marcial Martínez Ferrari,Gran Avenida José Miguel Carrera N° 12552,parvularia|basica,slep,gratuito,,True,False,-33.57063,-70.68772,cl-mineduc-directorio,cl-mineduc-directorio
+eb-col-9721,Escuela Nemesio Antúnez,El Libertador N° 1001,parvularia|basica,slep,gratuito,,True,False,-33.5713,-70.66353,cl-mineduc-directorio,cl-mineduc-directorio
+eb-col-10568,Escuela Orlando Letelier,El Pillán N° 1214,parvularia|basica,slep,gratuito,,True,False,-33.55212,-70.6878,cl-mineduc-directorio,cl-mineduc-directorio
+eb-col-9805,Escuela Particular Campanita,Del Candil N° 826,parvularia|basica,particular_subvencionado,gratuito,,True,False,-33.55943,-70.66672,cl-mineduc-directorio,cl-mineduc-directorio
+eb-col-10629,Escuela Particular El Bosque,Gran Avenida José Miguel Carrera N° 11678,basica,particular_subvencionado,gratuito,,False,False,-33.56235,-70.6812,cl-mineduc-directorio,cl-mineduc-directorio
+eb-col-9803,Escuela Particular Hispano Americano,Aviadores N° 178,parvularia|basica,particular_subvencionado,gratuito,,False,False,-33.55159,-70.67013,cl-mineduc-directorio,cl-mineduc-directorio
+eb-col-10619,Escuela Particular José Miguel Carrera,Luis Barros Borgoño N° 151,parvularia|basica,particular_subvencionado,gratuito,,False,False,-33.55187,-70.67561,cl-mineduc-directorio,cl-mineduc-directorio
+eb-col-9850,Escuela Particular Los Lagos Chile,Pirihueico N° 0670,basica,particular_subvencionado,gratuito,,False,False,-33.54477,-70.67766,cl-mineduc-directorio,cl-mineduc-directorio
+eb-col-10625,Escuela Particular María Medianera,Avenida Lo Blanco N° 346,parvularia|basica,particular_subvencionado,gratuito,,True,False,-33.57852,-70.68631,cl-mineduc-directorio,cl-mineduc-directorio
+eb-col-10622,Escuela Particular Marvit School,Los Laureles N° 12340,parvularia|basica,particular_subvencionado,gratuito,,True,False,-33.56848,-70.68362,cl-mineduc-directorio,cl-mineduc-directorio
+eb-col-9841,Escuela Particular Miguel de Cervantes,Vecinal Norte N° 771,parvularia|basica,particular_subvencionado,gratuito,,False,False,-33.57872,-70.67262,cl-mineduc-directorio,cl-mineduc-directorio
+eb-col-9816,Escuela Particular Santa María Mazzarello,Capitán Thompson N° 9550,parvularia|basica,particular_subvencionado,gratuito,,False,False,-33.54918,-70.65532,cl-mineduc-directorio,cl-mineduc-directorio
+eb-col-9852,Escuela Particular Villa El Sol,Alejandro Guzmán N° 373,parvularia|basica|media,particular_subvencionado,$50.001 a $100.000,,False,False,-33.55477,-70.6701,cl-mineduc-directorio,cl-mineduc-directorio
+eb-col-9768,Escuela y Liceo Liahona,Gran Avenida José Miguel Carrera N° 9598,parvularia|basica|media,particular_subvencionado,$50.001 a $100.000,,False,False,-33.54688,-70.66901,cl-mineduc-directorio,cl-mineduc-directorio
+eb-col-9687,Liceo Christa McAuliffe,Gran Avenida José Miguel Carrera N° 9730,media,slep,gratuito,,True,True,-33.54888,-70.67061,cl-mineduc-directorio,cl-mineduc-directorio
+eb-col-10572,Liceo Fray Luis Beltrán,Víctor Plaza Mayorga N° 1049,adultos,slep,gratuito,,True,False,-33.54678,-70.68438,cl-mineduc-directorio,cl-mineduc-directorio
+eb-col-9688,Liceo Juan Gómez Millás,Gran Avenida José Miguel Carrera N° 9740,media|media_tp|adultos,slep,gratuito,Administración|Atención de Párvulos|Gastronomía,True,True,-33.54948,-70.6711,cl-mineduc-directorio,cl-mineduc-directorio

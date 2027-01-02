@@ -48,14 +48,14 @@ export function CompareDots({
           <th scope="col" className="py-2 text-left font-semibold">
             <span className="sr-only">{rowHeader}</span>
           </th>
-          <th scope="col" className="w-[1%] py-2 pl-4 text-right font-semibold whitespace-nowrap">
+          <th scope="col" className="w-[1%] py-2 pl-4 text-right font-semibold whitespace-nowrap max-[359px]:pl-2 max-[359px]:whitespace-normal">
             <span
               aria-hidden="true"
               className="mr-1.5 inline-block size-2.5 rounded-full bg-[var(--chart-2)]"
             />
             {communeName}
           </th>
-          <th scope="col" className="w-[1%] py-2 pl-4 text-right font-semibold whitespace-nowrap">
+          <th scope="col" className="w-[1%] py-2 pl-4 text-right font-semibold whitespace-nowrap max-[359px]:pl-2">
             <span
               aria-hidden="true"
               className="mr-1.5 inline-block size-2.5 rounded-full border-2 border-muted-foreground bg-card"
@@ -96,10 +96,10 @@ export function CompareDots({
                 />
               </span>
             </th>
-            <td className="py-3 pl-4 text-right align-top whitespace-nowrap font-semibold text-primary tabular-nums">
+            <td className="py-3 pl-4 text-right align-top max-[359px]:pl-2 whitespace-nowrap font-semibold text-primary tabular-nums">
               {format(r.commune)}
             </td>
-            <td className="py-3 pl-4 text-right align-top whitespace-nowrap text-muted-foreground tabular-nums">
+            <td className="py-3 pl-4 text-right align-top max-[359px]:pl-2 whitespace-nowrap text-muted-foreground tabular-nums">
               {format(r.region)}
             </td>
           </tr>

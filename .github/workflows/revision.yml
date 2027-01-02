@@ -1,8 +1,9 @@
 # Revisión automática: en cada pull request, en la rama de producción y en
 # las ramas de propuesta corre ESLint, el build (que incluye la validación de
 # todos los datos, src/lib/data-integrity.ts) y las pruebas de recorridos
-# (e2e/). Si algo falla, el cambio queda marcado en rojo antes de que llegue
-# al sitio.
+# (e2e/): primero como en producción, sin borradores, y después con ellos a la
+# vista. Si algo falla, el cambio queda marcado en rojo antes de que llegue al
+# sitio.
 name: Revisión
 
 on:
@@ -48,6 +49,19 @@ jobs:
 
       - name: Pruebas de recorridos
         run: npm run test:e2e
+
+      # Segunda vuelta como en la vista previa: con las comunas en borrador a la
+      # vista. Se construye de nuevo porque las páginas quedan hechas en el build.
+      - name: Build con las comunas en borrador
+        run: npm run build
+        env:
+          MC360_BORRADORES: visibles
+          NEXT_TELEMETRY_DISABLED: "1"
+
+      - name: Pruebas de las comunas en borrador y del comparador
+        run: npx playwright test e2e/comunas.spec.ts e2e/finanzas.spec.ts
+        env:
+          MC360_BORRADORES: visibles
 
       - name: Informe de las pruebas (si fallan)
         if: failure()

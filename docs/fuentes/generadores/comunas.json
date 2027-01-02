@@ -1,0 +1,7 @@
+{
+  "la-pintana": {"nombre": "La Pintana", "cut": "13112", "prefijo": "lp", "respaldo": "la-pintana-2027-01"},
+  "puente-alto": {"nombre": "Puente Alto", "cut": "13201", "prefijo": "pa", "respaldo": "puente-alto-2027-01"},
+  "san-ramon": {"nombre": "San Ramón", "cut": "13131", "prefijo": "sr", "respaldo": "san-ramon-2027-01"},
+  "el-bosque": {"nombre": "El Bosque", "cut": "13105", "prefijo": "eb", "respaldo": "el-bosque-2027-01"},
+  "la-granja": {"nombre": "La Granja", "cut": "13111", "prefijo": "lg", "respaldo": "la-granja-2027-01"}
+}

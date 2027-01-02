@@ -15,7 +15,7 @@ export async function CommuneSilhouette({
 }) {
   const boundary = await getCommuneBoundary(communeId);
   if (!boundary) return null;
-  const shape = communeOutline(boundary, null, 100, 3);
+  const shape = communeOutline(boundary, null, { width: 100, padding: 3 });
   return (
     <svg
       viewBox={`0 0 ${shape.width} ${shape.height}`}

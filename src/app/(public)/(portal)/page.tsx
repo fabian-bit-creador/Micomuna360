@@ -4,16 +4,25 @@ import { ArrowRightIcon } from "lucide-react";
 
 import { BrandIntro } from "@/components/layout/brand-intro";
 import { CommuneSilhouette } from "@/components/shared/commune-silhouette";
-import { listPublicCommunes } from "@/config/communes";
+import { SiteJsonLd } from "@/components/shared/json-ld";
+import { isDraft, listPublicCommunes } from "@/config/communes";
 import { siteConfig } from "@/config/site";
+import { listInSpanish } from "@/lib/format";
+import { financesAvailable } from "@/lib/repositories";
 import { portalMetadata } from "@/lib/seo";
+
+/** Las comunas publicadas se nombran solas; un borrador no se anuncia. */
+const published = listPublicCommunes()
+  .filter((c) => !isDraft(c))
+  .map((c) => c.name);
 
 export const metadata: Metadata = {
   ...portalMetadata({
     path: "/",
     title: "MiComuna360 — Tu comuna en un solo lugar",
-    description:
-      "Plataforma ciudadana multicomuna: información útil de tu comuna, con fuentes verificadas y lenguaje simple.",
+    description: `Trámites, teléfonos, colegios, mapa y presupuesto de tu comuna, con la fuente de cada dato. Sitio ciudadano independiente. ${
+      published.length > 1 ? "Comunas" : "Ya disponible"
+    }: ${listInSpanish(published)}.`,
   }),
   title: { absolute: "MiComuna360 — Tu comuna en un solo lugar" },
 };
@@ -41,6 +50,7 @@ export default function PortalPage() {
 
   return (
     <>
+      <SiteJsonLd />
       {/* Placa del portal: el lema y, al lado, las comunas publicadas */}
       <section className="bg-brand-navy text-brand-ivory">
         <div className="mx-auto grid max-w-6xl items-center gap-x-14 gap-y-10 px-4 pt-10 pb-12 md:pt-16 md:pb-16 lg:grid-cols-[minmax(0,1fr)_minmax(0,26rem)]">
@@ -73,14 +83,19 @@ export default function PortalPage() {
                     href={`/${commune.id}`}
                     className="group flex items-center gap-4 rounded-lg bg-card px-4 py-4 text-card-foreground outline-none focus-visible:ring-[3px] focus-visible:ring-white/70"
                   >
-                    <CommuneSilhouette communeId={commune.id} />
+                    <span className="flex w-16 shrink-0 justify-center">
+                      <CommuneSilhouette
+                        communeId={commune.id}
+                        className="h-auto max-h-14 w-auto max-w-full"
+                      />
+                    </span>
                     <span className="min-w-0 flex-1">
                       <span className="block font-display text-2xl leading-tight font-extrabold text-primary group-hover:underline group-hover:underline-offset-4">
                         {commune.name}
                       </span>
                       <span className="block text-sm text-muted-foreground">
                         {commune.region}
-                        {commune.isDemo ? " · datos ficticios" : ""}
+                        {isDraft(commune) ? " · borrador" : ""}
                       </span>
                     </span>
                     <ArrowRightIcon
@@ -103,6 +118,30 @@ export default function PortalPage() {
           </div>
         </div>
       </section>
+
+      {/* Lo que se puede mirar entre comunas */}
+      {financesAvailable() && (
+        <section className="mx-auto max-w-6xl px-4 pt-12 md:pt-16">
+          <Link
+            href="/finanzas"
+            className="group flex items-center justify-between gap-6 rounded-lg border bg-card p-5 outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50 sm:p-6"
+          >
+            <span>
+              <span className="block font-display text-2xl leading-tight font-extrabold text-primary group-hover:underline group-hover:underline-offset-4">
+                Compara la plata de los municipios
+              </span>
+              <span className="mt-1 block max-w-2xl text-muted-foreground">
+                Cuánto recibió cada uno, cuánto gastó y cuánto es por habitante,
+                con la fuente de cada cifra.
+              </span>
+            </span>
+            <ArrowRightIcon
+              aria-hidden="true"
+              className="size-6 shrink-0 text-muted-foreground transition-transform group-hover:translate-x-1 group-hover:text-primary"
+            />
+          </Link>
+        </section>
+      )}
 
       {/* Cómo se publica */}
       <section className="mx-auto max-w-6xl px-4 pt-12 md:pt-16">
