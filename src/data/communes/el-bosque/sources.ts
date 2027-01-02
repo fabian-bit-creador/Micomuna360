@@ -277,6 +277,21 @@ export const sources: DataSource[] = [
     notes:
       "El mapa está en Google My Maps (KML guardado en docs/fuentes/el-bosque-2027-01/sectores.kml). La municipalidad usa la misma numeración en las direcciones de sus recintos deportivos.",
   },
+  {
+    id: "eb-presupuesto-2026",
+    institution,
+    pageName: "Informe del presupuesto municipal 2026",
+    description:
+      "Ingresos y gastos aprobados para 2026 en el área municipal.",
+    featured: false,
+    url: "https://www.municipalidadelbosque.cl/wp-content/uploads/2026/07/4ab_Informe-Presupuesto-2026.pdf",
+    publishedAt: null,
+    verifiedAt: "2027-01-02",
+    status: "verificado",
+    validUntil: "2027-04-02",
+    notes:
+      "El sitio municipal no deja descargar el archivo desde nuestro entorno. La cifra sale del texto de la página 6 que indexó un buscador: sus seis partes suman exactamente el total, y es la misma que leyó Diego Quintana el 14-11-2026. Falta abrir el PDF y confirmarla a la vista antes de publicar la comuna.",
+  },
   ...sheets.map(
     ([slug, pageName, description]): DataSource => ({
       id: `eb-tramite-${slug}`,

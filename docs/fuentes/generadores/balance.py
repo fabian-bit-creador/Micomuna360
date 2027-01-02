@@ -44,6 +44,16 @@ def regional(nombre: str) -> list[dict]:
         return list(csv.DictReader(f))
 
 
+def proyeccion_ine() -> dict[int, dict[str, float]]:
+    """Población de cada comuna por año: la proyección del INE que usa SINIM."""
+    gente = {a: {} for a in AÑOS}
+    with open(SINIM, encoding="utf-8", newline="") as f:
+        for r in csv.DictReader(f):
+            if r["variable"] == "ITPC" and int(r["anio"]) in gente:
+                gente[int(r["anio"])][r["codigo_comuna"]] = float(r["valor_publicado"])
+    return gente
+
+
 def extraer(c, originales) -> None:
     pagina = uno(originales, "conm.html").read_text(encoding="utf-8", errors="ignore")
     datos, _ = json.JSONDecoder().raw_decode(pagina[pagina.index("const DATA=") + 11:])
@@ -85,11 +95,11 @@ def main() -> None:
     for r in regional("finanzas-municipales-rm-2023-2025.csv"):
         if r["miles_de_pesos"]:
             finanzas.setdefault(r["codigo"], {})[r["partida"], int(r["anio"])] = float(r["miles_de_pesos"])
-    with open(SINIM, encoding="utf-8", newline="") as f:
-        gente = {r["codigo_comuna"]: float(r["valor_publicado"]) for r in csv.DictReader(f)
-                 if r["variable"] == "ITPC" and r["anio"] == "2025"}
-    if len(finanzas) != COMUNAS or len(gente) != COMUNAS:
+    poblacion = proyeccion_ine()
+    gente = poblacion[2025]
+    if len(finanzas) != COMUNAS or any(len(poblacion[a]) != COMUNAS for a in AÑOS):
         sys.exit(f"Se esperaban {COMUNAS} comunas: {len(finanzas)} con finanzas, {len(gente)} con población")
+    censo = {r["codigo"]: int(r["censo_2024"]) for r in regional("censo-poblacion-rm.csv")}
     propia = finanzas[c.cut]
     falta = [k for k in (("aporte_salud", a) for a in AÑOS) if k not in propia]
     if falta:
@@ -156,7 +166,11 @@ def main() -> None:
     viajes = {r["censo"]: {"year": int(r["censo"]), "workers": int(r["ocupados_residentes"]),
                            "jobs": int(r["puestos_de_trabajo"]), "outsidePct": float(r["pct_trabaja_en_otra_comuna"])}
               for r in regional("censo-conmutacion-ams.csv") if r["codigo"] == c.cut}
-    with open(c.respaldo("censo-destinos.csv"), encoding="utf-8", newline="") as f:
+    # Los destinos de La Pintana se cargaron junto con los extractos regionales.
+    destinos = c.respaldo("censo-destinos.csv")
+    if c.slug == "la-pintana" and not destinos.exists():
+        destinos = REGIONAL / "censo-destinos.csv"
+    with open(destinos, encoding="utf-8", newline="") as f:
         destinos = [{"name": r["destino"], "people": int(r["personas"])} for r in csv.DictReader(f) if r["censo"] == "2024"]
 
     balance = {
@@ -164,7 +178,9 @@ def main() -> None:
         "overall": publicada,
         "signals": señales,
         "accounts": [{"year": a, "incomeK": int(propia["ingresos", a]), "spendingK": int(propia["gastos", a]),
-                      "ownIncomeK": int(propia["ipp", a]), "healthK": int(propia["aporte_salud", a])} for a in AÑOS],
+                      "ownIncomeK": int(propia["ipp", a]), "commonFundK": int(propia["fcm", a]),
+                      "healthK": int(propia["aporte_salud", a]), "population": int(poblacion[a][c.cut])} for a in AÑOS],
+        "census": {"year": 2024, "population": censo[c.cut]},
         "communesInDeficit": sum(d["gastos", 2025] > d["ingresos", 2025] for d in finanzas.values()),
         "communes": len(finanzas),
         "ownIncome": {"commune": round(ipp[0]), "region": round(ipp[1]), "median": round(ipp[2]), "parts": partes},

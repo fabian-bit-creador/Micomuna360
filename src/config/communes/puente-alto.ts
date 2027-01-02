@@ -39,7 +39,7 @@ export const puenteAlto: CommuneConfig = {
     services: true,
     benefits: true,
     sports: false,
-    transparency: false,
+    transparency: true,
     search: true,
     reports: false,
     demoMap: false,

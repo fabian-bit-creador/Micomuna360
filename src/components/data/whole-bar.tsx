@@ -54,12 +54,15 @@ export function WholeBar({
             <div
               key={r.id}
               title={`${r.label}: ${pct(r.percent)} (${r.amount})`}
-              className="flex min-w-1 items-center rounded-sm px-2.5 text-sm font-bold"
+              className={cn(
+                "flex min-w-1 items-center rounded-sm text-sm font-bold whitespace-nowrap",
+                /* En una parte angosta la cifra va centrada: con margen no cabe. */
+                r.percent < 16 ? "justify-center" : "px-2.5"
+              )}
               style={{
                 flex: `${r.percent} 1 0`,
                 background: r.fill.bg,
                 color: r.fill.ink,
-                padding: r.percent < 10 ? 0 : undefined,
               }}
             >
               {r.percent >= 10 && pct(r.percent)}

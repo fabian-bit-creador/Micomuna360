@@ -70,23 +70,33 @@ export const balance: CommuneBalance = {
       incomeK: 127416955,
       spendingK: 124563333,
       ownIncomeK: 27713627,
-      healthK: 1549407
+      commonFundK: 82467207,
+      healthK: 1549407,
+      population: 664370
     },
     {
       year: 2024,
       incomeK: 137016072,
       spendingK: 148987606,
       ownIncomeK: 30874242,
-      healthK: 2952532
+      commonFundK: 88491173,
+      healthK: 2952532,
+      population: 667904
     },
     {
       year: 2025,
       incomeK: 143954318,
       spendingK: 148486897,
       ownIncomeK: 32904761,
-      healthK: 2616881
+      commonFundK: 93544162,
+      healthK: 2616881,
+      population: 671142
     }
   ],
+  census: {
+    year: 2024,
+    population: 568086
+  },
   communesInDeficit: 42,
   communes: 52,
   ownIncome: {

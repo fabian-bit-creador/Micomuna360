@@ -10,9 +10,11 @@ import type {
   Nursery,
   Shop,
   StreetMap,
+  ApprovedBudget,
   BudgetDocumentIndexRow,
   BenefitOrientation,
   BudgetLine,
+  BudgetReading,
   Category,
   ContextIndicator,
   EnrollmentByDependency,
@@ -117,8 +119,12 @@ export interface CommuneData {
   services: CitizenService[];
   /** Registro de fuentes de la comuna (pilotos). */
   sources: DataSource[];
-  /** Presupuesto municipal publicado (pilotos). */
+  /** Ejecución del presupuesto municipal, cuenta por cuenta. */
   budget: BudgetLine[];
+  /** Cómo se lee ese presupuesto; null si la comuna no lo publica aquí. */
+  budgetReading: BudgetReading | null;
+  /** Presupuesto inicial de cada año, para compararlo entre comunas. */
+  approvedBudgets: ApprovedBudget[];
   /** Estados financieros publicados en Transparencia Activa (pilotos). */
   financialReports: FinancialReport[];
   /** Inventario de informes de ejecución presupuestaria (enlaces, no cifras). */

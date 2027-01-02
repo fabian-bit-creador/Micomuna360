@@ -1,11 +1,12 @@
-import { formatClp, formatClpCompact } from "@/lib/format";
+import type { BudgetWords } from "@/lib/budget";
+import { formatClp, formatClpCompact, listInSpanish } from "@/lib/format";
 import { cn } from "@/lib/utils";
 
 /**
  * Cómo va el presupuesto del año en una sola barra: lo pagado, lo
- * comprometido que falta pagar y lo que queda disponible, con una marca de
- * cuánto del año había pasado. Tres pasos de un mismo tono, porque son etapas
- * de la misma plata; cada una va escrita con su monto debajo.
+ * comprometido o gastado que falta pagar y lo que queda disponible, con una
+ * marca de cuánto del año había pasado. Tres pasos de un mismo tono, porque son
+ * etapas de la misma plata; cada una va escrita con su monto debajo.
  */
 export function BudgetProgress({
   budgeted,
@@ -13,6 +14,7 @@ export function BudgetProgress({
   paid,
   elapsed,
   cutoffText,
+  words,
   className,
 }: {
   budgeted: number;
@@ -22,6 +24,8 @@ export function BudgetProgress({
   /** Parte del año transcurrida (0–1). */
   elapsed: number;
   cutoffText: string;
+  /** Lo que mide el informe: comprometido o gastado. */
+  words: BudgetWords;
   className?: string;
 }) {
   if (budgeted <= 0) return null;
@@ -33,14 +37,12 @@ export function BudgetProgress({
       bg: "bg-[var(--chart-2)]",
     },
     {
-      label: "Comprometido por pagar",
-      hint: "contratos y compras en curso",
+      ...words.toPay,
       value: Math.max(committed - paid, 0),
       bg: "bg-[color-mix(in_oklab,var(--chart-2)_50%,white)]",
     },
     {
-      label: "Sin comprometer",
-      hint: "queda para el resto del año",
+      ...words.free,
       value: Math.max(budgeted - committed, 0),
       bg: "bg-[color-mix(in_oklab,var(--chart-2)_18%,white)]",
     },
@@ -51,8 +53,8 @@ export function BudgetProgress({
   return (
     <figure className={cn("m-0", className)}>
       <figcaption className="sr-only">
-        Presupuesto municipal del año al {cutoffText}: pagado, comprometido por
-        pagar y sin comprometer.
+        Presupuesto municipal del año al {cutoffText}:{" "}
+        {listInSpanish(parts.map((p) => p.label.toLowerCase()))}.
       </figcaption>
       <div aria-hidden="true" className="relative pt-6">
         {/* La marca del año es una referencia de tiempo, no una meta. */}

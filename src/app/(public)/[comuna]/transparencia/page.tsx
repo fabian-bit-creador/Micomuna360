@@ -29,6 +29,7 @@ import {
   getAccountingBalance,
   getBudget,
   getBudgetDocumentIndex,
+  getBudgetReading,
   getDataSource,
   getSectionSource,
   getFinancialReports,
@@ -85,6 +86,7 @@ export default async function TransparenciaPage({
 
   const [
     budget,
+    reading,
     reports,
     budgetIndex,
     liabilities,
@@ -93,6 +95,7 @@ export default async function TransparenciaPage({
     portalSource,
   ] = await Promise.all([
     getBudget(commune.id),
+    getBudgetReading(commune.id),
     getFinancialReports(commune.id),
     getBudgetDocumentIndex(commune.id),
     getReportedLiabilities(commune.id),
@@ -128,7 +131,9 @@ export default async function TransparenciaPage({
 
       <PageIndex
         items={[
-          { href: "#presupuesto", label: "El presupuesto" },
+          ...(budget.length > 0
+            ? [{ href: "#presupuesto", label: "El presupuesto" }]
+            : []),
           { href: "#pedir-informacion", label: "Pedir información" },
           { href: "#documentos", label: "Informes y documentos" },
         ]}
@@ -137,6 +142,7 @@ export default async function TransparenciaPage({
       <BudgetSection
         lines={budget}
         documents={budgetIndex}
+        reading={reading}
         source={budgetSource}
       />
 
@@ -238,17 +244,15 @@ export default async function TransparenciaPage({
 
       <BudgetIndexSection rows={budgetIndex} source={indexSource} />
 
-      {/* Estados financieros publicados */}
+      {/* Estados financieros y otros documentos de las cuentas */}
       {reports.length > 0 && (
         <section className="mt-12">
           <h2 className="text-xl font-bold">
             Las cuentas del municipio, documento por documento
           </h2>
           <p className="mt-2 max-w-3xl text-sm text-muted-foreground">
-            Estos son los estados financieros del ejercicio{" "}
-            {reports[0].year} que la municipalidad publica en su Transparencia
-            Activa. Te explicamos qué muestra cada uno y te llevamos al
-            documento oficial.
+            La municipalidad publica estos documentos en su Transparencia
+            Activa. Te explicamos qué muestra cada uno y te llevamos al original.
           </p>
           <div className="mt-4 grid gap-4 md:grid-cols-2">
             {reports.map((report) => (
@@ -263,7 +267,7 @@ export default async function TransparenciaPage({
                       {report.summary}
                     </p>
                     <p className="mt-2 text-xs text-muted-foreground">
-                      Ejercicio {report.year} · informe del{" "}
+                      Ejercicio {report.year} · documento del{" "}
                       {formatDate(report.reportDate)}
                     </p>
                     <Button asChild size="sm" variant="outline" className="mt-3">

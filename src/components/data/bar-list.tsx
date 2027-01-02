@@ -18,15 +18,20 @@ export function BarList({
   items,
   caption,
   whole = false,
+  max: sharedMax,
   className,
 }: {
   items: BarListItem[];
   /** Qué mide el gráfico; se usa como título accesible. */
   caption: string;
   whole?: boolean;
+  /** El mayor de varias listas que se leen juntas, para que compartan escala. */
+  max?: number;
   className?: string;
 }) {
-  const max = whole ? 100 : Math.max(...items.map((i) => i.value), 1);
+  const max = whole
+    ? 100
+    : (sharedMax ?? Math.max(...items.map((i) => i.value), 1));
   return (
     <figure className={cn("m-0", className)}>
       <figcaption className="sr-only">{caption}</figcaption>

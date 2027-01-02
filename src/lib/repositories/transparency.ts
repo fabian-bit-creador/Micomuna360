@@ -3,6 +3,7 @@ import type {
   AccountingBalanceRow,
   BudgetDocumentIndexRow,
   BudgetLine,
+  BudgetReading,
   FinancialReport,
   ReportedLiabilityRow,
 } from "@/types";
@@ -18,7 +19,14 @@ export async function getBudget(
   return year ? all.filter((b) => b.year === year) : [...all];
 }
 
-/** Estados financieros publicados, del año más reciente al más antiguo. */
+/** Qué mide el informe de presupuesto de una comuna y cómo se comprobó. */
+export async function getBudgetReading(
+  communeId: string
+): Promise<BudgetReading | null> {
+  return getCommuneData(communeId).budgetReading;
+}
+
+/** Documentos de las cuentas, del año más reciente al más antiguo. */
 export async function getFinancialReports(
   communeId: string
 ): Promise<FinancialReport[]> {

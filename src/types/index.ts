@@ -399,8 +399,8 @@ export interface BudgetDocumentIndexRow {
   monthName: string;
   /** "ingresos" o "gastos". */
   flowType: string;
-  /** Fecha en que el portal publicó el documento (YYYY-MM-DD). */
-  publicationDate: string;
+  /** Fecha en que el portal publicó el documento; null si no la informa. */
+  publicationDate: string | null;
   /** Fecha de corte declarada en el informe (YYYY-MM-DD). */
   reportEndDate: string;
   description: string;
@@ -475,7 +475,8 @@ export interface BudgetLine {
   /** Presupuesto vigente (con modificaciones), en miles de pesos. */
   currentK: number;
   /**
-   * Gastos: obligado acumulado (lo comprometido).
+   * Gastos: lo que mide el informe de la comuna (`BudgetReading.basis`):
+   * obligado acumulado o devengado acumulado.
    * Ingresos: devengado acumulado (lo que se tiene derecho a cobrar).
    */
   committedK: number;
@@ -485,8 +486,45 @@ export interface BudgetLine {
   balanceK: number;
   /** Aclaración ciudadana cuando la fila se presta a confusión. */
   note: string | null;
+  /**
+   * Ítem de gasto que se muestra aparte, en palabras de todos los días: lo que
+   * el vecino ve en la calle, o los aportes y ayudas a personas e instituciones.
+   */
+  highlight?: "calle" | "aportes";
   /** Informe del inventario (`BudgetDocumentIndexRow.id`) de donde sale. */
   documentId: string;
+  sourceId: string;
+}
+
+/**
+ * Cómo se lee el presupuesto de una comuna. Cada municipio publica un informe
+ * distinto, y las palabras de la página dependen de lo que ese informe mide.
+ */
+export interface BudgetReading {
+  /**
+   * Qué trae el informe en los gastos: lo «comprometido» (obligado: contratos y
+   * compras en curso) o lo «devengado» (lo que ya se recibió y hay que pagar).
+   */
+  basis: "comprometido" | "devengado";
+  /** Cómo se obtuvieron y se comprobaron las cifras, un párrafo por elemento. */
+  checks: string[];
+  /** Cuentas municipales que no están en este presupuesto, y dónde verlas. */
+  outside: { text: string; linkLabel: string; url: string } | null;
+}
+
+/**
+ * Presupuesto inicial de un año, aprobado por el Concejo Municipal (área
+ * municipal: no suma las cuentas aparte de salud, educación o cementerio).
+ */
+export interface ApprovedBudget {
+  year: number;
+  /** Total aprobado de ingresos y gastos, en miles de pesos. */
+  totalK: number;
+  /** Documento oficial que trae la cifra. */
+  documentName: string;
+  documentUrl: string;
+  /** Fecha del documento (YYYY-MM-DD); null si no la informa. */
+  documentDate: string | null;
   sourceId: string;
 }
 
@@ -1192,9 +1230,16 @@ export interface CommuneBalance {
     year: number;
     incomeK: number;
     spendingK: number;
+    /** Lo que el municipio recauda por su cuenta, sin el Fondo Común. */
     ownIncomeK: number;
+    /** Lo que recibió del Fondo Común Municipal. */
+    commonFundK: number;
     healthK: number;
+    /** Población estimada de ese año (proyección del INE que usa SINIM). */
+    population: number;
   }[];
+  /** Personas que contó el último censo. */
+  census: { year: number; population: number };
   communesInDeficit: number;
   communes: number;
   /** Pesos por habitante: comuna, promedio simple y mediana de comunas. */
@@ -1227,6 +1272,17 @@ export interface CommuneBalance {
     informality: string;
     property: string;
   };
+}
+
+/**
+ * Referencia regional del comparador de finanzas: ingresos municipales por
+ * habitante de la comuna del medio de la región, en pesos de cada año.
+ */
+export interface RegionalFinances {
+  region: string;
+  communes: number;
+  /** Con la proyección del INE de ese año y con las personas del censo. */
+  incomePerPerson: { year: number; projection: number; census: number }[];
 }
 
 /** Acceso directo del mapa a un lugar muy buscado, con una palabra corta. */

@@ -3,6 +3,7 @@ import { enrollmentGuide } from "@/data/national/enrollment-guide";
 
 import { emptyCommuneData } from "../empty";
 import type { CommuneData } from "../types";
+import { approvedBudgets } from "./approved-budgets";
 import { balance } from "./balance";
 import { benefits } from "./benefits";
 import { bipNetwork } from "./bip-points";
@@ -61,4 +62,5 @@ export const elBosqueData: CommuneData = {
   contextIndicators,
   enrollment,
   communeBalance: balance,
+  approvedBudgets,
 };

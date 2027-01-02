@@ -196,7 +196,25 @@ const budgetSchema = z.object({
   paidK: z.number().int().min(0),
   balanceK: z.number().int(),
   note: z.string().min(1).nullable(),
+  highlight: z.enum(["calle", "aportes"]).optional(),
   documentId: z.string().min(1),
+  sourceId: z.string().min(1),
+});
+
+const budgetReadingSchema = z.object({
+  basis: z.enum(["comprometido", "devengado"]),
+  checks: z.array(z.string().min(1)).min(1),
+  outside: z
+    .object({ text: z.string().min(1), linkLabel: z.string().min(1), url: httpsUrl })
+    .nullable(),
+});
+
+const approvedBudgetSchema = z.object({
+  year: z.number().int().min(2000).max(2100),
+  totalK: z.number().int().positive(),
+  documentName: z.string().min(1),
+  documentUrl: httpsUrl,
+  documentDate: isoDate.nullable(),
   sourceId: z.string().min(1),
 });
 
@@ -216,7 +234,7 @@ const budgetIndexSchema = z.object({
   year: z.number().int().min(2000).max(2100),
   monthNumber: z.number().int().min(1).max(12),
   flowType: z.enum(["ingresos", "gastos"]),
-  publicationDate: isoDate,
+  publicationDate: isoDate.nullable(),
   reportEndDate: isoDate,
   url: httpsUrl,
   sourceId: z.string().min(1),
@@ -302,6 +320,10 @@ const enrollmentSchema = z.object({
   sourceId: z.string().min(1),
 });
 
+/** Los problemas de una fila, en una línea. */
+const describeIssues = (error: z.ZodError) =>
+  error.issues.map((i) => `${i.path.join(".")} ${i.message}`).join("; ");
+
 function duplicates(ids: string[]): string[] {
   const seen = new Set<string>();
   return ids.filter((id) => (seen.has(id) ? true : (seen.add(id), false)));
@@ -324,9 +346,7 @@ export function validateCommuneData(
     const result = sourceSchema.safeParse(source);
     if (!result.success) {
       fail(
-        `fuente "${source.id}": ${result.error.issues
-          .map((i) => `${i.path.join(".")} ${i.message}`)
-          .join("; ")}`
+        `fuente "${source.id}": ${describeIssues(result.error)}`
       );
     }
   }
@@ -341,9 +361,7 @@ export function validateCommuneData(
     const result = serviceSchema.safeParse(service);
     if (!result.success) {
       fail(
-        `servicio "${service.id}": ${result.error.issues
-          .map((i) => `${i.path.join(".")} ${i.message}`)
-          .join("; ")}`
+        `servicio "${service.id}": ${describeIssues(result.error)}`
       );
     }
     if (!sourceIds.has(service.sourceId)) {
@@ -361,9 +379,7 @@ export function validateCommuneData(
     const result = placeSchema.safeParse(place);
     if (!result.success) {
       fail(
-        `lugar "${place.id}": ${result.error.issues
-          .map((i) => `${i.path.join(".")} ${i.message}`)
-          .join("; ")}`
+        `lugar "${place.id}": ${describeIssues(result.error)}`
       );
     }
     if (place.sourceId && !sourceIds.has(place.sourceId)) {
@@ -411,9 +427,7 @@ export function validateCommuneData(
     const result = budgetSchema.safeParse(line);
     if (!result.success) {
       fail(
-        `presupuesto "${line.id}": ${result.error.issues
-          .map((i) => `${i.path.join(".")} ${i.message}`)
-          .join("; ")}`
+        `presupuesto "${line.id}": ${describeIssues(result.error)}`
       );
     }
     if (!sourceIds.has(line.sourceId)) {
@@ -428,13 +442,40 @@ export function validateCommuneData(
     }
   }
 
+  // Las palabras de la página dependen de lo que mide el informe de la comuna.
+  if (data.budget.length > 0 && !data.budgetReading) {
+    fail("el presupuesto no dice cómo se lee (falta budgetReading)");
+  }
+  if (data.budgetReading) {
+    const result = budgetReadingSchema.safeParse(data.budgetReading);
+    if (!result.success) fail(`lectura del presupuesto: ${describeIssues(result.error)}`);
+  }
+
+  // Presupuesto inicial: uno por año e igual al del informe de ejecución.
+  for (const dup of duplicates(data.approvedBudgets.map((b) => String(b.year)))) {
+    fail(`hay dos presupuestos aprobados para ${dup}`);
+  }
+  for (const approved of data.approvedBudgets) {
+    const result = approvedBudgetSchema.safeParse(approved);
+    if (!result.success) {
+      fail(`presupuesto aprobado ${approved.year}: ${describeIssues(result.error)}`);
+    }
+    if (!sourceIds.has(approved.sourceId)) {
+      fail(`presupuesto aprobado ${approved.year}: no existe la fuente "${approved.sourceId}"`);
+    }
+    const total = data.budget.find(
+      (l) => l.area === "municipal" && l.year === approved.year && l.code === "215"
+    );
+    if (total && total.initialK !== approved.totalK) {
+      fail(`presupuesto aprobado ${approved.year}: dice ${approved.totalK} y el informe de ejecución ${total.initialK}`);
+    }
+  }
+
   for (const report of data.financialReports) {
     const result = financialReportSchema.safeParse(report);
     if (!result.success) {
       fail(
-        `documento financiero "${report.id}": ${result.error.issues
-          .map((i) => `${i.path.join(".")} ${i.message}`)
-          .join("; ")}`
+        `documento financiero "${report.id}": ${describeIssues(result.error)}`
       );
     }
     if (!sourceIds.has(report.sourceId)) {
@@ -457,9 +498,7 @@ export function validateCommuneData(
       const result = schema.safeParse(row);
       if (!result.success) {
         fail(
-          `${label} "${row.id}": ${result.error.issues
-            .map((i) => `${i.path.join(".")} ${i.message}`)
-            .join("; ")}`
+          `${label} "${row.id}": ${describeIssues(result.error)}`
         );
       }
       if (!sourceIds.has(row.sourceId)) {
@@ -487,9 +526,7 @@ export function validateCommuneData(
     const result = contextIndicatorSchema.safeParse(indicator);
     if (!result.success) {
       fail(
-        `indicador "${indicator.id}": ${result.error.issues
-          .map((i) => `${i.path.join(".")} ${i.message}`)
-          .join("; ")}`
+        `indicador "${indicator.id}": ${describeIssues(result.error)}`
       );
     }
     if (!sourceIds.has(indicator.sourceId)) {
@@ -514,9 +551,7 @@ export function validateCommuneData(
     const result = enrollmentSchema.safeParse(row);
     if (!result.success) {
       fail(
-        `matrícula ${row.year}: ${result.error.issues
-          .map((i) => `${i.path.join(".")} ${i.message}`)
-          .join("; ")}`
+        `matrícula ${row.year}: ${describeIssues(result.error)}`
       );
     }
     if (!sourceIds.has(row.sourceId)) {
@@ -537,9 +572,7 @@ export function validateCommuneData(
       const result = schema.safeParse(row);
       if (!result.success) {
         fail(
-          `${label} "${row.id}": ${result.error.issues
-            .map((i) => `${i.path.join(".")} ${i.message}`)
-            .join("; ")}`
+          `${label} "${row.id}": ${describeIssues(result.error)}`
         );
       }
       if (!isDemo && !row.sourceId) {
@@ -578,9 +611,7 @@ export function validateCommuneData(
     const result = photoSchema.safeParse(photo);
     if (!result.success) {
       fail(
-        `foto "${photo.id}": ${result.error.issues
-          .map((i) => `${i.path.join(".")} ${i.message}`)
-          .join("; ")}`
+        `foto "${photo.id}": ${describeIssues(result.error)}`
       );
     }
     if (!photo.src.startsWith(`/images/${communeId}/`)) {
@@ -1120,6 +1151,14 @@ export function validateCommuneData(
         s.value >= s.highCut ? "alto" : s.value < s.lowCut ? "bajo" : "medio";
       if (level !== s.level) fail(`señal "${s.id}": dice ${s.level} y sus cortes dan ${level}`);
     }
+    // El comparador divide por estas poblaciones y muestra las partes del ingreso.
+    for (const a of balance.accounts) {
+      if (!(a.population > 0)) fail(`balance ${a.year}: falta la población`);
+      if (a.ownIncomeK + a.commonFundK > a.incomeK) {
+        fail(`balance ${a.year}: los ingresos propios y el Fondo Común suman más que el total`);
+      }
+    }
+    if (!(balance.census.population > 0)) fail("balance: falta la población del censo");
     const parts = balance.ownIncome.parts.reduce((sum, p) => sum + p.commune, 0);
     if (Math.abs(parts - balance.ownIncome.commune) > 5) {
       fail("balance: las partes del ingreso propio no suman el total");

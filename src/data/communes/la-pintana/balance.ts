@@ -1,9 +1,9 @@
 import type { CommuneBalance } from "@/types";
 
 /**
- * Balance de la comuna: finanzas municipales, economía local y señales de
- * riesgo. Archivo generado por docs/fuentes/la-pintana-balance-2026-12/
- * generar.py: no se edita a mano. Las reglas están en su metodologia.md.
+ * Balance de La Pintana: finanzas municipales, economía local y señales de
+ * riesgo. Archivo generado por docs/fuentes/generadores/balance.py: no se
+ * edita a mano. Las reglas están en la-pintana-balance-2026-12/metodologia.md.
  */
 export const balance: CommuneBalance = {
   year: 2025,
@@ -70,23 +70,33 @@ export const balance: CommuneBalance = {
       incomeK: 42199812,
       spendingK: 37052907,
       ownIncomeK: 6128135,
-      healthK: 1130352
+      commonFundK: 30071573,
+      healthK: 1130352,
+      population: 189151
     },
     {
       year: 2024,
       incomeK: 44902239,
       spendingK: 46585777,
       ownIncomeK: 6715421,
-      healthK: 2818330
+      commonFundK: 32730257,
+      healthK: 2818330,
+      population: 188980
     },
     {
       year: 2025,
       incomeK: 50219253,
       spendingK: 52669458,
       ownIncomeK: 8020488,
-      healthK: 3285175
+      commonFundK: 34629442,
+      healthK: 3285175,
+      population: 188806
     }
   ],
+  census: {
+    year: 2024,
+    population: 175421
+  },
   communesInDeficit: 42,
   communes: 52,
   ownIncome: {

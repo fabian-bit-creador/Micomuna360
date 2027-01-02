@@ -26,6 +26,8 @@ export function emptyCommuneData(): CommuneData {
     services: [],
     sources: [],
     budget: [],
+    budgetReading: null,
+    approvedBudgets: [],
     financialReports: [],
     budgetDocumentIndex: [],
     reportedLiabilities: [],

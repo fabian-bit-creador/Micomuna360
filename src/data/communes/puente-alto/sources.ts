@@ -1,4 +1,4 @@
-import { baseSources } from "@/data/national/sources";
+import { baseSources, nationalSources } from "@/data/national/sources";
 import type { DataSource } from "@/types";
 
 /** Fuentes de Puente Alto: las propias de la comuna y las nacionales. */
@@ -339,5 +339,37 @@ export const sources: DataSource[] = [
     validUntil: "2027-04-02",
     notes: null,
   },
+  {
+    id: "pa-presupuesto-ejecucion-2026",
+    institution: "Municipalidad de Puente Alto",
+    pageName:
+      "Balances de ejecución presupuestaria, enero a noviembre de 2026",
+    description:
+      "Presupuesto inicial y vigente, lo gastado, lo pagado y lo que entró, cuenta por cuenta.",
+    featured: false,
+    url: "https://transparencia.mpuentealto.cl/detalle.php?w=aToyNDs=",
+    publishedAt: "2026-12-14",
+    verifiedAt: "2027-01-02",
+    status: "verificado",
+    validUntil: "2027-04-02",
+    notes:
+      "Dos PDF con texto (gastos e ingresos al 30-11-2026). docs/fuentes/generadores/presupuesto.py los lee y se detiene si una cuenta no es la suma exacta de sus partes o si el saldo impreso no calza.",
+  },
+  {
+    id: "pa-presupuesto-2026",
+    institution: "Municipalidad de Puente Alto",
+    pageName: "Presupuesto asignado por el Concejo Municipal, año 2026",
+    description:
+      "Decreto que aprueba los ingresos y los gastos municipales de 2026.",
+    featured: false,
+    url: "https://transparencia.mpuentealto.cl/detalle.php?w=aToyMTs=",
+    publishedAt: "2026-02-12",
+    verifiedAt: "2027-01-02",
+    status: "verificado",
+    validUntil: "2027-04-02",
+    notes:
+      "Decreto Exento N° 3100 del 18-12-2025 (acuerdo del Concejo del 9-12-2025), escaneado. Su total es el mismo de la columna inicial de los balances mensuales. Al vencer, buscar el presupuesto 2027.",
+  },
+  ...nationalSources("cl-consejo-transparencia"),
   ...baseSources("13201"),
 ];
