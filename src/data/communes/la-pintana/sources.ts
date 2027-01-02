@@ -288,11 +288,11 @@ export const sources: DataSource[] = [
     featured: false,
     url: "https://pintana.cl/?page_id=7115",
     publishedAt: null,
-    verifiedAt: "2026-12-19",
+    verifiedAt: "2027-01-02",
     status: "verificado",
-    validUntil: "2027-03-19",
+    validUntil: "2027-04-02",
     notes:
-      "Siete CESFAM con dirección y teléfono. El CESFAM Juan Pablo II figura con la aclaración de que no pertenece a la red municipal, sino a la Red Áncora UC. No se publican nombres ni correos de directivos. Revisada el 2026-12-19: sin cambios.",
+      "Siete CESFAM con dirección y teléfono. El CESFAM Juan Pablo II figura con la aclaración de que no pertenece a la red municipal, sino a la Red Áncora UC. No se publican nombres ni correos de directivos. Revisada el 2027-01-02: la página, modificada el 2026-11-02, da 2 3327 4472 para el CESFAM Santo Tomás (antes se publicaba 2 3327 4490).",
   },
   {
     id: "lp-muni-salud-servicios",

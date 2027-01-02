@@ -222,6 +222,12 @@ export default function MapView({
     const shapes = shapeLayerRef.current;
     if (!cluster) return;
     cluster.clearLayers();
+    /* Si el mapa venía acercándose a un lugar, la biblioteca lo busca de nuevo
+       al terminar, y sin grupo falla y se lleva la página. Con el conjunto
+       como grupo entiende que ya no está y deja de buscarlo. */
+    for (const marker of markersRef.current.values()) {
+      Object.assign(marker, { __parent: cluster });
+    }
     shapes?.clearLayers();
 
     const markers = new Map<string, L.Marker>();
