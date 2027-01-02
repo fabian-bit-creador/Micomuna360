@@ -12,6 +12,10 @@ que la defiende en el build y la ficha de la fuente que ve el vecino. Esta
 habilidad ordena esos pasos para que cada carga salga igual y sin
 retrabajo.
 
+Si lo que se pide es sumar una comuna completa, sigue `docs/nueva-comuna.md`: lo
+nacional sale de los generadores de `docs/fuentes/generadores/`, y esta habilidad
+sirve para cada fuente municipal que se carga después.
+
 Las cargas que sirven de modelo están en `docs/fuentes/`:
 - `la-pintana-ferias-2026-10`: capa de un geoportal, con exclusiones y polígonos.
 - `la-pintana-deportes-2026-09`: página web más ubicación de direcciones.
