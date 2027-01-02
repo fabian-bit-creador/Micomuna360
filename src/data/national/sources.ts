@@ -306,11 +306,11 @@ const registry = {
     featured: false,
     url: "https://www.agenciaeducacion.cl/categoria_desempeno/",
     publishedAt: "2026-12-09",
-    verifiedAt: "2026-12-26",
+    verifiedAt: "2027-01-02",
     status: "verificado",
     validUntil: "2027-12-31",
     notes:
-      "Bases públicas de enseñanza básica y media (2016 a 2019 y 2026). Los colegios sin categoría se publican como tales. No se usa la de 2020, que repite la de 2019 por la pandemia.",
+      "Bases públicas de enseñanza básica y media (2016 a 2019 y 2026). Los colegios sin categoría se publican como tales. No se usa la de 2020, que repite la de 2019 por la pandemia. Revisada el 2027-01-02: la página cambió el 2026-12-28; las definiciones y las bases son las mismas.",
   },
   "cl-agencia-categoria-pais": {
     institution: "Agencia de Calidad de la Educación",
@@ -525,9 +525,9 @@ const registry = {
     featured: false,
     url: "https://saludresponde.minsal.cl/",
     publishedAt: null,
-    verifiedAt: "2026-09-27",
+    verifiedAt: "2027-01-02",
     status: "verificado",
-    validUntil: "2027-03-27",
+    validUntil: "2027-07-02",
     notes: "Número 600 360 7777 publicado en el pie del sitio oficial.",
   },
   "cl-minsal-4141": {

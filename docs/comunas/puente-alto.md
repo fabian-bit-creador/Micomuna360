@@ -10,12 +10,12 @@ en `docs/fuentes/puente-alto-2027-01/`.
   directorio telefónico José Manuel Irarrázaval 0185. Se publican ambos
   lugares con lo que cada página afirma; conviene confirmarlo por teléfono.
 - **Alumbrado público**: dos páginas municipales dan números distintos
-  (2 2731 5942 y 2 2810 1942). Se publica el de la guía de trámites.
+  (2 2731 5942 y 2 2810 1942). Se publica 2 2810 1942.
 - **Pensión Garantizada Universal**: la guía municipal todavía cita el 60 % más
   vulnerable. Se usa la ficha vigente de ChileAtiende.
 - **Certificados de Obras**: los montos publicados son ambiguos; no se muestran.
-- **Centros de Bajos de Mena y El Encuentro**: publican solo celulares que
-  pueden ser de una persona; no se copiaron.
+- **Centros de Bajos de Mena y El Encuentro, y Bibliotrén**: publican solo
+  celulares que pueden ser de una persona; no se copiaron.
 - **Canchas**: se cargaron los recintos que tienen punto en OpenStreetMap. Los
   horarios del sistema de reservas parecen valores por omisión y no se
   publican.
@@ -45,6 +45,7 @@ en `docs/fuentes/puente-alto-2027-01/`.
 - **Horarios de los CESFAM**: revisar en `cmpuentealto.cl`.
 - **Historia**: la plataforma municipal «Patrimonio Puente» es un buen punto de
   partida para la sección.
-- **Reserva de hora para licencias**: `mpuentealto.reservandotuhora.cl` entrega
-  una cadena de certificados incompleta; algunos teléfonos antiguos pueden
-  mostrar un aviso. El certificado vence el 2027-01-28.
+- **Certificados incompletos**: `mpuentealto.reservandotuhora.cl` (hora para
+  licencias; vence el 2027-01-28) y `portal2.insico.cl` (exención del aseo) no
+  entregan la cadena completa. Algunos teléfonos antiguos pueden mostrar un
+  aviso; conviene contárselo a la municipalidad.

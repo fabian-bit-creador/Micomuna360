@@ -143,7 +143,7 @@ export const places: Place[] = [
     address: "Santo Tomás N°0987",
     sectorId: null,
     schedule: `CESFAM: ${CESFAM_SCHEDULE} · ${SAPU_SCHEDULE}`,
-    phone: "2 3327 4490",
+    phone: "2 3327 4472",
     icon: "Cross",
     lat: -33.55696,
     lng: -70.61656,

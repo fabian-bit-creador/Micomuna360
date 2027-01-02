@@ -31,6 +31,10 @@ Fuentes de la comuna en `src/data/communes/el-bosque/sources.ts`; respaldos en
 - **Presupuesto 2026**: el informe está en
   `https://www.municipalidadelbosque.cl/wp-content/uploads/2026/07/4ab_Informe-Presupuesto-2026.pdf`,
   que no respondió desde nuestro entorno.
+- **Enlaces por abrir desde Chile**: los cinco pagos y formularios de
+  `ww14.e-com.cl`, `elbosquedigital.cl` (búsqueda de deudas de aseo) y
+  `elbosqueonline.cl` no respondieron desde nuestro entorno. Son los que enlaza
+  el sitio municipal de trámites.
 - **Sin marcador en el mapa**: Las Araucarias 67 y Picton 871.
 - **Bomberos**: de la 4.ª Compañía de San Bernardo solo se conoce la calle
   (Avenida Central); la 8.ª no tiene dirección publicada.
