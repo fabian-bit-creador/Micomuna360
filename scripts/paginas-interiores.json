@@ -1,0 +1,26 @@
+{
+  "pa-muni-telefonos": [
+    "https://developing.mpuentealto.cl/portal/modulos/directorio_telefonico/public_actions.php?q=&p=1&limit=500"
+  ],
+  "pa-muni-extension": [
+    "https://www.mpuentealto.cl/nuestros-centros-de-extension-municipales/santa-faustina/",
+    "https://www.mpuentealto.cl/nuestros-centros-de-extension-municipales/don-ramon/",
+    "https://www.mpuentealto.cl/nuestros-centros-de-extension-municipales/laurita-vicuna/"
+  ],
+  "pa-muni-bibliotecas": [
+    "https://www.mpuentealto.cl/centro-bibliotecario-2/biblioninos-2/"
+  ],
+  "pa-pueblito": [
+    "https://pueblitodelasvizcachas.cl/contacto/"
+  ],
+  "eb-muni-salud": [
+    "https://saludelbosque.cl/alter-joven/",
+    "https://saludelbosque.cl/casa-luz/",
+    "https://saludelbosque.cl/centro-de-promocion-y-nutricion-infantil/",
+    "https://saludelbosque.cl/cesfam-orlando-letelier/",
+    "https://saludelbosque.cl/cosam/",
+    "https://saludelbosque.cl/uapo/",
+    "https://saludelbosque.cl/uaporrino/",
+    "https://tramites.munielbosque.cl/tramite/telesalud/"
+  ]
+}

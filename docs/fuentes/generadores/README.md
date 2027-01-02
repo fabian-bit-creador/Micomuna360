@@ -72,8 +72,8 @@ los demás.
 
 ## Renovar
 
-1. `descargar.py ~/originales --revisar` dice qué bases cambiaron de tamaño o ya
-   no están, sin bajarlas.
+1. `descargar.py --revisar` dice qué bases cambiaron de tamaño o ya no están, sin
+   bajarlas. También corre cada lunes (`docs/automatizacion.md`).
 2. Si salió una edición nueva, cambia su `url` y su `edicion` en
    `nacionales.json`, baja con `--registrar` y mira qué cambió.
 3. Corre `capturar.py` y `generar.py` para cada comuna y revisa `git diff`: los

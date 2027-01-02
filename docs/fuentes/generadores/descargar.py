@@ -1,7 +1,7 @@
 """Baja las bases nacionales que usan los generadores y comprueba su huella.
 
     python3 docs/fuentes/generadores/descargar.py <originales> [--para salud,bip]
-    python3 docs/fuentes/generadores/descargar.py <originales> --revisar
+    python3 docs/fuentes/generadores/descargar.py --revisar
 
 La lista está en nacionales.json: dirección, huella SHA-256 con que se hizo la
 última carga, qué archivos se sacan del paquete y qué generadores los usan. Lo
@@ -53,7 +53,13 @@ def extraer(paquete: Path, patrones: list[str], destino: Path) -> int:
     """Saca del paquete solo lo que se usa, sin sus carpetas interiores."""
     destino.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(dir=destino) as temporal:
-        subprocess.run(["bsdtar", "-xf", paquete, "-C", temporal], check=True, env={**os.environ, "LC_ALL": "C.UTF-8"})
+        abrir = lambda p: subprocess.run(
+            ["bsdtar", "-xf", p, "-C", temporal], check=True, env={**os.environ, "LC_ALL": "C.UTF-8"}
+        )
+        abrir(paquete)
+        # La Agencia de Calidad guarda un .rar por nivel dentro del .zip.
+        for interior in [r for r in Path(temporal).rglob("*") if r.suffix in (".rar", ".zip")]:
+            abrir(interior)
         total = 0
         for patron in patrones:
             hallados = [r for r in Path(temporal).rglob(patron) if r.is_file()]
@@ -85,18 +91,22 @@ def main() -> None:
         i = args.index("--para")
         para = set(args[i + 1].split(","))
         del args[i : i + 2]
-    if len(args) != 1:
+    if len(args) != (0 if revisar else 1) or args and args[0].startswith("-"):
         sys.exit(__doc__.split("\n\n")[1])
     lista = json.loads(CATALOGO.read_text(encoding="utf-8"))
     elegidos = [x for x in lista if not para or para & set(x["para"])]
 
     if revisar:
+        avisos = []
         for x in elegidos:
             codigo, largo = tamaño(x["url"])
             if codigo != "200":
-                print(f"✗ {x['id']}: responde {codigo}")
+                avisos.append(f"- {x['id']}: no está (responde {codigo})")
             elif largo is not None and largo > 100 and largo != x["bytes"]:
-                print(f"≠ {x['id']}: {x['bytes']} → {largo} bytes ({x['edicion']})")
+                avisos.append(f"- {x['id']}: cambió de {x['bytes']} a {largo} bytes; se usó {x['edicion']}")
+        print(f"## Bases nacionales\n\n{len(elegidos)} archivos preguntados. Cambiaron o ya no están: {len(avisos)}.")
+        if avisos:
+            print("\n" + "\n".join(avisos))
         return
 
     originales = Path(args[0]).resolve()

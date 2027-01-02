@@ -1,8 +1,8 @@
 # Sumar una comuna
 
-Guía para que la próxima comuna salga igual que las anteriores. La Granja
-(código 13111) es la siguiente en la lista; ya está en `comunas.json` y su ensayo
-funcionó de punta a punta (al final). Nada de esto la muestra en el sitio.
+Guía para que la próxima comuna salga igual que las anteriores. Se probó de punta
+a punta con La Granja, código 13111 (el resultado está al final). Que figure en
+`comunas.json` no la muestra en el sitio ni anuncia su publicación.
 
 Una comuna se arma en dos partes:
 
@@ -108,6 +108,13 @@ editorial: "publicada",
 
 Con eso aparece sola en el portal, el selector, el buscador, el sitemap, la
 medición y el comparador de finanzas.
+
+## Después
+
+Cada lunes un informe dice qué fuentes vencen, qué páginas cambiaron y qué
+teléfonos ya no están en ellas ([automatización](automatizacion.md)). Si el enlace
+de una fuente es una portada, anota sus páginas interiores en
+`scripts/paginas-interiores.json` para que el informe encuentre los teléfonos.
 
 ## Ensayo con La Granja (2 de enero de 2027)
 
